@@ -77,7 +77,7 @@ $GLOBALS['area_anchors'] = $area_anchors;
 // Solutions mega menu, right panel.
 $programmes = array(
 	'mcs'                          => 'Mentor Coach Specialisation Training (MCS)',
-	'advanced-mastery'             => 'Advanced Mentor Coaching Mastery Program (AMCMP)',
+	'advanced-mastery'             => 'Advanced Mentor Coaching Mastery Program (AAMC)',
 	'pccp'                         => 'Professional Coaching Certification Programme (PCCP)',
 	'accp'                         => 'Advanced Coach Certification Programme (ACCP)',
 	'coaching-skills-training'     => 'Coaching Skills Training for Managers and Leaders',
@@ -106,6 +106,7 @@ $case_pages = array(
 	'case-one-to-one-foundation'          => 'A leading Not for Profit Organisation',
 	'case-coaching-skills-multinational'  => 'Leading Multi-National Financial Institution',
 	'peer-to-peer-coaching'               => 'EZ Peer to Peer Coaching',
+	'blog-sample-post'                    => 'Blog Post (sample)',
 );
 
 // One interview page per testimonial (data in bin/data/testimonials.php).
@@ -129,8 +130,12 @@ $page_ids = array(); // slug => id.
 function ez37h_page( string $slug, string $title, array &$page_ids ): int {
 	$full     = $slug . '-v2';
 	$existing = get_page_by_path( $full, OBJECT, 'page' );
-	$content  = "<!-- wp:paragraph -->\n<p>Placeholder page for the redesign. Content to be added.</p>\n<!-- /wp:paragraph -->";
+	/* The hidden span switches on the flat (default) top nav for this page; placeholder pages get it too. */
+	$content  = "<!-- wp:html -->\n<span class=\"ezs-navflat\" hidden></span>\n<!-- /wp:html -->\n\n<!-- wp:paragraph -->\n<p>Placeholder page for the redesign. Content to be added.</p>\n<!-- /wp:paragraph -->";
 
+	if ( $existing && false !== strpos( (string) $existing->post_content, 'Placeholder page for the redesign' ) && false === strpos( (string) $existing->post_content, 'ezs-navflat' ) ) {
+		wp_update_post( array( 'ID' => $existing->ID, 'post_content' => $content ) );
+	}
 	if ( $existing ) {
 		$page_ids[ $slug ] = (int) $existing->ID;
 		return (int) $existing->ID;
@@ -175,7 +180,7 @@ if ( $components ) {
 	$condition_ids[] = (int) $components->ID;
 }
 // Payment flow pages (made by pages-local.php) also carry the new header/footer.
-foreach ( array( 'checkout', 'payment-complete', 'payment-cancelled' ) as $pay_slug ) {
+foreach ( array( 'checkout', 'payment-complete', 'payment-cancelled', 'enrolment-received' ) as $pay_slug ) {
 	$pay_page = get_page_by_path( $pay_slug, OBJECT, 'page' );
 	if ( $pay_page ) {
 		$condition_ids[] = (int) $pay_page->ID;
@@ -221,9 +226,46 @@ function ez37h_menu( string $name, array $items, array $page_ids ): string {
 	return $obj ? (string) $obj->slug : '';
 }
 
+/** Same as ez37h_menu() but for custom links: $items = array( array( 'Title', 'https://url' ), ... ). Used where an item points at an anchor. */
+function ez37h_menu_links( string $name, array $items ): string {
+	$existing = wp_get_nav_menu_object( $name );
+	if ( $existing ) {
+		wp_delete_nav_menu( $existing->term_id );
+	}
+	$menu_id = wp_create_nav_menu( $name );
+	if ( is_wp_error( $menu_id ) ) {
+		WP_CLI::error( $menu_id->get_error_message() );
+	}
+	foreach ( $items as $it ) {
+		wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-title'  => $it[0],
+				'menu-item-url'    => $it[1],
+				'menu-item-type'   => 'custom',
+				'menu-item-status' => 'publish',
+			)
+		);
+	}
+	$obj = wp_get_nav_menu_object( $menu_id );
+	return $obj ? (string) $obj->slug : '';
+}
+
 ez37h_menu( 'New Design Main Menu', $main, $page_ids );
 $menu_company    = ez37h_menu( 'New Design Footer Company', array( 'about' => 'About', 'solutions' => 'Solutions', 'testimonials' => 'Testimonials', 'contact-us' => 'Contact Us', 'blog' => 'Blog' ), $page_ids );
-$menu_solutions  = ez37h_menu( 'New Design Footer Solutions', $areas, $page_ids );
+// Footer "Links": the five services of the Solutions mega menu (same order and targets).
+$sol_url = isset( $page_ids['solutions'] ) ? (string) get_permalink( $page_ids['solutions'] ) : '#';
+$menu_solutions = ez37h_menu_links(
+	'New Design Footer Solutions',
+	array(
+		array( 'HR Advisory & Solutions', $sol_url . '#consulting' ),
+		array( 'Facilitating Learning', $sol_url . '#facilitation' ),
+		array( 'Coaching', $sol_url . '#coaching' ),
+		array( 'Coach Certification', $sol_url . '#coach-certification' ),
+		array( 'Mentor Coaching', isset( $page_ids['mentor-coaching'] ) ? (string) get_permalink( $page_ids['mentor-coaching'] ) : '#' ),
+	)
+);
 $menu_programmes = ez37h_menu( 'New Design Footer Case Studies', $case_items, $page_ids );
 
 WP_CLI::log( 'Menus ready (not assigned to any theme location).' );
@@ -400,6 +442,56 @@ function ez37h_icon( string $name ): string {
 	return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d . '</svg>';
 }
 
+/**
+ * Solutions mega menu: five services; hovering (or focusing/tapping) one shows its items on the right.
+ * Structure agreed with the CEO ("Proposed Website Services Structure"). Item slugs are page slugs (resolved to the -v2 pages) or
+ * an '#anchor' on the Solutions page while a service has no page of its own.
+ */
+function ez37h_fly_html( array $page_ids ): string {
+	$sol  = ez37h_url( 'solutions', $page_ids );
+	$tree = array(
+		array( 'HR Advisory & Solutions', '#consulting', array(
+			array( 'Assessments', '#assessments' ),
+			array( 'Design Thinking', '#design-thinking' ),
+			array( 'HR Advisory', '#consulting' ),
+			array( 'Public Sector Solutions', '#public-sector' ),
+			array( 'Storytelling', '#storytelling' ),
+		) ),
+		array( 'Facilitating Learning', '#facilitation', array(
+			array( 'Facilitating Learning', '#facilitation' ),
+		) ),
+		array( 'Coaching', '#coaching', array(
+			array( 'Group Coaching', 'group-team-coaching' ),
+			array( 'Team Coaching', 'group-team-coaching' ), // same page until separate Group / Team pages exist
+			array( 'Leadership/Executive Coaching', 'leadership-executive-coaching' ),
+			array( 'Coaching Skills Training for Managers and Leaders', 'coaching-skills-training' ),
+		) ),
+		array( 'Coach Certification', '#coach-certification', array(
+			array( 'ICF Level 1 &ndash; Professional Coaching Certification Programme', 'pccp' ),
+			array( 'ICF Level 2 &ndash; Advanced Coach Certification Programme', 'accp' ),
+		) ),
+		array( 'Mentor Coaching', 'mentor-coaching', array(
+			array( 'Mentor Coaching', 'mentor-coaching' ),
+			array( 'Mentor Coach Specialisation Training (MCS)', 'mcs' ),
+			array( 'Advanced Mentor Coaching Mastery Program (AAMC)', 'advanced-mastery' ),
+		) ),
+	);
+	$href = static function ( string $target ) use ( $sol, $page_ids ): string {
+		return '#' === $target[0] ? $sol . $target : ez37h_url( $target, $page_ids );
+	};
+	$chev = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+	$out = '<nav class="ez37-fly" aria-label="Solutions"><ul class="ez37-fly__main">';
+	foreach ( $tree as $svc ) {
+		$out .= '<li class="ez37-fly__item"><a class="ez37-fly__top" href="' . esc_url( $href( $svc[1] ) ) . '"><span>' . wp_kses( str_replace( '&', '&amp;', $svc[0] ), array() ) . '</span>' . $chev . '</a><ul class="ez37-fly__sub">';
+		foreach ( $svc[2] as $it ) {
+			$out .= '<li><a href="' . esc_url( $href( $it[1] ) ) . '">' . wp_kses( $it[0], array() ) . '</a></li>';
+		}
+		$out .= '</ul></li>';
+	}
+	return $out . '</ul></nav>';
+}
+
 /** Link list used inside the mega menu panels: icon chip + title. */
 function ez37h_links( array $items, array $page_ids, array $icons, string $class = 'ez37-mega__list' ): string {
 	$out = '<ul class="' . esc_attr( $class ) . '">';
@@ -493,23 +585,14 @@ foreach ( $main as $slug => $title ) {
 		$panel = ez37h_container(
 			array(
 				ez37h_container(
-					array(
-						ez37h_html( ez37h_col_title( 'compass', 'Service areas' ) . ez37h_links( $areas, $page_ids, $area_icons, 'ez37-mega__list ez37-mega__list--grid' ) ),
-					),
+					array( ez37h_html( ez37h_fly_html( $page_ids ) ) ),
 					'ez37-mega__col ez37-mega__col--indigo'
 				),
-				ez37h_container(
-					array(
-						ez37h_html( ez37h_col_title( 'award', 'Coaching Programmes' ) . ez37h_links( $programmes, $page_ids, $prog_icons, 'ez37-mega__list ez37-mega__list--grid' ) ),
-					),
-					'ez37-mega__col ez37-mega__col--coral ez37-mega__col--wide'
-				),
 			),
-			'ez37-mega',
+			'ez37-mega ez37-mega--fly',
 			array(
 				'_title'         => 'Solutions panel',
 				'flex_direction' => 'row',
-				'flex_gap'       => ez37h_gap( 16 ),
 			)
 		);
 	} elseif ( 'case-studies' === $slug ) {
@@ -517,12 +600,12 @@ foreach ( $main as $slug => $title ) {
 			array(
 				ez37h_container(
 					array(
-						ez37h_html( ez37h_col_title( 'book', 'Case Studies' ) . ez37h_links( $case_items, $page_ids, array( 'cases-one-to-one-coaching' => 'user', 'cases-pccp' => 'award', 'cases-team-coaching' => 'users', 'cases-coaching-skills' => 'cap' ) ) ),
+						ez37h_html( ez37h_links( $case_items, $page_ids, array( 'cases-one-to-one-coaching' => 'user', 'cases-pccp' => 'award', 'cases-team-coaching' => 'users', 'cases-coaching-skills' => 'cap' ) ) ),
 					),
 					'ez37-mega__col ez37-mega__col--indigo'
 				),
 			),
-			'ez37-mega ez37-mega--small',
+			'ez37-mega ez37-mega--small ez37-mega--cases',
 			array( '_title' => 'Case Studies panel' )
 		);
 	} elseif ( 'partnerships' === $slug ) {
@@ -530,12 +613,12 @@ foreach ( $main as $slug => $title ) {
 			array(
 				ez37h_container(
 					array(
-						ez37h_html( ez37h_col_title( 'handshake', 'Partnerships' ) . ez37h_links( $partners, $page_ids, array( 'industry-partnerships' => 'briefcase', 'operational-partnerships' => 'handshake' ) ) ),
+						ez37h_html( ez37h_links( $partners, $page_ids, array( 'industry-partnerships' => 'briefcase', 'operational-partnerships' => 'handshake' ) ) ),
 					),
 					'ez37-mega__col ez37-mega__col--teal'
 				),
 			),
-			'ez37-mega ez37-mega--small',
+			'ez37-mega ez37-mega--small ez37-mega--cases',
 			array( '_title' => 'Partnerships panel' )
 		);
 	} else {
@@ -563,9 +646,41 @@ $mega = array(
 	'elements'   => $menu_children,
 );
 
+/** Announcement bar: a scrolling message (CSS marquee, pauses on hover, static when the visitor prefers reduced motion). */
+function ez37h_topbar_html( string $mcs_url ): string {
+	$url  = 'https://ice2026.ezcoaching.org/e/1dbc1310-6a32-11f1-afd4-6ba786a688f1';
+	$expo = '<span class="ez37-ticker__item">International Coaching Expo 2026. <a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">See Event Recap &rarr;</a></span>';
+	/* MCS cohort: countdown to the end of the early bird (31 Dec 2026, 23:59:59 WAT). Items are hidden by the script once it has passed. */
+	$mcs  = '<span class="ez37-ticker__item ez37-ticker__item--mcs">'
+		. '<span class="ez37-cd-tag"><i class="ez37-cd-dot"></i><small>Ends in</small><b class="ez37-cd" data-end="2026-12-31T23:59:59+01:00">--</b></span>'
+		. '<span>Mentor Coach Specialization (MCS) Training: Cohort 3 Registration Is Open. <a href="' . esc_url( $mcs_url ) . '">Register Now &rarr;</a></span></span>';
+	$one  = str_repeat( $mcs . $expo, 3 );
+	$dupe = str_replace( '<a ', '<a tabindex="-1" ', $one );
+	$js   = '(function(){var els=document.querySelectorAll(".ez37-cd");if(!els.length){return;}function p(n){return n<10?"0"+n:""+n;}'
+		. 'function tick(){var now=Date.now(),gone=false;els.forEach(function(e){var end=Date.parse(e.getAttribute("data-end")),d=end-now;if(isNaN(end)){return;}if(d<=0){gone=true;return;}'
+		. 'var s=Math.floor(d/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;e.textContent=(dd>0?dd+"d ":"")+p(h)+":"+p(m)+":"+p(ss);});'
+		. 'if(gone){document.querySelectorAll(".ez37-ticker__item--mcs").forEach(function(i){i.remove();});}}'
+		. 'tick();setInterval(tick,1000);})();';
+	return '<div class="ez37-ticker" role="region" aria-label="Announcement"><div class="ez37-ticker__track"><div class="ez37-ticker__set">' . $one . '</div><div class="ez37-ticker__set" aria-hidden="true">' . $dupe . '</div></div></div><script>' . $js . '</script>';
+}
+
 $topbar = ez37h_container(
 	array(
-		ez37h_html( '<span>Coaching, training and learning &amp; development for people and organisations.</span> <a href="' . esc_url( 'https://calendly.com/patricia-akinlotan/30-minutes-contact-meeting' ) . '" target="_blank" rel="noopener">Book a discovery call &rarr;</a>' ),
+		/* A/B: the original HTML bar and the editable one (EZ37 Site Blocks plugin). Only one renders, chosen in wp-admin > Site Content > Announcements. */
+		ez37h_widget(
+			'html',
+			array(
+				'html'         => ez37h_topbar_html( ez37h_url( 'mcs', $page_ids ) ),
+				'_css_classes' => 'ez37-ann-legacy',
+			)
+		),
+		ez37h_widget(
+			'shortcode',
+			array(
+				'shortcode'    => '[ez37_announcements]',
+				'_css_classes' => 'ez37-ann-editable',
+			)
+		),
 	),
 	'ez37-topbar'
 );
@@ -704,25 +819,21 @@ function ez37h_footer_accreditation_html(): string {
 
 function ez37h_footer_accband_html(): string {
 	$acc_imgs = $GLOBALS['ez37_acc_imgs'] ?? array();
-	$badges   = '';
-	foreach ( array(
-		'icf-level-1' => 'ICF-Accredited Coaching Education, Level 1',
-		'icf-level-2' => 'ICF-Accredited Coaching Education, Level 2',
-	) as $key => $alt ) {
+	// key => alt, extra class. Order: ICF badges, ISO, LPI.
+	$items = array(
+		'icf-level-1'     => array( 'ICF-Accredited Coaching Education, Level 1', '' ),
+		'icf-level-2'     => array( 'ICF-Accredited Coaching Education, Level 2', '' ),
+		'icf-aamc-badge'  => array( 'ICF Coaching Education: Advanced Administration in Ministry Coaching (AAMC)', '' ),
+		'iso-9001'        => array( 'ISO 9001:2015 certified quality management', '' ),
+		'lpi-endorsed'    => array( 'Learning & Performance Institute, Endorsed Learning Programme', ' ez37-accband__logo--wide' ),
+	);
+	$badges = '';
+	foreach ( $items as $key => $it ) {
 		if ( ! empty( $acc_imgs[ $key ] ) ) {
-			$badges .= '<div class="ez37-accband__item ez37-accband__logo"><img src="' . esc_url( $acc_imgs[ $key ] ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" width="120" height="120"></div>';
+			$badges .= '<div class="ez37-accband__item ez37-accband__logo' . $it[1] . '"><img src="' . esc_url( $acc_imgs[ $key ] ) . '" alt="' . esc_attr( $it[0] ) . '" loading="lazy"></div>';
 		}
 	}
-	$certs = array(
-		array( 'ISO', '9001:2015', 'Certified quality management' ),
-		array( 'IFC-LPI', 'Partner', 'Certified trainers and facilitators' ),
-	);
-	$cards = '';
-	foreach ( $certs as $c ) {
-		$cards .= '<div class="ez37-accband__item ez37-accband__card"><b>' . esc_html( $c[0] ) . '</b><strong>' . esc_html( $c[1] ) . '</strong><span>' . esc_html( $c[2] ) . '</span></div>';
-	}
-	// TODO: swap the ISO and IFC-LPI text cards for the official logo files once supplied (design/accreditation/).
-	return '<div class="ez37-accband__inner"><h3 class="ez37-accband__title">Accredited &amp; Certified</h3><div class="ez37-accband__row">' . $badges . $cards . '</div></div>';
+	return '<div class="ez37-accband__inner"><h3 class="ez37-accband__title">Accredited &amp; Certified</h3><div class="ez37-accband__row">' . $badges . '</div></div>';
 }
 
 /**
@@ -832,11 +943,63 @@ $footer_top = ez37h_container(
 	)
 );
 
+/* Cookie consent: bottom-left card + preferences dialog. Choice is kept in localStorage and a first-party cookie.
+   Analytics/marketing scripts must only load after the "ez37:consent" event reports analytics = true (none are installed yet). */
+function ez37h_cookie_html( string $privacy_url ): string {
+	$html = <<<'HTML'
+<div class="ez37-cookie" id="ez37-cookie" role="region" aria-label="Cookie preferences" hidden>
+	<div class="ez37-cookie__head"><span class="ez37-cookie__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-4-4 1 1 0 0 0-1-1Z"/><circle cx="8.5" cy="11" r="1"/><circle cx="12" cy="16" r="1"/><circle cx="15.5" cy="12.5" r="1"/></svg></span><h2>Cookie Preferences</h2></div>
+	<p>We use cookies to keep our website running smoothly, understand how visitors use it and improve your browsing experience. <a href="__PRIVACY__">Privacy &amp; Cookie Policy</a></p>
+	<div class="ez37-cookie__btns">
+		<button type="button" class="ez37-cookie__btn" data-ez37c="reject">Reject Non-Essential</button>
+		<button type="button" class="ez37-cookie__btn" data-ez37c="prefs">Preferences</button>
+		<button type="button" class="ez37-cookie__btn is-primary" data-ez37c="accept">Accept All</button>
+	</div>
+</div>
+<div class="ez37-cookie-modal" id="ez37-cookie-modal" role="dialog" aria-modal="true" aria-labelledby="ez37-cm-title" hidden>
+	<div class="ez37-cookie-modal__box">
+		<div class="ez37-cookie-modal__head"><div><h2 id="ez37-cm-title">Cookie Preferences</h2><p>Choose which types of cookies you want to allow on EZ37 Solutions.</p></div><button type="button" class="ez37-cookie-modal__x" data-ez37c="close" aria-label="Close">&times;</button></div>
+		<div class="ez37-cookie-modal__body">
+			<div class="ez37-cookie-row"><div class="ez37-cookie-row__top"><b>Strictly Necessary</b><span class="ez37-cookie-pill is-on">Always active</span><label class="ez37-switch is-locked"><input type="checkbox" checked disabled aria-label="Strictly necessary cookies (always on)"><i></i></label></div><p>Essential for the website to work properly, including secure checkout and payment pages, security and site stability. These cannot be switched off.</p></div>
+			<div class="ez37-cookie-row"><div class="ez37-cookie-row__top"><b>Analytics &amp; Performance</b><span class="ez37-cookie-pill" data-ez37-pill>Disabled</span><label class="ez37-switch"><input type="checkbox" id="ez37-cookie-analytics" aria-label="Analytics and performance cookies"><i></i></label></div><p>Helps us see how visitors use the site so we can improve speed, fix issues and enhance your experience. Active only if you allow them.</p></div>
+			<p class="ez37-cookie-modal__more">For more information, please see our <a href="__PRIVACY__">Privacy &amp; Cookie Policy</a>.</p>
+		</div>
+		<div class="ez37-cookie-modal__foot">
+			<button type="button" class="ez37-cookie__btn" data-ez37c="reject">Reject All</button>
+			<button type="button" class="ez37-cookie__btn is-outline" data-ez37c="accept">Accept All</button>
+			<button type="button" class="ez37-cookie__btn is-primary" data-ez37c="save">Save Preferences</button>
+		</div>
+	</div>
+</div>
+HTML;
+	$js = <<<'JS'
+(function(){var b=document.getElementById("ez37-cookie"),m=document.getElementById("ez37-cookie-modal");if(!b||!m||b._ez){return;}b._ez=1;
+document.body.appendChild(b);document.body.appendChild(m);
+var K="ez37_cookie_consent",cb=m.querySelector("#ez37-cookie-analytics"),pill=m.querySelector("[data-ez37-pill]"),last=null;
+function read(){try{var v=JSON.parse(localStorage.getItem(K)||"null");return v&&typeof v.analytics==="boolean"?v:null;}catch(e){return null;}}
+function save(a){var v={v:1,analytics:a,t:Date.now()};try{localStorage.setItem(K,JSON.stringify(v));}catch(e){}
+try{document.cookie="ez37_consent="+(a?"analytics":"necessary")+"; max-age=31536000; path=/; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");}catch(e){}
+window.ez37Consent=v;try{document.dispatchEvent(new CustomEvent("ez37:consent",{detail:v}));}catch(e){}}
+function setPill(){pill.textContent=cb.checked?"Enabled":"Disabled";pill.classList.toggle("is-on",cb.checked);}
+function closeModal(){m.hidden=true;document.documentElement.classList.remove("ez37-cookie-lock");if(last&&last.focus){last.focus();}}
+function openModal(){last=document.activeElement;var c=read();cb.checked=!!(c&&c.analytics);setPill();m.hidden=false;document.documentElement.classList.add("ez37-cookie-lock");var f=m.querySelector("button.is-primary");if(f){f.focus();}}
+function decide(a){save(a);b.hidden=true;if(!m.hidden){closeModal();}}
+function act(k){if(k==="accept"){decide(true);}else if(k==="reject"){decide(false);}else if(k==="save"){decide(cb.checked);}else if(k==="prefs"){openModal();}else if(k==="close"){closeModal();}}
+[b,m].forEach(function(r){r.addEventListener("click",function(e){var t=e.target.closest("[data-ez37c]");if(t){act(t.getAttribute("data-ez37c"));}else if(e.target===m){closeModal();}});});
+cb.addEventListener("change",setPill);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){closeModal();}});
+document.addEventListener("click",function(e){var o=e.target.closest(".ez37-cookie-open");if(o){e.preventDefault();openModal();}});
+var c=read();if(c){window.ez37Consent=c;}else{setTimeout(function(){b.hidden=false;},600);}})();
+JS;
+	return str_replace( '__PRIVACY__', esc_url( $privacy_url ), $html ) . '<script>' . $js . '</script>';
+}
+
 $footer_bottom = ez37h_container(
 	array(
 		ez37h_html(
 			'<div class="ez37-footer__legal"><span>&copy; ' . esc_html( gmdate( 'Y' ) ) . ' EZ37 Solutions. All rights reserved.</span>'
-			. '<span><a href="' . esc_url( ez37h_url( 'privacy-policy', $page_ids ) ) . '">Privacy Policy</a> &middot; <a href="' . esc_url( ez37h_url( 'terms', $page_ids ) ) . '">Terms</a></span></div>'
+			. '<span><a href="' . esc_url( ez37h_url( 'privacy-policy', $page_ids ) ) . '">Privacy Policy</a> &middot; <a href="' . esc_url( ez37h_url( 'terms', $page_ids ) ) . '">Terms</a> &middot; <a href="#" class="ez37-cookie-open">Cookie settings</a></span></div>'
+			. ez37h_cookie_html( ez37h_url( 'privacy-policy', $page_ids ) )
 		),
 	),
 	'ez37-footer__bottom'
@@ -915,6 +1078,37 @@ if ( '' === $css ) {
 	WP_CLI::warning( 'design/ez37-redesign.css not found; header and footer will be unstyled.' );
 }
 
+$search_css_file = dirname( __DIR__ ) . '/design/ez37-search.css';
+$search_css      = file_exists( $search_css_file ) ? (string) file_get_contents( $search_css_file ) : '';
+$css            .= "\n" . $search_css;
+
+$search_form = '<div class="ezsr__head"><span class="ezsr__eyebrow">Search</span>'
+	. '<form class="ezsr__form" role="search" method="get" action="' . esc_url( home_url( '/' ) ) . '"><label class="screen-reader-text" for="ezsr-input">Search</label>'
+	. '<input id="ezsr-input" type="search" name="s" value="' . esc_attr( get_search_query() ) . '" placeholder="Search the site" required><button type="submit" class="ez37-btn">Search</button></form></div>';
+$search_data = array(
+	ez37h_container(
+		array(
+			ez37h_html( '<span class="ezs-navflat" hidden></span>' ), // flat full-width top nav, same as the other pages
+			ez37h_widget( 'archive-title', array( 'title_tag' => 'h1' ) ),
+			ez37h_html( $search_form ),
+			ez37h_widget(
+				'archive-posts',
+				array(
+					'_skin'                   => 'archive_classic',
+					'archive_classic_columns' => '1',
+					'archive_classic_show_image' => '',
+					'archive_classic_meta_data' => array(),
+					'archive_classic_read_more_text' => 'Read more',
+					'nothing_found_message'   => 'Nothing matched your search. Try a different word, such as coaching, certification or assessment.',
+				)
+			),
+		),
+		'ez37 ezsr',
+		array( 'padding' => ez37h_pad( 56, 0, 80, 0 ) )
+	),
+);
+$search_id = ez37h_template( 'New Design Search Results', 'search-results', $search_data, $css );
+
 $header_id = ez37h_template( 'New Design Header', 'header', $header_data, $css );
 $footer_id = ez37h_template( 'New Design Footer', 'footer', $footer_data, $css );
 
@@ -931,8 +1125,11 @@ foreach ( array_unique( $condition_ids ) as $pid ) {
 
 $tb      = \ElementorPro\Modules\ThemeBuilder\Module::instance();
 $manager = $tb->get_conditions_manager();
+// The search results page carries the new header and footer too.
+$conditions[] = array( 'type' => 'include', 'name' => 'archive', 'sub_name' => 'search', 'sub_id' => '' );
 $manager->save_conditions( $header_id, $conditions );
 $manager->save_conditions( $footer_id, $conditions );
+$manager->save_conditions( $search_id, array( array( 'type' => 'include', 'name' => 'archive', 'sub_name' => 'search', 'sub_id' => '' ) ) );
 
 \Elementor\Plugin::$instance->files_manager->clear_cache();
 

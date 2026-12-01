@@ -96,3 +96,21 @@
 /* Interview video: smaller (keeps the 16:9 shape so nothing is cropped) */
 .ez37 .ezt-video { max-width: 640px; }
 @media (max-width: 700px) { .ez37 .ezt-video { max-width: 100%; } }
+
+/* LinkedIn button: ghost button (outline, blue text and arrow); on hover the blue fills in diagonally, top-left to bottom-right, and text and arrow turn white */
+.ez37 a.ezt-li, .ez37 a.ezt-li:visited {
+	border: 2px solid var(--ez37-indigo) !important;
+	color: var(--ez37-indigo) !important;
+	background-color: transparent !important;
+	background-image: linear-gradient(135deg, var(--ez37-indigo) 0%, var(--ez37-indigo) 50%, transparent 50%, transparent 100%) !important;
+	background-size: 300% 300% !important;
+	background-position: 100% 100% !important;
+	transition: background-position .9s cubic-bezier(0.22, 1, 0.36, 1), color .5s ease !important;
+}
+.ez37 a.ezt-li:hover, .ez37 a.ezt-li:focus-visible {
+	background-position: 0 0 !important;
+	color: #fff !important;
+}
+.ez37 a.ezt-li .ezh-ico, .ez37 a.ezt-li .ezh-ico svg { color: inherit !important; stroke: currentColor !important; transition: transform .3s ease; }
+.ez37 a.ezt-li:hover .ezh-ico { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .ez37 a.ezt-li, .ez37 a.ezt-li .ezh-ico { transition: none !important; } }

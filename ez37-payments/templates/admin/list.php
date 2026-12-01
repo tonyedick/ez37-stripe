@@ -11,6 +11,11 @@
  * @var int                        $pages    Number of pages.
  * @var string                     $search   Search term.
  * @var string                     $status   Status filter.
+ * @var int                        $per_page Rows per page.
+ * @var list<int>                  $per_page_opts Allowed rows-per-page values.
+ * @var string                     $export_url    admin-post.php URL.
+ * @var string                     $export_action Export action name.
+ * @var int                        $export_max    Maximum rows in one export.
  *
  * @package EZ37\Payments
  */
@@ -45,7 +50,7 @@ $ez37_payments_filters = array(
 		foreach ( $ez37_payments_filters as $ez37_payments_key => $ez37_payments_label ) {
 			$ez37_payments_links[] = sprintf(
 				'<li><a href="%s"%s>%s</a></li>',
-				esc_url( '' === $ez37_payments_key ? $page_url : add_query_arg( 'status', $ez37_payments_key, $page_url ) ),
+				esc_url( '' === $ez37_payments_key ? add_query_arg( 'per_page', $per_page, $page_url ) : add_query_arg( array( 'status' => $ez37_payments_key, 'per_page' => $per_page ), $page_url ) ),
 				$status === $ez37_payments_key ? ' class="current" aria-current="page"' : '',
 				esc_html( $ez37_payments_label )
 			);
@@ -59,12 +64,59 @@ $ez37_payments_filters = array(
 		<?php if ( '' !== $status ) : ?>
 			<input type="hidden" name="status" value="<?php echo esc_attr( $status ); ?>">
 		<?php endif; ?>
+		<input type="hidden" name="per_page" value="<?php echo esc_attr( (string) $per_page ); ?>">
 		<p class="search-box">
 			<label class="screen-reader-text" for="ez37-payments-search"><?php esc_html_e( 'Search payments', 'ez37-payments' ); ?></label>
 			<input type="search" id="ez37-payments-search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Email, name or reference', 'ez37-payments' ); ?>">
 			<button type="submit" class="button"><?php esc_html_e( 'Search', 'ez37-payments' ); ?></button>
 		</p>
 	</form>
+
+	<div class="ez37-toolbar">
+		<form method="get" class="ez37-toolbar__rows">
+			<input type="hidden" name="page" value="<?php echo esc_attr( PaymentsPage::SLUG ); ?>">
+			<?php if ( '' !== $status ) : ?>
+				<input type="hidden" name="status" value="<?php echo esc_attr( $status ); ?>">
+			<?php endif; ?>
+			<?php if ( '' !== $search ) : ?>
+				<input type="hidden" name="s" value="<?php echo esc_attr( $search ); ?>">
+			<?php endif; ?>
+			<label for="ez37-per-page"><?php esc_html_e( 'Rows per page', 'ez37-payments' ); ?></label>
+			<select id="ez37-per-page" name="per_page" onchange="this.form.submit()">
+				<?php foreach ( $per_page_opts as $ez37_payments_opt ) : ?>
+					<option value="<?php echo esc_attr( (string) $ez37_payments_opt ); ?>" <?php selected( $per_page, $ez37_payments_opt ); ?>><?php echo esc_html( (string) $ez37_payments_opt ); ?></option>
+				<?php endforeach; ?>
+			</select>
+			<noscript><button type="submit" class="button"><?php esc_html_e( 'Apply', 'ez37-payments' ); ?></button></noscript>
+		</form>
+
+		<form method="post" action="<?php echo esc_url( $export_url ); ?>" class="ez37-toolbar__export">
+			<input type="hidden" name="action" value="<?php echo esc_attr( $export_action ); ?>">
+			<?php wp_nonce_field( $export_action ); ?>
+			<input type="hidden" name="status" value="<?php echo esc_attr( $status ); ?>">
+			<input type="hidden" name="s" value="<?php echo esc_attr( $search ); ?>">
+			<input type="hidden" name="per_page" value="<?php echo esc_attr( (string) $per_page ); ?>">
+			<input type="hidden" name="paged" value="<?php echo esc_attr( (string) $paged ); ?>">
+			<label for="ez37-export-scope"><?php esc_html_e( 'Export', 'ez37-payments' ); ?></label>
+			<select id="ez37-export-scope" name="scope">
+				<option value="page">
+					<?php
+					/* translators: %d: rows per page */
+					echo esc_html( sprintf( __( 'Rows shown (up to %d)', 'ez37-payments' ), $per_page ) );
+					?>
+				</option>
+				<option value="all">
+					<?php
+					/* translators: %s: maximum rows */
+					echo esc_html( sprintf( __( 'All matching (max %s)', 'ez37-payments' ), number_format_i18n( $export_max ) ) );
+					?>
+				</option>
+			</select>
+			<button type="submit" name="format" value="csv" class="button">CSV</button>
+			<button type="submit" name="format" value="xlsx" class="button">Excel</button>
+			<button type="submit" name="format" value="pdf" class="button">PDF</button>
+		</form>
+	</div>
 
 	<table class="wp-list-table widefat fixed striped">
 		<thead>
@@ -123,10 +175,11 @@ $ez37_payments_filters = array(
 			echo wp_kses_post(
 				(string) paginate_links(
 					array(
-						'base'    => add_query_arg( 'paged', '%#%' ),
+						'base'    => add_query_arg( array( 'paged' => '%#%', 'per_page' => $per_page ) ),
 						'format'  => '',
 						'current' => $paged,
 						'total'   => $pages,
+						'add_args' => false,
 					)
 				)
 			);

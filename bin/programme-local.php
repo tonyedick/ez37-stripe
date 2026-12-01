@@ -264,8 +264,8 @@ $programmes['amcmp'] = array(
 	'page'        => 'advanced-mastery',
 	'offering'    => 'amcmp',
 	'title'       => 'Advanced Mentor Coaching Mastery Program',
-	'short'       => 'AMCMP',
-	'crumb'       => array( array( 'Solutions', ezh_url( 'solutions' ) ), array( 'Mentor Coaching', ezh_url( 'mentor-coaching' ) ), 'AMCMP' ),
+	'short'       => 'AAMC',
+	'crumb'       => array( array( 'Solutions', ezh_url( 'solutions' ) ), array( 'Mentor Coaching', ezh_url( 'mentor-coaching' ) ), 'AAMC' ),
 	'lead'        => 'An ICF AAMC-accredited 60-hour programme on the Standard Pathway to the ICF Mentor Coach Specialization (MCS).',
 	'badge_key'   => 'icf-aamc',
 	'badge_alt'   => 'ICF AAMC accredited coaching education',
@@ -304,6 +304,14 @@ $programmes['amcmp'] = array(
 
 $programmes['mcs'] = array(
 	'page'        => 'mcs',
+	'cohort'      => array(
+		'image' => 'mcs-cohort-3',
+		'alt'   => 'Mentor Coaching Specialization, Cohort 3: registration now open. A 10-hour ICF accredited training programme for experienced coaches.',
+		'h2'    => 'Registration Is Open: Join the <span class="ez37-hl">Current Cohort</span>',
+		'early' => 'Early bird rates available until 31 December 2026.',
+		'text'  => 'Register now to secure your place. You can begin the self-paced modules immediately, and your Learning Lab is scheduled around your time zone.',
+		'list'  => array( 'Meets the 10-hour accredited-education requirements for your MCS eligibility.', 'Provides formal recognition and market differentiation.', 'Deepen your coaching practice through feedback and reflective learning.', 'Led by ICF Master Certified Coaches (MCCs) with global expertise.' ),
+	),
 	'offering'    => 'mcs',
 	'title'       => 'Mentor Coach Specialization (MCS) Training',
 	'short'       => '',
@@ -386,6 +394,7 @@ $testi      = ezh_media_dir( 'testimonials', '_ez37_testi' );
 $alumni_imgs = ezh_media_dir( 'alumni', '_ez37_alumni' );
 $hero_photo = $abt_imgs['accp-conversation'] ?? ( $case_imgs['case-study-meeting'] ?? '' );
 $acc_imgs   = ezh_media_dir( 'accreditation', '_ez37_acc' );
+$prog_imgs  = ! empty( $p['cohort'] ) ? ezh_media_dir( 'programmes', '_ez37_prog' ) : array();
 $badge_img  = $lead_imgs[ $p['badge_key'] ?? 'icf-level-1' ] ?? ( $acc_imgs[ $p['badge_key'] ?? 'icf-level-1' ] ?? '' );
 
 $link_enrol = '<a class="ez37-btn-link" href="' . esc_url( $checkout ) . '"><span>Enrol now</span>' . ezh_i( 'arrow' ) . '</a>';
@@ -403,6 +412,17 @@ if ( '' !== $price ) {
 	$facts .= '<li><span class="ezpg-facts__icon">' . ezh_i( 'check' ) . '</span><span><b>' . esc_html( $price ) . '</b><small>' . esc_html( $p['fee_note'] ?? 'Programme fee, exclusive of VAT' ) . '</small></span></li>';
 }
 $sections[] = ezh_section( 'ezpg-facts', '<ul class="ezpg-facts__list">' . $facts . '</ul>' );
+
+/* 1b. Cohort announcement band (only programmes with a 'cohort' config; remove the key to switch it off when the cohort closes) */
+if ( ! empty( $p['cohort'] ) ) {
+	$co     = $p['cohort'];
+	$co_img = $prog_imgs[ $co['image'] ] ?? '';
+	$co_pic = $co_img ? '<a class="ezpg-cohort__poster" href="' . esc_url( $co_img ) . '" target="_blank" rel="noopener"><img src="' . esc_url( $co_img ) . '" alt="' . esc_attr( $co['alt'] ) . '" width="450" height="563" loading="lazy" /></a>' : '';
+	$sections[] = ezh_section(
+		'ezpg-cohort',
+		'<div class="ezpg-inner"><div class="ezpg-cohort__grid' . ( $co_pic ? '' : ' ezpg-cohort__grid--full' ) . '">' . $co_pic . '<div class="ezpg-cohort__body"><span class="ezpg-eyebrow">Now enrolling</span><h2>' . $co['h2'] . '</h2><p class="ezpg-cohort__early">' . esc_html( $co['early'] ) . '</p><p>' . esc_html( $co['text'] ) . '</p>' . $checks( $ul( $co['list'] ) ) . '<div class="ezpg-cohort__cta">' . $btn_enrol . '</div></div></div></div>'
+	);
+}
 $badge_html = $badge_img ? '<aside class="ezpg-about__badge"><img src="' . esc_url( $badge_img ) . '" alt="' . esc_attr( $p['badge_alt'] ?? 'ICF Level 1 accredited coaching education' ) . '" width="200" height="200" loading="lazy"><p><b>ICF-accredited coach education</b><span>' . esc_html( $p['badge_cap'] ?? 'Level 1 accredited coaching education' ) . '</span></p></aside>' : '';
 
 /* Benefits and course details: shown in the left column of the Fee and Enrolment section, before the faculty. */

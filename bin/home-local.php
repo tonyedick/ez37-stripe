@@ -38,6 +38,8 @@ $about    = ezh_url( 'about' );
 $logos    = array( 'Client Logo', 'Partner Name', 'Organisation', 'Company Name', 'Institution', 'Brand Name' );
 
 $logo_urls = ezh_logo_urls();
+/* Hand-drawn circle used by "alumni" (section 250) and the coach labels; defined early because it is used before its old position. */
+$circle_svg = '<svg class="ezh-circle" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M268 20C240 4 150 0 70 10C18 17 4 42 40 60C82 78 222 80 272 56C298 42 288 20 226 8"/></svg>';
 
 $sections = array();
 
@@ -47,7 +49,7 @@ $hi = ezh_media_dir( 'hero', '_ez37_hero' ); // design/hero/banner-1..3.jpg (wid
 // focal point per photo so faces stay visible when the image is cropped (desktop x, mobile x)
 /* Navigation style for this page: 'flat' = full-width white bar (second main nav); '' = the rounded floating bar (default site-wide). */
 $nav_flat = true;
-$nav_switch = true; // DEV ONLY: shows a small "Nav: Flat/Rounded" switch bottom-left so both navs can be compared. Set false (or remove) before go-live.
+$nav_switch = false; // DEV ONLY: shows a small "Nav: Flat/Rounded" switch bottom-left so both navs can be compared. Set false (or remove) before go-live.
 $copy_default = array( 'From Strategy to Execution <span>at Scale.</span>', 'We equip executives, teams and institutions with the coaching, assessment and learning frameworks to lead confidently, so strategy turns into results people can see.' );
 $copy_two     = array( 'Your Partner in <span>Business Excellence</span>', 'Delivering tailored coaching, HR advisory, and learning programmes for organisational success.' );
 $copy_three   = array( 'Navigate Your Career <span>with Coaching</span>', 'We specialise in delivering diverse coaching and learning and development programmes that inspire employees to be more engaged and motivated.' );
@@ -125,17 +127,19 @@ $sections[] = ezh_section(
 $img_about   = ezh_media_dir( 'about', '_ez37_about' );
 $img_proc    = ezh_media_dir( 'process', '_ez37_proc' );
 $img_case    = ezh_media_dir( 'case', '_ez37_case' );
+$img_sol     = ezh_media_dir( 'solutions', '_ez37_solutions' );
+/* The five core services (same structure as the Solutions mega menu) plus Business and Management Consulting. Anchors point at the sections on the Solutions page. */
 $cards = array(
-	array( $img_proc['step-1'] ?? '', 'Leadership and Executive Coaching', 'One-to-one coaching that helps leaders decide, delegate and grow.', 'Get Started', $contact ),
-	array( $img_about['hero-workshop'] ?? '', 'Group and Team Coaching', 'Build shared language, trust and results across your teams.', 'Explore team coaching', $solution ),
-	array( $img_proc['step-2'] ?? '', 'Mentor Coach Specialisation', 'Develop the next generation of mentors inside your organisation.', 'Learn more', $solution ),
-	array( $img_proc['step-3'] ?? '', 'Coaching Certification', 'Professional and Advanced Coach Certification programmes.', 'View programmes', $solution ),
-	array( $img_case['case-study-meeting'] ?? '', 'Assessments', 'Psychometric and behavioural assessments grounded in evidence.', 'Explore assessments', $solution ),
-	array( $img_about['inset'] ?? '', 'Coaching Skills for Managers', 'Practical coaching skills for managers and leaders.', 'Request training', $contact ),
+	array( $img_sol['assessment-services'] ?? '', 'HR Advisory & Solutions', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', $solution . '#consulting' ),
+	array( $img_sol['facilitation-training'] ?? '', 'Facilitating Learning', 'Practical, engaging facilitation and training that turns learning into lasting change.', $solution . '#facilitation' ),
+	array( $img_proc['step-1'] ?? '', 'Coaching', 'Leadership and executive coaching, group and team coaching, and coaching skills training for managers and leaders.', $solution . '#coaching' ),
+	array( $img_sol['coach-certification'] ?? '', 'Coach Certification', 'ICF-accredited Level 1 (PCCP) and Level 2 (ACCP) programmes that take you from foundations to advanced coaching practice.', $solution . '#coach-certification' ),
+	array( $img_proc['step-2'] ?? '', 'Mentor Coaching', 'Mentor coaching, the Mentor Coach Specialisation (MCS) and the Advanced Mentor Coaching Mastery Program (AAMC) for experienced coaches.', ezh_url( 'mentor-coaching' ) ),
+	array( $img_sol['business-consulting'] ?? '', 'Business and Management Consulting', 'We work alongside leadership, HR and talent teams to design the frameworks, structures and processes that enable people to perform effectively.', $solution . '#consulting' ),
 );
 $ch = '';
 foreach ( $cards as $c ) {
-	$ch .= '<article class="ezs-card"><div class="ezs-card__img">' . ( $c[0] ? '<img src="' . esc_url( $c[0] ) . '" alt="" loading="lazy">' : '' ) . '</div><div class="ezs-card__body"><h3>' . esc_html( $c[1] ) . '</h3><p>' . esc_html( $c[2] ) . '</p><a class="ezs-link" href="' . esc_url( $c[4] ) . '">' . esc_html( 'Explore ' . $c[1] ) . '</a></div></article>';
+	$ch .= '<article class="ezs-card"><div class="ezs-card__img">' . ( $c[0] ? '<img src="' . esc_url( $c[0] ) . '" alt="" loading="lazy">' : '' ) . '</div><div class="ezs-card__body"><h3>' . esc_html( $c[1] ) . '</h3><p>' . esc_html( $c[2] ) . '</p><a class="ezs-link" href="' . esc_url( $c[3] ) . '">' . esc_html( 'Explore ' . $c[1] ) . '</a></div></article>';
 }
 $sections[] = ezh_section( 'ezs-grid', '<div class="ezh-wrap"><span class="ezs-eyebrow">Our Solutions</span><h2 class="ezs-h2">How We <span>Support You</span></h2><div class="ezs-cards">' . $ch . '</div></div>' );
 $ezs_grid_idx = count( $sections ) - 1;
@@ -144,10 +148,6 @@ $ezs_grid_idx = count( $sections ) - 1;
 
 /* ---------------------------------------------------------------- 7 numbers */
 $testi = ezh_media_dir( 'testimonials', '_ez37_testi' );
-function ezh_testi( string $img, string $alt, string $quote, string $name, string $role ): string {
-	$av = $img ? '<img src="' . esc_url( $img ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy">' : '<i>' . esc_html( mb_substr( $alt, 0, 1 ) ) . '</i>';
-	return '<div class="ezh-quote"><div class="q">&ldquo;</div><p>' . $quote . '</p><div class="ezh-person">' . $av . '<div><b>' . $name . '</b><span>' . $role . '</span></div></div></div>';
-}
 /* Testimonials carousel: 2 per view on desktop, 1 on mobile. Add a testimonial = add one ezh_testi() line; photo = design/testimonials/<slug>.jpg.
    All six entries are real testimonials (permissions still to be confirmed before go-live). */
 /* Full-length versions were trimmed to their first paragraph to keep the carousel compact. Removed paragraphs:
@@ -156,30 +156,7 @@ function ezh_testi( string $img, string $alt, string $quote, string $name, strin
    - ¶ The Professional Coach Certification Programme attracted a varied group of experienced business leaders, enhancing collaborative learning in both formal group sessions and self-managed practice pods. ¶ The course was well structured and facilitated to create a safe and highly engaged team atmosphere.
    - ¶ I met new people and built a network of coaches and future professional colleagues. The class pods were awesome!
 */
-$tcards = array(
-	ezh_testi( $testi['nafisah-muhammad-buba'] ?? '', 'Nafisah Muhammad Buba', 'My experience training with EZ37 Solutions Ltd was absolutely AWESOME! With over 20 years in HR leadership, this programme gave me the exact foundation I needed for personal growth and to launch my own coaching practice for young professionals.', 'Nafisah Muhammad Buba, ACC', 'Head Human Capital Management and Administrative Services' ),
-	ezh_testi( $testi['tayo-ilori'] ?? '', 'Tayo Ilori', 'EZ37 Solutions Ltd provided a very professional and engaging experience. The programme gave me the exact leadership edge I needed to step into a coach manager role and build my own coaching practice.', 'Tayo Ilori, ACC', 'Director, Supply Chain Operations, Honeywell Flour Mills Plc' ),
-	ezh_testi( $testi['sanet-olufunmilola-de-lange'] ?? '', 'Sanet Olufunmilola de Lange', 'Adaora was amazing. Her wealth of knowledge, practical insights, and unwavering support made this experience incredibly valuable and impactful. It is not just about what she taught, but how it sparked our curiosity to learn more and delve deeper.', 'Sanet Olufunmilola de Lange', 'Founder and MD, NexaRoot' ),
-	ezh_testi( $testi['nnennaya-kalu-umeh'] ?? '', 'Nnennaya Kalu-Umeh', 'Thank you EZ37 Solutions Limited, Coach Adaora and the team. The &lsquo;Facilitating Learning Online and In-Person&rsquo; course has been on my wishlist for some time, and I am so glad that I finally did it.', 'Nnennaya Kalu-Umeh', 'Technical Advisor to DG/CEO and Programme Manager, NHIA Leadership Development Programme (NLDP)' ),
-	ezh_testi( $testi['david-barnard'] ?? '', 'David Barnard', 'EZ37 Solutions Ltd drew together an outstanding group of tutors from Africa, Europe, and North America. Each brought distinctive perspectives and experience to the learning of our group.', 'David Barnard, ACC', 'Founder and Director, Pracsy Advisory Limited' ),
-	ezh_testi( $testi['brighton-ochieng'] ?? '', 'Brighton Ochieng', 'It was very refreshing for me, especially to fully understand what coaching is and is not. I was able to learn from the best on how to truly coach. The mentor coaching sessions were a real revelation, helping me fully understand and experience the ICF Core Competencies in practice.', 'Brighton Ochieng', 'Chief Operations/Technical Officer, Promasidor Nigeria' )
-);
-$tcar_js = '(function(){var r=document.getElementById("ezs-tcar");if(!r||r._ez){return;}r._ez=1;var tr=r.querySelector(".ezs-tcar__track"),pv=r.querySelector(".ezs-tcar__prev"),nx=r.querySelector(".ezs-tcar__next"),dots=r.querySelector(".ezs-tcar__dots"),cards=tr.children,pages=1;'
-	. 'function per(){return window.matchMedia("(min-width:768px)").matches?2:1;}'
-	. 'function build(){pages=Math.max(1,Math.ceil(cards.length/per()));dots.innerHTML="";for(var i=0;i<pages;i++){(function(i){var b=document.createElement("button");b.type="button";b.className="ezs-tcar__dot";b.setAttribute("aria-label","Show testimonials "+(i+1));b.addEventListener("click",function(){go(i);});dots.appendChild(b);})(i);}r.classList.toggle("is-single",pages<2);upd();}'
-	. 'function cur(){var w=tr.clientWidth;return w?Math.round(tr.scrollLeft/w):0;}'
-	. 'function go(i){tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"});}'
-	. 'function upd(){var c=Math.min(cur(),pages-1);[].forEach.call(dots.children,function(d,k){d.classList.toggle("is-on",k===c);});pv.disabled=c<=0;nx.disabled=c>=pages-1;}'
-	. 'pv.addEventListener("click",function(){go(cur()-1);});nx.addEventListener("click",function(){go(cur()+1);});tr.addEventListener("scroll",function(){window.requestAnimationFrame(upd);},{passive:true});window.addEventListener("resize",build);build();})();';
-$arrow_l = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
-$arrow_r = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-$sections[] = ezh_section(
-	'ezh-numbers',
-	'<div class="ezh-wrap"><div class="ezh-sec-head ezh-center"><span class="ezs-eyebrow">Proven results</span><h2 class="ezh-h2">What Our <span class="ez37-hl">Clients Are Saying</span></h2><p class="ezs-proof__intro">As a top-ranked provider of leadership development, we&rsquo;ve shaped the industry for more than 17 years and are trusted globally to design and deliver solutions that enable individuals and organisations to reach their full potential. Clients around the world have partnered with us for new managers and frontline leaders leadership training, driving remarkable transformations at their organisations.</p></div>
-	<div class="ezs-tcar" id="ezs-tcar"><div class="ezs-tcar__track">' . implode( '', $tcards ) . '</div>
-	<div class="ezs-tcar__nav"><button type="button" class="ezs-tcar__prev" aria-label="Previous testimonials">' . $arrow_l . '</button><div class="ezs-tcar__dots"></div><button type="button" class="ezs-tcar__next" aria-label="Next testimonials">' . $arrow_r . '</button></div>
-	<script>' . $tcar_js . '</script></div></div>'
-);
+$sections[] = ezh_section_testimonials( $testi );
 
 // Testimonials sit straight after the Our Solutions card grid, before the feature bands.
 $ezs_testi = array_pop( $sections );
@@ -210,20 +187,21 @@ if ( $show_framework ) {
    The section lives in bin/lib/ezh-lib.php as ezh_section_resources() so other pages can use it. */
 /* Programme tabs: two programmes people can enrol in from Home (Enrol Now goes to each programme page). */
 $lead_imgs = ezh_media_dir( 'leadership', '_ez37_lead' );
-$sections[] = ezh_section_programmes(
+$ezs_prog = ezh_section_programmes(
 	array(
 		array(
-			'Coaching Skills Training for Managers and Leaders',
-			'Lead by coaching',
-			'Coaching Skills Training for Managers and Leaders',
-			'The coaching skills for Managers and Leaders training will empower the leadership in utilising coaching skills to support members of their team which leads to employee retention, strong employer brand as well as increased productivity and profit.',
-			array( 'What is Coaching', 'Difference between coaching and mentoring', 'Coaching Models and Tools', 'Benefits of Coaching to Managers', 'Embedding a Coaching Culture' ),
-			ezh_media_dir( 'about', '_ez37_about' )['accp-conversation'] ?? '',
-			ezh_url( 'coaching-skills-training' ),
+			'Mentor Coach Specialization (MCS) Training',
+			'ICF accredited, Cohort 3 open',
+			'Mentor Coach Specialization (MCS) Training',
+			'An ICF-accredited 10-hour programme for experienced coaches seeking the ICF Mentor Coach Specialization (MCS) credential. Registration for the current cohort is open, with early bird rates until 31 December 2026.',
+			array( 'Meets the 10-hour accredited-education requirements for your MCS eligibility', 'Provides formal recognition and market differentiation', 'Deepen your coaching practice through feedback and reflective learning', 'Led by ICF Master Certified Coaches (MCCs) with global expertise' ),
+			ezh_media_dir( 'programmes', '_ez37_prog' )['mcs-cohort-3'] ?? '',
+			ezh_url( 'mcs' ),
+			'poster',
 		),
 		array(
-			'Professional Coaching Certification',
-			'Pathway to ACC',
+			'Professional Coaching Certification Programme (PCCP)',
+			'ICF Level 1 accredited',
 			'Professional Coaching Certification Programme (PCCP)',
 			'A 60-hour ICF-accredited programme, including 10 hours of mentor coaching, that gives you a clear pathway to the ICF ACC credential.',
 			array( 'Develop and improve leadership skills', 'Fast track personal and professional development', 'Gain financial independence', 'Work from any location', 'Strengthen relationships', 'Expand professional networks' ),
@@ -245,12 +223,12 @@ $sections[] = ezh_section_programmes(
 /* Alumni band: the free Peer to Peer programme sits right under the paid programmes. */
 $peer_imgs  = ezh_media_dir( 'peer', '_ez37_peer_img' );
 $sections[] = ezh_section(
-	'ezs-band is-bleed',
+	'ezs-band is-bleed ezs-peer-band',
 	'<div class="ezs-band__grid">'
 	. '<div class="ezs-band__text"><span class="ezs-eyebrow">For EZ Coaching <em class="ezh-circled"><span>alumni</span>' . $circle_svg . '</em></span><h2 class="ezs-h2">EZ <span class="ez37-hl">Peer to Peer</span> Coaching</h2>'
 	. '<p>Build your ICF coaching hours by coaching and being coached by fellow certified coaches. Free to join, with sessions arranged at times that suit you and your peer.</p>'
 	. '<p class="ezs-band__extra is-callout"><strong>Free to enrol</strong><br><strong>Work towards your ACC, PCC or MCC credential</strong><br>Stay accountable to your goals.</p>'
-	. '<a class="ez37-btn" href="' . esc_url( ezh_url( 'peer-to-peer-coaching' ) ) . '">Explore Peer to Peer ' . ezh_i( 'arrow' ) . '</a></div>'
+	. '<a class="ez37-btn-outline" href="' . esc_url( ezh_url( 'peer-to-peer-coaching' ) ) . '">Explore Peer to Peer ' . ezh_i( 'arrow' ) . '</a></div>'
 	. '<div class="ezs-band__img">' . ( ! empty( $peer_imgs['peer-people-hd'] ) ? '<img src="' . esc_url( $peer_imgs['peer-people-hd'] ) . '" alt="Three smiling coaches" loading="lazy" style="object-position:50% 40%">' : '' ) . '</div>'
 	. '</div>'
 );
@@ -271,8 +249,6 @@ $coaches = array(
 	array( 'svea-van-der-hoorn', 'Dr. Svea van der Hoorn', 'ICF-MCC', '' ),
 	array( 'patricia-akinlotan', 'Patricia Akinlotan', 'ICF-PCC', 'https://www.linkedin.com/in/patriciaakinlotan' ),
 	array( 'zuzanna-mazurek', 'Zuzanna Mazurek', 'PCC, ICF Coach', 'https://www.linkedin.com/in/zuzanna-mazurek' ),
-	array( 'david-barnard', 'David Barnard', 'ACC, ICF Coach', 'https://www.linkedin.com/in/david-barnard-atpracsys' ),
-	array( 'barbara-lawrence', 'Barbara Lawrence', 'PCC, ICF Coach', 'https://www.linkedin.com/in/bolawrence' ),
 	array( 'abigail-isokpan', 'Abigail Isokpan', 'MCC, ICF Coach', 'https://www.linkedin.com/in/abigail-isokpan-29196b7' ),
 	array( 'jass-malaney', 'Jass Malaney', 'PCC, ICF Coach', 'https://ezcoaching.org' ),
 	array( 'gloria-gbemudu', 'Gloria Gbemudu', 'PCC, ICF Coach', 'https://www.linkedin.com/in/coachgloriagbemudu' ),
@@ -282,7 +258,6 @@ $coaches = array(
 
 $in_svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>';
 // Hand-drawn ellipse that draws itself around the surname (same effect as Elementor's animated headline "circle").
-$circle_svg = '<svg class="ezh-circle" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M268 20C240 4 150 0 70 10C18 17 4 42 40 60C82 78 222 80 272 56C298 42 288 20 226 8"/></svg>';
 $panels = '';
 $thumbs = '';
 foreach ( $coaches as $i => $c ) {
@@ -332,8 +307,53 @@ array_splice( $sections, $ezs_grid_idx + 1, 0, array( $ezs_team ) );
 if ( $ezs_case ) {
 	array_splice( $sections, $ezs_grid_idx + 3, 0, array( $ezs_case ) );
 }
+
+/* ------------------------------------------------------------------ clients by sector (matches the supplied client-logo image) */
+// Layout copied from the client-logo image: rows of boxes, label sitting on the top border. [label, flex weight (0 = fit content), logos]
+$client_rows = array(
+	array( array( 'Financial Services', 1, array( 'GTCO', 'Wema_Bank', 'FirstBank', 'FBN_Holdings', 'Sterling', 'FCMB', 'Sparkle', 'Bank_of_Industry', 'Advans', 'DBN' ) ) ),
+	array(
+		array( 'Fintech', 252, array( 'Traction', 'Renmoney' ) ),
+		array( 'Insurance', 534, array( 'Africa_Re', 'AXA', 'Leadway_Assurance', 'Sanlam_Allianz' ) ),
+		array( 'Technology and Media', 214, array( 'MTN', 'IHS' ) ),
+		array( 'Energy', 140, array( 'TotalEnergies' ) ),
+	),
+	array(
+		array( 'Agricultural Sector', 230, array( 'Skretting', 'Durante_Fish_Industry' ) ),
+		array( 'FMCG', 926, array( 'NBC', 'HBM_Nigeria', 'Nigerian_Breweries', 'Coca_Cola_HBC', 'Honeywell_Group', 'Sundry_Foods', 'UAC_Foods', 'Promasidor' ) ),
+	),
+	array(
+		array( 'Health', 0, array( 'Lagoon_Hospital' ) ),
+		array( 'Fashion', 0, array( 'Ashluxury' ) ),
+		array( 'Public Sector', 0, array( 'Public_Sector_Coat_of_Arms_1', 'Public_Sector_Coat_of_Arms_2', 'NDIC' ) ),
+		array( 'Non-profit', 0, array( 'Mit_Meth' ) ),
+	),
+);
+$cg = '';
+foreach ( $client_rows as $row ) {
+	$cg .= '<div class="ezh-clients__row">';
+	foreach ( $row as $g ) {
+		$imgs = '';
+		foreach ( $g[2] as $k ) {
+			if ( ! empty( $logo_urls[ $k ] ) ) {
+				$imgs .= '<img src="' . esc_url( $logo_urls[ $k ] ) . '" alt="' . esc_attr( ezh_logo_alt( $k ) ) . '" loading="lazy" decoding="async">';
+			}
+		}
+		$style = $g[1] ? ' style="flex:' . (int) $g[1] . ' 1 0"' : '';
+		$cg   .= '<div class="ezh-clients__box' . ( $g[1] ? '' : ' is-fit' ) . '"' . $style . '><h3>' . esc_html( $g[0] ) . '</h3><div class="ezh-clients__logos">' . $imgs . '</div></div>';
+	}
+	$cg .= '</div>';
+}
+$ezs_clients = ezh_section(
+	'ezh-clients',
+	'<div class="ezh-wrap"><span class="ezs-eyebrow">Our Clients</span><h2 class="ezs-h2">Trusted Across <span>Every Sector</span></h2><div class="ezh-clients__grid">' . $cg . '</div></div>'
+);
 // How We Partner With You follows the Case study (or the Testimonials if the Case study is hidden).
 array_splice( $sections, $ezs_grid_idx + ( $ezs_case ? 4 : 3 ), 0, array( $ezs_process ) );
+// Clients by sector follows How We Partner With You.
+// "Our Coaching Courses & Programs" tabs sit straight before "Our Clients".
+array_splice( $sections, $ezs_grid_idx + ( $ezs_case ? 5 : 4 ), 0, array( $ezs_prog ) );
+array_splice( $sections, $ezs_grid_idx + ( $ezs_case ? 6 : 5 ), 0, array( $ezs_clients ) );
 
 /* FAQ now lives on the About page (ezh_section_faq() in bin/lib/ezh-lib.php). */
 

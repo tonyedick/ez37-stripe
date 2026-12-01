@@ -436,7 +436,7 @@ function ezh_section_programmes( array $progs ): array {
 			$li .= '<li>' . esc_html( $t ) . '</li>';
 		}
 		$panels .= '<div class="ezpt__panel' . ( $on ? ' is-on' : '' ) . '" role="tabpanel" data-ezpt="' . (int) $k . '"' . ( $on ? '' : ' hidden' ) . '>'
-			. '<div class="ezpt__img">' . ( $p[5] ? '<img src="' . esc_url( $p[5] ) . '" alt="" loading="lazy">' : '' ) . '</div>'
+			. '<div class="ezpt__img' . ( 'poster' === ( $p[7] ?? '' ) ? ' ezpt__img--poster' : '' ) . '">' . ( $p[5] ? ( 'poster' === ( $p[7] ?? '' ) ? '<a href="' . esc_url( $p[5] ) . '" target="_blank" rel="noopener" aria-label="Open the full poster"><img src="' . esc_url( $p[5] ) . '" alt="' . esc_attr( $p[2] . ': registration open' ) . '" loading="lazy"></a>' : '<img src="' . esc_url( $p[5] ) . '" alt="" loading="lazy">' ) : '' ) . '</div>'
 			. '<div class="ezpt__text"><h3>' . esc_html( $p[2] ) . '</h3><p>' . wp_kses( $p[3], array( 'p' => array() ) ) . '</p>' . ( $li ? '<ul>' . $li . '</ul>' : '' )
 			. '<a class="ez37-btn" href="' . esc_url( $p[6] ) . '">Explore Program ' . ezh_i( 'arrow' ) . '</a></div></div>';
 	}
@@ -449,6 +449,40 @@ function ezh_section_programmes( array $progs ): array {
 		'<div class="ezh-wrap"><div class="ezh-sec-head ezh-center"><span class="ezs-eyebrow">Your Pathway</span><h2 class="ezh-h2">Our <span class="ez37-hl">Coaching Courses</span> &amp; Programs</h2>'
 		. '</div>'
 		. '<div class="ezpt" id="ezpt"><div class="ezpt__tabs" role="tablist">' . $tabs . '</div><div class="ezpt__panels">' . $panels . '</div><script>' . $js . '</script></div></div>'
+	);
+}
+
+/** One testimonial card (photo or initial, quote, name, role). */
+function ezh_testi( string $img, string $alt, string $quote, string $name, string $role ): string {
+	$av = $img ? '<img src="' . esc_url( $img ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy">' : '<i>' . esc_html( mb_substr( $alt, 0, 1 ) ) . '</i>';
+	return '<div class="ezh-quote"><div class="q">&ldquo;</div><p>' . $quote . '</p><div class="ezh-person">' . $av . '<div><b>' . $name . '</b><span>' . $role . '</span></div></div></div>';
+}
+
+/** Homepage 'What Our Clients Are Saying' carousel (cards + arrows/dots). $testi = image URLs keyed by slug (ezh_media_dir( 'testimonials', '_ez37_testi' )). */
+function ezh_section_testimonials( array $testi ): array {
+	$tcards = array(
+		ezh_testi( $testi['nafisah-muhammad-buba'] ?? '', 'Nafisah Muhammad Buba', 'My experience training with EZ37 Solutions Ltd was absolutely AWESOME! With over 20 years in HR leadership, this programme gave me the exact foundation I needed for personal growth and to launch my own coaching practice for young professionals.', 'Nafisah Muhammad Buba, ACC', 'Head Human Capital Management and Administrative Services' ),
+		ezh_testi( $testi['tayo-ilori'] ?? '', 'Tayo Ilori', 'EZ37 Solutions Ltd provided a very professional and engaging experience. The programme gave me the exact leadership edge I needed to step into a coach manager role and build my own coaching practice.', 'Tayo Ilori, ACC', 'Director, Supply Chain Operations, Honeywell Flour Mills Plc' ),
+		ezh_testi( $testi['sanet-olufunmilola-de-lange'] ?? '', 'Sanet Olufunmilola de Lange', 'Adaora was amazing. Her wealth of knowledge, practical insights, and unwavering support made this experience incredibly valuable and impactful. It is not just about what she taught, but how it sparked our curiosity to learn more and delve deeper.', 'Sanet Olufunmilola de Lange', 'Founder and MD, NexaRoot' ),
+		ezh_testi( $testi['nnennaya-kalu-umeh'] ?? '', 'Nnennaya Kalu-Umeh', 'Thank you EZ37 Solutions Limited, Coach Adaora and the team. The &lsquo;Facilitating Learning Online and In-Person&rsquo; course has been on my wishlist for some time, and I am so glad that I finally did it.', 'Nnennaya Kalu-Umeh', 'Technical Advisor to DG/CEO and Programme Manager, NHIA Leadership Development Programme (NLDP)' ),
+		ezh_testi( $testi['david-barnard'] ?? '', 'David Barnard', 'EZ37 Solutions Ltd drew together an outstanding group of tutors from Africa, Europe, and North America. Each brought distinctive perspectives and experience to the learning of our group.', 'David Barnard, ACC', 'Founder and Director, Pracsy Advisory Limited' ),
+		ezh_testi( $testi['brighton-ochieng'] ?? '', 'Brighton Ochieng', 'It was very refreshing for me, especially to fully understand what coaching is and is not. I was able to learn from the best on how to truly coach. The mentor coaching sessions were a real revelation, helping me fully understand and experience the ICF Core Competencies in practice.', 'Brighton Ochieng', 'Chief Operations/Technical Officer, Promasidor Nigeria' )
+	);
+	$tcar_js = '(function(){var r=document.getElementById("ezs-tcar");if(!r||r._ez){return;}r._ez=1;var tr=r.querySelector(".ezs-tcar__track"),pv=r.querySelector(".ezs-tcar__prev"),nx=r.querySelector(".ezs-tcar__next"),dots=r.querySelector(".ezs-tcar__dots"),cards=tr.children,pages=1;'
+		. 'function per(){return window.matchMedia("(min-width:768px)").matches?2:1;}'
+		. 'function build(){pages=Math.max(1,Math.ceil(cards.length/per()));dots.innerHTML="";for(var i=0;i<pages;i++){(function(i){var b=document.createElement("button");b.type="button";b.className="ezs-tcar__dot";b.setAttribute("aria-label","Show testimonials "+(i+1));b.addEventListener("click",function(){go(i);});dots.appendChild(b);})(i);}r.classList.toggle("is-single",pages<2);upd();}'
+		. 'function cur(){var w=tr.clientWidth;return w?Math.round(tr.scrollLeft/w):0;}'
+		. 'function go(i){tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"});}'
+		. 'function upd(){var c=Math.min(cur(),pages-1);[].forEach.call(dots.children,function(d,k){d.classList.toggle("is-on",k===c);});pv.disabled=c<=0;nx.disabled=c>=pages-1;}'
+		. 'pv.addEventListener("click",function(){go(cur()-1);});nx.addEventListener("click",function(){go(cur()+1);});tr.addEventListener("scroll",function(){window.requestAnimationFrame(upd);},{passive:true});window.addEventListener("resize",build);build();})();';
+	$arrow_l = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+	$arrow_r = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+	return ezh_section(
+		'ezh-numbers',
+		'<div class="ezh-wrap"><div class="ezh-sec-head ezh-center"><span class="ezs-eyebrow">Proven results</span><h2 class="ezh-h2">What Our <span class="ez37-hl">Clients Are Saying</span></h2><p class="ezs-proof__intro">As a top-ranked provider of leadership development, we&rsquo;ve shaped the industry for more than 17 years and are trusted globally to design and deliver solutions that enable individuals and organisations to reach their full potential. Clients around the world have partnered with us for new managers and frontline leaders leadership training, driving remarkable transformations at their organisations.</p></div>
+		<div class="ezs-tcar" id="ezs-tcar"><div class="ezs-tcar__track">' . implode( '', $tcards ) . '</div>
+		<div class="ezs-tcar__nav"><button type="button" class="ezs-tcar__prev" aria-label="Previous testimonials">' . $arrow_l . '</button><div class="ezs-tcar__dots"></div><button type="button" class="ezs-tcar__next" aria-label="Next testimonials">' . $arrow_r . '</button></div>
+		<script>' . $tcar_js . '</script></div></div>'
 	);
 }
 
@@ -480,7 +514,7 @@ function ezh_section_faq( array $faqs = array() ): array {
  * Dev-only flat/rounded top-nav switch. Returns the hidden flat-nav marker plus the switch script.
  * Remove the script part before go-live (keep the marker if the flat nav is chosen).
  */
-function ezh_nav_switch( bool $with_button = true ): string {
+function ezh_nav_switch( bool $with_button = false ): string {
 	$js = '(function(){var m=document.querySelector(".ezs-navflat");if(!m){return;}var par=m.parentNode,K="ezNav",q=new URLSearchParams(location.search).get("nav"),cur=q||(function(){try{return sessionStorage.getItem(K);}catch(e){return null;}})()||"flat";'
 		. 'var b=document.createElement("button");b.type="button";b.className="ezs-navswitch";document.body.appendChild(b);'
 		. 'function apply(v){cur=v;if(v==="flat"){if(!m.isConnected){par.insertBefore(m,par.firstChild);}}else{m.remove();}b.textContent="Nav: "+(v==="flat"?"Flat":"Rounded")+" (tap to switch)";try{sessionStorage.setItem(K,v);}catch(e){}}'

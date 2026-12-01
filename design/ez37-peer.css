@@ -110,3 +110,11 @@
 	.ez37 .ezpe-intro__text p { font-size: 16.5px; }
 	.ez37 .ezpe-cta { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
+
+/* "Ready To Coach and Be Coached?" band: same centred layout as the About page's "Ready to Start Your Journey With Us?" */
+.ez37 .ezpr-cta { align-items: stretch !important; background: #ffffff !important; padding: 28px 0 !important; }
+.ez37 .ezpr-cta > .elementor-widget, .ez37 .ezpr-cta .elementor-widget-container { width: 100% !important; max-width: none !important; }
+.ez37 .ezpr-cta__in { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 32px; text-align: center; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37 .ezpr-cta .ezpr-cta__h { margin: 0 !important; color: #14123f !important; font-family: Poppins, sans-serif; font-weight: 700; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; }
+.ez37 .ezpr-cta a.ez37-btn { padding: 16px 32px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 767px) { .ez37 .ezpr-cta__in { flex-direction: column; gap: 16px; } .ez37 .ezpr-cta { padding: 28px 0 !important; } }

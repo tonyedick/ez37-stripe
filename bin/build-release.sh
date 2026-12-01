@@ -54,4 +54,28 @@ fi
 echo "==> Creating ${ZIP}"
 (cd "${BUILD_ROOT}" && zip -qr "$(basename "${ZIP}")" "${PLUGIN_DIR}")
 
+echo "==> Verifying zip contents"
+LISTING="$(unzip -Z1 "${ZIP}")"
+for REQUIRED in "${PLUGIN_DIR}/ez37-payments.php" "${PLUGIN_DIR}/vendor/autoload.php" "${PLUGIN_DIR}/config/offerings.php" "${PLUGIN_DIR}/uninstall.php"; do
+	if ! grep -qx "${REQUIRED}" <<<"${LISTING}"; then
+		echo "ABORT: ${REQUIRED} is missing from the zip." >&2
+		exit 1
+	fi
+done
+# Here-strings (not pipes): with "set -o pipefail", "grep -q" exiting early would make a pipe look like a failure.
+if grep -Eq "^${PLUGIN_DIR}/(tests/|phpunit|phpcs|phpstan|composer\.(json|lock)|\.env|\.git)|\.log$" <<<"${LISTING}"; then
+	echo "ABORT: the zip contains test, tooling, log or environment files." >&2
+	grep -E "^${PLUGIN_DIR}/(tests/|phpunit|phpcs|phpstan|composer\.(json|lock)|\.env|\.git)|\.log$" <<<"${LISTING}" >&2
+	exit 1
+fi
+
+if command -v sha256sum >/dev/null 2>&1; then
+	SUM="$(sha256sum "${ZIP}" | cut -d' ' -f1)"
+else
+	SUM="$(shasum -a 256 "${ZIP}" | cut -d' ' -f1)"
+fi
+echo "${SUM}  $(basename "${ZIP}")" > "${ZIP}.sha256"
+
 echo "Done: ${ZIP}"
+echo "SHA-256: ${SUM}  (saved to ${ZIP}.sha256; record it in the release notes)"
+echo "Reminder: live keys are never part of the zip. Follow docs/go-live-checklist.md."

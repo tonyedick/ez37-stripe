@@ -151,6 +151,10 @@ foreach ( $ez37_testi_people as $slug => $t ) {
 	$cat  = $ez37_testi_cats[ $t[4] ];
 	$qa   = $ez37_testi_qa[ $slug ] ?? array();
 	$real = ! empty( $qa );
+	$video_only = in_array( $slug, $ez37_testi_videoonly, true );
+	if ( $video_only ) {
+		$real = true; // video only: no placeholder questions, no draft note
+	}
 	if ( ! $real ) {
 		foreach ( $default_qs as $q ) {
 			$qa[] = array( $q, 'Interview answer to be added.' );
@@ -176,7 +180,7 @@ foreach ( $ez37_testi_people as $slug => $t ) {
 	$sec[] = ezh_section(
 		'ezt-int',
 		'<div class="ezt-int__grid"><aside class="ezt-int__who"><span class="ezt-int__img">' . $avatar( $slug, $t[0] ) . '</span><b>' . esc_html( $full_name( $t ) ) . '</b><span>' . esc_html( $t[2] ) . '</span><em>' . wp_kses( $t[3], array() ) . '</em><span class="ezt-tag">' . esc_html( $cat ) . '</span>' . $li . '</aside>'
-		. '<div class="ezt-int__body"><h2 class="ezh-h2">A short <span class="ez37-hl">interview</span></h2>' . $yt . ( $real ? '' : '<p class="ezt-draft">Draft layout: the interview questions and answers for this leader are still to be supplied.</p>' ) . $items . '</div></div>'
+		. '<div class="ezt-int__body"><h2 class="ezh-h2">' . ( $video_only ? 'Watch the <span class="ez37-hl">interview</span>' : 'A short <span class="ez37-hl">interview</span>' ) . '</h2>' . $yt . ( $real ? '' : '<p class="ezt-draft">Draft layout: the interview questions and answers for this leader are still to be supplied.</p>' ) . $items . '</div></div>'
 	);
 	$sec[] = ezh_section( 'ezt-pnav', '<div class="ezt-wrap"><div class="ezt-pnav__row">' . $nav . '</div><p class="ezt-back"><a class="ez37-btn-link" href="' . esc_url( ezh_url( 'testimonials' ) ) . '"><span>Back to all testimonials</span>' . ezh_i( 'arrow' ) . '</a></p></div>' );
 	ezh_save_page( $page->ID, $sec, $css );

@@ -105,3 +105,12 @@ Findings recorded during the manual session (no code defects):
 
 - Automated integration tests against a real database (Phase 5). Real `dbDelta()` was verified manually on the local DDEV site.
 - Everything involving Stripe (Phases 3–4 onward).
+
+## Manual: Payments export
+
+1. Payments screen shows 20 rows by default; choose 10 / 50 / 100 and confirm rows and pagination follow, and status/search filters are kept.
+2. "Rows shown": export CSV, Excel, PDF; each contains exactly the visible rows. "All matching": contains every row for the current filter.
+3. Open the CSV and Excel in Excel: accents correct, amount is a number, a customer named `=1+1` appears as text.
+4. PDF opens, header repeats on each page, "Page n of N" correct.
+5. Filter with no results then export: redirected with a notice, no file.
+6. As a user without the capability, or with a bad nonce: refused.

@@ -132,10 +132,10 @@ $page_for = static function ( string $slug, string $title ) {
 	}
 	return $page;
 };
-$cta = static function ( string $h2, string $p, string $label, string $href ): array {
+$cta = static function ( string $h2, string $p, string $label, string $href, string $btn = 'ez37-btn' ): array {
 	return ezh_section(
 		'ezp-enrol ezc-cta',
-		'<div class="ezh-wrap"><div class="ezp-enrol"><div><h2>' . $h2 . '</h2><p>' . $p . '</p></div><div class="ezp-enrol__cta"><a class="ez37-btn ez37-btn--lg" href="' . esc_url( $href ) . '">' . esc_html( $label ) . ' ' . ezh_i( 'arrow' ) . '</a></div></div></div>'
+		'<div class="ezh-wrap"><div class="ezp-enrol"><div><h2>' . $h2 . '</h2><p>' . $p . '</p></div><div class="ezp-enrol__cta"><a class="' . esc_attr( $btn ) . ' ez37-btn--lg" href="' . esc_url( $href ) . '">' . esc_html( $label ) . ' ' . ezh_i( 'arrow' ) . '</a></div></div></div>'
 	);
 };
 $paras = static fn( array $a ): string => implode( '', array_map( static fn( $t ) => '<p>' . $t . '</p>', $a ) );
@@ -151,7 +151,8 @@ foreach ( $cases as $slug => $c ) {
 		foreach ( $items as $it ) {
 			$h .= '<div class="ezc-card"><h3>' . wp_kses( $it[0], array() ) . '</h3><p>' . esc_html( html_entity_decode( $it[1] ) ) . '</p></div>';
 		}
-		return '<div class="ezc-cards">' . $h . '</div>';
+		// Three (or six) cards sit in three columns so there is no lonely card on a second row.
+		return '<div class="ezc-cards' . ( 0 === count( $items ) % 3 ? ' is-three' : '' ) . '">' . $h . '</div>';
 	};
 
 	$out = '<div class="ezc-wrap"><h2>Transformational <span class="ez37-hl">Outcome</span></h2>';
@@ -170,8 +171,12 @@ foreach ( $cases as $slug => $c ) {
 	if ( ! empty( $o['ripple'] ) ) {
 		$out .= '<p class="ezc-outcome__lead">' . esc_html( $o['ripple'] ) . '</p>' . $cards( $o['items2'] );
 	}
-	foreach ( (array) ( $o['outro'] ?? array() ) as $t ) {
-		$out .= '<p class="ezc-outcome__lead">' . esc_html( $t ) . '</p>';
+	if ( ! empty( $o['outro'] ) ) {
+		$out .= '<div class="ezc-outro">';
+		foreach ( (array) $o['outro'] as $t ) {
+			$out .= '<p class="ezc-outcome__lead">' . esc_html( $t ) . '</p>';
+		}
+		$out .= '</div>';
 	}
 	if ( ! empty( $o['quote'] ) ) {
 		$out .= '<blockquote class="ezc-quote"><p>&ldquo;' . esc_html( $o['quote'][0] ) . '&rdquo;</p><cite>' . esc_html( $o['quote'][1] ) . '</cite></blockquote>';
@@ -202,10 +207,17 @@ foreach ( $categories as $slug => $cat ) {
 			. '<div class="ezc-tile__body"><small>Case study</small><h3>' . esc_html( $c['title'] ) . '</h3><p>' . esc_html( $c['tagline'] ) . '</p>'
 			. '<a class="ez37-btn-link" href="' . esc_url( ezh_url( $cs ) ) . '"><span>Read the full story</span>' . ezh_i( 'arrow' ) . '</a></div></article>';
 	}
+	// Placeholders fill the last row to three tiles (desktop) so a single case study does not leave a wide empty space.
+	$ph_img = $imgs['case-team-coaching-hd'] ?? ( $imgs ? reset( $imgs ) : '' );
+	$fill   = ( 3 - ( count( $cat[2] ) % 3 ) ) % 3;
+	for ( $i = 0; $i < $fill; $i++ ) {
+		$tiles .= '<article class="ezc-tile ezc-tile--soon" aria-hidden="true"><div class="ezc-tile__img">' . ( $ph_img ? '<img src="' . esc_url( $ph_img ) . '" alt="" loading="lazy">' : '' ) . '<span class="ezc-soon__badge">More stories coming soon</span></div>'
+			. '<div class="ezc-tile__body"><i class="ezc-sk ezc-sk--tag"></i><i class="ezc-sk ezc-sk--title"></i><i class="ezc-sk ezc-sk--title ezc-sk--short"></i><i class="ezc-sk"></i><i class="ezc-sk"></i><i class="ezc-sk ezc-sk--link"></i></div></article>';
+	}
 	$sections   = array();
 	$sections[] = ezh_banner_hero( $cat[0], $cat[1], array(), $imgs[ $cases[ $cat[2][0] ]['img'] ] ?? '', '', array( array( 'Case Studies', ezh_url( 'case-studies' ) ), $cat[0] ), true );
 	$sections[] = ezh_section( 'ezc-list', '<div class="ezc-wrap"><h2>' . esc_html( $cat[0] ) . ' <span class="ez37-hl">Case Studies</span></h2><p class="ezc-list__lead">' . esc_html( $cat[1] ) . '</p><div class="ezc-grid">' . $tiles . '</div></div>' );
-	$sections[] = $cta( 'Ready To Talk <span class="ez37-hl">About Your Goals?</span>', 'Book a discovery call and we will show you what is possible for your team.', 'Book a discovery call', $book );
+	$sections[] = $cta( 'Ready To Talk <span class="ez37-hl">About Your Goals?</span>', 'Book a discovery call and we will show you what is possible for your team.', 'Book a discovery call', $book, 'ez37-btn' );
 	ezh_save_page( $page->ID, $sections, $css );
 	WP_CLI::log( 'Category built: ' . get_permalink( $page->ID ) );
 }

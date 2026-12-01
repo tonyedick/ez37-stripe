@@ -53,3 +53,41 @@
 .ez37 .ezc-cta .ezp-enrol p { margin: 0; max-width: none; }
 @media (min-width: 901px) { .ez37 .ezc-cta .ezp-enrol p { white-space: nowrap; } }
 @media (max-width: 767px) { .ez37 .ezc-cta { padding: 28px 0 !important; } }
+
+/* Outcome cards: groups of three (or six) run in three columns, so no card is left alone on a second row */
+.ez37 .ezc-cards.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .ez37 .ezc-cards.is-three { grid-template-columns: 1fr; } }
+
+/* Outcome section: clearer structure (stat band, numbered cards, closing callout) */
+.ez37 .ezc-outcome h2 { margin: 0 0 28px; }
+.ez37 .ezc-stat { display: flex; align-items: center; gap: 22px; width: 100%; max-width: 920px; box-sizing: border-box; margin: 0 0 32px; padding: 24px 32px; background: var(--ez37-tint); border-radius: 20px; border-left: 6px solid var(--ez37-coral-deep); }
+.ez37 .ezc-stat b { flex: none; font-size: clamp(44px, 5vw, 60px); }
+.ez37 .ezc-stat span { font: 500 clamp(16px, 1.5vw, 19px)/1.45 "Inter", sans-serif; }
+.ez37 .ezc-outcome__lead { max-width: 860px; margin: 0 0 28px; }
+.ez37 .ezc-cards { counter-reset: ezc; margin: 0 0 40px; gap: 24px; align-items: stretch; }
+.ez37 .ezc-card { position: relative; counter-increment: ezc; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--ez37-line, #e1e0f5); border-top: 4px solid var(--ez37-indigo); border-radius: 16px; padding: 26px 24px 28px; box-shadow: 0 6px 20px rgba(20, 18, 63, .05); }
+.ez37 .ezc-card::before { content: counter(ezc, decimal-leading-zero); display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-width: 38px; height: 38px; margin: 0 0 14px; padding: 0 10px; border-radius: 999px; background: var(--ez37-tint); color: var(--ez37-indigo); font: 600 14px "Poppins", sans-serif; }
+.ez37 .ezc-card h3 { font-size: 18px; margin: 0 0 10px; }
+.ez37 .ezc-card p { flex: 1; }
+.ez37 .ezc-outro { max-width: 920px; margin: 8px 0 0; padding: 26px 32px 6px; background: var(--ez37-mist); border-radius: 20px; border-left: 6px solid var(--ez37-indigo); }
+.ez37 .ezc-outro .ezc-outcome__lead { max-width: none; margin: 0 0 20px; }
+.ez37 .ezc-more { margin-top: 32px; }
+@media (max-width: 700px) { .ez37 .ezc-stat { flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px; } .ez37 .ezc-outro { padding: 20px 20px 2px; } }
+
+/* Category page: three tiles per row on desktop; placeholder tiles fill the row when there are fewer than three case studies */
+.ez37 .ezc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1024px) { .ez37 .ezc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ez37 .ezc-tile--soon { display: none; } }
+@media (max-width: 700px) { .ez37 .ezc-grid { grid-template-columns: 1fr; } }
+.ez37 .ezc-tile--soon { pointer-events: none; user-select: none; background: var(--ez37-mist); box-shadow: none; border-style: dashed; }
+.ez37 .ezc-tile--soon .ezc-tile__img { position: relative; overflow: hidden; background: var(--ez37-ink); }
+.ez37 .ezc-tile--soon .ezc-tile__img img { filter: grayscale(1) blur(2px); opacity: .35; transform: scale(1.05); }
+.ez37 .ezc-tile--soon .ezc-tile__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(145deg, rgba(30, 27, 107, .75), rgba(67, 56, 202, .55)); }
+.ez37 .ezc-soon__badge { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 18px; border: 1.5px solid rgba(255, 255, 255, .7); border-radius: 999px; color: #fff; font: 600 13px "Poppins", sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.ez37 .ezc-tile--soon .ezc-tile__img:not(:has(img)) { aspect-ratio: 16 / 10; }
+.ez37 .ezc-sk { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #e3e3f4 25%, #eeeefb 50%, #e3e3f4 75%); background-size: 200% 100%; animation: ezc-shimmer 2.4s ease-in-out infinite; }
+.ez37 .ezc-sk--tag { width: 28%; height: 10px; }
+.ez37 .ezc-sk--title { width: 85%; height: 20px; margin-top: 6px; }
+.ez37 .ezc-sk--short { width: 55%; margin-top: 0; }
+.ez37 .ezc-sk--link { width: 36%; margin-top: auto; }
+@keyframes ezc-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .ez37 .ezc-sk { animation: none; } }

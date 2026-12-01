@@ -1,8 +1,10 @@
 # Deployment
 
 The overall strategy (local → staging → production, go-live and rollback) is in
-[phase-1-analysis.md §11](phase-1-analysis.md#11-deployment-strategy). The full production
-checklist is written in Phase 11. This document covers what exists today.
+[phase-1-analysis.md §11](phase-1-analysis.md#11-deployment-strategy). This document describes how the
+plugin is built, configured and installed. The step-by-step production checklist (with sign-off) is
+[go-live-checklist.md](go-live-checklist.md); moving the redesigned website onto the live WordPress is in
+[website-cutover.md](website-cutover.md); problems are in [troubleshooting.md](troubleshooting.md).
 
 ## Environments
 
@@ -109,10 +111,26 @@ calls `wp cron event run --due-now` (or `wp-cron.php`) every 5–15 minutes and 
 See `docs/enrolment-and-agreement.md` ("Before go-live"): approved agreement text and version, Stripe Price
 IDs (sandbox now, live later), the private resource file, and confirmed form fields.
 
-## Configuration on staging/production
+## Configuration reference
 
-Add constants to `wp-config.php` **above** the "That's all, stop editing!" line. Example for
-staging (values are placeholders):
+All settings are constants in `wp-config.php` (above the "That's all, stop editing!" line) or environment
+variables of the same name. A constant overrides an environment variable. **Never commit `wp-config.php`.**
+
+| Constant | Required | Purpose |
+|---|---|---|
+| `EZ37_STRIPE_MODE` | Yes | `test` or `live`. Live mode needs an https site address. |
+| `EZ37_STRIPE_TEST_SECRET_KEY` | Test mode | Sandbox secret or restricted key (`sk_test_…` / `rk_test_…`). |
+| `EZ37_STRIPE_TEST_WEBHOOK_SECRET` | Test mode | Signing secret of the sandbox webhook endpoint (`whsec_…`). |
+| `EZ37_STRIPE_LIVE_SECRET_KEY` | Live mode | Live restricted key (`rk_live_…`) or secret key (`sk_live_…`). Added by you or the client only. |
+| `EZ37_STRIPE_LIVE_WEBHOOK_SECRET` | Live mode | Signing secret of the **live** webhook endpoint. Not the same as the sandbox or the Stripe CLI secret. |
+| `EZ37_PAYMENTS_CHECKOUT_ENABLED` | No | `false` switches checkout off everywhere (buttons show "temporarily unavailable") without deactivating the plugin. This is the rollback switch. |
+| `EZ37_PAYMENTS_PRIVATE_DIR` | For downloads | Absolute path of the private resources folder, outside the web root. |
+| `EZ37_PAYMENTS_ADMIN_EMAIL` | Recommended | Receives sale notices and fulfilment failure alerts. |
+| `EZ37_PAYMENTS_SUCCESS_PATH`, `EZ37_PAYMENTS_CANCEL_PATH` | No | Only if the page slugs differ from `/payment-complete/` and `/payment-cancelled/`. |
+| `EZ37_PAYMENTS_LOG_LEVEL` | No | Logging verbosity. Keep the default on production. |
+| `EZ37_PAYMENTS_ALLOW_DATA_DELETION` | No | `true` lets *Delete plugin* remove the tables. Leave unset on production. |
+
+Staging example (values are placeholders):
 
 ```php
 define( 'EZ37_STRIPE_MODE', 'test' );
@@ -121,4 +139,37 @@ define( 'EZ37_STRIPE_TEST_WEBHOOK_SECRET', '…' );   // from the staging webhoo
 define( 'EZ37_PAYMENTS_CHECKOUT_ENABLED', false );  // enable only after testing
 ```
 
-Never commit `wp-config.php`. Never put live keys on staging.
+Never put live keys on staging or on a development machine.
+
+## Stripe webhook endpoint
+
+| | |
+|---|---|
+| URL | `https://www.ez37solutions.org/wp-json/ez37/v1/stripe/webhook` (use the exact canonical address, including `www`, because a redirect makes Stripe deliveries fail) |
+| Events | `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired` (and no others) |
+| One endpoint per mode | The sandbox endpoint and the live endpoint are separate, each with its own signing secret. |
+
+The firewall, CDN and any security plugin must allow Stripe's POSTs to this path (no bot challenge, no
+basic auth, no caching). After saving, send a test event from the Stripe Dashboard and confirm it is
+delivered with a 2xx response.
+
+## Release process
+
+1. Make sure `composer test`, PHPCS and PHPStan pass and the working tree is committed.
+2. Decide the release version, update `Version:` and `EZ37_PAYMENTS_VERSION` in
+   `ez37-payments/ez37-payments.php` and move the "Unreleased" entries in `CHANGELOG.md` under that version.
+3. `bin/build-release.sh` builds the zip, checks it for tests, tooling files and secrets, and prints its
+   SHA-256 checksum. Record the checksum in the release notes.
+4. Tag the commit (`git tag v<version>`).
+5. Install **the same zip** on staging, then on production. Never deploy by copying the Git folder.
+
+## Rollback
+
+| Situation | Action |
+|---|---|
+| Something looks wrong right after go-live | Set `EZ37_PAYMENTS_CHECKOUT_ENABLED` to `false`. Visitors see "temporarily unavailable"; data and webhooks are unaffected. |
+| A plugin update misbehaves | Reinstall the previous release zip. Schema changes are additive only, so older versions keep working. |
+| The webhook endpoint was unreachable | Fix it. Stripe retries live events for up to three days and processing is idempotent, so replayed events are safe. |
+| Live key leaked or suspected | Roll the key in the Stripe Dashboard at once, update `wp-config.php`, then review recent Stripe logs. |
+
+Deactivating the plugin never deletes data.

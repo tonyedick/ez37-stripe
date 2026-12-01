@@ -57,3 +57,20 @@
 	.ez37 .ezp-enrol__cta .ez37-btn { justify-content: center; }
 	.ez37 .ezp-enrol__note { justify-content: center; }
 }
+
+/* Cohort announcement band (MCS) */
+.ez37 .ezpg-cohort { background: #eef0fc; padding: 56px 0; }
+.ez37 .ezpg-cohort__grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 56px; align-items: center; }
+.ez37 .ezpg-cohort__grid--full { grid-template-columns: 1fr; }
+.ez37 .ezpg-cohort__poster { display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 44px rgba(20, 18, 63, .18); line-height: 0; transition: transform .4s cubic-bezier(.22, 1, .36, 1); }
+.ez37 .ezpg-cohort__poster:hover { transform: translateY(-4px); }
+.ez37 .ezpg-cohort__poster img { width: 100%; height: auto; display: block; }
+.ez37 .ezpg-cohort__body h2 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; color: #14123f; margin: 8px 0 14px; text-align: left; }
+.ez37 .ezpg-cohort__early { font-family: 'Poppins', sans-serif; font-weight: 600; color: #c5402f; font-size: 18px; margin: 0 0 10px; }
+.ez37 .ezpg-cohort__body p { font-size: 17px; line-height: 1.65; color: #4a4a68; margin: 0 0 16px; }
+.ez37 .ezpg-cohort__cta { margin-top: 24px; }
+@media (max-width: 900px) {
+	.ez37 .ezpg-cohort { padding: 40px 0; }
+	.ez37 .ezpg-cohort__grid { grid-template-columns: 1fr; gap: 28px; }
+	.ez37 .ezpg-cohort__poster { max-width: 380px; }
+}

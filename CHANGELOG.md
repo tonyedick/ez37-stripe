@@ -5,6 +5,9 @@ All notable changes to the EZ37 Payments plugin.
 ## [Unreleased]
 
 ### Added
+- Payments screen: rows-per-page filter (10 / 20 / 50 / 100) and export to CSV, Excel (.xlsx) and PDF, for the rows shown or all matching rows (max 5,000). Administrator-only, nonce-protected, logged without customer data; CSV/Excel cells are protected against spreadsheet formula injection. No new libraries.
+
+### Added
 - Programme enrolment (PCCP): offerings can define `enrolment` fields (collected before payment) and an
   `agreement` the customer must accept. Schema 1.1.0 adds `enrolment_json`, `agreement_key`,
   `agreement_version`, `agreement_hash`, `agreement_accepted_at` to `ez37_transactions`.

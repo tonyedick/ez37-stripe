@@ -37,7 +37,10 @@ final class PaymentsPage {
 
 	public const ACTIONS = array( 'retry', 'resend', 'revoke' );
 
-	private const PER_PAGE = 25;
+	public const EXPORT_ACTION = 'ez37_payments_export';
+
+	public const DEFAULT_PER_PAGE  = 20;
+	public const PER_PAGE_OPTIONS  = array( 10, 20, 50, 100 );
 
 	/**
 	 * Constructor.
@@ -66,6 +69,7 @@ final class PaymentsPage {
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle_action' ) );
+		add_action( 'admin_post_' . self::EXPORT_ACTION, array( $this, 'handle_export' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 	}
 
@@ -111,6 +115,7 @@ final class PaymentsPage {
 		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
 		$status = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
 		$paged  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
+		$per    = self::resolve_per_page( isset( $_GET['per_page'] ) ? absint( $_GET['per_page'] ) : 0 );
 		// phpcs:enable
 
 		$base_vars = array(
@@ -143,7 +148,7 @@ final class PaymentsPage {
 			return;
 		}//end if
 
-		$result = $this->transactions->search( $search, $status, self::PER_PAGE, ( $paged - 1 ) * self::PER_PAGE );
+		$result = $this->transactions->search( $search, $status, $per, ( $paged - 1 ) * $per );
 
 		$html = Template::render(
 			'admin/list.php',
@@ -151,9 +156,14 @@ final class PaymentsPage {
 				'rows'   => $result['rows'],
 				'total'  => $result['total'],
 				'paged'  => $paged,
-				'pages'  => max( 1, (int) ceil( $result['total'] / self::PER_PAGE ) ),
+				'pages'  => max( 1, (int) ceil( $result['total'] / $per ) ),
 				'search' => $search,
 				'status' => $status,
+				'per_page'     => $per,
+				'per_page_opts' => self::PER_PAGE_OPTIONS,
+				'export_url'   => admin_url( 'admin-post.php' ),
+				'export_action' => self::EXPORT_ACTION,
+				'export_max'   => PaymentsExport::MAX_ROWS,
 			)
 		);
 		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template escapes its output.
@@ -200,6 +210,173 @@ final class PaymentsPage {
 		);
 
 		$this->redirect( $id, $notice );
+	}
+
+	/**
+	 * Rows per page: one of the allowed options, otherwise the default.
+	 *
+	 * @param int $requested Requested value.
+	 */
+	public static function resolve_per_page( int $requested ): int {
+		return in_array( $requested, self::PER_PAGE_OPTIONS, true ) ? $requested : self::DEFAULT_PER_PAGE;
+	}
+
+	/**
+	 * Download the current list as CSV, Excel or PDF (admin-post.php).
+	 *
+	 * Same capability as viewing, a nonce, allow-listed parameters, and a cap on rows.
+	 * The log records who exported what, never the customers' details.
+	 */
+	public function handle_export(): void {
+		if ( ! current_user_can( Plugin::CAPABILITY ) ) {
+			wp_die( esc_html__( 'You do not have permission to export payments.', 'ez37-payments' ), '', array( 'response' => 403 ) );
+		}
+
+		check_admin_referer( self::EXPORT_ACTION );
+
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified above.
+		$format = isset( $_POST['format'] ) ? sanitize_key( wp_unslash( $_POST['format'] ) ) : '';
+		$scope  = isset( $_POST['scope'] ) && 'all' === sanitize_key( wp_unslash( $_POST['scope'] ) ) ? 'all' : 'page';
+		$search = isset( $_POST['s'] ) ? sanitize_text_field( wp_unslash( $_POST['s'] ) ) : '';
+		$status = isset( $_POST['status'] ) ? sanitize_key( wp_unslash( $_POST['status'] ) ) : '';
+		$paged  = isset( $_POST['paged'] ) ? max( 1, absint( $_POST['paged'] ) ) : 1;
+		$per    = self::resolve_per_page( isset( $_POST['per_page'] ) ? absint( $_POST['per_page'] ) : 0 );
+		// phpcs:enable
+
+		if ( ! in_array( $format, PaymentsExport::FORMATS, true ) ) {
+			wp_die( esc_html__( 'Invalid request.', 'ez37-payments' ), '', array( 'response' => 400 ) );
+		}
+
+		$result = 'all' === $scope
+			? $this->transactions->search( $search, $status, PaymentsExport::MAX_ROWS, 0 )
+			: $this->transactions->search( $search, $status, $per, ( $paged - 1 ) * $per );
+
+		if ( array() === $result['rows'] ) {
+			$this->redirect_list( 'export_empty' );
+		}
+
+		$headers = self::export_headers();
+		$rows    = array_map( array( $this, 'export_row' ), $result['rows'] );
+
+		if ( 'xlsx' === $format ) {
+			$body = PaymentsExport::xlsx( $headers, $rows );
+			if ( null === $body ) {
+				$this->redirect_list( 'export_unavailable' );
+			}
+		} elseif ( 'pdf' === $format ) {
+			$keep   = array( 0, 1, 2, 3, 6, 8, 10, 11 );
+			$weights = array( 9, 12, 28, 14, 18, 10, 9, 9 );
+			$short  = array_map(
+				static fn ( array $row ): array => array_map( static fn ( int $i ) => $row[ $i ], $keep ),
+				$rows
+			);
+			$body   = PaymentsExport::pdf(
+				array_map( static fn ( int $i ): string => $headers[ $i ], $keep ),
+				$short,
+				$weights,
+				'EZ37 Solutions - Payments',
+				sprintf(
+					'Exported %s | %d row(s) | %s mode%s%s',
+					wp_date( 'j M Y H:i T' ),
+					count( $rows ),
+					$this->config->mode(),
+					'' !== $status ? ' | filter: ' . $status : '',
+					'' !== $search ? ' | search applied' : ''
+				)
+			);
+		} else {
+			$body = PaymentsExport::csv( $headers, $rows );
+		}
+
+		$this->logger->info(
+			'Payments exported.',
+			array(
+				'user'   => get_current_user_id(),
+				'format' => $format,
+				'scope'  => $scope,
+				'rows'   => count( $rows ),
+				'status' => $status,
+				'search' => '' !== $search,
+			)
+		);
+
+		[ $mime, $ext ] = PaymentsExport::file_type( $format );
+
+		nocache_headers();
+		header( 'Content-Type: ' . $mime );
+		header( 'Content-Disposition: attachment; filename="ez37-payments-' . gmdate( 'Y-m-d-His' ) . '.' . $ext . '"' );
+		header( 'Content-Length: ' . strlen( $body ) );
+		header( 'X-Content-Type-Options: nosniff' );
+		echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- A file download, not HTML.
+		exit;
+	}
+
+	/**
+	 * Column titles of the export.
+	 *
+	 * @return list<string>
+	 */
+	public static function export_headers(): array {
+		return array(
+			'Reference',
+			'Date',
+			'Customer',
+			'Email',
+			'Organisation',
+			'Phone',
+			'Programme',
+			'Payment option',
+			'Amount',
+			'Currency',
+			'Payment status',
+			'Delivery status',
+			'Mode',
+		);
+	}
+
+	/**
+	 * One transaction as an export row (same order as export_headers()).
+	 *
+	 * @param array<string, mixed> $t Transaction row.
+	 * @return list<string|int|float>
+	 */
+	public function export_row( array $t ): array {
+		$answers = array();
+		if ( ! empty( $t['enrolment_json'] ) && is_string( $t['enrolment_json'] ) ) {
+			$decoded = json_decode( $t['enrolment_json'], true );
+			if ( is_array( $decoded ) ) {
+				$answers = $decoded;
+			}
+		}
+
+		$created  = is_string( $t['created_at'] ?? null ) ? strtotime( $t['created_at'] . ' UTC' ) : false;
+		$currency = strtoupper( (string) $t['currency'] );
+
+		return array(
+			self::short_reference( (string) $t['public_id'] ),
+			false === $created ? '' : (string) wp_date( 'Y-m-d H:i', $created ),
+			(string) $t['customer_name'],
+			(string) $t['customer_email'],
+			is_scalar( $answers['organisation'] ?? null ) ? (string) $answers['organisation'] : '',
+			is_scalar( $answers['phone'] ?? null ) ? (string) $answers['phone'] : '',
+			(string) $t['offering_name'],
+			is_scalar( $answers['payment_option'] ?? null ) ? (string) $answers['payment_option'] : '',
+			round( (int) $t['amount'] / 100, 2 ),
+			$currency,
+			self::status_label( (string) $t['payment_status'] ) . ( ! empty( $t['review_required'] ) ? ' (needs review)' : '' ),
+			self::status_label( (string) $t['fulfilment_status'] ),
+			(string) $t['stripe_mode'],
+		);
+	}
+
+	/**
+	 * Back to the list with a notice.
+	 *
+	 * @param string $notice Notice code.
+	 */
+	private function redirect_list( string $notice ): never {
+		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'ez37_notice' => $notice ), admin_url( 'admin.php' ) ) );
+		exit;
 	}
 
 	/**
@@ -255,6 +432,8 @@ final class PaymentsPage {
 			'revoked'         => __( 'Access revoked. The customer’s download link no longer works.', 'ez37-payments' ),
 			'nothing_revoked' => __( 'There was no active access to revoke.', 'ez37-payments' ),
 			'not_allowed'     => __( 'That action is not available for this payment.', 'ez37-payments' ),
+			'export_empty'    => __( 'Nothing to export: no payments match the current filter.', 'ez37-payments' ),
+			'export_unavailable' => __( 'Excel export needs the PHP zip extension, which is not enabled on this server. Use CSV or PDF instead.', 'ez37-payments' ),
 			default           => '',
 		};
 	}
@@ -283,11 +462,11 @@ final class PaymentsPage {
 	}
 
 	/**
-	 * Small coloured label for a status value (escaped HTML).
+	 * Human label for a status value.
 	 *
 	 * @param string $status Status value.
 	 */
-	public static function status_badge( string $status ): string {
+	public static function status_label( string $status ): string {
 		$labels = array(
 			'pending'          => __( 'Pending', 'ez37-payments' ),
 			'processing'       => __( 'Processing', 'ez37-payments' ),
@@ -307,6 +486,15 @@ final class PaymentsPage {
 			'sending'          => __( 'Sending', 'ez37-payments' ),
 		);
 
+		return $labels[ $status ] ?? $status;
+	}
+
+	/**
+	 * Small coloured label for a status value (escaped HTML).
+	 *
+	 * @param string $status Status value.
+	 */
+	public static function status_badge( string $status ): string {
 		$tone = match ( $status ) {
 			'paid', 'completed', 'active', 'sent'                => 'good',
 			'failed', 'failed_permanent', 'review', 'revoked'    => 'bad',
@@ -318,7 +506,7 @@ final class PaymentsPage {
 		return sprintf(
 			'<span class="ez37-badge ez37-badge--%s">%s</span>',
 			esc_attr( $tone ),
-			esc_html( $labels[ $status ] ?? $status )
+			esc_html( self::status_label( $status ) )
 		);
 	}
 

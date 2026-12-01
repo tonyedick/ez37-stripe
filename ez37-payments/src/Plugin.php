@@ -197,7 +197,8 @@ final class Plugin {
 		}
 
 		foreach ( $this->catalogue->all() as $offering ) {
-			if ( $offering->active && null === $offering->price_id( $this->config->mode() ) ) {
+			// Free registrations (e.g. peer-to-peer) never reach Stripe, so they need no Price ID.
+			if ( $offering->active && ! $offering->free && null === $offering->price_id( $this->config->mode() ) ) {
 				$warnings[] = sprintf(
 					/* translators: 1: offering key, 2: test or live */
 					__( 'Offering "%1$s" has no Stripe Price ID for %2$s mode and cannot be bought.', 'ez37-payments' ),

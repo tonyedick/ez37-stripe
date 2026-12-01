@@ -126,12 +126,8 @@ $sections[] = ezh_section_faq(
 );
 
 $sections[] = ezh_section(
-	'ezp-enrol',
-	'<div class="ezh-wrap"><div class="ezp-enrol">
-	<div><h2>Ready To <span class="ez37-hl">Coach and Be Coached?</span></h2>
-	<p>Register in a couple of minutes. It is free for EZ Coaching alumni and no payment is taken.</p></div>
-	<div class="ezp-enrol__cta">' . $btn . '</div>
-	</div></div>'
+	'ezpr-cta',
+	'<div class="ezpr-cta__in"><h2 class="ezpr-cta__h">Ready To Coach and Be Coached?</h2><a class="ez37-btn" href="' . esc_url( $register ) . '">Get Started &rarr;</a></div>'
 );
 
 ezh_save_page( $page->ID, $sections, array( 'ez37-redesign.css', 'ez37-home.css', 'ez37-programme.css', 'ez37-bhero.css', 'ez37-leadership.css', 'ez37-components.css', 'ez37-pcert.css', 'ez37-quote.css', 'ez37-peer.css' ) );

@@ -117,7 +117,7 @@ $sections[] = ezh_section(
 
 $sections[] = ezh_section(
 	'ezab-ready',
-	'<div class="ezab-ready__in"><h2 class="ezab-ready__h">Ready to Start Your Journey With Us?</h2><a class="ez37-btn ezab-ready__btn" href="' . esc_url( ezh_url( 'contact-us' ) ) . '">Talk to us &rarr;</a></div>'
+	'<div class="ezab-ready__in"><h2 class="ezab-ready__h">Ready to Start Your Journey With Us?</h2><a class="ez37-btn-outline ezab-ready__btn" href="' . esc_url( ezh_url( 'contact-us' ) ) . '">Talk to us &rarr;</a></div>'
 );
 $sections[] = ezh_section_faq(); // last section of the page
 

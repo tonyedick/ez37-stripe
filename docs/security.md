@@ -139,3 +139,10 @@ Full report, including accepted risks: [security-audit.md](security-audit.md).
 
 Refund/dispute automation, a "resolve review" admin action, privacy export/erase and log retention —
 see SA-08 to SA-10 in the audit report.
+
+## Payments export (CSV / Excel / PDF)
+
+- `admin-post.php?action=ez37_payments_export` requires the `ez37_view_payments` capability and a nonce (`check_admin_referer`). Format, scope and rows-per-page are allow-listed; a maximum of 5,000 rows per export.
+- Customer-supplied text can start with `= + - @`; CSV cells are prefixed with `'` (plain `+234…` phone numbers are left alone) and Excel text is written as inline strings, never formulas.
+- Responses are sent with `Cache-Control: no-store`, `Content-Disposition: attachment` and `nosniff`. The log records user, format, scope, row count and filter only, never names or emails.
+- Exports contain customer personal data: treat downloaded files as confidential and delete them when finished.
