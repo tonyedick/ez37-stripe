@@ -63,3 +63,13 @@ Logo strip, Meet Your Coaching Team, Testimonials, Clients by sector.
 - **Coaching team:** each coach exists twice: a large panel (name, photo, credential, profile link) and a small photo in the faculty grid. Panel N pairs with photo N by order, so keep both lists in the same order when adding, removing or moving a coach. `assets/team.js` switches the panel when a photo is clicked. In the editor every panel is visible, one under the other.
 - The circle round the surname is Elementor's Animated Headline widget (shape: circle), so it draws itself. Change the colour or timing in the widget's Style tab.
 - With these two blocks, every section of the editable homepage is native Elementor.
+
+## About page (editable)
+
+Page **About (editable)** (`about-editable-v2`), built by `bin/about-editable-local.php`. The original `about-v2` and `bin/about-local.php` are untouched.
+
+- Blocks: page banner, Who We Are, Our Corporate Philosophy (flip tiles), Our Impact, Why Clients Choose EZ37 (accordion), the "Ready to start" strip and the FAQ accordion.
+- New shared builders in `bin/lib/ezn-lib.php`: `ezn_section_bhero()` (reusable on any inner page), `ezn_section_who/philosophy/impact/why/ready/faq()`, `ezn_acc_item()`, `ezn_icon()`.
+- New scripts: `assets/accordion.js` (opens one answer at a time) and `assets/flip.js` (keyboard access for the flip tiles).
+- Differences to check: icons are Font Awesome icons (solid) instead of the drawn outline icons; flip tiles flip on hover or focus as before.
+- Run order: `header-footer-local.php` (creates the page), then `about-editable-local.php`.

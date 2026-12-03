@@ -1,0 +1,128 @@
+/* ================= Testimonials page (native widgets) ================= */
+/* Banner: the title runs the full width on one line (as on the original). */
+.ez37.ezn .e-con.ezs-bhero__copy { max-width: none; }
+.ez37.ezn .ezs-bhero__copy h1 { white-space: nowrap; }
+@media (max-width: 700px) { .ez37.ezn .ezs-bhero__copy h1 { white-space: normal; } }
+
+/* Intro: heading and industry chips */
+.ez37.ezn .e-con.ezt-intro { background: #fff; padding: 36px 0 4px; }
+.ez37.ezn .e-con.ezt-wrap { width: 100%; --width: 100%; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37 .ezt-intro .ezh-h2 { text-align: left; margin: 0 0 14px; }
+.ez37.ezn .e-con.ezt-chips { flex-direction: row; flex-wrap: wrap; gap: 10px; width: 100%; --width: 100%; }
+.ez37 .ezt-chipw { width: auto; }
+.ez37 .ezt-chipw p { margin: 0; }
+
+/* Industry rows */
+.ez37.ezn .e-con.ezt-cat { background: #fff; padding: 24px 0 28px; }
+.ez37.ezn .e-con.ezt-cat.is-alt { background: var(--ez37-mist); }
+.ez37.ezn .e-con.ezt-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 8px; width: 100%; --width: 100%; }
+.ez37 .ezt-h, .ez37 .ezt-h .elementor-heading-title { font: 700 clamp(20px, 1.9vw, 26px)/1.15 "Poppins", sans-serif; color: var(--ez37-ink); text-align: left; margin: 0; }
+.ez37.ezn .e-con.ezt-ctrl { flex-direction: row; gap: 10px; width: auto; --width: auto; }
+.ez37.ezn .e-con.ezt-car { width: 100%; --width: 100%; display: block; }
+.ez37.ezn .e-con.ezt-track { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 24px; width: calc(100% + 8px); --width: calc(100% + 8px); max-width: none; overflow-x: auto; padding: 8px 4px 14px; margin: 0 -4px; box-sizing: border-box; }
+.ez37.ezn .e-con.ezt-dots { flex-direction: row; justify-content: center; gap: 8px; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezt-card { flex: 0 0 calc((100% - 72px) / 4); width: auto; --width: auto; min-width: 0; box-sizing: border-box; align-items: center; }
+.ez37 .ezt-card > .elementor-widget { width: 100%; text-align: center; }
+.ez37.ezn .e-con.ezt-card__img { display: grid; place-items: center; width: 140px; --width: 140px; height: 140px; flex: none; margin-bottom: 14px; }
+.ez37 .ezt-card__img > .elementor-widget { width: 100%; height: 100%; }
+.ez37 .ezt-card__img .elementor-widget-container { width: 100%; height: 100%; }
+.ez37 .ezt-initials, .ez37 .ezt-initials .elementor-heading-title { font: 700 36px "Poppins", sans-serif; color: #fff; text-align: center; }
+.ez37 .ezt-card__name, .ez37 .ezt-card__name .elementor-heading-title { font: 700 17px/1.3 "Poppins", sans-serif; color: var(--ez37-coral-deep); }
+.ez37 .ezt-card__role { font: 500 14.5px/1.45 "Inter", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezt-card__org { font: 400 14px/1.4 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezt-card__go { margin-top: auto; padding-top: 14px; font: 600 14px "Poppins", sans-serif; color: var(--ez37-indigo); }
+.ez37 .ezt-card .elementor-widget-text-editor p { margin: 0; }
+@media (max-width: 1099px) { .ez37.ezn .e-con.ezt-card { flex-basis: calc((100% - 24px) / 2); } }
+@media (max-width: 699px) { .ez37.ezn .e-con.ezt-card { flex-basis: 100%; } .ez37.ezn .e-con.ezt-track { gap: 16px; } .ez37.ezn .e-con.ezt-cat { padding: 20px 0 24px; } .ez37.ezn .e-con.ezt-intro { padding: 28px 0 4px; } }
+/* Elementor editor: let the row of cards wrap so every card can be reached. */
+.elementor-editor-active .ez37.ezn .e-con.ezt-track { flex-wrap: wrap; overflow: visible; }
+
+/* ---- Closing strip ---- */
+.ez37.ezn .e-con.ezt-cta { background: var(--ez37-tint); padding: 48px 0; }
+.ez37.ezn .e-con.ezt-cta__row { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezt-cta__text { width: auto; --width: auto; flex: 1 1 360px; min-width: 0; }
+.ez37 .ezt-cta__text .elementor-widget-text-editor p { margin: 0; }
+.ez37 .ezt-cta__row > .elementor-widget.ez37-btn { width: auto; }
+
+/* Initials centred in the circle; link line centred under the details. */
+.ez37 .ezt-card__img .ezt-initials > .elementor-widget-container { display: flex; align-items: center; justify-content: center; height: 100%; width: 100%; }
+.ez37 .ezt-initials .elementor-heading-title { line-height: 1; text-align: center; margin: 0; }
+.ez37 .ezt-card .ezt-card__go { display: block; text-align: center; }
+.ez37 .ezt-card .ezt-card__go .elementor-widget-container { display: block; width: 100%; }
+
+/* Photo circle: a plain flex box, so the initials sit exactly in the middle (photos still fill the whole circle). */
+.ez37.ezn .e-con.ezt-card__img { display: flex; flex-direction: row; align-items: center !important; justify-content: center !important; overflow: hidden; border-radius: 50%; background: #ff7473; }
+.ez37.ezn .e-con.ezt-card__img > .elementor-widget-image { height: 100%; }
+.ez37.ezn .e-con.ezt-card__img > .elementor-widget.ezt-initials { height: auto; width: 100%; margin: 0; }
+.ez37 .ezt-card__img .ezt-initials > .elementor-widget-container { display: block; height: auto; width: 100%; }
+.ez37 .ezt-card__img .ezt-initials .elementor-heading-title { display: block; text-align: center; line-height: 1; }
+
+/* ---- Interview pages ---- */
+.ez37.ezn .e-con.ezt-int { background: #fff; padding: 72px 0; }
+.ez37.ezn .e-con.ezt-int__grid { display: flex; flex-direction: row; align-items: flex-start; gap: clamp(32px, 5vw, 80px); padding: 0 clamp(24px, 4vw, 64px); width: 100%; --width: 100%; max-width: none; margin: 0; box-sizing: border-box; }
+.ez37.ezn .e-con.ezt-int__who { display: flex; flex-direction: column; flex: 4 1 0; width: auto; --width: auto; min-width: 0; position: sticky; top: 110px; align-items: flex-start; gap: 6px; padding: 32px; background: var(--ez37-mist); border-radius: 24px; }
+.ez37.ezn .e-con.ezt-int__body { display: flex; flex-direction: column; flex: 8 1 0; width: auto; --width: auto; min-width: 0; counter-reset: eztq; }
+.ez37.ezn .e-con.ezt-int__img { display: flex; flex-direction: row; align-items: center !important; justify-content: center !important; width: 180px; --width: 180px; height: 180px; flex: none; margin-bottom: 18px; border-radius: 50%; overflow: hidden; background: #ff7473; }
+.ez37.ezn .e-con.ezt-int__img > .elementor-widget-image, .ez37.ezn .e-con.ezt-int__img > .elementor-widget-image > .elementor-widget-container { height: 100%; width: 100%; }
+.ez37.ezn .e-con.ezt-int__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ez37.ezn .e-con.ezt-int__img > .elementor-widget.ezt-initials { height: auto; width: 100%; margin: 0; }
+.ez37 .ezt-int__img .ezt-initials > .elementor-widget-container { display: block; height: auto; width: 100%; }
+.ez37 .ezt-int__img .ezt-initials, .ez37 .ezt-int__img .ezt-initials .elementor-heading-title { font: 700 48px "Poppins", sans-serif; color: #fff; text-align: center; line-height: 1; }
+.ez37 .ezt-int__name, .ez37 .ezt-int__name .elementor-heading-title { font: 700 22px/1.3 "Poppins", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezt-int__role, .ez37 .ezt-int__role p { font: 500 16px/1.5 "Inter", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezt-int__org, .ez37 .ezt-int__org p { font: 400 16px/1.5 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezt-int__who .elementor-widget-text-editor p { margin: 0; }
+.ez37.ezn .elementor-widget.ezt-tagw { width: auto; margin-top: 12px; }
+.ez37 .ezt-tagw p { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--ez37-tint); color: var(--ez37-indigo); font: 600 13px "Poppins", sans-serif; }
+.ez37.ezn .elementor-widget.ezt-linkedin { width: auto; margin-top: 14px; }
+.ez37 .ezt-linkedin a.elementor-button, .ez37 .ezt-linkedin a.elementor-button:visited {
+	display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 14px; font: 600 14px "Poppins", sans-serif; text-decoration: none; fill: currentColor;
+	border: 2px solid var(--ez37-indigo) !important;
+	color: var(--ez37-indigo) !important;
+	background-color: transparent !important;
+	background-image: linear-gradient(135deg, var(--ez37-indigo) 0%, var(--ez37-indigo) 50%, transparent 50%, transparent 100%) !important;
+	background-size: 300% 300% !important;
+	background-position: 100% 100% !important;
+	transition: background-position .9s cubic-bezier(0.22, 1, 0.36, 1), color .5s ease !important;
+}
+.ez37 .ezt-linkedin a.elementor-button:hover, .ez37 .ezt-linkedin a.elementor-button:focus-visible { background-position: 0 0 !important; color: #fff !important; }
+.ez37 .ezt-linkedin .elementor-button-content-wrapper { display: inline-flex; align-items: center; gap: 8px; }
+.ez37 .ezt-linkedin .elementor-button-text, .ez37 .ezt-linkedin .elementor-button-content-wrapper { font: 600 14px "Poppins", sans-serif; display: inline-flex; align-items: center; gap: 8px; color: inherit !important; }
+.ez37 .ezt-linkedin a.elementor-button:hover .elementor-button-text, .ez37 .ezt-linkedin a.elementor-button:focus-visible .elementor-button-text { color: #fff !important; }
+.ez37 .ezt-linkedin .elementor-button-text::after { content: ""; width: 16px; height: 16px; background: currentColor; transition: transform .3s ease;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ez37 .ezt-linkedin a.elementor-button:hover .elementor-button-text::after { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .ez37 .ezt-linkedin a.elementor-button, .ez37 .ezt-linkedin .elementor-button-text::after { transition: none !important; } }
+.ez37 .ezt-int__body .ezh-h2 { text-align: left; margin: 6px 0 20px; }
+.ez37.ezn .elementor-widget.eztv { max-width: 640px; margin: 0 0 20px; }
+.ez37 .eztv .elementor-wrapper { border-radius: 18px; overflow: hidden; background: #000; }
+.ez37 .ezt-draftnote p { display: inline-block; margin: 0 0 24px; padding: 10px 16px; border-radius: 12px; background: #fff4f2; border: 1px dashed var(--ez37-coral-deep); color: var(--ez37-coral-deep); font: 500 14px "Inter", sans-serif; }
+.ez37.ezn .e-con.ezt-q { position: relative; padding: 24px 0 24px 62px; border-top: 1px solid var(--ez37-line); counter-increment: eztq; gap: 8px; }
+.ez37 .ezt-q > .elementor-widget.ezt-q__h::before { content: counter(eztq); position: absolute; left: -62px; top: -4px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ez37-tint); color: var(--ez37-indigo); font: 700 15px "Poppins", sans-serif; }
+.ez37 .ezt-q__h, .ez37 .ezt-q__h .elementor-heading-title { font: 600 19px/1.4 "Poppins", sans-serif; color: var(--ez37-ink); text-align: left; margin: 0; }
+.ez37 .ezt-q__a, .ez37 .ezt-q__a p { font: 400 17px/1.75 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezt-q__a .elementor-widget-container p { margin: 0; }
+.ez37.ezn .e-con.ezt-pnav { background: var(--ez37-mist); padding: 40px 0; }
+.ez37 .ezt-backlink { text-align: center; }
+.ez37 .ezt-backlink p { margin: 0; text-align: center; }
+@media (max-width: 900px) {
+	.ez37.ezn .e-con.ezt-int { padding: 44px 0; }
+	.ez37.ezn .e-con.ezt-int__grid { flex-direction: column; }
+	.ez37.ezn .e-con.ezt-int__who, .ez37.ezn .e-con.ezt-int__body { flex: none; width: 100%; --width: 100%; position: static; }
+}
+
+/* Previous / next boxes */
+.ez37.ezn .e-con.ezt-pnav { gap: 24px; }
+.ez37.ezn .e-con.ezt-pnav__row { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 16px; width: 100%; --width: 100%; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37.ezn .elementor-widget.ezt-pnbox { flex: 1 1 260px; width: auto; min-width: 0; }
+.ez37 .ezt-pnbox p { margin: 0; }
+.ez37 .ezt-pnbox.is-next p { text-align: right; }
+@media (max-width: 700px) { .ez37 .ezt-pnbox.is-next p { text-align: left; } }
+
+/* LinkedIn button: text and arrow follow the button colour (dark text appeared on hover), white on hover. */
+.ez37 .ezt-linkedin a.elementor-button .elementor-button-content-wrapper,
+.ez37 .ezt-linkedin a.elementor-button .elementor-button-text { color: var(--ez37-indigo) !important; transition: color .5s ease; }
+.ez37 .ezt-linkedin a.elementor-button:hover .elementor-button-content-wrapper,
+.ez37 .ezt-linkedin a.elementor-button:hover .elementor-button-text,
+.ez37 .ezt-linkedin a.elementor-button:focus-visible .elementor-button-text { color: #fff !important; }

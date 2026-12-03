@@ -1,0 +1,62 @@
+/* Contact (editable): heading, two-panel card (photo info panel + Elementor form). Same look as the normal page (ez37-contact.css, .ezc2). */
+.ez37.ezn .e-con.ezc2 { background: #fff; padding: 56px 0 72px; }
+.ez37.ezn .e-con.ezc2__wrap { width: 100%; --width: 100%; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37.ezn .e-con.ezc2__head { align-items: center; text-align: center; margin: 0 auto 40px; max-width: 760px; width: 100%; --width: 100%; }
+.ez37 .ezc2__h, .ez37 .ezc2__h .elementor-heading-title { font: 600 clamp(28px, 3.2vw, 40px)/1.15 "Poppins", sans-serif; color: var(--ez37-ink, #14123F); text-align: center; margin: 0 0 16px; }
+.ez37 .ezc2__lead, .ez37 .ezc2__lead p { font: 400 17px/1.6 "Inter", sans-serif; color: var(--ez37-body, #4A4968); text-align: center; margin: 0; }
+
+.ez37.ezn .e-con.ezc2__card { flex-direction: row; align-items: stretch; width: 100%; --width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(20, 18, 63, .14); background: #fff; }
+.ez37.ezn .e-con.ezc2__info { flex: 5 1 0; width: auto; --width: auto; min-width: 0; padding: 40px 36px; gap: 18px; color: #fff; position: relative; }
+.ez37.ezn .e-con.ezc2__formcol { flex: 6 1 0; width: auto; --width: auto; min-width: 0; padding: 40px 40px 44px; background: #fff; }
+.ez37 .ezc2__ih, .ez37 .ezc2__ih .elementor-heading-title, .ez37 .ezc2__fh, .ez37 .ezc2__fh .elementor-heading-title { font: 600 20px/1.3 "Poppins", sans-serif; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 4px; text-align: left; }
+.ez37 .ezc2__ih, .ez37 .ezc2__ih .elementor-heading-title { color: #fff; }
+.ez37 .ezc2__fh, .ez37 .ezc2__fh .elementor-heading-title { color: var(--ez37-ink, #14123F); }
+.ez37 .ezc2__fh { margin-bottom: 20px; }
+
+.ez37.ezn .e-con.ezc2__item { flex-direction: row; align-items: flex-start; gap: 14px; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezc2__txt { flex: 1 1 0; min-width: 0; width: auto; --width: auto; gap: 2px; }
+.ez37.ezn .elementor-widget.ezc2__ico { width: 20px; flex: 0 0 20px; margin-top: 2px; }
+.ez37 .ezc2__ico .elementor-icon { color: #fff; font-size: 18px; line-height: 1; display: inline-flex; }
+.ez37 .ezc2__ico .elementor-icon svg, .ez37 .ezc2__ico .elementor-icon i { color: #fff; fill: #fff; }
+.ez37 .ezc2__label, .ez37 .ezc2__label .elementor-heading-title { font: 600 11px/1.4 "Poppins", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff; opacity: .8; margin: 0 0 2px; text-align: left; }
+.ez37 .ezc2__v, .ez37 .ezc2__v p { font: 400 15px/1.55 "Inter", sans-serif; color: #fff; margin: 0; text-align: left; }
+.ez37 .ezc2__info .elementor-widget-text-editor p { margin: 0; }
+.ez37 .ezc2__v a { color: #fff; text-decoration: none; }
+.ez37 .ezc2__v a:hover { text-decoration: underline; }
+.ez37.ezn .e-con.ezc2__rule { border-top: 1px solid rgba(255, 255, 255, .35); width: 100%; --width: 100%; margin: 4px 0; }
+.ez37 .ezc2__note, .ez37 .ezc2__note p { font: 400 15px/1.55 "Inter", sans-serif; color: #fff; max-width: 340px; margin: 0; }
+.ez37.ezn .elementor-widget.ezc2-call { width: auto; align-self: flex-start; }
+.ez37 .ezc2-call a.elementor-button { padding: 12px 22px; border: 1.5px solid #fff; border-radius: 14px; background: transparent !important; color: #fff !important; font: 600 14px "Poppins", sans-serif; text-decoration: none; transition: background .2s, color .2s; }
+.ez37 .ezc2-call a.elementor-button:hover { background: #fff !important; color: #1E1B6B !important; }
+.ez37.ezn .e-con.ezc2__social { flex-direction: row; gap: 10px; width: 100%; --width: 100%; }
+.ez37.ezn .elementor-widget.ezc2__soc { width: auto; }
+.ez37 .ezc2__soc .elementor-icon { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: #fff; color: #1E1B6B; font-size: 16px; }
+.ez37 .ezc2__soc .elementor-icon svg, .ez37 .ezc2__soc .elementor-icon i { color: #1E1B6B; fill: #1E1B6B; }
+
+/* Elementor Form widget, styled like the normal page's form (.ez37-input etc.). */
+.ez37 .ezc2-form .elementor-field-label { font: 500 15px/1.3 "Poppins", sans-serif; color: var(--ez37-ink, #14123F); margin-bottom: 8px; }
+.ez37 .ezc2-form .elementor-field-textual, .ez37 .ezc2-form .elementor-select-wrapper select {
+	width: 100%; box-sizing: border-box; padding: 14px 16px; background: #fff; border: 1.5px solid #8e8bc2; border-radius: 14px;
+	font: 400 16px/1.4 "Inter", sans-serif; color: var(--ez37-ink, #14123F); min-height: 0; box-shadow: none;
+}
+.ez37 .ezc2-form textarea.elementor-field-textual { min-height: 150px; resize: vertical; }
+.ez37 .ezc2-form .elementor-field-textual::placeholder { color: #8786a6; opacity: 1; }
+.ez37 .ezc2-form .elementor-field-textual:hover, .ez37 .ezc2-form .elementor-select-wrapper select:hover { border-color: var(--ez37-indigo, #4338CA); }
+.ez37 .ezc2-form .elementor-field-textual:focus, .ez37 .ezc2-form .elementor-select-wrapper select:focus { outline: none; border-color: var(--ez37-indigo, #4338CA); box-shadow: 0 0 0 4px rgba(67, 56, 202, .18); }
+.ez37 .ezc2-form .elementor-select-wrapper { position: relative; }
+.ez37 .ezc2-form .elementor-select-wrapper select { appearance: none; -webkit-appearance: none; padding-right: 44px; }
+.ez37 .ezc2-form .elementor-select-wrapper .select-caret-down-wrapper { right: 16px; color: var(--ez37-indigo, #4338CA); }
+.ez37 .ezc2-form .elementor-field-type-submit .elementor-button { width: 100%; display: flex; justify-content: center; padding: 19px 40px; border: 0; border-radius: 14px; background: var(--ez37-coral-deep, #D63424); color: #fff; font: 600 17px/1.2 "Poppins", sans-serif; box-shadow: 0 10px 24px rgba(214, 52, 36, .3); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+.ez37 .ezc2-form .elementor-field-type-submit .elementor-button:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(214, 52, 36, .38); }
+.ez37 .ezc2-form .elementor-message { font: 500 15px/1.5 "Inter", sans-serif; margin-top: 12px; }
+.ez37 .ezc2-form .elementor-message-success { color: #0f766e; }
+.ez37 .ezc2-form .elementor-message-danger, .ez37 .ezc2-form .elementor-message.elementor-help-inline { color: var(--ez37-coral-deep, #D63424); }
+
+@media (max-width: 860px) {
+	.ez37.ezn .e-con.ezc2__card { flex-direction: column; }
+	.ez37.ezn .e-con.ezc2__info, .ez37.ezn .e-con.ezc2__formcol { flex: none; width: 100%; --width: 100%; padding: 32px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .ez37 .ezc2-form .elementor-field-type-submit .elementor-button { transition: none; } }
+
+/* Space between "Send us a message" and the first field (Elementor's widget spacing was beating the margin). */
+.ez37.ezn .elementor-widget.ezc2__fh { margin-bottom: 20px; }

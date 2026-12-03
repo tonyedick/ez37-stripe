@@ -65,7 +65,7 @@
 /* ---------- Contact v3: heading + two-panel card (gradient info panel with photo, white form panel) ---------- */
 .ez37 .ezc2 { align-items: stretch !important; padding: 56px 0 72px; background: #fff; }
 .ez37 .ezc2 > .elementor-widget, .ez37 .ezc2 .elementor-widget-container { width: 100% !important; max-width: none !important; }
-.ez37 .ezc2 .ezh-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+.ez37 .ezc2 .ezh-wrap { width: 100%; max-width: none; margin: 0; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; } /* same width as the homepage sections */
 .ez37 .ezc2__head { text-align: center; margin: 0 auto 40px; max-width: 760px; }
 .ez37 .ezc2__head h2 { margin: 0 0 16px; font: 600 clamp(28px, 3.2vw, 40px)/1.15 Poppins, sans-serif; color: var(--ez37-ink, #14123F); }
 .ez37 .ezc2__head p { margin: 0; color: var(--ez37-body, #4A4968); font-size: 17px; line-height: 1.6; }

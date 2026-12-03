@@ -44,6 +44,9 @@
 			panels[ i ].setAttribute( 'role', 'tabpanel' );
 			tab.addEventListener( 'click', function () {
 				select( i, false );
+				if ( panels[ i ].id && window.history && history.replaceState ) {
+					history.replaceState( null, '', '#' + panels[ i ].id );
+				}
 			} );
 			tab.addEventListener( 'keydown', function ( e ) {
 				if ( 'Enter' === e.key || ' ' === e.key ) {
@@ -61,6 +64,20 @@
 
 		var first = Math.max( 0, tabs.findIndex( function ( t ) { return t.classList.contains( 'is-on' ); } ) );
 		select( first, false );
+
+		// A panel with an ID can be opened from a link (e.g. the Partnerships menu: page#operational-partnerships).
+		function fromHash( scroll ) {
+			var id = window.location.hash.replace( '#', '' );
+			var at = id ? panels.findIndex( function ( p ) { return p.id === id; } ) : -1;
+			if ( at >= 0 ) {
+				select( at, false );
+				if ( scroll ) {
+					root.scrollIntoView( { block: 'start' } );
+				}
+			}
+		}
+		fromHash( true );
+		window.addEventListener( 'hashchange', function () { fromHash( true ); } );
 	}
 
 	document.querySelectorAll( '.ezpt' ).forEach( init );

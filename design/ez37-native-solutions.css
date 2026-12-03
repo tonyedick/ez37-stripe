@@ -1,0 +1,23 @@
+/* ================= Solutions page (native widgets) ================= */
+/* Bands: the grid, text and photo are Elementor containers; the design classes (ezs-band*) already style them. */
+.ez37.ezn .e-con.ezs-band__grid { display: grid; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezs-band__text { display: flex; flex-direction: column; box-sizing: border-box; }
+.ez37.ezn .e-con.ezs-band__img { display: block; position: relative; }
+.ez37 .ezs-band__img > .elementor-widget { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ez37 .ezs-band__img .elementor-widget-container { height: 100%; width: 100%; }
+.ez37 .ezs-band__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Paragraphs keep the band's own spacing (the generic text-editor rule would zero it). */
+.ez37 .ezs-band__text .elementor-widget-text-editor p { margin: 0 0 20px; }
+.ez37 .ezs-band__text .ezs-band__extra .elementor-widget-container > p { margin: 0; }
+.ez37 .ezs-band__text .ezn-linkrow p { margin: 0; }
+.ez37 .ezs-band__text > .elementor-widget.ez37-btn { width: auto; align-self: flex-start; }
+.ez37 .ezs-band__text .ezs-link { text-decoration: none; }
+/* Photo focal points (set in the CSS Classes box of the image: ezn-fp-<x>-<y>). */
+.ez37 .ezs-band.is-bleed .ezs-band__img .ezn-fp-60-20 img { object-position: 60% 20%; }
+.ez37 .ezs-band.is-bleed .ezs-band__img .ezn-fp-45-50 img { object-position: 45% 50%; }
+.ez37 .ezs-band.is-bleed .ezs-band__img .ezn-fp-90-50 img { object-position: 90% 50%; }
+.ez37 .ezs-band.is-bleed .ezs-band__img .ezn-fp-38-50 img { object-position: 38% 50%; }
+.ez37 .ezs-band.is-bleed .ezs-band__img .ezn-fp-10-50 img { object-position: 10% 50%; }
+.ez37 .ezs-band.is-bleed .ezs-band__img .ezn-fp-55-50 img { object-position: 55% 50%; }
+.ez37 .ezs-band.is-bleed .ezs-band__img .ezn-fp-75-50 img { object-position: 75% 50%; }
+.ez37 .ezs-band.is-bleed .ezs-band__img .ezn-fp-40-50 img { object-position: 40% 50%; }

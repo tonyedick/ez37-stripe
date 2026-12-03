@@ -1,0 +1,85 @@
+/* ================= Case study pages (native widgets) ================= */
+.ez37.ezn .e-con.ezc-list { padding: 72px 0; background: #fff; }
+.ez37.ezn .e-con.ezc-wrap { width: 100%; --width: 100%; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37 .ezc-list__lead p { margin: 0 0 32px; }
+.ez37.ezn .e-con.ezc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezc-tile { display: flex; flex-direction: column; width: auto; --width: auto; min-width: 0; box-sizing: border-box; }
+.ez37.ezn .e-con.ezc-tile__img { display: block; position: relative; width: 100%; --width: 100%; }
+.ez37 .ezc-tile__img img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.ez37.ezn .e-con.ezc-tile__body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 24px 26px 28px; box-sizing: border-box; }
+.ez37 .ezc-tag, .ez37 .ezc-tag .elementor-heading-title { font: 600 12px "Poppins", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ez37-coral-deep); }
+.ez37 .ezc-tile__body .elementor-widget-text-editor p { margin: 0; }
+.ez37 .ezc-tile__body > .ezc-linkrow { margin-top: auto; padding-top: 8px; }
+.ez37 .ezc-tile__body .ez37-btn-link { text-decoration: none; }
+.ez37 .ezc-tile--soon .ezc-tile__body > .elementor-widget:last-child { margin-top: auto; }
+.ez37 .ezc-tile--soon .ezc-soon__badge, .ez37 .ezc-tile--soon .ezc-soon__badge .elementor-heading-title { color: #fff; }
+.ez37 .ezc-tile--soon .ezc-tile__img > .elementor-widget:first-child { position: relative; z-index: 0; }
+.ez37 .ezc-tile--soon .ezc-tile__img .elementor-widget.ezc-soon__badge { position: absolute; width: auto; }
+@media (max-width: 1024px) { .ez37.ezn .e-con.ezc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ez37.ezn .e-con.ezc-tile--soon { display: none; } }
+@media (max-width: 700px) { .ez37.ezn .e-con.ezc-grid { grid-template-columns: 1fr; } .ez37.ezn .e-con.ezc-list { padding: 44px 0; } }
+
+/* ---- Closing call-to-action band ---- */
+.ez37.ezn .e-con.ezc-cta { padding: 24px 0; box-sizing: border-box; }
+.ez37.ezn .e-con.ezc-cta .ezh-wrap { width: 100%; --width: 100%; max-width: none; margin: 0; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37.ezn .e-con.ezc-cta .e-con.ezp-enrol { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; width: 100%; --width: 100%; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.ez37.ezn .e-con.ezp-enrol__text { width: auto; --width: auto; min-width: 0; }
+.ez37.ezn .e-con.ezp-enrol__cta { display: flex; flex-direction: column; align-items: center; width: auto; --width: auto; }
+.ez37 .ezp-enrol__cta > .elementor-widget { width: auto; }
+@media (max-width: 900px) {
+	.ez37.ezn .e-con.ezc-cta .e-con.ezp-enrol { grid-template-columns: 1fr; gap: 20px; }
+	.ez37.ezn .e-con.ezp-enrol__cta { align-items: stretch; width: 100%; }
+}
+@media (max-width: 767px) { .ez37.ezn .e-con.ezc-cta { padding: 28px 0; } }
+
+/* Banner: the case study banners run wider than the About one (titles and the intro line take two lines at most). */
+.ez37.ezn .e-con.ezs-bhero__copy { max-width: none; }
+.ez37.ezn .ezs-bhero__copy .elementor-widget-heading h1 { max-width: 1000px; }
+.ez37.ezn .ezs-bhero__lead p { max-width: none; }
+
+/* ---- Individual case study: the story (photo + Need + Intervention) ---- */
+.ez37.ezn .e-con.ezc-story { padding: 72px 0 24px; background: #fff; }
+.ez37.ezn .e-con.ezc-story__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezc-story__img, .ez37.ezn .e-con.ezc-story__text { display: block; width: 100%; --width: 100%; min-width: 0; }
+.ez37 .ezc-story__img img { display: block; width: 100%; height: auto; }
+.ez37 .ezc-story__img .ezc-client { margin: 18px 0 0; }
+.ez37.ezn .e-con.ezc-block + .e-con.ezc-block { margin-top: 34px; }
+.ez37 .ezc-block .elementor-widget-text-editor p { margin: 0 0 14px; }
+.ez37 .ezc-block .elementor-widget-text-editor p:last-child { margin-bottom: 0; }
+@media (max-width: 900px) { .ez37.ezn .e-con.ezc-story__grid { grid-template-columns: 1fr; gap: 28px; } .ez37.ezn .e-con.ezc-story { padding-top: 48px; } }
+
+/* Banner: room between the breadcrumb and the title, as on the original case study banner. */
+.ez37.ezn .ezs-bhero__crumbs p { padding-bottom: 12px; }
+
+/* ---- Individual case study: Transformational Outcome ---- */
+.ez37.ezn .e-con.ezc-outcome { padding: 56px 0 72px; background: #fff; }
+.ez37 .ezc-outcome .ezc-outcome__lead { max-width: 860px; margin: 0 0 28px; font: 400 17px/1.7 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37.ezn .e-con.ezc-stat { display: flex; flex-direction: row; align-items: center; gap: 22px; width: 100%; max-width: 920px; --width: 100%; box-sizing: border-box; margin: 0 0 32px; padding: 24px 32px; background: var(--ez37-tint); border-radius: 20px; border-left: 6px solid var(--ez37-coral-deep); }
+.ez37 .ezc-stat__n, .ez37 .ezc-stat__n .elementor-heading-title { flex: none; font: 800 clamp(44px, 5vw, 60px)/1 "Poppins", sans-serif; color: var(--ez37-indigo); }
+.ez37 .ezc-stat__n.elementor-widget { width: auto; }
+.ez37 .ezc-stat__t p { font: 500 clamp(16px, 1.5vw, 19px)/1.45 "Inter", sans-serif; color: var(--ez37-ink); }
+.ez37.ezn .e-con.ezc-block { display: block; width: 100%; --width: 100%; }
+.ez37 .ezc-block .elementor-widget-text-editor ul { margin: 0 0 14px; }
+.ez37.ezn .e-con.ezc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; --width: 100%; margin: 0 0 40px; counter-reset: ezc; align-items: stretch; }
+.ez37.ezn .e-con.ezc-cards.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ez37.ezn .e-con.ezc-card { display: flex; flex-direction: column; width: auto; --width: auto; min-width: 0; box-sizing: border-box; padding: 26px 24px 28px; }
+.ez37 .ezc-card .elementor-widget-text-editor { flex: 1; }
+.ez37 .ezc-card .elementor-widget-text-editor p { margin: 0; font: 400 15.5px/1.65 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37.ezn .e-con.ezc-outro { display: block; width: 100%; max-width: 920px; --width: 100%; box-sizing: border-box; margin: 8px 0 0; padding: 26px 32px 6px; }
+.ez37 .ezc-outro .ezc-outcome__lead { max-width: none; margin: 0 0 20px; }
+.ez37.ezn .e-con.ezc-quote { display: block; width: 100%; --width: 100%; box-sizing: border-box; margin: 8px 0 0; padding: 28px 32px; }
+.ez37 .ezc-quote .elementor-widget-text-editor p { margin: 0; }
+.ez37 .ezc-quote__cite, .ez37 .ezc-quote__cite .elementor-heading-title { font: 600 14px/1.4 "Poppins", sans-serif; font-style: normal; color: var(--ez37-indigo); }
+.ez37 .ezc-quote__cite.elementor-widget { margin-top: 12px; }
+.ez37 .ezc-more { margin-top: 32px; }
+.ez37 .ezc-more p { margin: 0; }
+@media (max-width: 1000px) { .ez37.ezn .e-con.ezc-cards.is-three { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+	.ez37.ezn .e-con.ezc-cards { grid-template-columns: 1fr; }
+	.ez37.ezn .e-con.ezc-stat { flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px; }
+	.ez37.ezn .e-con.ezc-outro { padding: 20px 20px 2px; }
+	.ez37.ezn .e-con.ezc-outcome { padding: 44px 0; }
+}
+
+/* Outcome cards: Elementor uses a container's ::before for its own background overlay, so the number badge sits on the heading widget instead. */
+.ez37.ezn .e-con.ezc-card::before { content: none !important; display: none !important; }
+.ez37 .ezc-card > .elementor-widget-heading::before { content: counter(ezc, decimal-leading-zero); display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; margin: 0 0 14px; padding: 0 10px; border-radius: 999px; background: var(--ez37-tint); color: var(--ez37-indigo); font: 600 14px "Poppins", sans-serif; }

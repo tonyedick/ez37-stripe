@@ -1,0 +1,33 @@
+/* Partnerships page (normal version): two tabs (Industry / Operational) driven by the URL hash, no JavaScript.
+   Menu links go to the page with #industry-partnerships or #operational-partnerships. */
+.ez37 .ezp { background: #fff; padding: 56px 0 72px; align-items: stretch !important; }
+.ez37 .ezp > .elementor-widget, .ez37 .ezp .elementor-widget-container { width: 100% !important; max-width: none !important; }
+.ez37 .ezp__inner { width: 100%; max-width: none; margin: 0; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37 .ezp-anchor { display: block; height: 0; scroll-margin-top: 110px; }
+.ez37 .ezp-tabs__bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 36px; padding: 8px; background: #fff; border: 1px solid var(--ez37-line); border-radius: 14px; box-shadow: 0 8px 24px rgba(20, 18, 63, .08); }
+.ez37 a.ezp-tab, .ez37 a.ezp-tab:visited { display: block; padding: 12px 22px; border-radius: 10px; font: 600 16px/1.2 "Inter", sans-serif; color: var(--ez37-indigo); text-decoration: none; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.ez37 a.ezp-tab:hover { background: var(--ez37-tint, #eef0fc); }
+.ez37 a.ezp-tab:focus-visible { outline: 3px solid rgba(67, 56, 202, .4); outline-offset: 2px; }
+.ez37 .ezp-tabs:not(:has(#operational-partnerships:target)) a.ezp-tab--industry,
+.ez37 .ezp-tabs:has(#operational-partnerships:target) a.ezp-tab--operational { background: var(--ez37-indigo); color: #fff; }
+.ez37 .ezp-panel { display: none; }
+.ez37 .ezp-tabs:not(:has(#operational-partnerships:target)) .ezp-panel--industry,
+.ez37 .ezp-tabs:has(#operational-partnerships:target) .ezp-panel--operational { display: block; }
+.ez37 .ezp-panel h2 { font: 700 clamp(28px, 3vw, 40px)/1.2 "Poppins", sans-serif; color: var(--ez37-ink); margin: 0 0 14px; text-align: left; }
+.ez37 .ezp-lead { font: 400 18px/1.7 "Inter", sans-serif; color: var(--ez37-body); margin: 0 0 28px; max-width: 860px; }
+.ez37 .ezp-list { list-style: none; margin: 0; padding: 0; }
+.ez37 .ezp-item { padding: 22px 0; border-top: 1px solid var(--ez37-line); display: flex; flex-direction: column; gap: 6px; }
+.ez37 .ezp-item__name { font: 600 20px/1.35 "Poppins", sans-serif; color: var(--ez37-indigo); text-decoration: none; }
+.ez37 a.ezp-item__name::after { content: " \2197"; }
+.ez37 a.ezp-item__name:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ez37 .ezp-item__desc { font: 400 17px/1.75 "Inter", sans-serif; color: var(--ez37-body); margin: 0; max-width: 900px; }
+.ez37 .ezp-logos { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 36px; }
+.ez37 .ezp-logo { flex: 0 1 260px; min-height: 140px; display: grid; place-items: center; padding: 20px; border: 1px solid var(--ez37-line); border-radius: 16px; background: #fff; font: 600 20px "Poppins", sans-serif; color: var(--ez37-ink); text-align: center; }
+.ez37 .ezp-logo img { max-width: 100%; max-height: 100px; width: auto; height: auto; object-fit: contain; display: block; }
+@media (max-width: 700px) { .ez37 .ezp { padding: 36px 0 48px; } }
+
+/* Phones: keep both tabs on one row, smaller text, labels may wrap inside their tab. */
+@media (max-width: 700px) {
+	.ez37 .ezp-tabs__bar { flex-wrap: nowrap; gap: 6px; padding: 6px; }
+	.ez37 a.ezp-tab, .ez37 a.ezp-tab:visited { flex: 1 1 0; min-width: 0; padding: 12px 6px; font-size: 13px; line-height: 1.25; text-align: center; }
+}

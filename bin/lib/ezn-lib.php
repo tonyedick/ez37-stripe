@@ -115,7 +115,7 @@ function ezn_button( string $text, string $url, string $style = 'ez37-btn', bool
 }
 
 /** Save a native page: no embedded CSS (the combined stylesheet is enqueued by EZ37 Site Blocks), flagged as an editable page. */
-function ezn_save_page( int $id, array $sections ): void {
+function ezn_save_page( int $id, array $sections, string $extra_css = '' ): void {
 	$zero = array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true );
 	$root = array(
 		'id'       => 'eznroot',
@@ -142,6 +142,11 @@ function ezn_save_page( int $id, array $sections ): void {
 	update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( array( $root ) ) ) );
 	update_post_meta( $id, '_elementor_page_settings', wp_slash( $settings ) );
 	update_post_meta( $id, '_ez37_editable_page', '1' ); // read by EZ37 Site Blocks to load the combined stylesheet
+	if ( '' !== $extra_css ) {
+		update_post_meta( $id, '_ez37_extra_css', $extra_css );
+	} else {
+		delete_post_meta( $id, '_ez37_extra_css' );
+	}
 
 	// Elementor opens its newest auto-saved draft in preference to the saved page, which hides a rebuild.
 	// Remove any drafts and mark the page as just modified so the editor loads what was built here.
@@ -557,6 +562,245 @@ function ezn_section_team( array $coaches, array $coach_imgs ): array {
 	);
 }
 
+/** Icon widget (Font Awesome). $fa e.g. "fas fa-users" or "far fa-envelope". */
+function ezn_icon( string $fa, string $class = '' ): array {
+	return ezn_widget(
+		'icon',
+		array(
+			'selected_icon' => array( 'value' => $fa, 'library' => 0 === strpos( $fa, 'far ' ) ? 'fa-regular' : 'fa-solid' ),
+			'_css_classes'  => $class,
+		)
+	);
+}
+
+/** One accordion row: question (click to open) and answer. assets/accordion.js does the opening and closing. */
+function ezn_acc_item( string $q, string $a_html, string $class, bool $open = false ): array {
+	return ezn_con(
+		array(
+			ezn_heading( $q, 'div', 'ezn-acc__q ezn-t' ),
+			ezn_text( '<p>' . $a_html . '</p>', 'ezn-acc__a' ),
+		),
+		'ezn-acc__item ' . $class . ( $open ? ' is-open' : '' )
+	);
+}
+
+/**
+ * Inner-page banner: photo under an indigo overlay, breadcrumb and large title.
+ * Same look as ezh_banner_hero().
+ */
+function ezn_section_bhero( string $title, string $img_url, string $img_alt, $crumb, string $lead = '' ): array {
+	$home = get_page_by_path( 'home-editable-v2', OBJECT, 'page' );
+	$url  = $home ? get_permalink( $home ) : home_url( '/' );
+	$kids = array( ezn_widget( 'html', array( 'html' => '<span class="ezs-navflat" hidden></span>' ) ) );
+	if ( $img_url ) {
+		$kids[] = ezn_image( $img_url, $img_alt, 'ezn-bimg' );
+	}
+	$trail = '<a href="' . esc_url( $url ) . '">Home</a>';
+	foreach ( (array) $crumb as $i => $c ) {
+		$last   = ( count( (array) $crumb ) - 1 === $i ) && ! ( is_array( $c ) && ! empty( $c[2] ) );
+		$trail .= '<span aria-hidden="true">&rsaquo;</span>' . ( $last || ! is_array( $c ) ? '<span aria-current="page">' . esc_html( is_array( $c ) ? $c[0] : $c ) . '</span>' : '<a href="' . esc_url( $c[1] ) . '">' . esc_html( $c[0] ) . '</a>' );
+	}
+	$copy = array(
+		ezn_text( '<p>' . $trail . '</p>', 'ezs-bhero__crumbs' ),
+		ezn_heading( $title, 'h1' ),
+	);
+	if ( '' !== $lead ) {
+		$copy[] = ezn_text( '<p>' . esc_html( $lead ) . '</p>', 'ezs-bhero__lead' );
+	}
+	$kids[] = ezn_con( $copy, 'ezs-bhero__copy' );
+	return ezn_con( array( ezn_con( $kids, 'ezs-bhero__stage' ) ), 'ezh-sec ezs-bhero' );
+}
+
+/** "Who We Are": text on the left, tall photo on the right. */
+function ezn_section_who( string $img_url, string $img_alt, string $body_html ): array {
+	return ezn_section(
+		'ezab-who',
+		array(
+			ezn_con(
+				array(
+					ezn_con(
+						array(
+							ezn_heading( 'Who We Are', 'h2' ),
+							ezn_text( $body_html, 'ezab-who__body' ),
+						),
+						'ezab-who__text'
+					),
+					ezn_con( array( ezn_image( $img_url, $img_alt ) ), 'ezab-who__media' ),
+				),
+				'ezab-who__grid',
+				array( 'flex_direction' => 'row' )
+			),
+		)
+	);
+}
+
+/**
+ * Dark "Our Corporate Philosophy" band: Vision and Mission cards, then core-value tiles that flip on hover or focus.
+ *
+ * @param array $cards  Each: [ heading, text ].
+ * @param array $values Each: [ Font Awesome icon, name, write-up HTML ].
+ */
+function ezn_section_philosophy( array $cards, array $values ): array {
+	$cs = array();
+	foreach ( $cards as $c ) {
+		$cs[] = ezn_con( array( ezn_heading( $c[0], 'h3' ), ezn_text( '<p>' . $c[1] . '</p>' ) ), 'ezab-phil__card' );
+	}
+	$vs = array();
+	foreach ( $values as $v ) {
+		$vs[] = ezn_con(
+			array(
+				ezn_con(
+					array(
+						ezn_con( array( ezn_icon( $v[0] ), ezn_heading( $v[1], 'div', 'ezab-phil__name ezn-t' ) ), 'ezab-phil__face is-front' ),
+						ezn_con( array( ezn_heading( $v[1], 'h4', 'ezn-t' ), ezn_text( '<p>' . $v[2] . '</p>' ) ), 'ezab-phil__face is-back' ),
+					),
+					'ezab-phil__in'
+				),
+			),
+			'ezab-phil__val'
+		);
+	}
+	return ezn_section(
+		'ezab-phil',
+		array(
+			ezn_con(
+				array(
+					ezn_heading( 'Our Corporate Philosophy', 'h2' ),
+					ezn_con( $cs, 'ezab-phil__cards', array( 'flex_direction' => 'row' ) ),
+					ezn_con( array( ezn_heading( 'Core Values', 'h3' ) ), 'ezab-phil__bar', array( 'flex_direction' => 'row' ) ),
+					ezn_con( $vs, 'ezab-phil__vals', array( 'flex_direction' => 'row' ) ),
+				),
+				'ezab-phil__inner'
+			),
+		)
+	);
+}
+
+/**
+ * "Our Impact": five headline numbers, four credentials, recognition line and a contact strip.
+ *
+ * @param array $stats Each: [ icon, number, label ].
+ * @param array $creds Each: [ big text, strong text, small text ].
+ */
+function ezn_section_impact( array $stats, array $creds ): array {
+	$ss = array();
+	foreach ( $stats as $t ) {
+		$ss[] = ezn_con(
+			array(
+				ezn_con( array( ezn_icon( $t[0] ) ), 'ezh-chipx' ),
+				ezn_heading( $t[1], 'div', 'ezim__num ezn-t' ),
+				ezn_text( '<p>' . $t[2] . '</p>', 'ezim__lbl' ),
+			),
+			'ezim__stat'
+		);
+	}
+	$cs = array();
+	foreach ( $creds as $c ) {
+		$cs[] = ezn_con(
+			array(
+				ezn_heading( $c[0], 'div', 'ezim__b ezn-t' ),
+				ezn_heading( $c[1], 'div', 'ezim__s ezn-t' ),
+				ezn_text( '<p>' . $c[2] . '</p>', 'ezim__c' ),
+			),
+			'ezim__cred'
+		);
+	}
+	return ezn_section(
+		'ezim',
+		array(
+			ezn_con(
+				array(
+					ezn_heading( 'Our Impact', 'h2', 'ezim__h ezn-t' ),
+					ezn_con( $ss, 'ezim__stats', array( 'flex_direction' => 'row' ) ),
+					ezn_con( $cs, 'ezim__creds', array( 'flex_direction' => 'row' ) ),
+					ezn_heading( 'Also recognised by', 'div', 'ezs-eyebrow ezim__also ezn-t' ),
+					ezn_text( '<p>Chartered Institute of Bankers of Nigeria (CIBN) <i>&middot;</i> Signatory to the GLC Principles of Learning</p>', 'ezim__rec' ),
+					ezn_con(
+						array(
+							ezn_icon( 'far fa-envelope' ),
+							ezn_text( '<p><b>Find out how we can partner with you.</b> Schedule a call with our CEO, Adaora Ayoade: <a href="mailto:adaora@ez37solutions.org">adaora@ez37solutions.org</a></p>' ),
+						),
+						'ezim__cta',
+						array( 'flex_direction' => 'row' )
+					),
+				),
+				'ezim__inner'
+			),
+		)
+	);
+}
+
+/**
+ * "Why Clients Choose EZ37": photo bleeding to the left edge, accordion on the right.
+ *
+ * @param array $items Each: [ question/title, answer text ].
+ */
+function ezn_section_why( string $img_url, string $img_alt, array $items ): array {
+	$rows = array();
+	foreach ( $items as $k => $it ) {
+		$rows[] = ezn_acc_item( $it[0], esc_html( $it[1] ), 'ezab-why__item', 0 === $k );
+	}
+	return ezn_section(
+		'ezab-why',
+		array(
+			ezn_con(
+				array(
+					ezn_con( array( ezn_image( $img_url, $img_alt ) ), 'ezab-why__media' ),
+					ezn_con( array( ezn_heading( 'Why Clients Choose EZ37', 'h2' ), ezn_con( $rows, 'ezn-acc' ) ), 'ezab-why__text' ),
+				),
+				'ezab-why__inner',
+				array( 'flex_direction' => 'row' )
+			),
+		)
+	);
+}
+
+/** "Ready to Start Your Journey With Us?" strip: heading and button on one line. */
+function ezn_section_ready( string $contact_url ): array {
+	return ezn_section(
+		'ezab-ready',
+		array(
+			ezn_con(
+				array(
+					ezn_heading( 'Ready to Start Your Journey With Us?', 'h2', 'ezab-ready__h ezn-t' ),
+					ezn_button( 'Talk to us →', $contact_url, 'ez37-btn-outline', false, 'ezab-ready__btn' ),
+				),
+				'ezab-ready__in',
+				array( 'flex_direction' => 'row' )
+			),
+		)
+	);
+}
+
+/**
+ * Frequently Asked Questions accordion. Same content and look as ezh_section_faq().
+ *
+ * @param array $faqs Each: [ question, answer ].
+ */
+function ezn_section_faq( array $faqs ): array {
+	$rows = array();
+	foreach ( $faqs as $k => $f ) {
+		$rows[] = ezn_acc_item( $f[0], wp_kses( $f[1], array() ), 'ezh-acc__item', 0 === $k );
+	}
+	return ezn_section(
+		'ezh-faq',
+		array(
+			ezn_con(
+				array(
+					ezn_con(
+						array(
+							ezn_con( array( ezn_heading( 'Frequently Asked <span class="ez37-hl">Questions</span>', 'h2', 'ezh-h2 ezn-t' ) ), 'ezh-sec-head ezh-center' ),
+							ezn_con( $rows, 'ezn-acc ezh-acc' ),
+						),
+						'ezh-wrap'
+					),
+				),
+				'ezh-faq__inner'
+			),
+		)
+	);
+}
+
 /**
  * Hero: photo slides behind, one text block per slide (headline, paragraph, two buttons).
  * Photos and text blocks are plain widgets; assets/hero.js (EZ37 Site Blocks) fades between them
@@ -816,6 +1060,282 @@ function ezn_section_resources( string $blog, string $contact ): array {
 					ezn_con( array( ezn_button( 'Get Started →', $contact ) ), 'ezh-cta-center' ),
 				),
 				'ezh-wrap'
+			),
+		)
+	);
+}
+
+/**
+ * Solutions page "band": text on one side, photo on the other (same look as the .ezs-band HTML version).
+ *
+ * @param array $o eyebrow, title, intro_html, extra_html (optional callout), cta_label, cta_url, cta_type ('button'|'link'),
+ *                 img_url, img_alt, focal (e.g. '60-20' = object-position 60% 20%), flip (photo left), id (anchor), fixed (fixed-ratio photo).
+ */
+function ezn_section_band( array $o ): array {
+	$o = array_merge(
+		array( 'extra_html' => '', 'cta_type' => 'button', 'focal' => '50-50', 'flip' => false, 'id' => '', 'fixed' => false, 'img_alt' => '' ),
+		$o
+	);
+	$text = array(
+		ezn_heading( $o['eyebrow'], 'span', 'ezs-eyebrow ezn-t' ),
+		ezn_heading( $o['title'], 'h2', 'ezs-h2 ezn-t' ),
+		ezn_text( $o['intro_html'] ),
+	);
+	if ( '' !== $o['extra_html'] ) {
+		$text[] = ezn_text( '<p>' . $o['extra_html'] . '</p>', 'ezs-band__extra is-callout ezn-t' );
+	}
+	if ( 'link' === $o['cta_type'] ) {
+		$text[] = ezn_text( '<p><a class="ezs-link" href="' . esc_url( $o['cta_url'] ) . '">' . esc_html( $o['cta_label'] ) . '</a></p>', 'ezn-linkrow' );
+	} else {
+		$text[] = ezn_button( $o['cta_label'] . ' →', $o['cta_url'] );
+	}
+	$img  = ezn_con( array( ezn_image( $o['img_url'], $o['img_alt'], 'ezn-fp-' . $o['focal'] ) ), 'ezs-band__img' . ( $o['fixed'] ? ' is-fixed' : '' ) );
+	$txt  = ezn_con( $text, 'ezs-band__text' );
+	$grid = ezn_con(
+		$o['flip'] ? array( $img, $txt ) : array( $txt, $img ),
+		'ezs-band__grid',
+		array_merge( array( 'flex_direction' => 'row' ), '' !== $o['id'] ? array( '_element_id' => $o['id'] ) : array() )
+	);
+	return ezn_section( 'ezs-band is-bleed' . ( $o['flip'] ? ' is-flip' : '' ), array( $grid ) );
+}
+
+/**
+ * Case-study category list: heading, lead, and a grid of story tiles (plus faded "coming soon" tiles to fill the row).
+ *
+ * @param string $title_html Heading, e.g. 'Team Coaching <span class="ez37-hl">Case Studies</span>'.
+ * @param array  $tiles      Each: [ title, tagline, image URL, link URL ].
+ */
+function ezn_section_cases_list( string $title_html, string $lead, array $tiles, string $ph_img ): array {
+	$cards = array();
+	foreach ( $tiles as $t ) {
+		$cards[] = ezn_con(
+			array(
+				ezn_con( array( ezn_image( $t[2], $t[0] ) ), 'ezc-tile__img' ),
+				ezn_con(
+					array(
+						ezn_heading( 'Case study', 'div', 'ezc-tag ezn-t' ),
+						ezn_heading( $t[0], 'h3' ),
+						ezn_text( '<p>' . esc_html( $t[1] ) . '</p>' ),
+						ezn_text( '<p><a class="ez37-btn-link" href="' . esc_url( $t[3] ) . '">Read the full story &rarr;</a></p>', 'ezc-linkrow' ),
+					),
+					'ezc-tile__body'
+				),
+			),
+			'ezc-tile'
+		);
+	}
+	$fill = ( 3 - ( count( $tiles ) % 3 ) ) % 3;
+	for ( $i = 0; $i < $fill; $i++ ) {
+		$sk      = static fn( string $c ): array => ezn_widget( 'html', array( 'html' => '<i class="ezc-sk' . $c . '"></i>' ) );
+		$cards[] = ezn_con(
+			array(
+				ezn_con( array( ezn_image( $ph_img, '' ), ezn_heading( 'More stories coming soon', 'div', 'ezc-soon__badge ezn-t' ) ), 'ezc-tile__img' ),
+				ezn_con( array( $sk( ' ezc-sk--tag' ), $sk( ' ezc-sk--title' ), $sk( ' ezc-sk--title ezc-sk--short' ), $sk( '' ), $sk( '' ), $sk( ' ezc-sk--link' ) ), 'ezc-tile__body' ),
+			),
+			'ezc-tile ezc-tile--soon'
+		);
+	}
+	return ezn_section(
+		'ezc-list',
+		array(
+			ezn_con(
+				array(
+					ezn_heading( $title_html, 'h2' ),
+					ezn_text( '<p>' . esc_html( $lead ) . '</p>', 'ezc-list__lead' ),
+					ezn_con( $cards, 'ezc-grid' ),
+				),
+				'ezc-wrap'
+			),
+		)
+	);
+}
+
+/** Slim tinted call-to-action band: heading and line on the left, button on the right (closes the case study pages). */
+function ezn_section_cta_band( string $h2_html, string $line, string $label, string $href ): array {
+	return ezn_section(
+		'ezc-cta',
+		array(
+			ezn_con(
+				array(
+					ezn_con(
+						array(
+							ezn_con( array( ezn_heading( $h2_html, 'h2' ), ezn_text( '<p>' . esc_html( $line ) . '</p>' ) ), 'ezp-enrol__text' ),
+							ezn_con( array( ezn_button( $label . ' →', $href, 'ez37-btn ez37-btn--lg' ) ), 'ezp-enrol__cta' ),
+						),
+						'ezp-enrol'
+					),
+				),
+				'ezh-wrap'
+			),
+		)
+	);
+}
+
+/**
+ * Case study "story": photo and client name on the left, "The Need" and "The Intervention" on the right.
+ *
+ * @param array $need   Paragraph HTML strings.
+ * @param array $action Paragraph HTML strings.
+ */
+function ezn_section_story( string $img_url, string $img_alt, string $client, array $need, array $action ): array {
+	$paras = static fn( array $a ): string => implode( '', array_map( static fn( $t ) => '<p>' . $t . '</p>', $a ) );
+	return ezn_section(
+		'ezc-story',
+		array(
+			ezn_con(
+				array(
+					ezn_con(
+						array(
+							ezn_con(
+								array(
+									ezn_image( $img_url, $img_alt ),
+									ezn_text( '<p>The client<b>' . esc_html( $client ) . '</b></p>', 'ezc-client ezn-t' ),
+								),
+								'ezc-story__img'
+							),
+							ezn_con(
+								array(
+									ezn_con( array( ezn_heading( 'The <span class="ez37-hl">Need</span>', 'h2' ), ezn_text( $paras( $need ) ) ), 'ezc-block' ),
+									ezn_con( array( ezn_heading( 'The <span class="ez37-hl">Intervention</span>', 'h2' ), ezn_text( $paras( $action ) ) ), 'ezc-block' ),
+								),
+								'ezc-story__text'
+							),
+						),
+						'ezc-story__grid',
+						array( 'flex_direction' => 'row' )
+					),
+				),
+				'ezc-wrap'
+			),
+		)
+	);
+}
+
+/**
+ * Case study "Transformational Outcome": optional big stat, lead lines, bullet list, numbered cards, closing note and quote.
+ *
+ * @param array  $o        Same shape as the case study data: stat [number, text], lead, list[], items[[title,text]], ripple, items2, outro[], quote [text, who].
+ * @param string $more_url Link to the category page.
+ */
+function ezn_section_outcome( array $o, string $more_label, string $more_url ): array {
+	$plain = static fn( string $t ): string => esc_html( html_entity_decode( $t, ENT_QUOTES, 'UTF-8' ) );
+	$lead  = static fn( string $t ): array => ezn_text( '<p>' . esc_html( html_entity_decode( $t, ENT_QUOTES, 'UTF-8' ) ) . '</p>', 'ezc-outcome__lead ezn-t' );
+	$cards = static function ( array $items ): array {
+		$kids = array();
+		foreach ( $items as $it ) {
+			$kids[] = ezn_con(
+				array(
+					ezn_heading( wp_kses( $it[0], array() ), 'h3' ),
+					ezn_text( '<p>' . esc_html( html_entity_decode( $it[1], ENT_QUOTES, 'UTF-8' ) ) . '</p>' ),
+				),
+				'ezc-card'
+			);
+		}
+		return ezn_con( $kids, 'ezc-cards' . ( 0 === count( $items ) % 3 ? ' is-three' : '' ) );
+	};
+
+	$kids = array( ezn_heading( 'Transformational <span class="ez37-hl">Outcome</span>', 'h2' ) );
+	if ( ! empty( $o['stat'] ) ) {
+		$kids[] = ezn_con(
+			array( ezn_heading( $o['stat'][0], 'div', 'ezc-stat__n ezn-t' ), ezn_text( '<p>' . $plain( $o['stat'][1] ) . '</p>', 'ezc-stat__t ezn-t' ) ),
+			'ezc-stat',
+			array( 'flex_direction' => 'row' )
+		);
+	}
+	if ( ! empty( $o['lead'] ) ) {
+		$kids[] = $lead( $o['lead'] );
+	}
+	if ( ! empty( $o['list'] ) ) {
+		$kids[] = ezn_con( array( ezn_text( '<ul>' . implode( '', array_map( static fn( $t ) => '<li>' . esc_html( $t ) . '</li>', $o['list'] ) ) . '</ul>' ) ), 'ezc-block' );
+	}
+	if ( ! empty( $o['items'] ) ) {
+		$kids[] = $cards( $o['items'] );
+	}
+	if ( ! empty( $o['ripple'] ) ) {
+		$kids[] = $lead( $o['ripple'] );
+		$kids[] = $cards( $o['items2'] );
+	}
+	if ( ! empty( $o['outro'] ) ) {
+		$kids[] = ezn_con( array_map( $lead, (array) $o['outro'] ), 'ezc-outro' );
+	}
+	if ( ! empty( $o['quote'] ) ) {
+		$kids[] = ezn_con(
+			array(
+				ezn_text( '<p>&ldquo;' . esc_html( $o['quote'][0] ) . '&rdquo;</p>' ),
+				ezn_heading( $o['quote'][1], 'div', 'ezc-quote__cite ezn-t' ),
+			),
+			'ezc-quote'
+		);
+	}
+	$kids[] = ezn_text( '<p><a class="ez37-btn-link" href="' . esc_url( $more_url ) . '">' . esc_html( $more_label ) . ' &rarr;</a></p>', 'ezc-more' );
+
+	return ezn_section( 'ezc-outcome', array( ezn_con( $kids, 'ezc-wrap' ) ) );
+}
+
+/** Testimonials page intro: heading and the row of industry chips (each chip links to its industry below). */
+function ezn_section_testi_intro( string $h2_html, array $chips ): array {
+	$kids = array();
+	foreach ( $chips as $c ) {
+		$kids[] = ezn_text( '<p><a class="ezt-chip" href="#' . esc_attr( $c[0] ) . '">' . esc_html( $c[1] ) . '</a></p>', 'ezt-chipw' );
+	}
+	return ezn_section(
+		'ezt-intro',
+		array( ezn_con( array( ezn_heading( $h2_html, 'h2', 'ezh-h2 ezn-t' ), ezn_con( $kids, 'ezt-chips', array( 'flex_direction' => 'row' ) ) ), 'ezt-wrap' ) )
+	);
+}
+
+/**
+ * One industry on the testimonials page: heading, a sliding row of people cards (arrows and dots are added by tlist.js).
+ *
+ * @param array $people Each: [ full name, role, organisation HTML, photo URL or '', initials, link URL, link label, opens in new tab ].
+ */
+function ezn_section_testi_cat( string $key, string $label, array $people, bool $alt ): array {
+	$cards = array();
+	foreach ( $people as $p ) {
+		$avatar  = $p[3] ? ezn_image( $p[3], $p[0] ) : ezn_heading( $p[4], 'div', 'ezt-initials ezn-t' );
+		$cards[] = ezn_con(
+			array(
+				ezn_con( array( $avatar ), 'ezt-card__img' ),
+				ezn_heading( $p[0], 'div', 'ezt-card__name ezn-t' ),
+				ezn_text( '<p>' . esc_html( $p[1] ) . '</p>', 'ezt-card__role ezn-t' ),
+				ezn_text( '<p>' . wp_kses( $p[2], array() ) . '</p>', 'ezt-card__org ezn-t' ),
+				ezn_text( '<p><a href="' . esc_url( $p[5] ) . '"' . ( $p[7] ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html( $p[6] ) . ' &rarr;</a></p>', 'ezt-card__go ezn-t' ),
+			),
+			'ezt-card'
+		);
+	}
+	return ezn_section(
+		'ezt-cat' . ( $alt ? ' is-alt' : '' ),
+		array(
+			ezn_con(
+				array(
+					ezn_con( array( ezn_heading( $label, 'h2', 'ezt-h ezn-t' ), ezn_con( array(), 'ezt-ctrl', array( 'flex_direction' => 'row' ) ) ), 'ezt-head', array( 'flex_direction' => 'row' ) ),
+					ezn_con( array( ezn_con( $cards, 'ezt-track', array( 'flex_direction' => 'row' ) ), ezn_con( array(), 'ezt-dots', array( 'flex_direction' => 'row' ) ) ), 'ezt-car' ),
+				),
+				'ezt-wrap',
+				array( '_element_id' => $key )
+			),
+		)
+	);
+}
+
+/** Testimonials closing strip: heading and line on the left, "Get Started" button on the right. */
+function ezn_section_testi_cta( string $h2_html, string $line, string $label, string $href ): array {
+	return ezn_section(
+		'ezt-cta',
+		array(
+			ezn_con(
+				array(
+					ezn_con(
+						array(
+							ezn_con( array( ezn_heading( $h2_html, 'h2' ), ezn_text( '<p>' . esc_html( $line ) . '</p>' ) ), 'ezt-cta__text' ),
+							ezn_button( $label . ' →', $href, 'ez37-btn ez37-btn--lg' ),
+						),
+						'ezt-cta__row',
+						array( 'flex_direction' => 'row' )
+					),
+				),
+				'ezt-wrap'
 			),
 		)
 	);

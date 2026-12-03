@@ -106,8 +106,21 @@ $case_pages = array(
 	'case-one-to-one-foundation'          => 'A leading Not for Profit Organisation',
 	'case-coaching-skills-multinational'  => 'Leading Multi-National Financial Institution',
 	'peer-to-peer-coaching'               => 'EZ Peer to Peer Coaching',
+	'partnerships-editable'               => 'Partnerships (editable)',
+	'contact-us-editable'                 => 'Contact Us (editable)',
 	'blog-sample-post'                    => 'Blog Post (sample)',
 	'home-editable'                      => 'Home (editable)',
+	'about-editable'                     => 'About (editable)',
+	'solutions-editable'                 => 'Solutions (editable)',
+	'testimonials-editable'              => 'Testimonials (editable)',
+	'cases-team-coaching-editable' => 'Team Coaching (editable)',
+	'cases-pccp-editable' => 'PCCP (editable)',
+	'cases-one-to-one-coaching-editable' => 'One-to-One Coaching (editable)',
+	'cases-coaching-skills-editable' => 'Coaching Skills Training (editable)',
+	'case-team-coaching-fmcg-editable' => 'FMCG case study (editable)',
+	'case-pccp-financial-institution-editable' => 'Financial Institution case study (editable)',
+	'case-one-to-one-foundation-editable' => 'Foundation case study (editable)',
+	'case-coaching-skills-multinational-editable' => 'Multinational case study (editable)',
 );
 
 // One interview page per testimonial (data in bin/data/testimonials.php).
@@ -117,6 +130,7 @@ foreach ( $ez37_testi_people as $t_slug => $t ) {
 		continue;
 	}
 	$case_pages[ 'testimonial-' . $t_slug ] = wp_strip_all_tags( html_entity_decode( $t[0] ) );
+	$case_pages[ 'testimonial-' . $t_slug . '-editable' ] = wp_strip_all_tags( html_entity_decode( $t[0] ) ) . ' (editable)';
 }
 
 $legal = array(
@@ -161,7 +175,7 @@ function ez37h_page( string $slug, string $title, array &$page_ids ): int {
 }
 
 // Menu-only parents: they open a mega menu and have NO page of their own.
-$menu_only = array( 'case-studies', 'partnerships' ); // Solutions has its own page and ALSO opens a mega menu on hover
+$menu_only = array( 'case-studies' ); // Solutions has its own page and ALSO opens a mega menu on hover
 foreach ( $menu_only as $slug ) {
 	$old = get_page_by_path( $slug . '-v2', OBJECT, 'page' );
 	if ( $old ) {
@@ -170,7 +184,16 @@ foreach ( $menu_only as $slug ) {
 	}
 }
 
-foreach ( array_diff_key( array_merge( $main, $areas, $programmes, $partners, $case_items, $case_pages, $legal ), array_flip( $menu_only ) ) as $slug => $title ) {
+// Partnerships is now ONE page with two tabs; the two separate placeholder pages are no longer used.
+foreach ( array_keys( $partners ) as $old_slug ) {
+	$old = get_page_by_path( $old_slug . '-v2', OBJECT, 'page' );
+	if ( $old ) {
+		wp_delete_post( $old->ID, true );
+		WP_CLI::log( "Removed placeholder page {$old_slug}-v2 (now tabs on the Partnerships page)." );
+	}
+}
+
+foreach ( array_diff_key( array_merge( $main, $areas, $programmes, $case_items, $case_pages, $legal ), array_flip( $menu_only ) ) as $slug => $title ) {
 	ez37h_page( $slug, $title, $page_ids );
 }
 
@@ -499,6 +522,9 @@ function ez37h_links( array $items, array $page_ids, array $icons, string $class
 	foreach ( $items as $slug => $title ) {
 		// Text only: no icons in the mega menu (the $icons argument is kept so icons can be switched back on).
 		$href = ez37h_url( $slug, $page_ids );
+		if ( in_array( $slug, array( 'industry-partnerships', 'operational-partnerships' ), true ) ) {
+			$href = ez37h_url( 'partnerships', $page_ids ) . '#' . $slug; // opens that tab on the Partnerships page
+		}
 		if ( ! empty( $GLOBALS['area_anchors'][ $slug ] ) && false !== strpos( $class, '--grid' ) ) {
 			$href = ez37h_url( 'solutions', $page_ids ) . '#' . $GLOBALS['area_anchors'][ $slug ];
 		}
