@@ -23,11 +23,13 @@ define( 'EZ37_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
 
 require_once EZ37_BLOCKS_DIR . 'src/Announcements.php';
 require_once EZ37_BLOCKS_DIR . 'src/AnnouncementsAdmin.php';
+require_once EZ37_BLOCKS_DIR . 'src/SiteStyles.php';
 
 add_action(
 	'plugins_loaded',
 	static function (): void {
 		\EZ37\Blocks\Announcements::boot();
+		\EZ37\Blocks\SiteStyles::boot();
 		if ( is_admin() ) {
 			\EZ37\Blocks\AnnouncementsAdmin::boot();
 		}

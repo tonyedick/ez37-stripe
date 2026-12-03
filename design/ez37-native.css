@@ -1,0 +1,235 @@
+/* EZ37 native-widget bridge.
+   The three design files (ez37-redesign / ez37-home / ez37-simple) were written for hand-built HTML.
+   On the "Home (editable)" page the same design classes sit on Elementor containers and widgets, which
+   add wrapper elements and their own default styles. These rules close that gap without changing the
+   design itself. Load order: after the three design files (see bin/build-site-css.sh). */
+
+/* Elementor containers wrap their children on small screens; the design lays them out in one line or column. */
+.ez37.ezn .e-con { flex-wrap: nowrap; }
+
+/* Widgets marked "ezn-t" carry their font/colour on the widget wrapper (the design class);
+   the inner heading/paragraph must inherit it instead of using Elementor's global heading style. */
+.ez37 .ezn-t .elementor-heading-title,
+.ez37 .ezn-t .elementor-widget-container > p {
+	font: inherit;
+	color: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	text-align: inherit;
+	line-height: inherit;
+	margin: 0;
+	padding: 0;
+}
+.ez37 .ezn-t a { color: inherit; text-decoration: none; }
+
+/* Rich text: paragraphs keep their own spacing only between each other. */
+.ez37 .elementor-widget-text-editor p { margin: 0; }
+.ez37 .elementor-widget-text-editor p + p { margin-top: 1em; }
+.ez37 .elementor-widget-text-editor { color: inherit; }
+
+/* Images that fill a fixed-ratio frame (cards, About photos). */
+.ez37 .ezn-fill > .elementor-widget-container { height: 100%; width: 100%; }
+.ez37 .ezs-card__img > .elementor-widget { height: 100%; }
+.ez37 .ezh-about__inset { max-width: none; }
+
+/* About: the lead paragraphs now sit in a widget wrapper, so the old "p.ezh-lead" rule is applied to the wrapper. */
+.ez37 .ezh-about .elementor-widget.ezh-lead { margin: 0 0 16px; max-width: none; font-size: 17px; }
+
+/* How We Partner With You: in flex containers margins do not collapse, so drop the heading's bottom margin
+   (the timeline keeps its own top margin). Steps keep a number beside the text on small screens. */
+.ez37 .ezh-process .ezh-sec-head { margin-bottom: 0; }
+.ez37.ezn .ezh-step > .ezh-step__text { width: auto; max-width: 100%; }
+@media (max-width: 560px) {
+	.ez37.ezn .ezh-process .ezh-step > .ezh-step__text { flex: 1 1 0; min-width: 0; }
+}
+
+/* Cards: text grows so the link sits at the bottom; the link shrinks to its text. */
+.ez37 .ezs-card__body > .elementor-widget-text-editor,
+.ez37 .ezh-rcard > .elementor-widget-text-editor { flex: 1; }
+.ez37 .ezs-card__body > .elementor-widget.ezs-link { width: auto; align-self: flex-start; }
+
+/* Resource card label (was a <small> with an icon). */
+.ez37 .ezh-rcard .ezn-rtag { font: 600 11px "Poppins", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ez37-body); }
+.ez37 .ezh-rcard.is-solid .ezn-rtag { color: #dcdaff; }
+
+/* Quote band caption (was a <figcaption>). */
+.ez37 .ezs-quote .ezs-quote__cap { margin-top: 10px; font: 500 13px "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #c9c6ff; text-align: center; }
+.ez37 .ezs-quote .ezs-quote__mark { text-align: center; }
+.ez37 .ezs-quote .elementor-widget-text-editor blockquote { color: #fff; }
+
+/* Process step number circle (was a <div>). */
+.ez37 .ezh-step__dot { text-align: center; }
+.ez37 .ezh-step > .elementor-widget.ezh-step__dot { width: 48px; flex: 0 0 48px; }
+
+/* Buttons keep their natural width inside column containers. */
+.ez37 .e-con > .elementor-widget-button { width: auto; }
+
+/* ---- Peer to Peer band ---- */
+/* The photo fills its frame (the old rule positioned the <img> itself; now the widget wrapper does). */
+.ez37 .ezs-band__img > .elementor-widget { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ez37 .ezs-band__img > .elementor-widget > .elementor-widget-container { height: 100%; width: 100%; }
+.ez37 .ezs-peer-band .ezs-band__img img { object-position: 50% 40%; }
+.ez37 .ezs-band__extra p { margin: 0; font: inherit; color: inherit; max-width: none; }
+/* "For EZ Coaching alumni": Elementor Animated Headline, same type as the other eyebrows. */
+.ez37 .ezn-peer-eyebrow .elementor-headline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.ez37 .ezn-peer-eyebrow .elementor-headline-plain-text,
+.ez37 .ezn-peer-eyebrow .elementor-headline-dynamic-text { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.ez37 .ezn-peer-eyebrow .elementor-headline-dynamic-wrapper { padding: 0 12px; }
+
+/* ---- Case study ---- */
+.ez37 .ezh-case__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+.ez37 .ezh-case__img > .elementor-widget.ezh-tag { width: auto; }
+.ez37 .ezh-case__img > .elementor-widget.ezn-case-h { margin-top: auto; }
+.ez37 .ezh-case__img h3 { margin: 0 0 8px; }
+.ez37 .ezh-case__img > .elementor-widget-text-editor p { color: #e4e2ff; }
+/* The old tile rule ".ezh-res div" styles every nested div; keep it to the tile container only. */
+.ez37 .ezh-res .elementor-widget,
+.ez37 .ezh-res .elementor-widget-container { background: none; border: 0; border-radius: 0; padding: 0; min-height: 0; display: block; }
+.ez37 .ezh-case__text .elementor-widget.ezn-lnk { width: auto; align-self: flex-start; }
+.ez37 .ezh-case__text .ezn-lnk a { font: 600 17px "Poppins", sans-serif; color: var(--ez37-indigo); text-decoration: none; }
+.ez37 .ezh-case__text .ezn-lnk a:hover { color: var(--ez37-indigo-deep); }
+
+/* ---- Logo strip and Clients by sector ---- */
+.ez37 .ezh-logos .elementor-widget-text-editor p { margin: 0 0 12px; }
+/* Each logo is an Image widget: the widget is the flex item, the picture is capped at 56px high. */
+.ez37 .ezh-logo-img > .elementor-widget-container { width: auto; }
+.ez37 .ezh-logo-img img { display: block; width: auto; max-width: none; height: auto; max-height: 56px; }
+/* The strip only scrolls once logos.js has made the second copy (otherwise the -50% slide would jump). */
+.ez37.ezn .ezh-marquee:not(.is-ready) .ezh-marquee__track { animation: none; }
+/* Elementor editor: one wrapped set so every logo can be selected. */
+.elementor-editor-active .ez37.ezn .ezh-marquee { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+.elementor-editor-active .ez37.ezn .ezh-marquee__track { width: auto; animation: none; }
+.elementor-editor-active .ez37.ezn .ezh-marquee__set { flex-wrap: wrap; padding-right: 0; gap: 20px 40px; }
+
+.ez37.ezn .ezh-clients__row { flex-wrap: wrap; }
+/* Sector label sits on the box border: position it against the box, not the widget around it. */
+.ez37 .ezh-clients__box > .elementor-widget-heading { position: static; }
+.ez37 .ezh-clients__logos > .elementor-widget { flex: 0 1 auto; min-width: 0; width: auto; }
+.ez37 .ezh-clients__logos img { display: block; width: auto; max-width: 100%; height: auto; min-width: 0; }
+@media (max-width: 1100px) {
+	.ez37.ezn .ezh-clients__logos { flex-wrap: wrap; }
+}
+/* Box widths (were inline styles). One class per weight used in the layout. */
+.ez37 .ezn-fx-1 { flex: 1 1 0; }
+.ez37 .ezn-fx-140 { flex: 140 1 0; }
+.ez37 .ezn-fx-214 { flex: 214 1 0; }
+.ez37 .ezn-fx-230 { flex: 230 1 0; }
+.ez37 .ezn-fx-252 { flex: 252 1 0; }
+.ez37 .ezn-fx-534 { flex: 534 1 0; }
+.ez37 .ezn-fx-926 { flex: 926 1 0; }
+@media (max-width: 1100px) {
+	.ez37 .ezh-clients__box[class*="ezn-fx-"] { flex: 1 1 100% !important; }
+}
+/* The four small boxes are sized by their content: undo Elementor's default 100% width on nested containers. */
+.ez37.ezn .ezh-clients__box.is-fit { width: auto; max-width: 100%; --width: auto; }
+/* Small boxes (Health, Fashion, Public Sector, Non-profit) share one row on laptops and tablets, wider when they hold more logos. */
+@media (max-width: 1400px) {
+	.ez37.ezn .ezh-clients__box.is-fit { flex: 1 1 0 !important; min-width: 150px; }
+	.ez37.ezn .ezh-clients__box.is-fit .ezh-clients__logos { flex-wrap: wrap; justify-content: center; }
+	.ez37.ezn .ezh-clients__box.is-fit.ezn-fg-2 { flex-grow: 2 !important; }
+	.ez37.ezn .ezh-clients__box.is-fit.ezn-fg-3 { flex-grow: 3 !important; }
+	.ez37.ezn .ezh-clients__box.is-fit.ezn-fg-4 { flex-grow: 4 !important; }
+}
+@media (max-width: 600px) {
+	.ez37.ezn .ezh-clients__box.is-fit { flex: 1 1 100% !important; }
+}
+
+/* ---- Testimonials row ---- */
+.ez37.ezn .ezs-tcar { max-width: none; width: 100%; }
+.ez37.ezn .ezs-tcar__track { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; width: 100%; box-sizing: border-box; --gap: 24px; gap: 24px; }
+.ez37.ezn .ezs-tcar__track > .e-con.ezh-quote { flex: 0 0 calc((100% - 24px) / 2); width: auto; min-width: 0; max-width: none; box-sizing: border-box; }
+.ez37.ezn .e-con.ezh-quote { gap: 20px; padding: 32px; }
+.ez37.ezn .e-con.ezh-person { flex-direction: row; align-items: center; gap: 14px; padding: 0; }
+.ez37 .ezn-quote-text { flex: 1 1 auto; }
+.ez37 .ezn-quote-text p { margin: 0; }
+.ez37 .ezn-quote-text p + p { margin-top: 12px; }
+.ez37 .ezn-av { flex: none; width: auto; }
+.ez37 .ezn-av > .elementor-widget-container { width: auto; }
+.ez37 .ezn-av p { margin: 0; }
+.ez37 .ezn-person-text p { margin: 0; }
+@media (max-width: 767px) {
+	.ez37.ezn .ezs-tcar__track { gap: 16px; }
+	.ez37.ezn .ezs-tcar__track > .e-con.ezh-quote { flex-basis: 100%; }
+	.ez37.ezn .e-con.ezh-quote { padding: 24px; }
+}
+/* Elementor editor: all cards visible in a wrapped grid. */
+.elementor-editor-active .ez37.ezn .ezs-tcar__track { flex-wrap: wrap; overflow: visible; }
+.elementor-editor-active .ez37.ezn .ezs-tcar__track > .e-con.ezh-quote { flex-basis: calc(50% - 12px); }
+
+/* ---- Meet Your Coaching Team ---- */
+.ez37.ezn .e-con.ezh-team__grid { display: grid; grid-template-columns: 1fr; gap: 24px; width: 100%; max-width: none; margin: 0; padding: 0; }
+.ez37.ezn .e-con.ezh-tcard { background: var(--ez37-mist); border: 1px solid var(--ez37-line); border-radius: 24px; padding: 32px; box-sizing: border-box; gap: 0; }
+.ez37 .ezh-tcard .lbl .elementor-heading-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 20px; }
+/* Coach name: Elementor Animated Headline (circle). Same type as the "Meet The Faculty" label. */
+.ez37 .ezh-coach .ezn-circle-name .elementor-headline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin: 0 0 20px; font: 400 28px/1.2 "Poppins", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezh-coach .ezn-circle-name .elementor-headline-plain-text,
+.ez37 .ezh-coach .ezn-circle-name .elementor-headline-dynamic-text { font: inherit; color: var(--ez37-ink); }
+.ez37 .ezh-coach .ezn-circle-name .elementor-headline-dynamic-wrapper { padding: 0 6px; }
+@media (max-width: 767px) { .ez37 .ezh-coach .ezn-circle-name .elementor-headline { font-size: 24px; } }
+.ez37.ezn .e-con.ezh-coach__panel { display: none; flex-direction: column; gap: 0; padding: 0; flex: 1; min-height: 0; }
+.ez37.ezn .e-con.ezh-coach__panel.is-on { display: flex; }
+.ez37 .ezh-coach .ezh-portrait > .elementor-widget-container { position: static; }
+.ez37 .ezh-coach__portfolio p, .ez37 .ezn-coach-link p { margin: 0; }
+.ez37 .ezh-coach__portfolio { margin: 0 0 18px; }
+.ez37 .ezh-portrait .ezh-initials { position: absolute; inset: 0; }
+.ez37.ezn .e-con.ezh-avatars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding: 10px; align-items: start; background: none; border: 0; }
+.ez37.ezn .e-con.ezh-thumb { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; min-width: 0; padding: 0; background: none; border: 0; cursor: pointer; }
+.ez37 .ezh-thumb > .elementor-widget { width: 100%; }
+.ez37 .ezh-thumb .ezn-thumb-img > .elementor-widget-container { width: 100%; }
+.ez37 .ezh-thumb p { margin: 0; }
+.ez37 .ezh-thumb .ezh-initials { display: flex; width: 100%; aspect-ratio: 1; border-radius: 50%; }
+@media (min-width: 768px) {
+	.ez37.ezn .e-con.ezh-team__grid { grid-template-columns: 2fr 3fr; gap: 0; align-items: stretch; }
+	.ez37.ezn .e-con.ezh-tcard { border-radius: 0; border: 0; padding: 48px 56px; }
+	.ez37.ezn .e-con.ezh-coach.ezh-tcard { display: flex; flex-direction: column; background: #fff; }
+	.ez37.ezn .e-con.ezh-avatars { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
+}
+@media (max-width: 767px) {
+	.ez37.ezn .e-con.ezh-avatars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ez37.ezn .e-con.ezh-tcard:not(.ezh-coach) { background: var(--ez37-tint); }
+/* Elementor editor: every coach panel visible, one under the other. */
+.elementor-editor-active .ez37.ezn .e-con.ezh-coach__panel { display: flex; margin-bottom: 24px; }
+
+/* ---- Hero ---- */
+/* Photo slides: the widget wrapper is the fading layer; the picture fills it. Focal point per slide position. */
+.ez37 .ezs-hero__slide > .elementor-widget-container { height: 100%; width: 100%; }
+.ez37 .ezs-hero__slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 68% 30%); display: block; }
+.ez37 .ezs-hero__slide--1 { --pos: 68% 30%; --posm: 62% 30%; }
+.ez37 .ezs-hero__slide--2 { --pos: 72% 30%; --posm: 70% 30%; }
+.ez37 .ezs-hero__slide--3 { --pos: 70% 30%; --posm: 66% 30%; }
+.ez37 .ezs-hero__slide--4 { --pos: 60% 30%; --posm: 60% 30%; }
+@media (max-width: 767px) {
+	.ez37 .ezs-hero__slide img { object-position: var(--posm, 62% 30%); }
+}
+.ez37 .ezs-hero__shade { pointer-events: none; }
+.ez37 .ezs-hero .elementor-widget-text-editor p { margin: 0 0 26px; }
+.ez37.ezn .ezs-hero__btns { flex-wrap: wrap; }
+/* Second hero button: white outline on the dark photo (was a plain link). */
+/* Same size as the coral button: its padding is 16px 32px, so the 2px border is taken off the padding and the font is not overridden. */
+.ez37 .ezs-hero__ghostw .elementor-button { padding: 14px 30px; border: 2px solid rgba(255, 255, 255, .7); border-radius: 14px; background: transparent; color: #fff; font-family: "Poppins", sans-serif; font-weight: 600; text-decoration: none; box-shadow: none; transition: background .2s ease, color .2s ease; }
+.ez37 .ezs-hero__ghostw .elementor-button:hover { background: #fff; color: var(--ez37-ink); }
+/* Elementor editor: show every photo and text block side by side / one under another so each can be edited. */
+.elementor-editor-active .ez37 .ezs-hero__stage { flex-direction: column; align-items: stretch; }
+.elementor-editor-active .ez37 .ezs-hero__slides { position: relative; inset: auto; display: flex; flex-direction: row; gap: 12px; padding: 12px; background: #14123f; }
+.elementor-editor-active .ez37 .ezs-hero__slide { position: relative; inset: auto; opacity: 1; flex: 1; height: 160px; }
+.elementor-editor-active .ez37 .ezs-hero__shade { display: none; }
+.elementor-editor-active .ez37 .ezs-hero__copies .ezs-hero__copy { grid-area: auto; opacity: 1; visibility: visible; transform: none; margin-bottom: 24px; }
+
+/* ---- Programme tabs (.ezpt) ---- */
+/* Tab text lives in Heading widgets as <b>title</b> / <i>subtitle</i>; let those inherit the tab's colour,
+   and keep the original b / i font rules (which apply to the tags themselves). */
+.ez37 .ezpt__tab .elementor-heading-title { color: inherit; font: inherit; margin: 0; padding: 0; line-height: inherit; text-align: inherit; }
+.ez37 .ezpt__tab > .elementor-widget { width: 100%; }
+/* Only the selected panel shows on the live page. The Elementor editor shows every panel so each can be edited. */
+.ez37 .ezpt__panel:not(.is-on) { display: none; }
+.elementor-editor-active .ez37 .ezpt__panel { display: grid !important; margin-bottom: 24px; }
+/* Photo fills its frame; the poster link sits over it ("Click to enlarge"). */
+.ez37 .ezpt__img > .elementor-widget { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ez37 .ezpt__img > .elementor-widget > .elementor-widget-container { height: 100%; width: 100%; }
+.ez37 .ezpt__text > .elementor-widget-button { width: auto; }
+/* On phones the tabs are a sideways swipe row. The old CSS only said "display: flex" (a row in plain HTML),
+   but Elementor containers default to a column, which stacked the tabs. */
+@media (max-width: 900px) {
+	.ez37.ezn .ezpt__tabs { flex-direction: row; }
+}

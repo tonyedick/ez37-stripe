@@ -1,6 +1,6 @@
 /* Legal / policy pages (privacy policy). */
 .ez37 .ezl-doc { padding: 72px 0 56px; background: #fff; }
-.ez37 .ezl-doc__inner { max-width: 880px; margin: 0 auto; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37 .ezl-doc__inner { width: 100%; max-width: none; margin: 0; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
 .ez37 .ezl-doc__date { margin: 0 0 32px; font: 500 14px "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ez37-body); }
 .ez37 .ezl-sec { padding: 28px 0; border-top: 1px solid var(--ez37-line); }
 .ez37 .ezl-sec:first-of-type { border-top: 0; padding-top: 0; }
@@ -10,3 +10,16 @@
 .ez37 .ezl-sec ol, .ez37 .ezl-sec ul { margin: 0 0 14px; padding-left: 24px; display: grid; gap: 8px; font: 400 16.5px/1.7 "Inter", sans-serif; color: var(--ez37-body); }
 .ez37 .ezl-sec a { color: var(--ez37-indigo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 767px) { .ez37 .ezl-doc { padding: 44px 0 32px; } }
+
+/* Privacy Policy / Terms & Conditions tabs (radio buttons, no JavaScript). */
+.ez37 .ezl-tabs__in { position: absolute; opacity: 0; pointer-events: none; }
+.ez37 .ezl-tabs__bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 36px; padding: 8px; background: #fff; border: 1px solid var(--ez37-line); border-radius: 14px; box-shadow: 0 8px 24px rgba(20, 18, 63, .08); }
+.ez37 .ezl-tabs__bar label { padding: 12px 22px; border-radius: 10px; font: 600 16px/1.2 "Inter", sans-serif; color: var(--ez37-indigo); cursor: pointer; transition: background .2s ease, color .2s ease; }
+.ez37 .ezl-tabs__bar label:hover { background: var(--ez37-tint, #eef0fc); }
+.ez37 .ezl-tabs__panel { display: none; }
+.ez37 #ezl-tab-privacy:checked ~ .ezl-tabs__bar label[for="ezl-tab-privacy"],
+.ez37 #ezl-tab-terms:checked ~ .ezl-tabs__bar label[for="ezl-tab-terms"] { background: var(--ez37-indigo); color: #fff; }
+.ez37 #ezl-tab-privacy:checked ~ .ezl-tabs__panel--privacy,
+.ez37 #ezl-tab-terms:checked ~ .ezl-tabs__panel--terms { display: block; }
+.ez37 .ezl-tabs__in:focus-visible ~ .ezl-tabs__bar { outline: 3px solid rgba(67, 56, 202, .4); outline-offset: 2px; }
+.ez37 .ezl-tabs__panel > .ezl-sec:first-of-type { border-top: 0; padding-top: 0; }

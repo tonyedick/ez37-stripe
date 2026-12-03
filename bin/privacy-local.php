@@ -44,10 +44,29 @@ $sections_txt = array(
 	array( '12.0', 'Enquiries/Complaints', $ps( array( 'In the event anyone has some enquiries/complaints, these should be addressed to the Director, EZ37 UK Ltd as detailed out below.', '71-75 Shelton Street, Convent Garden, London, WC2H 9JQ', 'Email: <a href="mailto:coaching@ez37solutions.org">coaching@ez37solutions.org</a>' ) ) ),
 );
 
-$body = '<div class="ezl-doc__inner"><p class="ezl-doc__date">Dated 26 May 2022</p>';
-foreach ( $sections_txt as $s ) {
-	$body .= '<section class="ezl-sec"><h2><span>' . esc_html( $s[0] ) . '</span>' . esc_html( $s[1] ) . '</h2>' . $s[2] . '</section>';
-}
+$build_doc = static function ( string $date, array $secs ): string {
+	$h = '<p class="ezl-doc__date">' . esc_html( $date ) . '</p>';
+	foreach ( $secs as $s ) {
+		$h .= '<section class="ezl-sec"><h2><span>' . esc_html( $s[0] ) . '</span>' . esc_html( $s[1] ) . '</h2>' . $s[2] . '</section>';
+	}
+	return $h;
+};
+
+/* Terms and Conditions. Paste the client's wording here exactly as supplied, in the same [number, heading, html] shape
+   as the privacy sections above. Until then the tab shows a placeholder. Nothing here is legal text written by us. */
+$terms_date = '';
+$terms_txt  = array();
+$terms_html = $terms_txt
+	? $build_doc( $terms_date, $terms_txt )
+	: '<section class="ezl-sec"><p>The Terms &amp; Conditions text will appear here once it has been supplied.</p></section>';
+
+// Tabs use hidden radio buttons, so they work without JavaScript and by keyboard (arrow keys move between tabs).
+$body  = '<div class="ezl-doc__inner ezl-tabs">';
+$body .= '<input type="radio" name="ezl-tab" id="ezl-tab-privacy" class="ezl-tabs__in" checked>';
+$body .= '<input type="radio" name="ezl-tab" id="ezl-tab-terms" class="ezl-tabs__in">';
+$body .= '<div class="ezl-tabs__bar"><label for="ezl-tab-privacy">Privacy Policy</label><label for="ezl-tab-terms">Terms &amp; Conditions</label></div>';
+$body .= '<div class="ezl-tabs__panel ezl-tabs__panel--privacy">' . $build_doc( 'Dated 26 May 2022', $sections_txt ) . '</div>';
+$body .= '<div class="ezl-tabs__panel ezl-tabs__panel--terms">' . $terms_html . '</div>';
 $body .= '</div>';
 
 $sections   = array();

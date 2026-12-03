@@ -107,6 +107,7 @@ $case_pages = array(
 	'case-coaching-skills-multinational'  => 'Leading Multi-National Financial Institution',
 	'peer-to-peer-coaching'               => 'EZ Peer to Peer Coaching',
 	'blog-sample-post'                    => 'Blog Post (sample)',
+	'home-editable'                      => 'Home (editable)',
 );
 
 // One interview page per testimonial (data in bin/data/testimonials.php).
