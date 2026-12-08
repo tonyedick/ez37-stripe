@@ -91,6 +91,7 @@ $case_items = array(
 	'cases-one-to-one-coaching' => 'One-to-One Coaching',
 	'cases-pccp'                => 'Professional Coaching Certification Programme (PCCP)',
 	'cases-team-coaching'       => 'Team Coaching',
+	'cases-group-coaching'      => 'Group Coaching',
 	'cases-coaching-skills'     => 'Coaching Skills Training for Managers and Leaders',
 );
 
@@ -114,6 +115,11 @@ $case_pages = array(
 	'solutions-editable'                 => 'Solutions (editable)',
 	'testimonials-editable'              => 'Testimonials (editable)',
 	'cases-team-coaching-editable' => 'Team Coaching (editable)',
+	'cases-group-coaching-editable' => 'Group Coaching (editable)',
+	'case-group-coaching-manufacturing' => 'Building Materials Manufacturer case study',
+	'case-group-coaching-financial-services' => 'Leading Financial Institution (group coaching) case study',
+	'case-group-coaching-manufacturing-editable' => 'Building Materials Manufacturer case study (editable)',
+	'case-group-coaching-financial-services-editable' => 'Leading Financial Institution (group coaching) case study (editable)',
 	'cases-pccp-editable' => 'PCCP (editable)',
 	'cases-one-to-one-coaching-editable' => 'One-to-One Coaching (editable)',
 	'cases-coaching-skills-editable' => 'Coaching Skills Training (editable)',
@@ -121,6 +127,22 @@ $case_pages = array(
 	'case-pccp-financial-institution-editable' => 'Financial Institution case study (editable)',
 	'case-one-to-one-foundation-editable' => 'Foundation case study (editable)',
 	'case-coaching-skills-multinational-editable' => 'Multinational case study (editable)',
+	'enrol-pccp-editable' => 'Enrol PCCP (editable)',
+	'enrol-accp-editable' => 'Enrol ACCP (editable)',
+	'enrol-amcmp-editable' => 'Enrol AAMC (editable)',
+	'enrol-mcs-editable' => 'Enrol MCS (editable)',
+	'enrol-coaching-skills-editable' => 'Enrol Coaching Skills (editable)',
+	'enrol-peer-to-peer-editable' => 'Enrol Peer to Peer (editable)',
+	'peer-to-peer-coaching-editable'           => 'EZ Peer to Peer Coaching (editable)',
+	'pccp-editable'                            => 'PCCP (editable)',
+	'accp-editable'                            => 'ACCP (editable)',
+	'mcs-editable'                             => 'MCS Training (editable)',
+	'coaching-skills-training-editable'        => 'Coaching Skills Training (editable)',
+	'advanced-mastery-editable'                => 'Advanced Mentor Coaching (editable)',
+	'case-coaching-skills-financial-services'  => 'Financial Services Group case study',
+	'case-coaching-skills-financial-services-editable' => 'Financial Services Group case study (editable)',
+	'case-coaching-skills-fmcg'                => 'FMCG Company case study',
+	'case-coaching-skills-fmcg-editable'       => 'FMCG Company case study (editable)',
 );
 
 // One interview page per testimonial (data in bin/data/testimonials.php).
@@ -627,7 +649,7 @@ foreach ( $main as $slug => $title ) {
 			array(
 				ez37h_container(
 					array(
-						ez37h_html( ez37h_links( $case_items, $page_ids, array( 'cases-one-to-one-coaching' => 'user', 'cases-pccp' => 'award', 'cases-team-coaching' => 'users', 'cases-coaching-skills' => 'cap' ) ) ),
+						ez37h_html( ez37h_links( $case_items, $page_ids, array( 'cases-one-to-one-coaching' => 'user', 'cases-pccp' => 'award', 'cases-team-coaching' => 'users', 'cases-group-coaching' => 'users', 'cases-coaching-skills' => 'cap' ) ) ),
 					),
 					'ez37-mega__col ez37-mega__col--indigo'
 				),

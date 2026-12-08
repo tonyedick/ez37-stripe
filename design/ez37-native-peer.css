@@ -1,0 +1,80 @@
+/* =========================================================================
+   EZ PEER TO PEER COACHING (editable). Bridges ez37-peer.css (written for plain HTML) to native Elementor containers.
+   ========================================================================= */
+
+/* Banner: same title rhythm and full-width lead as the programme pages */
+.ez37.ezn .ezs-bhero__copy { max-width: none; }
+.ez37.ezn .ezs-bhero__copy h1, .ez37.ezn .ezs-bhero__copy .elementor-heading-title { line-height: 1.08; margin: 0; }
+.ez37.ezn .ezs-bhero__copy p { max-width: none; }
+
+/* Quote: a little more air under the mark, as on the normal page */
+.ez37.ezn .ezs-quote__mark { margin-bottom: 15px; }
+
+/* ---- Intro: text and button left, welcome video right ---- */
+.ez37.ezn .e-con.ezh-sec.ezpe-intro { gap: 0; padding: 72px 0; background: var(--ez37-mist); }
+.ez37.ezn .e-con.ezpe-intro__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; width: 100%; --width: 100%; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37.ezn .e-con.ezpe-intro__text { display: block; width: 100%; --width: 100%; min-width: 0; padding: 0; }
+.ez37.ezn .ezpe-intro__text h2 { margin: 0 0 24px; text-align: left; font: 700 clamp(26px, 3vw, 38px)/1.2 Poppins, sans-serif; color: var(--ez37-ink); }
+.ez37.ezn .ezpe-intro__text p { margin: 0 0 18px; font: 400 18px/1.7 Inter, sans-serif; color: var(--ez37-body); }
+.ez37.ezn .e-con.ezpe-cta { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 18px; width: auto; --width: auto; margin-top: 28px; padding: 0; }
+.ez37.ezn .e-con.ezpe-cta { justify-content: flex-start; }
+.ez37.ezn .ezpe-cta > .elementor-widget { margin: 0 !important; width: auto !important; flex: 0 0 auto !important; --container-widget-width: auto; --container-widget-flex-grow: 0; }
+.ez37.ezn .ezpe-cta > .elementor-widget.ez37-btn { padding: 0 !important; margin: 0 !important; background: none; box-shadow: none; border: 0; min-width: 0; }
+.ez37.ezn .ezpe-cta .elementor-button { padding: 19px 40px; font-size: 17px; }
+.ez37.ezn .ezpe-cta__note p { margin: 0; font: 500 14px Inter, sans-serif; color: var(--ez37-body); }
+.ez37.ezn .e-con.ezpe-intro__media { position: relative; display: block; width: 100%; --width: 100%; min-width: 0; min-height: 360px; padding: 0; align-self: stretch; }
+.ez37.ezn .ezpe-intro__media > .elementor-widget.ezpe-video { position: absolute; inset: 0; width: 100% !important; height: 100%; margin: 0; background: #fff; overflow: hidden; }
+.ez37.ezn .ezpe-video .elementor-widget-container, .ez37.ezn .ezpe-video .elementor-wrapper { width: 100%; height: 100%; aspect-ratio: auto !important; padding: 0 !important; }
+.ez37.ezn .ezpe-video video { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.elementor-editor-active .ez37.ezn .e-con.ezpe-intro__media { min-height: 0; aspect-ratio: 16 / 9; }
+@media (max-width: 900px) { .ez37.ezn .e-con.ezh-sec.ezpe-intro { padding: 48px 0; } .ez37.ezn .e-con.ezpe-intro__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ez37.ezn .ezpe-intro__text p { font-size: 16.5px; } }
+
+/* ---- How it works: photo left, steps right ---- */
+.ez37.ezn .e-con.ezh-sec.ezpe-rows { gap: 0; padding: 0; background: var(--ez37-mist); }
+.ez37.ezn .e-con.ezpe-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; align-items: stretch; width: 100%; --width: 100%; padding: 56px 0 56px clamp(24px, 4vw, 64px); background: var(--ez37-mist); box-sizing: border-box; }
+.ez37.ezn .e-con.ezpe-row__img { position: relative; order: -1; min-height: 480px; width: 100%; --width: 100%; padding: 0; overflow: hidden; }
+.ez37.ezn .ezpe-row__img > .elementor-widget { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.ez37.ezn .ezpe-row__img .elementor-widget-container { width: 100%; height: 100%; }
+.ez37.ezn .ezpe-row__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.ez37.ezn .e-con.ezpe-row__text { display: block; align-self: center; width: 100%; --width: 100%; min-width: 0; padding: 24px clamp(24px, 4vw, 64px) 24px clamp(32px, 5vw, 80px); }
+.ez37.ezn .ezpe-row__text h2 { margin: 0 0 18px; text-align: left; font: 700 clamp(22px, 2.4vw, 30px)/1.25 Poppins, sans-serif; color: var(--ez37-ink); }
+.ez37.ezn .ezpe-row__text ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; counter-reset: pe; }
+.ez37.ezn .ezpe-row__text li { position: relative; padding-left: 40px; counter-increment: pe; font: 400 16px/1.6 Inter, sans-serif; color: var(--ez37-body); }
+.ez37.ezn .ezpe-row__text li::before { content: counter(pe); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--ez37-tint); color: var(--ez37-indigo); font: 700 14px/28px Poppins, sans-serif; text-align: center; }
+@media (max-width: 900px) { .ez37.ezn .e-con.ezpe-row { grid-template-columns: minmax(0, 1fr); padding: 0 0 40px; } .ez37.ezn .e-con.ezpe-row__img { min-height: 0; aspect-ratio: 4 / 3; } .ez37.ezn .e-con.ezpe-row__text { padding: 32px clamp(24px, 4vw, 64px) 0; } }
+
+/* ---- Requirements: dark panel left, photo right ---- */
+.ez37.ezn .e-con.ezh-sec.ezpr-req { gap: 0; padding: 0; background: var(--ez37-ink); }
+.ez37.ezn .e-con.ezpr-req__inner { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0; align-items: stretch; width: 100%; --width: 100%; padding: 0; }
+.ez37.ezn .e-con.ezpr-req__text { display: block; order: 1; align-self: center; width: 100%; --width: 100%; min-width: 0; padding: 80px clamp(32px, 5vw, 80px) 80px clamp(24px, 4vw, 64px); }
+.ez37.ezn .ezpr-req__text h2 { margin: 0 0 24px; text-align: left; color: #fff; font: 600 clamp(28px, 3vw, 40px)/1.15 Poppins, sans-serif; }
+.ez37.ezn .ezpr-req__text .ezpr-list { list-style: none; margin: 0; padding: 0; }
+.ez37.ezn .ezpr-req__text .ezpr-list > li { border-bottom: 2px solid var(--ez37-coral); padding: 20px 0; margin: 0; color: rgba(255, 255, 255, .92); font: 400 18px/1.6 Inter, sans-serif; }
+.ez37.ezn .e-con.ezpr-req__media { position: relative; order: 2; min-height: 100%; width: 100%; --width: 100%; padding: 0; overflow: hidden; }
+.ez37.ezn .ezpr-req__media > .elementor-widget { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.ez37.ezn .ezpr-req__media .elementor-widget-container { width: 100%; height: 100%; }
+.ez37.ezn .ezpr-req__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.ez37.ezn .e-con.ezpr-rules { position: relative; display: block; width: 100%; --width: 100%; padding: 22px 0 0; }
+.ez37.ezn .ezpr-rules > .elementor-widget-heading { margin: 0; }
+.ez37.ezn .elementor-widget.ezpr-tip::after { vertical-align: 0; flex: 0 0 auto; }
+.ez37.ezn .elementor-widget.ezpr-tip .elementor-widget-container { width: auto; }
+.ez37.ezn .ezpr-tip .elementor-heading-title { margin: 0; color: #fff; font: 600 20px/1.3 Poppins, sans-serif; }
+.ez37.ezn .elementor-widget.ezpr-tip { position: relative; display: inline-flex !important; align-items: center; width: auto !important; max-width: max-content; --container-widget-width: auto; cursor: help; border-bottom: 2px dotted var(--ez37-coral); }
+.ez37.ezn .elementor-widget.ezpr-tip__box { position: absolute; left: 0; bottom: calc(100% - 8px); z-index: 20; margin: 0; padding: 22px 24px; box-sizing: border-box; }
+.ez37.ezn .e-con.ezpr-rules > .elementor-widget.ezpr-tip__box { width: min(560px, 80vw) !important; max-width: none !important; --container-widget-width: 560px; }
+.ez37.ezn .ezpr-tip__box .elementor-widget-container { width: 100% !important; padding: 0; }
+.ez37.ezn .ezpr-tip__box p { margin: 0 0 10px; font: 400 15.5px/1.65 Inter, sans-serif; color: var(--ez37-body); }
+.ez37.ezn .ezpr-tip__box ol { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 8px; }
+.ez37.ezn .ezpr-tip__box li { color: var(--ez37-body); }
+.ez37.ezn .ezpr-rules:hover .ezpr-tip__box, .ez37.ezn .ezpr-rules:focus-within .ezpr-tip__box { opacity: 1; visibility: visible; transform: none; }
+/* In the editor the Rules text is always visible below its label so it can be edited */
+.elementor-editor-active .ez37.ezn .elementor-widget.ezpr-tip__box { position: static; opacity: 1; visibility: visible; transform: none; width: 100% !important; margin-top: 12px; }
+.elementor-editor-active .ez37.ezn .ezpr-tip__box::after { display: none; }
+@media (max-width: 900px) { .ez37.ezn .e-con.ezpr-req__inner { grid-template-columns: minmax(0, 1fr); } .ez37.ezn .e-con.ezpr-req__media { order: -1; min-height: 300px; } .ez37.ezn .e-con.ezpr-req__text { padding: 40px 24px 56px; } }
+
+/* ---- Closing call to action ---- */
+.ez37.ezn .e-con.ezh-sec.ezpr-cta { gap: 0; padding: 28px 0; background: #fff; }
+.ez37.ezn .e-con.ezpr-cta__in { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 32px; width: 100%; --width: 100%; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; text-align: center; }
+.ez37.ezn .ezpr-cta__in > .elementor-widget { margin: 0; width: auto; }
+.ez37.ezn .ezpr-cta__h, .ez37.ezn .ezpr-cta__h .elementor-heading-title { margin: 0; color: #14123f; font: 700 clamp(20px, 2vw, 26px)/1.2 Poppins, sans-serif; }
+@media (max-width: 767px) { .ez37.ezn .e-con.ezpr-cta__in { flex-direction: column; gap: 16px; } }

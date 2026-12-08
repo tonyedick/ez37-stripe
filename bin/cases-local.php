@@ -24,8 +24,9 @@ if ( 'local' !== wp_get_environment_type() && false === strpos( home_url(), 'dde
 }
 
 require_once __DIR__ . '/lib/ezh-lib.php';
+require_once __DIR__ . '/lib/ezm-lib.php';
 
-$css   = array( 'ez37-redesign.css', 'ez37-home.css', 'ez37-programme.css', 'ez37-bhero.css', 'ez37-leadership.css', 'ez37-components.css', 'ez37-pcert.css', 'ez37-cases.css' );
+$css   = array( 'ez37-redesign.css', 'ez37-home.css', 'ez37-programme.css', 'ez37-bhero.css', 'ez37-leadership.css', 'ez37-components.css', 'ez37-pcert.css', 'ez37-cases.css', 'ez37-group.css' );
 $imgs  = ezh_media_dir( 'cases', '_ez37_case_img' );
 $book  = ezh_calendly_url();
 
@@ -118,6 +119,17 @@ $cases = array(
 	),
 );
 
+/* ---- Coaching Skills for Managers and Leaders: programme write-up + two more case studies (bin/data/cases-coaching.php) ---- */
+require __DIR__ . '/data/cases-coaching.php';
+$cases = array_merge( $cases, $ez37_cs_cases );
+$categories[ $ez37_cs_category ][2] = array_merge( $categories[ $ez37_cs_category ][2], array_keys( $ez37_cs_cases ) );
+$categories[ $ez37_cs_category ][3] = $ez37_cs_about;
+
+/* ---- Group Coaching: category write-up + two case studies (bin/data/cases-group.php) ---- */
+require __DIR__ . '/data/cases-group.php';
+$cases = array_merge( $cases, $ez37_gc_cases );
+$categories[ $ez37_gc_category ] = array( $ez37_gc_title, $ez37_gc_lead, array_keys( $ez37_gc_cases ), $ez37_gc_about );
+
 /* ---- helpers ---- */
 $page_for = static function ( string $slug, string $title ) {
 	$full = $slug . '-v2';
@@ -138,13 +150,13 @@ $cta = static function ( string $h2, string $p, string $label, string $href, str
 		'<div class="ezh-wrap"><div class="ezp-enrol"><div><h2>' . $h2 . '</h2><p>' . $p . '</p></div><div class="ezp-enrol__cta"><a class="' . esc_attr( $btn ) . ' ez37-btn--lg" href="' . esc_url( $href ) . '">' . esc_html( $label ) . ' ' . ezh_i( 'arrow' ) . '</a></div></div></div>'
 	);
 };
-$paras = static fn( array $a ): string => implode( '', array_map( static fn( $t ) => '<p>' . $t . '</p>', $a ) );
+$paras = static fn( array $a ): string => implode( '', array_map( static fn( $t ) => 0 === strpos( $t, '<ol' ) ? $t : '<p>' . $t . '</p>', $a ) );
 
 /* ---- 1. one page per case study ---- */
 foreach ( $cases as $slug => $c ) {
 	$cat   = $categories[ $c['category'] ];
 	$page  = $page_for( $slug, $c['title'] );
-	$o     = $c['outcome'];
+	$o     = $c['outcome'] ?? array();
 	$img   = $imgs[ $c['img'] ] ?? '';
 	$cards = static function ( array $items ): string {
 		$h = '';
@@ -188,10 +200,13 @@ foreach ( $cases as $slug => $c ) {
 	$sections[] = ezh_section(
 		'ezc-story',
 		'<div class="ezc-wrap"><div class="ezc-story__grid"><div class="ezc-story__img">' . ( $img ? '<img src="' . esc_url( $img ) . '" alt="" loading="lazy">' : '' ) . '<p class="ezc-client">The client<b>' . esc_html( $c['title'] ) . '</b></p></div>'
-		. '<div><div class="ezc-block"><h2>The <span class="ez37-hl">Need</span></h2>' . $paras( $c['need'] ) . '</div>'
-		. '<div class="ezc-block"><h2>The <span class="ez37-hl">Intervention</span></h2>' . $paras( $c['action'] ) . '</div></div></div></div>'
+		. '<div>' . ( ! empty( $c['summary'] ) ? '<div class="ezc-block"><h2>At a <span class="ez37-hl">Glance</span></h2><p>' . $c['summary'] . '</p></div>' : '' ) . '<div class="ezc-block"><h2>The <span class="ez37-hl">Need</span></h2>' . $paras( $c['need'] ) . '</div>'
+		. '' . ( $c['action'] ? '<div class="ezc-block"><h2>The <span class="ez37-hl">Intervention</span></h2>' . $paras( $c['action'] ) . '</div>' : '' ) . '</div></div></div>'
 	);
-	$sections[] = ezh_section( 'ezc-outcome', $out );
+	if ( ! empty( $c['journey'] ) ) {
+		$sections[] = ezh_section( 'ezc-journey', ezg_html_journey( $c['journey'] ) );
+	}
+	$sections[] = ! empty( $c['impact'] ) ? ezh_section( 'ezc-impact', ezm_html_impact( $c['impact'] ) ) : ezh_section( 'ezc-outcome', $out );
 	$sections[] = $cta( 'Want Results <span class="ez37-hl">Like These?</span>', 'Tell us what your organisation needs and we will design a coaching programme around it.', 'Book a discovery call', $book );
 	ezh_save_page( $page->ID, $sections, $css );
 	WP_CLI::log( 'Case study built: ' . get_permalink( $page->ID ) );
@@ -216,6 +231,9 @@ foreach ( $categories as $slug => $cat ) {
 	}
 	$sections   = array();
 	$sections[] = ezh_banner_hero( $cat[0], $cat[1], array(), $imgs[ $cases[ $cat[2][0] ]['img'] ] ?? '', '', array( array( 'Case Studies', ezh_url( 'case-studies' ) ), $cat[0] ), true );
+	if ( ! empty( $cat[3] ) ) {
+		$sections[] = ezh_section( 'ezc-about', ezm_html_about( $cat[3] ) );
+	}
 	$sections[] = ezh_section( 'ezc-list', '<div class="ezc-wrap"><h2>' . esc_html( $cat[0] ) . ' <span class="ez37-hl">Case Studies</span></h2><p class="ezc-list__lead">' . esc_html( $cat[1] ) . '</p><div class="ezc-grid">' . $tiles . '</div></div>' );
 	$sections[] = $cta( 'Ready To Talk <span class="ez37-hl">About Your Goals?</span>', 'Book a discovery call and we will show you what is possible for your team.', 'Book a discovery call', $book, 'ez37-btn' );
 	ezh_save_page( $page->ID, $sections, $css );

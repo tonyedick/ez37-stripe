@@ -25,6 +25,7 @@ if ( 'local' !== wp_get_environment_type() && false === strpos( home_url(), 'dde
 
 require_once __DIR__ . '/lib/ezh-lib.php';
 require_once __DIR__ . '/lib/ezn-lib.php';
+require_once __DIR__ . '/lib/ezm-lib.php';
 
 $imgs = ezh_media_dir( 'cases', '_ez37_case_img' );
 $book = ezh_calendly_url();
@@ -118,8 +119,19 @@ $cases = array(
 	),
 );
 
+/* ---- Coaching Skills for Managers and Leaders: programme write-up + two more case studies (bin/data/cases-coaching.php) ---- */
+require __DIR__ . '/data/cases-coaching.php';
+$cases = array_merge( $cases, $ez37_cs_cases );
+$categories[ $ez37_cs_category ][2] = array_merge( $categories[ $ez37_cs_category ][2], array_keys( $ez37_cs_cases ) );
+$categories[ $ez37_cs_category ][3] = $ez37_cs_about;
+
+/* ---- Group Coaching: category write-up + two case studies (bin/data/cases-group.php) ---- */
+require __DIR__ . '/data/cases-group.php';
+$cases = array_merge( $cases, $ez37_gc_cases );
+$categories[ $ez37_gc_category ] = array( $ez37_gc_title, $ez37_gc_lead, array_keys( $ez37_gc_cases ), $ez37_gc_about );
+
 /* ---- Section-by-section review: raise as each section is approved (category pages: 1 banner, 2 + list, 3 + call to action) ---- */
-$show_cat = 3;
+$show_cat = 4;
 
 $page_for = static function ( string $slug, string $title ) {
 	$full = $slug . '-editable-v2';
@@ -147,6 +159,9 @@ foreach ( $categories as $slug => $cat ) {
 	$first_img  = $imgs[ $cases[ $cat[2][0] ]['img'] ] ?? '';
 	$sections   = array();
 	$sections[] = ezn_section_bhero( $cat[0], $first_img, $cat[0], array( array( 'Case Studies', ezh_url( 'case-studies' ) ), $cat[0] ), $cat[1] );
+	if ( ! empty( $cat[3] ) ) {
+		$sections[] = ezm_native_about( $cat[3] );
+	}
 	$sections[] = ezn_section_cases_list( esc_html( $cat[0] ) . ' <span class="ez37-hl">Case Studies</span>', $cat[1], $tiles, $ph_img );
 	$sections[] = ezn_section_cta_band( 'Ready To Talk <span class="ez37-hl">About Your Goals?</span>', 'Book a discovery call and we will show you what is possible for your team.', 'Book a discovery call', $book );
 	$sections   = array_slice( $sections, 0, $show_cat );
@@ -155,15 +170,18 @@ foreach ( $categories as $slug => $cat ) {
 }
 
 /* ---- One page per case study (the full story). Sections: 1 banner, 2 + story, 3 + outcome, 4 + call to action ---- */
-$show_case = 4;
+$show_case = 5;
 foreach ( $cases as $slug => $c ) {
 	$cat        = $categories[ $c['category'] ];
 	$page       = $page_for( $slug, $c['title'] );
 	$img        = $imgs[ $c['img'] ] ?? '';
 	$sections   = array();
 	$sections[] = ezn_section_bhero( $c['title'], $img, $c['title'], array( array( 'Case Studies', ezh_url( 'case-studies' ) ), array( $cat[0], ezh_url( $c['category'] . '-editable' ), true ) ), $c['tagline'] );
-	$sections[] = ezn_section_story( $img, $c['title'], $c['title'], $c['need'], $c['action'] );
-	$sections[] = ezn_section_outcome( $c['outcome'], 'More ' . $cat[0] . ' case studies', ezh_url( $c['category'] . '-editable' ) );
+	$sections[] = ezn_section_story( $img, $c['title'], $c['title'], $c['need'], $c['action'], $c['summary'] ?? '' );
+	if ( ! empty( $c['journey'] ) ) {
+		$sections[] = ezg_native_journey( $c['journey'] );
+	}
+	$sections[] = ! empty( $c['impact'] ) ? ezm_native_impact( $c['impact'] ) : ezn_section_outcome( $c['outcome'], 'More ' . $cat[0] . ' case studies', ezh_url( $c['category'] . '-editable' ) );
 	$sections[] = ezn_section_cta_band( 'Want Results <span class="ez37-hl">Like These?</span>', 'Tell us what your organisation needs and we will design a coaching programme around it.', 'Book a discovery call', $book );
 	$sections   = array_slice( $sections, 0, $show_case );
 	ezn_save_page( $page->ID, $sections, 'cases' );

@@ -1057,7 +1057,7 @@ function ezn_section_resources( string $blog, string $contact ): array {
 						'ezh-sec-head ezh-center'
 					),
 					ezn_con( $cards, 'ezh-cards3' ),
-					ezn_con( array( ezn_button( 'Get Started →', $contact ) ), 'ezh-cta-center' ),
+					ezn_con( array( ezn_button( 'Get Started', $contact, 'ez37-btn', false, 'ezn-arrowbtn' ) ), 'ezh-cta-center' ),
 				),
 				'ezh-wrap'
 			),
@@ -1177,8 +1177,9 @@ function ezn_section_cta_band( string $h2_html, string $line, string $label, str
  * @param array $need   Paragraph HTML strings.
  * @param array $action Paragraph HTML strings.
  */
-function ezn_section_story( string $img_url, string $img_alt, string $client, array $need, array $action ): array {
-	$paras = static fn( array $a ): string => implode( '', array_map( static fn( $t ) => '<p>' . $t . '</p>', $a ) );
+function ezn_section_story( string $img_url, string $img_alt, string $client, array $need, array $action, string $summary = '' ): array {
+	$paras = static fn( array $a ): string => implode( '', array_map( static fn( $t ) => 0 === strpos( $t, '<ol' ) ? $t : '<p>' . $t . '</p>', $a ) );
+	$glance = '' !== $summary ? array( ezn_con( array( ezn_heading( 'At a <span class="ez37-hl">Glance</span>', 'h2' ), ezn_text( '<p>' . $summary . '</p>' ) ), 'ezc-block' ) ) : array();
 	return ezn_section(
 		'ezc-story',
 		array(
@@ -1194,9 +1195,12 @@ function ezn_section_story( string $img_url, string $img_alt, string $client, ar
 								'ezc-story__img'
 							),
 							ezn_con(
-								array(
-									ezn_con( array( ezn_heading( 'The <span class="ez37-hl">Need</span>', 'h2' ), ezn_text( $paras( $need ) ) ), 'ezc-block' ),
-									ezn_con( array( ezn_heading( 'The <span class="ez37-hl">Intervention</span>', 'h2' ), ezn_text( $paras( $action ) ) ), 'ezc-block' ),
+								array_merge(
+									$glance,
+									array(
+										ezn_con( array( ezn_heading( 'The <span class="ez37-hl">Need</span>', 'h2' ), ezn_text( $paras( $need ) ) ), 'ezc-block' ),
+									),
+									$action ? array( ezn_con( array( ezn_heading( 'The <span class="ez37-hl">Intervention</span>', 'h2' ), ezn_text( $paras( $action ) ) ), 'ezc-block' ) ) : array()
 								),
 								'ezc-story__text'
 							),

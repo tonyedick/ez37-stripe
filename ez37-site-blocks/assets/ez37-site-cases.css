@@ -919,6 +919,154 @@
 @keyframes ezc-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .ez37 .ezc-sk { animation: none; } }
 
+/* ======================================================================
+   Coaching Skills case studies: About the programme, numbered steps, At a glance, Measured impact (chart + panels).
+   Shared by the normal pages and the editable pages (native-cases.css bridges Elementor).
+   ====================================================================== */
+
+/* About the programme (category page) */
+.ez37 .ezc-about { padding: 64px 0 8px; background: #fff; }
+.ez37 .ezc-about__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
+.ez37 .ezc-about__grid > * { min-width: 0; }
+.ez37 .ezc-about h2 { font: 700 clamp(24px, 2.8vw, 34px)/1.2 "Poppins", sans-serif; color: var(--ez37-ink); margin: 0 0 16px; text-align: left; }
+.ez37 .ezc-about__lead, .ez37 .ezc-about__lead p { font: 400 17px/1.75 "Inter", sans-serif; color: var(--ez37-body); margin: 0 0 24px; }
+.ez37 .ezc-about__who { margin: 0; padding: 18px 22px; background: var(--ez37-tint); border-left: 5px solid var(--ez37-coral-deep); border-radius: 0 16px 16px 0; font: 400 16.5px/1.6 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezc-about__who b, .ez37 .ezc-about__wl { display: block; font: 700 13px/1.3 "Poppins", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ez37-ink); margin-bottom: 4px; }
+.ez37 .ezc-about__card { background: var(--ez37-mist); border-radius: 24px; padding: 32px 34px; }
+.ez37 .ezc-about__card h3 { font: 600 19px/1.4 "Poppins", sans-serif; color: var(--ez37-ink); margin: 0 0 18px; text-align: left; }
+.ez37 .ezc-about__card ul, .ez37 .ezc-about__list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ez37 .ezc-about__card li, .ez37 .ezc-about__list li { position: relative; padding-left: 36px; font: 400 16.5px/1.6 "Inter", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezc-about__card li::before, .ez37 .ezc-about__list li::before { content: "\2713"; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--ez37-indigo); color: #fff; font: 700 13px/24px "Poppins", sans-serif; text-align: center; }
+@media (max-width: 900px) { .ez37 .ezc-about__grid { grid-template-columns: 1fr; gap: 28px; } .ez37 .ezc-about { padding-top: 44px; } }
+
+/* Numbered programme steps inside "The Intervention" */
+.ez37 .ezc-block ol { list-style: none; counter-reset: ezstep; margin: 0 0 16px; padding: 0; display: grid; gap: 14px; }
+.ez37 .ezc-block ol li { counter-increment: ezstep; position: relative; padding: 2px 0 2px 52px; font: 400 16.5px/1.7 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezc-block ol li::before { content: counter(ezstep); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--ez37-tint); color: var(--ez37-indigo); font: 700 15px/36px "Poppins", sans-serif; text-align: center; }
+.ez37 .ezc-block ol li strong { color: var(--ez37-ink); font-weight: 600; }
+
+/* Measured impact */
+.ez37 .ezc-impact { padding: 56px 0 72px; background: #fff; }
+.ez37 .ezc-impact h2 { font: 700 clamp(24px, 2.8vw, 34px)/1.2 "Poppins", sans-serif; color: var(--ez37-ink); margin: 0 0 14px; text-align: left; }
+.ez37 .ezc-impact .ezc-outcome__lead { max-width: 860px; margin: 0 0 28px; font: 400 17px/1.7 "Inter", sans-serif; color: var(--ez37-body); }
+
+/* Before / after chart. Dots sit at (score - --lo) / (--hi - --lo) of the track; --b and --a are set per row. */
+.ez37 .ezm-chart { --pcb: 0%; margin: 0 0 32px; padding: 32px clamp(18px, 3vw, 40px) 24px; background: #fff; border: 1px solid var(--ez37-line); border-radius: 24px; box-shadow: 0 10px 30px rgba(20, 18, 63, .07); }
+.ez37 .ezm__title, .ez37 .ezm__title .elementor-heading-title { display: block; font: 600 clamp(18px, 2vw, 22px)/1.35 "Poppins", sans-serif; color: var(--ez37-ink); margin: 0 0 4px; text-align: left; }
+.ez37 .ezm__sub, .ez37 .ezm__sub p { display: block; font: 400 15.5px/1.5 "Inter", sans-serif; color: var(--ez37-body); margin: 0 0 26px; }
+.ez37 .ezm__legend, .ez37 .ezm__row { display: grid; grid-template-columns: minmax(150px, 34%) minmax(0, 1fr) 76px; column-gap: 20px; align-items: center; }
+.ez37 .ezm__legend { margin: 0 0 8px; font: 500 15px "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezm__lgs { grid-column: 2; display: flex; gap: 22px; align-items: center; }
+.ez37 .ezm__lg, .ez37 .ezm__lg p { margin: 0; font: 500 15px/1.2 "Inter", sans-serif; color: var(--ez37-body); display: inline-flex; align-items: center; gap: 8px; }
+.ez37 .ezm__lg::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #c5c4d8; flex: none; }
+.ez37 .ezm__lg--a::before { background: var(--ez37-indigo); }
+.ez37 .ezm__lgc, .ez37 .ezm__lgc p { grid-column: 3; text-align: right; margin: 0; font: 500 15px/1.2 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezm__row { --pb: calc((var(--b) - var(--lo)) / (var(--hi) - var(--lo)) * 100%); --pa: calc((var(--a) - var(--lo)) / (var(--hi) - var(--lo)) * 100%); padding: 13px 0; }
+.ez37 .ezm__row--focus { background: var(--ez37-tint); border-radius: 16px; padding: 18px 16px; margin: 8px -16px 20px; }
+.ez37 .ezm__label { text-align: right; font: 400 16px/1.35 "Inter", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezm__label b, .ez37 .ezm__lt { display: block; font: 700 18px/1.3 "Poppins", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezm__label small, .ez37 .ezm__note, .ez37 .ezm__note p { display: block; margin: 0; font: 400 14px/1.4 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezm__row:not(.ezm__row--focus) .ezm__lt { font: 400 16px/1.35 "Inter", sans-serif; }
+.ez37 .ezm__track { position: relative; height: 28px; min-width: 0; }
+.ez37 .ezm__line { position: absolute; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: #cbcade; left: var(--pb); right: calc(100% - var(--pa)); }
+.ez37 .ezm__row.is-fall .ezm__line { left: var(--pa); right: calc(100% - var(--pb)); }
+.ez37 .ezm__dot { position: absolute; top: 50%; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; padding: 0; }
+.ez37 .ezm__row--focus .ezm__dot { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+.ez37 .ezm__dot--b { left: var(--pb); background: #c5c4d8; }
+.ez37 .ezm__dot--a { left: var(--pa); background: var(--ez37-indigo); }
+.ez37 .ezm__vb, .ez37 .ezm__va { position: absolute; top: 50%; margin: 0; white-space: nowrap; font: 500 15.5px/1 "Inter", sans-serif; }
+.ez37 .ezm__vb p, .ez37 .ezm__va p { margin: 0; font: inherit; color: inherit; }
+.ez37 .ezm__vb { left: var(--pb); color: var(--ez37-body); transform: translate(calc(-100% - 16px), -50%); }
+.ez37 .ezm__va { left: var(--pa); color: var(--ez37-ink); font-weight: 600; transform: translate(16px, -50%); }
+.ez37 .ezm__row.is-fall .ezm__vb { transform: translate(16px, -50%); }
+.ez37 .ezm__row.is-fall .ezm__va { transform: translate(calc(-100% - 16px), -50%); }
+.ez37 .ezm__ch, .ez37 .ezm__ch p { text-align: right; margin: 0; font: 600 16px/1 "Poppins", sans-serif; color: var(--ez37-indigo); }
+.ez37 .ezm__row--focus .ezm__ch, .ez37 .ezm__row--focus .ezm__ch p { font-size: 24px; font-weight: 700; }
+.ez37 .ezm__cap, .ez37 .ezm__cap p { display: block; margin: 18px 0 0; font: 400 13.5px/1.4 "Inter", sans-serif; color: var(--ez37-body); }
+
+/* Score panels */
+.ez37 .ezm-panels__cap, .ez37 .ezm-panels__cap p { margin: 8px 0 14px; font: 600 13px/1.3 "Poppins", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ez37-body); }
+.ez37 .ezm-panels { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); gap: 20px; }
+.ez37 .ezm-panel { display: flex; flex-direction: column; gap: 8px; padding: 28px 28px 30px; background: var(--ez37-mist); border-radius: 20px; min-width: 0; }
+.ez37 .ezm-panel--lead { background: var(--ez37-tint); }
+.ez37 .ezm-panel__label, .ez37 .ezm-panel__label .elementor-heading-title { font: 600 16px/1.3 "Poppins", sans-serif; color: var(--ez37-ink); margin: 0 0 14px; }
+.ez37 .ezm-panel__n, .ez37 .ezm-panel__n .elementor-heading-title { font: 700 clamp(48px, 6vw, 76px)/1 "Poppins", sans-serif; letter-spacing: -.02em; color: var(--ez37-ink); margin: 0 0 10px; }
+.ez37 .ezm-panel--lead .ezm-panel__n, .ez37 .ezm-panel--lead .ezm-panel__n .elementor-heading-title { color: var(--ez37-indigo); }
+.ez37 .ezm-panel p { margin: 0; font: 400 16.5px/1.55 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezm-panel .ezm-panel__sub, .ez37 .ezm-panel .ezm-panel__sub p { color: var(--ez37-body); }
+
+@media (max-width: 900px) { .ez37 .ezm-panels { grid-template-columns: 1fr; } .ez37 .ezc-impact { padding: 44px 0 52px; } }
+@media (max-width: 700px) {
+	.ez37 .ezm__legend, .ez37 .ezm__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
+	.ez37 .ezm__lgs { grid-column: 1; }
+	.ez37 .ezm__lgc, .ez37 .ezm__lgc p { grid-column: 2; }
+	.ez37 .ezm__label { text-align: left; grid-column: 1; grid-row: 1; }
+	.ez37 .ezm__ch { grid-column: 2; grid-row: 1; }
+	.ez37 .ezm__track { grid-column: 1 / -1; grid-row: 2; }
+	.ez37 .ezm__row--focus { margin-left: -10px; margin-right: -10px; padding: 14px 10px; }
+}
+
+/* About the programme: tighter list, equal-height columns on desktop */
+.ez37 .ezc-about__card { padding: 26px 30px; }
+.ez37 .ezc-about__card h3 { font-size: 17px; margin-bottom: 14px; }
+.ez37 .ezc-about__card ul, .ez37 .ezc-about__list ul { gap: 9px; }
+.ez37 .ezc-about__card li, .ez37 .ezc-about__list li { font-size: 15px; line-height: 1.5; padding-left: 32px; }
+.ez37 .ezc-about__card li::before, .ez37 .ezc-about__list li::before { width: 21px; height: 21px; font-size: 11px; line-height: 21px; }
+.ez37 .ezc-about__lead, .ez37 .ezc-about__lead p { font-size: 16px; line-height: 1.65; margin-bottom: 18px; }
+@media (min-width: 901px) {
+	.ez37 .ezc-about__grid { align-items: stretch; }
+	.ez37 .ezc-about__grid > :first-child { display: flex; flex-direction: column; }
+	.ez37 .ezc-about__who { margin-top: auto; }
+}
+
+/* About the programme: larger lead */
+.ez37 .ezc-about__lead, .ez37 .ezc-about__lead p { font-size: 19px; line-height: 1.7; }
+
+/* Case pages with long text: keep the client image in view beside it (desktop) */
+@media (min-width: 901px) { .ez37 .ezc-story__img { position: sticky; top: 120px; align-self: start; } }
+
+/* Score panels: compact, number beside text */
+.ez37 .ezm-panels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ez37 .ezm-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: center; padding: 20px 22px; border-radius: 16px; }
+.ez37 .ezm-panel__label, .ez37 .ezm-panel__label .elementor-heading-title { grid-column: 1 / -1; margin: 0 0 8px; font: 700 12px/1.3 "Poppins", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ez37-body); }
+.ez37 .ezm-panel__n, .ez37 .ezm-panel__n .elementor-heading-title { grid-column: 1; grid-row: auto; margin: 0; font-size: clamp(30px, 3.2vw, 42px); line-height: 1; }
+.ez37 .ezm-panel p { grid-column: 2; font-size: 14.5px; line-height: 1.45; }
+.ez37 .ezm-panel .ezm-panel__sub, .ez37 .ezm-panel .ezm-panel__sub p { font-size: 13px; opacity: .85; }
+@media (max-width: 900px) { .ez37 .ezm-panels { grid-template-columns: 1fr; } }
+
+/* Chart refinements: left-aligned labels, legend under the title, tidier mobile */
+.ez37 .ezm__legend { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--ez37-line); }
+.ez37 .ezm__lgs { grid-column: 1 / 3; }
+.ez37 .ezm__label { text-align: left; }
+.ez37 .ezm__row:not(.ezm__row--focus) { border-bottom: 1px solid rgba(20, 18, 63, .06); }
+.ez37 .ezm__row:last-of-type { border-bottom: 0; }
+@media (max-width: 700px) {
+	.ez37 .ezm-chart { padding: 24px 18px 20px; }
+	.ez37 .ezm__legend { grid-template-columns: minmax(0, 1fr) auto; }
+	.ez37 .ezm__row { row-gap: 14px; padding: 14px 0; }
+	.ez37 .ezm__row--focus { margin: 6px -8px 14px; padding: 14px 8px; }
+	.ez37 .ezm__track { grid-column: 1 / -1; margin: 0 40px 0 34px; }
+	.ez37 .ezm__ch, .ez37 .ezm__ch p { align-self: start; }
+	.ez37 .ezm__row--focus .ezm__ch, .ez37 .ezm__row--focus .ezm__ch p { font-size: 22px; }
+}
+
+/* Score panels: same card design as the Transformational Outcome stats (title top, value middle, write-up bottom) */
+.ez37 .ezm-panels { gap: 20px; }
+.ez37 .ezm-panel, .ez37 .ezm-panel--lead { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0; text-align: center; padding: 28px 24px 30px; background: #fff; border: 1px solid var(--ez37-line); border-radius: 16px; }
+.ez37 .ezm-panel__label, .ez37 .ezm-panel__label .elementor-heading-title { margin: 0 0 18px; text-align: center; font: 700 12.5px/1.3 "Poppins", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ez37-ink); }
+.ez37 .ezm-panel__n, .ez37 .ezm-panel__n .elementor-heading-title, .ez37 .ezm-panel--lead .ezm-panel__n, .ez37 .ezm-panel--lead .ezm-panel__n .elementor-heading-title { margin: 0 0 12px; text-align: center; font: 700 clamp(44px, 5vw, 64px)/1 "Poppins", sans-serif; color: var(--ez37-indigo); }
+.ez37 .ezm-panel p, .ez37 .ezm-panel .ezm-panel__sub, .ez37 .ezm-panel .ezm-panel__sub p { text-align: center; font-size: 16px; line-height: 1.5; opacity: 1; }
+.ez37 .ezm-panel .ezm-panel__sub, .ez37 .ezm-panel .ezm-panel__sub p { font-size: 14px; margin-top: 6px; }
+
+/* Score panels: smaller, shorter cards */
+.ez37 .ezm-panels { gap: 16px; }
+.ez37 .ezm-panel, .ez37 .ezm-panel--lead { padding: 18px 20px 20px; border-radius: 14px; }
+.ez37 .ezm-panel__label, .ez37 .ezm-panel__label .elementor-heading-title { margin: 0 0 8px; font-size: 11.5px; }
+.ez37 .ezm-panel__n, .ez37 .ezm-panel__n .elementor-heading-title, .ez37 .ezm-panel--lead .ezm-panel__n, .ez37 .ezm-panel--lead .ezm-panel__n .elementor-heading-title { margin: 0 0 6px; font-size: clamp(34px, 3.4vw, 44px); }
+.ez37 .ezm-panel p { font-size: 14.5px; line-height: 1.4; }
+.ez37 .ezm-panel .ezm-panel__sub, .ez37 .ezm-panel .ezm-panel__sub p { font-size: 13px; margin-top: 3px; }
+@media (max-width: 900px) { .ez37 .ezm-panel, .ez37 .ezm-panel--lead { padding: 16px 18px 18px; } }
+
 /* ---- ez37-native-banner.css ---- */
 /* ================= Inner-page banner (native widgets), shared by About and Solutions ================= */
 /* ---- Page banner ---- */
@@ -1027,3 +1175,221 @@
 /* Outcome cards: Elementor uses a container's ::before for its own background overlay, so the number badge sits on the heading widget instead. */
 .ez37.ezn .e-con.ezc-card::before { content: none !important; display: none !important; }
 .ez37 .ezc-card > .elementor-widget-heading::before { content: counter(ezc, decimal-leading-zero); display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; margin: 0 0 14px; padding: 0 10px; border-radius: 999px; background: var(--ez37-tint); color: var(--ez37-indigo); font: 600 14px "Poppins", sans-serif; }
+
+/* ======================================================================
+   Coaching Skills case studies (editable): About the programme, steps, Measured impact. Shared rules are in ez37-cases.css.
+   ====================================================================== */
+.ez37.ezn .e-con.ezc-about { padding: 64px 0 8px; background: #fff; }
+.ez37.ezn .e-con.ezc-about__grid { display: flex; flex-direction: row; align-items: flex-start; gap: 56px; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezc-about__main { flex: 5 1 0; min-width: 0; width: auto; --width: auto; }
+.ez37.ezn .e-con.ezc-about__card { flex: 6 1 0; min-width: 0; width: auto; --width: auto; display: block; background: var(--ez37-mist); border-radius: 24px; padding: 32px 34px; }
+.ez37.ezn .e-con.ezc-about__who { display: block; width: 100%; --width: 100%; padding: 18px 22px; background: var(--ez37-tint); border-left: 5px solid var(--ez37-coral-deep); border-radius: 0 16px 16px 0; }
+.ez37 .ezc-about__who .elementor-widget-text-editor p, .ez37 .ezc-about__lead.elementor-widget-text-editor p, .ez37 .ezc-about .elementor-widget-text-editor p { margin: 0; }
+.ez37.ezn .elementor-widget.ezc-about__lead { margin: 0 0 24px; }
+.ez37 .ezc-about__who .ezc-about__wt, .ez37 .ezc-about__who .ezc-about__wt p { font: 400 16.5px/1.6 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezc-about__wl, .ez37 .ezc-about__wl .elementor-heading-title { font: 700 13px/1.3 "Poppins", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ez37-ink); }
+.ez37 .ezc-about__card .elementor-widget-heading { margin-bottom: 18px; }
+.ez37 .ezc-about__list li { margin: 0 0 14px; }
+.ez37 .ezc-about__list li:last-child { margin-bottom: 0; }
+@media (max-width: 900px) { .ez37.ezn .e-con.ezc-about__grid { flex-direction: column; gap: 28px; } .ez37.ezn .e-con.ezc-about__main, .ez37.ezn .e-con.ezc-about__card { flex: none; width: 100%; --width: 100%; } .ez37.ezn .e-con.ezc-about { padding-top: 44px; } }
+
+/* Numbered steps in the Intervention text widget */
+.ez37 .ezc-block .elementor-widget-text-editor ol { margin: 0 0 16px; }
+
+/* Measured impact */
+.ez37.ezn .e-con.ezc-impact { padding: 56px 0 72px; background: #fff; }
+.ez37.ezn .e-con.ezm-chart { display: block; width: 100%; --width: 100%; box-sizing: border-box; }
+.ez37.ezn .e-con.ezm__legend, .ez37.ezn .e-con.ezm__row { display: grid; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezm__row--focus { width: calc(100% + 32px); --width: calc(100% + 32px); box-sizing: border-box; }
+.ez37.ezn .e-con.ezm__lgs { display: flex; flex-direction: row; width: auto; --width: auto; }
+.ez37.ezn .elementor-widget.ezm__lg, .ez37.ezn .elementor-widget.ezm__lgc { width: auto; margin: 0; }
+.ez37.ezn .e-con.ezm__label { display: block; width: auto; --width: auto; text-align: right; }
+.ez37.ezn .e-con.ezm__track { display: block; position: relative; width: 100%; --width: 100%; height: 28px; }
+.ez37.ezn .e-con.ezm__line { position: absolute; width: auto; --width: auto; min-height: 0; padding: 0; margin-top: -2px; }
+.ez37.ezn .e-con.ezm__dot { position: absolute; min-height: 0; padding: 0; width: 16px; --width: 16px; }
+.ez37.ezn .e-con.ezm__row--focus .ezm__dot { width: 20px; --width: 20px; }
+.ez37.ezn .elementor-widget.ezm__vb, .ez37.ezn .elementor-widget.ezm__va { position: absolute; width: auto; margin: 0; }
+.ez37.ezn .elementor-widget.ezm__ch { width: auto; margin: 0; }
+.ez37.ezn .elementor-widget.ezm__sub, .ez37.ezn .elementor-widget.ezm__title { margin-bottom: 0; }
+.ez37.ezn .elementor-widget.ezm__sub { margin-bottom: 26px; }
+.ez37.ezn .elementor-widget.ezm__title { margin-bottom: 4px; }
+.ez37 .ezm-chart .elementor-widget-text-editor p { margin: 0; }
+.ez37.ezn .elementor-widget.ezm__label > .elementor-widget-container { display: block; }
+.ez37.ezn .e-con.ezm-panels { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); gap: 20px; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezm-panel { display: flex; flex-direction: column; gap: 8px; width: auto; --width: auto; min-width: 0; padding: 28px 28px 30px; background: var(--ez37-mist); border-radius: 20px; }
+.ez37.ezn .e-con.ezm-panel--lead { background: var(--ez37-tint); }
+.ez37 .ezm-panel .elementor-widget-text-editor p { margin: 0; }
+.ez37.ezn .elementor-widget.ezm-panels__cap { margin: 8px 0 14px; }
+@media (max-width: 900px) { .ez37.ezn .e-con.ezm-panels { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+	.ez37.ezn .e-con.ezm__legend, .ez37.ezn .e-con.ezm__row { grid-template-columns: minmax(0, 1fr) auto; }
+	.ez37.ezn .e-con.ezm__label { text-align: left; grid-column: 1; grid-row: 1; }
+	.ez37.ezn .elementor-widget.ezm__ch { grid-column: 2; grid-row: 1; }
+	.ez37.ezn .e-con.ezm__track { grid-column: 1 / -1; grid-row: 2; }
+	.ez37.ezn .e-con.ezm__row--focus { width: calc(100% + 20px); --width: calc(100% + 20px); margin-left: -10px; }
+}
+
+/* About the programme: tighter list, equal-height columns on desktop */
+.ez37.ezn .e-con.ezc-about__card { padding: 26px 30px; }
+.ez37 .ezc-about__list li { margin: 0 0 9px; }
+@media (min-width: 901px) {
+	.ez37.ezn .e-con.ezc-about__grid { align-items: stretch; }
+	.ez37.ezn .e-con.ezc-about__main { display: flex; flex-direction: column; }
+	.ez37.ezn .e-con.ezc-about__who { margin-top: auto; }
+}
+
+/* Score panels: compact (Elementor) */
+.ez37.ezn .e-con.ezm-panels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ez37.ezn .e-con.ezm-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: center; padding: 20px 22px; border-radius: 16px; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget { grid-column: 2; margin: 0; width: auto; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__label { grid-column: 1 / -1; margin-bottom: 8px; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__n { grid-column: 1; grid-row: span 2; }
+@media (max-width: 900px) { .ez37.ezn .e-con.ezm-panels { grid-template-columns: 1fr; } }
+@media (min-width: 901px) { .ez37.ezn .e-con.ezc-story__img { position: sticky; top: 120px; align-self: start; } }
+
+/* Chart refinements (Elementor) */
+.ez37.ezn .e-con.ezm__label { text-align: left; }
+.ez37.ezn .e-con.ezm__lgs { grid-column: 1 / 3; }
+@media (max-width: 700px) { .ez37.ezn .e-con.ezm__track { grid-column: 1 / -1; margin: 0 40px 0 34px; width: auto; --width: auto; } }
+
+/* Score panels: stacked, centred (Elementor) */
+.ez37.ezn .e-con.ezm-panel, .ez37.ezn .e-con.ezm-panel--lead { display: flex; flex-direction: column; align-items: center; background: #fff; border: 1px solid var(--ez37-line); border-radius: 16px; padding: 28px 24px 30px; gap: 0; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget, .ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__label, .ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__n { grid-column: auto; grid-row: auto; width: 100%; text-align: center; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__label { margin-bottom: 18px; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__n { margin-bottom: 12px; }
+
+/* Score panels: smaller, shorter cards (Elementor) */
+.ez37.ezn .e-con.ezm-panels { gap: 16px; }
+.ez37.ezn .e-con.ezm-panel, .ez37.ezn .e-con.ezm-panel--lead { padding: 18px 20px 20px; border-radius: 14px; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__label { margin-bottom: 8px; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__n { margin-bottom: 6px; }
+
+/* ---- ez37-group.css ---- */
+/* =========================================================================
+   GROUP COACHING case study blocks (shared by the normal and editable pages).
+   Principles, journey steps, roles grid, commitments and quotes. Native Elementor containers get their
+   display/width reset in the .ez37.ezn rules.
+   ========================================================================= */
+
+/* ---- Principles (under "About Group Coaching") ---- */
+.ez37 .ezg-principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+.ez37 .ezg-pcard { background: var(--ez37-mist); border-left: 5px solid var(--ez37-indigo); border-radius: 0 20px 20px 0; padding: 26px 30px 28px; min-width: 0; }
+.ez37 .ezg-pcard h3, .ez37 .ezg-pcard__h .elementor-heading-title { margin: 0 0 10px; text-align: left; font: 700 19px/1.3 "Poppins", sans-serif; color: var(--ez37-indigo); }
+.ez37 .ezg-pcard p { margin: 0; font: 400 16.5px/1.65 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37.ezn .e-con.ezg-principles { display: grid; width: 100%; --width: 100%; margin-top: 40px; }
+.ez37.ezn .e-con.ezg-pcard { display: block; width: 100%; --width: 100%; padding: 26px 30px 28px; box-sizing: border-box; }
+.ez37.ezn .ezg-pcard > .elementor-widget { margin: 0; width: 100%; }
+
+/* ---- Journey + roles section ---- */
+.ez37 .ezc-journey { padding: 56px 0 24px; background: #fff; }
+.ez37 .ezc-journey h2 { font: 700 clamp(24px, 2.8vw, 34px)/1.2 "Poppins", sans-serif; color: var(--ez37-ink); margin: 0 0 28px; text-align: left; }
+.ez37.ezn .e-con.ezc-journey { padding: 56px 0 24px; }
+.ez37.ezn .ezc-journey .ezc-wrap > .elementor-widget { margin: 0; width: 100%; }
+.ez37 .ezg-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; }
+.ez37 .ezg-step { position: relative; padding: 28px 28px 32px; background: var(--ez37-tint); border-radius: 22px; min-width: 0; }
+.ez37 .ezg-step:nth-child(2) { background: #e6ebfb; }
+.ez37 .ezg-step:nth-child(3) { background: #dbe2f8; }
+.ez37 .ezg-step + .ezg-step::before { content: ""; position: absolute; left: -44px; top: 50px; width: 32px; height: 32px; background: var(--ez37-indigo); -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12h18M14 5l7 7-7 7'/></svg>") center / contain no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12h18M14 5l7 7-7 7'/></svg>") center / contain no-repeat; }
+.ez37 .ezg-step__head { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; }
+.ez37 .ezg-step__n, .ez37 .ezg-step__n p { flex: none; margin: 0; font: 700 18px/1 "Poppins", sans-serif; color: #fff; text-align: center; }
+.ez37 .ezg-step__n { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ez37-indigo); }
+.ez37 .ezg-step h3, .ez37 .ezg-step__t .elementor-heading-title { margin: 0; text-align: left; font: 700 24px/1.2 "Poppins", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezg-step p, .ez37 .ezg-step__p p { margin: 0; font: 400 17px/1.6 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezg-note, .ez37 .ezg-note p { margin: 22px 0 0; font: 500 15px/1.5 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37.ezn .e-con.ezg-steps { display: grid; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezg-step { display: block; width: 100%; --width: 100%; min-width: 0; box-sizing: border-box; }
+.ez37.ezn .e-con.ezg-step__head { display: flex; flex-direction: row; align-items: center; gap: 16px; width: 100%; --width: 100%; padding: 0; margin: 0 0 16px; }
+.ez37.ezn .ezg-step__head > .elementor-widget { margin: 0; width: auto; flex: 0 0 auto; --container-widget-width: auto; --container-widget-flex-grow: 0; }
+.ez37.ezn .elementor-widget.ezg-step__n { width: 44px !important; min-width: 44px; height: 44px; }
+.ez37.ezn .ezg-step__n .elementor-widget-container { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.ez37.ezn .ezg-step__p { margin: 0; width: 100%; }
+
+/* ---- Roles panel (financial services) ---- */
+.ez37 .ezg-roles { margin: 0 0 56px; }
+.ez37 .ezg-h, .ez37 .ezg-h .elementor-heading-title, .ez37 .ezc-journey h3.ezg-h { margin: 0 0 6px; text-align: left; font: 700 clamp(21px, 2.2vw, 26px)/1.3 "Poppins", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezg-sub, .ez37 .ezg-sub p { margin: 0 0 24px; font: 400 16.5px/1.5 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezg-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.ez37 .ezg-col { background: var(--ez37-mist); border-top: 5px solid var(--ez37-indigo); border-radius: 6px 6px 20px 20px; padding: 24px 24px 28px; min-width: 0; }
+.ez37 .ezg-col h4, .ez37 .ezg-col__h .elementor-heading-title { margin: 0 0 16px; text-align: left; font: 700 18px/1.3 "Poppins", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezg-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.ez37 .ezg-col li { margin: 0; font: 400 16px/1.4 "Inter", sans-serif; color: var(--ez37-ink); }
+.ez37.ezn .e-con.ezg-roles { display: block; width: 100%; --width: 100%; margin: 0 0 56px; }
+.ez37.ezn .ezg-roles > .elementor-widget { margin: 0; width: 100%; }
+.ez37.ezn .e-con.ezg-cols { display: grid; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezg-col { display: block; width: 100%; --width: 100%; min-width: 0; box-sizing: border-box; }
+.ez37.ezn .ezg-col > .elementor-widget { margin: 0; width: 100%; }
+
+/* ---- Impact section after the score panels: one block at a time, each with room above it ---- */
+.ez37 .ezg-start, .ez37.ezn .elementor-widget.ezg-start { margin-top: 72px; }
+.ez37 .ezg-bh, .ez37 .ezg-bh .elementor-heading-title { margin: 72px 0 10px; text-align: left; font: 700 clamp(22px, 2.4vw, 28px)/1.25 "Poppins", sans-serif; color: var(--ez37-ink); }
+.ez37.ezn .elementor-widget.ezg-bh { margin: 72px 0 10px; }
+.ez37.ezn .ezg-bh .elementor-heading-title { margin: 0; }
+.ez37 .ezg-bl, .ez37 .ezg-bl p { max-width: 760px; margin: 0 0 32px; font: 400 17px/1.7 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezg-bl.ezg-start { margin-bottom: 32px; }
+.ez37.ezn .elementor-widget.ezg-bl { margin: 0 0 32px; }
+.ez37.ezn .ezg-bl p { margin: 0; }
+/* a heading with nothing after it but cards needs the gap itself */
+.ez37 .ezg-bh + .ezg-quotes, .ez37.ezn .elementor-widget.ezg-bh + .e-con.ezg-quotes { margin-top: 28px; }
+
+/* Commitments: two light cards with an indigo accent and ticks */
+.ez37 .ezg-commit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.ez37 .ezg-commit__card { position: relative; background: #fff; border: 1px solid var(--ez37-line); border-radius: 22px; padding: 40px 40px 38px; box-shadow: var(--ez37-shadow-card); min-width: 0; }
+.ez37 .ezg-commit__card::before { content: ""; position: absolute; top: 0; left: 40px; width: 56px; height: 5px; border-radius: 0 0 6px 6px; background: var(--ez37-indigo); }
+.ez37 .ezg-commit__card h4, .ez37 .ezg-commit__h .elementor-heading-title { margin: 0 0 24px; text-align: left; font: 700 20px/1.3 "Poppins", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezg-commit__card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.ez37 .ezg-commit__card li { position: relative; margin: 0; padding-left: 44px; font: 400 17px/1.5 "Inter", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezg-commit__card li::before { content: "\2713"; position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--ez37-tint); color: var(--ez37-indigo); font: 700 15px/30px "Poppins", sans-serif; text-align: center; }
+
+/* Quotes: two clean cards with a large opening mark */
+.ez37 .ezg-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.ez37 .ezg-quote { position: relative; display: flex; flex-direction: column; margin: 0; padding: 72px 40px 34px; background: var(--ez37-mist); border: 0; border-radius: 22px; min-width: 0; }
+.ez37 .ezg-quote::before { content: "\201C"; position: absolute; top: 22px; left: 36px; font: 700 88px/0.8 "Poppins", sans-serif; color: var(--ez37-coral); }
+.ez37 .ezg-quote p, .ez37 .ezg-quote__t p { margin: 0; font: 400 18px/1.7 "Inter", sans-serif; font-style: normal; color: var(--ez37-ink); }
+.ez37 .ezg-quote cite, .ez37 .ezg-quote__who, .ez37 .ezg-quote__who .elementor-heading-title { display: block; margin: 0; font: 600 13px/1.4 "Poppins", sans-serif; font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--ez37-indigo); }
+.ez37 .ezg-quote cite { margin-top: auto; padding-top: 26px; }
+.ez37.ezn .ezg-quote__who.elementor-widget { margin-top: auto; padding-top: 26px; }
+.ez37.ezn .e-con.ezg-commit, .ez37.ezn .e-con.ezg-quotes { display: grid; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezg-commit__card { display: block; width: 100%; --width: 100%; min-width: 0; box-sizing: border-box; }
+.ez37.ezn .e-con.ezg-quote { display: flex; flex-direction: column; width: 100%; --width: 100%; min-width: 0; box-sizing: border-box; }
+.ez37.ezn .ezg-commit__card > .elementor-widget { margin: 0; width: 100%; }
+.ez37.ezn .ezg-quote > .elementor-widget { margin-left: 0; margin-right: 0; width: 100%; }
+
+/* Score panels: equal height, numbers on one line even when only the first has a label */
+.ez37 .ezc-impact .ezm-panels { align-items: stretch; gap: 24px; }
+.ez37 .ezc-impact .ezm-panels:has(.ezm-panel__label) .ezm-panel { padding-top: 68px; position: relative; }
+.ez37 .ezc-impact .ezm-panel__label { position: absolute; top: 28px; left: 0; right: 0; margin: 0; text-align: center; }
+.ez37 .ezc-impact .ezm-panel { justify-content: flex-start; align-items: center; text-align: center; }
+.ez37.ezn .e-con.ezc-impact .e-con.ezm-panels { align-items: stretch; gap: 24px; }
+.ez37.ezn .e-con.ezc-impact .e-con.ezm-panels:has(.ezm-panel__label) .e-con.ezm-panel { padding-top: 68px; position: relative; }
+.ez37.ezn .e-con.ezc-impact .e-con.ezm-panel > .elementor-widget.ezm-panel__label { position: absolute; top: 28px; left: 0; right: 0; width: 100% !important; margin: 0; }
+.ez37.ezn .e-con.ezc-impact .e-con.ezm-panel { justify-content: flex-start; }
+
+/* Two score panels (manufacturing): two equal columns */
+.ez37 .ezm-panels.ezm-panels--n2, .ez37.ezn .e-con.ezm-panels.ezm-panels--n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 1100px) {
+	.ez37 .ezg-cols, .ez37.ezn .e-con.ezg-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+	.ez37 .ezg-commit__card, .ez37 .ezg-quote { padding-left: 28px; padding-right: 28px; }
+	.ez37 .ezg-start, .ez37 .ezg-bh, .ez37.ezn .elementor-widget.ezg-start, .ez37.ezn .elementor-widget.ezg-bh { margin-top: 52px; }
+	.ez37 .ezg-steps, .ez37.ezn .e-con.ezg-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+	.ez37 .ezg-step + .ezg-step::before { display: none; }
+	.ez37 .ezg-principles, .ez37 .ezg-commit, .ez37 .ezg-quotes, .ez37.ezn .e-con.ezg-principles, .ez37.ezn .e-con.ezg-commit, .ez37.ezn .e-con.ezg-quotes, .ez37 .ezm-panels.ezm-panels--n2, .ez37.ezn .e-con.ezm-panels.ezm-panels--n2 { grid-template-columns: minmax(0, 1fr); }
+	.ez37 .ezc-journey, .ez37.ezn .e-con.ezc-journey { padding-top: 40px; }
+}
+@media (max-width: 560px) { .ez37 .ezg-cols, .ez37.ezn .e-con.ezg-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* Step numbers: white on the indigo disc. The generic ".ezg-step p" text rule (grey, 17px) was also hitting the number. */
+.ez37 .ezg-step .ezg-step__n, .ez37 .ezg-step .ezg-step__n p, .ez37 .ezg-step .ezg-step__n .elementor-widget-container { color: #fff !important; font: 700 18px/1 "Poppins", sans-serif !important; margin: 0; text-align: center; }
+
+/* ---- "Read more" on About Group Coaching (editable page): a plain text link, like the homepage resource cards. Cards hidden until pressed ---- */
+.ez37.ezn .e-con.ezg-more { display: block; width: 100%; --width: 100%; margin-top: 28px; padding: 0; }
+.ez37.ezn .e-con.ezg-more > .e-con.ezg-principles { margin-top: 28px; }
+.ez37.ezn .ezg-more > .elementor-widget.ezg-more__btn { width: auto; margin: 0; }
+.ez37.ezn .ezg-more__btn .elementor-heading-title, .ez37.ezn .ezg-more__btn .elementor-heading-title a { margin: 0; font: 600 15px/1.4 "Poppins", sans-serif; color: var(--ez37-indigo); text-decoration: none; cursor: pointer; }
+.ez37.ezn .ezg-more__btn a:hover, .ez37.ezn .ezg-more__btn a:focus-visible { text-decoration: underline; }
+.ez37.ezn .ezg-more.ezg-js:not(.is-open) > .e-con.ezg-principles { display: none; }
+.ez37.ezn .ezg-more.is-open > .e-con.ezg-principles { animation: ezg-fade .35s ease; }
+@keyframes ezg-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ez37.ezn .ezg-more.is-open > .e-con.ezg-principles { animation: none; } }

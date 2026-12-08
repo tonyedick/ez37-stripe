@@ -83,3 +83,91 @@
 /* Outcome cards: Elementor uses a container's ::before for its own background overlay, so the number badge sits on the heading widget instead. */
 .ez37.ezn .e-con.ezc-card::before { content: none !important; display: none !important; }
 .ez37 .ezc-card > .elementor-widget-heading::before { content: counter(ezc, decimal-leading-zero); display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; margin: 0 0 14px; padding: 0 10px; border-radius: 999px; background: var(--ez37-tint); color: var(--ez37-indigo); font: 600 14px "Poppins", sans-serif; }
+
+/* ======================================================================
+   Coaching Skills case studies (editable): About the programme, steps, Measured impact. Shared rules are in ez37-cases.css.
+   ====================================================================== */
+.ez37.ezn .e-con.ezc-about { padding: 64px 0 8px; background: #fff; }
+.ez37.ezn .e-con.ezc-about__grid { display: flex; flex-direction: row; align-items: flex-start; gap: 56px; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezc-about__main { flex: 5 1 0; min-width: 0; width: auto; --width: auto; }
+.ez37.ezn .e-con.ezc-about__card { flex: 6 1 0; min-width: 0; width: auto; --width: auto; display: block; background: var(--ez37-mist); border-radius: 24px; padding: 32px 34px; }
+.ez37.ezn .e-con.ezc-about__who { display: block; width: 100%; --width: 100%; padding: 18px 22px; background: var(--ez37-tint); border-left: 5px solid var(--ez37-coral-deep); border-radius: 0 16px 16px 0; }
+.ez37 .ezc-about__who .elementor-widget-text-editor p, .ez37 .ezc-about__lead.elementor-widget-text-editor p, .ez37 .ezc-about .elementor-widget-text-editor p { margin: 0; }
+.ez37.ezn .elementor-widget.ezc-about__lead { margin: 0 0 24px; }
+.ez37 .ezc-about__who .ezc-about__wt, .ez37 .ezc-about__who .ezc-about__wt p { font: 400 16.5px/1.6 "Inter", sans-serif; color: var(--ez37-body); }
+.ez37 .ezc-about__wl, .ez37 .ezc-about__wl .elementor-heading-title { font: 700 13px/1.3 "Poppins", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ez37-ink); }
+.ez37 .ezc-about__card .elementor-widget-heading { margin-bottom: 18px; }
+.ez37 .ezc-about__list li { margin: 0 0 14px; }
+.ez37 .ezc-about__list li:last-child { margin-bottom: 0; }
+@media (max-width: 900px) { .ez37.ezn .e-con.ezc-about__grid { flex-direction: column; gap: 28px; } .ez37.ezn .e-con.ezc-about__main, .ez37.ezn .e-con.ezc-about__card { flex: none; width: 100%; --width: 100%; } .ez37.ezn .e-con.ezc-about { padding-top: 44px; } }
+
+/* Numbered steps in the Intervention text widget */
+.ez37 .ezc-block .elementor-widget-text-editor ol { margin: 0 0 16px; }
+
+/* Measured impact */
+.ez37.ezn .e-con.ezc-impact { padding: 56px 0 72px; background: #fff; }
+.ez37.ezn .e-con.ezm-chart { display: block; width: 100%; --width: 100%; box-sizing: border-box; }
+.ez37.ezn .e-con.ezm__legend, .ez37.ezn .e-con.ezm__row { display: grid; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezm__row--focus { width: calc(100% + 32px); --width: calc(100% + 32px); box-sizing: border-box; }
+.ez37.ezn .e-con.ezm__lgs { display: flex; flex-direction: row; width: auto; --width: auto; }
+.ez37.ezn .elementor-widget.ezm__lg, .ez37.ezn .elementor-widget.ezm__lgc { width: auto; margin: 0; }
+.ez37.ezn .e-con.ezm__label { display: block; width: auto; --width: auto; text-align: right; }
+.ez37.ezn .e-con.ezm__track { display: block; position: relative; width: 100%; --width: 100%; height: 28px; }
+.ez37.ezn .e-con.ezm__line { position: absolute; width: auto; --width: auto; min-height: 0; padding: 0; margin-top: -2px; }
+.ez37.ezn .e-con.ezm__dot { position: absolute; min-height: 0; padding: 0; width: 16px; --width: 16px; }
+.ez37.ezn .e-con.ezm__row--focus .ezm__dot { width: 20px; --width: 20px; }
+.ez37.ezn .elementor-widget.ezm__vb, .ez37.ezn .elementor-widget.ezm__va { position: absolute; width: auto; margin: 0; }
+.ez37.ezn .elementor-widget.ezm__ch { width: auto; margin: 0; }
+.ez37.ezn .elementor-widget.ezm__sub, .ez37.ezn .elementor-widget.ezm__title { margin-bottom: 0; }
+.ez37.ezn .elementor-widget.ezm__sub { margin-bottom: 26px; }
+.ez37.ezn .elementor-widget.ezm__title { margin-bottom: 4px; }
+.ez37 .ezm-chart .elementor-widget-text-editor p { margin: 0; }
+.ez37.ezn .elementor-widget.ezm__label > .elementor-widget-container { display: block; }
+.ez37.ezn .e-con.ezm-panels { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); gap: 20px; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezm-panel { display: flex; flex-direction: column; gap: 8px; width: auto; --width: auto; min-width: 0; padding: 28px 28px 30px; background: var(--ez37-mist); border-radius: 20px; }
+.ez37.ezn .e-con.ezm-panel--lead { background: var(--ez37-tint); }
+.ez37 .ezm-panel .elementor-widget-text-editor p { margin: 0; }
+.ez37.ezn .elementor-widget.ezm-panels__cap { margin: 8px 0 14px; }
+@media (max-width: 900px) { .ez37.ezn .e-con.ezm-panels { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+	.ez37.ezn .e-con.ezm__legend, .ez37.ezn .e-con.ezm__row { grid-template-columns: minmax(0, 1fr) auto; }
+	.ez37.ezn .e-con.ezm__label { text-align: left; grid-column: 1; grid-row: 1; }
+	.ez37.ezn .elementor-widget.ezm__ch { grid-column: 2; grid-row: 1; }
+	.ez37.ezn .e-con.ezm__track { grid-column: 1 / -1; grid-row: 2; }
+	.ez37.ezn .e-con.ezm__row--focus { width: calc(100% + 20px); --width: calc(100% + 20px); margin-left: -10px; }
+}
+
+/* About the programme: tighter list, equal-height columns on desktop */
+.ez37.ezn .e-con.ezc-about__card { padding: 26px 30px; }
+.ez37 .ezc-about__list li { margin: 0 0 9px; }
+@media (min-width: 901px) {
+	.ez37.ezn .e-con.ezc-about__grid { align-items: stretch; }
+	.ez37.ezn .e-con.ezc-about__main { display: flex; flex-direction: column; }
+	.ez37.ezn .e-con.ezc-about__who { margin-top: auto; }
+}
+
+/* Score panels: compact (Elementor) */
+.ez37.ezn .e-con.ezm-panels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ez37.ezn .e-con.ezm-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: center; padding: 20px 22px; border-radius: 16px; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget { grid-column: 2; margin: 0; width: auto; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__label { grid-column: 1 / -1; margin-bottom: 8px; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__n { grid-column: 1; grid-row: span 2; }
+@media (max-width: 900px) { .ez37.ezn .e-con.ezm-panels { grid-template-columns: 1fr; } }
+@media (min-width: 901px) { .ez37.ezn .e-con.ezc-story__img { position: sticky; top: 120px; align-self: start; } }
+
+/* Chart refinements (Elementor) */
+.ez37.ezn .e-con.ezm__label { text-align: left; }
+.ez37.ezn .e-con.ezm__lgs { grid-column: 1 / 3; }
+@media (max-width: 700px) { .ez37.ezn .e-con.ezm__track { grid-column: 1 / -1; margin: 0 40px 0 34px; width: auto; --width: auto; } }
+
+/* Score panels: stacked, centred (Elementor) */
+.ez37.ezn .e-con.ezm-panel, .ez37.ezn .e-con.ezm-panel--lead { display: flex; flex-direction: column; align-items: center; background: #fff; border: 1px solid var(--ez37-line); border-radius: 16px; padding: 28px 24px 30px; gap: 0; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget, .ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__label, .ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__n { grid-column: auto; grid-row: auto; width: 100%; text-align: center; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__label { margin-bottom: 18px; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__n { margin-bottom: 12px; }
+
+/* Score panels: smaller, shorter cards (Elementor) */
+.ez37.ezn .e-con.ezm-panels { gap: 16px; }
+.ez37.ezn .e-con.ezm-panel, .ez37.ezn .e-con.ezm-panel--lead { padding: 18px 20px 20px; border-radius: 14px; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__label { margin-bottom: 8px; }
+.ez37.ezn .e-con.ezm-panel > .elementor-widget.ezm-panel__n { margin-bottom: 6px; }

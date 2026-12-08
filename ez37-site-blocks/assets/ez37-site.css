@@ -2445,6 +2445,16 @@ body:has(.ezs-navflat) .ez37 .ezs-hero__inner { padding-top: 56px; padding-botto
 /* Resource card label (was a <small> with an icon). */
 .ez37 .ezh-rcard .ezn-rtag { font: 600 11px "Poppins", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ez37-body); }
 .ez37 .ezh-rcard.is-solid .ezn-rtag { color: #dcdaff; }
+/* Resource cards: document icon before the tag, and the link in our colours (Elementor's kit link colour was winning) */
+.ez37 .ezh-rcard .ezn-rtag .elementor-heading-title { display: flex; align-items: center; gap: 8px; color: inherit; }
+.ez37 .ezh-rcard .ezn-rtag .elementor-heading-title::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--ez37-ink); -webkit-mask: var(--ezn-file) center / contain no-repeat; mask: var(--ezn-file) center / contain no-repeat; }
+.ez37 .ezh-rcard.is-solid .ezn-rtag .elementor-heading-title::before { background: #fff; }
+.ez37 { --ezn-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M9 13h6M9 17h6'/%3E%3C/svg%3E"); --ezn-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+.ez37 .ezh-rcard > .elementor-widget-heading:last-child .elementor-heading-title, .ez37 .ezh-rcard > .elementor-widget-heading:last-child .elementor-heading-title a { font: 600 14px "Poppins", sans-serif; color: var(--ez37-indigo); text-decoration: none; }
+.ez37 .ezh-rcard.is-solid > .elementor-widget-heading:last-child .elementor-heading-title a { color: #fff; }
+.ez37 .ezh-rcard > .elementor-widget-heading:last-child a:hover { text-decoration: underline; }
+/* Buttons with a drawn arrow (same arrow as the normal pages) */
+.ez37 .ezn-arrowbtn .elementor-button-text::after { content: ""; display: inline-block; width: 20px; height: 20px; margin-left: 12px; vertical-align: -4px; background: currentColor; -webkit-mask: var(--ezn-arrow) center / contain no-repeat; mask: var(--ezn-arrow) center / contain no-repeat; }
 
 /* Quote band caption (was a <figcaption>). */
 .ez37 .ezs-quote .ezs-quote__cap { margin-top: 10px; font: 500 13px "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #c9c6ff; text-align: center; }
@@ -2551,6 +2561,11 @@ body:has(.ezs-navflat) .ez37 .ezs-hero__inner { padding-top: 56px; padding-botto
 .elementor-editor-active .ez37.ezn .ezs-tcar__track > .e-con.ezh-quote { flex-basis: calc(50% - 12px); }
 
 /* ---- Meet Your Coaching Team ---- */
+/* Same side padding as the normal page (there the padding comes from a wrapper widget that native pages do not have; the old desktop rule set it to 0) */
+.ez37.ezn .ezh-team > .e-con.ezh-wrap { width: 100%; max-width: none; margin: 0; padding-left: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37.ezn .ezh-team .e-con.ezh-sec-head { padding-left: 0; padding-right: 0; }
+/* Name circle: drawn at a fixed 3px like the normal page, whatever the width of the name */
+.ez37 .ezh-coach .ezn-circle-name .elementor-headline svg path { stroke: var(--ez37-coral-deep); stroke-width: 3px !important; vector-effect: non-scaling-stroke; }
 .ez37.ezn .e-con.ezh-team__grid { display: grid; grid-template-columns: 1fr; gap: 24px; width: 100%; max-width: none; margin: 0; padding: 0; }
 .ez37.ezn .e-con.ezh-tcard { background: var(--ez37-mist); border: 1px solid var(--ez37-line); border-radius: 24px; padding: 32px; box-sizing: border-box; gap: 0; }
 .ez37 .ezh-tcard .lbl .elementor-heading-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 20px; }
