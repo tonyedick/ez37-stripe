@@ -92,6 +92,7 @@ $case_items = array(
 	'cases-pccp'                => 'Professional Coaching Certification Programme (PCCP)',
 	'cases-team-coaching'       => 'Team Coaching',
 	'cases-group-coaching'      => 'Group Coaching',
+	'cases-facilitating-learning' => 'Facilitating Learning',
 	'cases-coaching-skills'     => 'Coaching Skills Training for Managers and Leaders',
 );
 
@@ -120,6 +121,15 @@ $case_pages = array(
 	'case-group-coaching-financial-services' => 'Leading Financial Institution (group coaching) case study',
 	'case-group-coaching-manufacturing-editable' => 'Building Materials Manufacturer case study (editable)',
 	'case-group-coaching-financial-services-editable' => 'Leading Financial Institution (group coaching) case study (editable)',
+	'facilitating-learning'                    => 'Facilitating Learning',
+	'facilitating-learning-editable'           => 'Facilitating Learning (editable)',
+	'cases-facilitating-learning-editable'     => 'Facilitating Learning case studies (editable)',
+	'case-pccp-telecoms'                       => 'Telecommunications Infrastructure case study (PCCP)',
+	'case-pccp-telecoms-editable'              => 'Telecommunications Infrastructure case study (PCCP, editable)',
+	'case-one-to-one-executive'               => 'Executive Leaders Across Sectors case study',
+	'case-one-to-one-executive-editable'      => 'Executive Leaders Across Sectors case study (editable)',
+	'case-facilitating-learning-regulator'     => 'National Financial Regulator case study',
+	'case-facilitating-learning-regulator-editable' => 'National Financial Regulator case study (editable)',
 	'cases-pccp-editable' => 'PCCP (editable)',
 	'cases-one-to-one-coaching-editable' => 'One-to-One Coaching (editable)',
 	'cases-coaching-skills-editable' => 'Coaching Skills Training (editable)',
@@ -134,6 +144,8 @@ $case_pages = array(
 	'enrol-coaching-skills-editable' => 'Enrol Coaching Skills (editable)',
 	'enrol-peer-to-peer-editable' => 'Enrol Peer to Peer (editable)',
 	'peer-to-peer-coaching-editable'           => 'EZ Peer to Peer Coaching (editable)',
+	'mentor-coaching-editable'                 => 'Mentor Coaching (editable)',
+	'leadership-executive-coaching-editable'   => 'Leadership/Executive Coaching (editable)',
 	'pccp-editable'                            => 'PCCP (editable)',
 	'accp-editable'                            => 'ACCP (editable)',
 	'mcs-editable'                             => 'MCS Training (editable)',
@@ -306,7 +318,7 @@ $menu_solutions = ez37h_menu_links(
 	'New Design Footer Solutions',
 	array(
 		array( 'HR Advisory & Solutions', $sol_url . '#consulting' ),
-		array( 'Facilitating Learning', $sol_url . '#facilitation' ),
+		array( 'Facilitating Learning', isset( $page_ids['facilitating-learning'] ) ? (string) get_permalink( $page_ids['facilitating-learning'] ) : $sol_url . '#facilitation' ),
 		array( 'Coaching', $sol_url . '#coaching' ),
 		array( 'Coach Certification', $sol_url . '#coach-certification' ),
 		array( 'Mentor Coaching', isset( $page_ids['mentor-coaching'] ) ? (string) get_permalink( $page_ids['mentor-coaching'] ) : '#' ),
@@ -503,8 +515,8 @@ function ez37h_fly_html( array $page_ids ): string {
 			array( 'Public Sector Solutions', '#public-sector' ),
 			array( 'Storytelling', '#storytelling' ),
 		) ),
-		array( 'Facilitating Learning', '#facilitation', array(
-			array( 'Facilitating Learning', '#facilitation' ),
+		array( 'Facilitating Learning', 'facilitating-learning', array(
+			array( 'Facilitating Learning', 'facilitating-learning' ),
 		) ),
 		array( 'Coaching', '#coaching', array(
 			array( 'Group Coaching', 'group-team-coaching' ),
@@ -649,7 +661,7 @@ foreach ( $main as $slug => $title ) {
 			array(
 				ez37h_container(
 					array(
-						ez37h_html( ez37h_links( $case_items, $page_ids, array( 'cases-one-to-one-coaching' => 'user', 'cases-pccp' => 'award', 'cases-team-coaching' => 'users', 'cases-group-coaching' => 'users', 'cases-coaching-skills' => 'cap' ) ) ),
+						ez37h_html( ez37h_links( $case_items, $page_ids, array( 'cases-one-to-one-coaching' => 'user', 'cases-pccp' => 'award', 'cases-team-coaching' => 'users', 'cases-group-coaching' => 'users', 'cases-facilitating-learning' => 'book', 'cases-coaching-skills' => 'cap' ) ) ),
 					),
 					'ez37-mega__col ez37-mega__col--indigo'
 				),

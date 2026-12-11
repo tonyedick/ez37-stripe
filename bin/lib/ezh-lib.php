@@ -458,6 +458,17 @@ function ezh_testi( string $img, string $alt, string $quote, string $name, strin
 	return '<div class="ezh-quote"><div class="q">&ldquo;</div><p>' . $quote . '</p><div class="ezh-person">' . $av . '<div><b>' . $name . '</b><span>' . $role . '</span></div></div></div>';
 }
 
+/** Script for a testimonials carousel (.ezs-tcar) with the given element id: arrows, dots, 2 cards per view on desktop and 1 on phones. */
+function ezh_tcar_js( string $id = 'ezs-tcar' ): string {
+	return '(function(){var r=document.getElementById("' . $id . '");if(!r||r._ez){return;}r._ez=1;var tr=r.querySelector(".ezs-tcar__track"),pv=r.querySelector(".ezs-tcar__prev"),nx=r.querySelector(".ezs-tcar__next"),dots=r.querySelector(".ezs-tcar__dots"),cards=tr.children,pages=1;'
+		. 'function per(){return window.matchMedia("(min-width:768px)").matches?2:1;}'
+		. 'function build(){pages=Math.max(1,Math.ceil(cards.length/per()));dots.innerHTML="";for(var i=0;i<pages;i++){(function(i){var b=document.createElement("button");b.type="button";b.className="ezs-tcar__dot";b.setAttribute("aria-label","Show testimonials "+(i+1));b.addEventListener("click",function(){go(i);});dots.appendChild(b);})(i);}r.classList.toggle("is-single",pages<2);upd();}'
+		. 'function cur(){var w=tr.clientWidth;return w?Math.round(tr.scrollLeft/w):0;}'
+		. 'function go(i){tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"});}'
+		. 'function upd(){var c=Math.min(cur(),pages-1);[].forEach.call(dots.children,function(d,k){d.classList.toggle("is-on",k===c);});pv.disabled=c<=0;nx.disabled=c>=pages-1;}'
+		. 'pv.addEventListener("click",function(){go(cur()-1);});nx.addEventListener("click",function(){go(cur()+1);});tr.addEventListener("scroll",function(){window.requestAnimationFrame(upd);},{passive:true});window.addEventListener("resize",build);build();})();';
+}
+
 /** Homepage 'What Our Clients Are Saying' carousel (cards + arrows/dots). $testi = image URLs keyed by slug (ezh_media_dir( 'testimonials', '_ez37_testi' )). */
 function ezh_section_testimonials( array $testi ): array {
 	$tcards = array(
@@ -468,13 +479,7 @@ function ezh_section_testimonials( array $testi ): array {
 		ezh_testi( $testi['david-barnard'] ?? '', 'David Barnard', 'EZ37 Solutions Ltd drew together an outstanding group of tutors from Africa, Europe, and North America. Each brought distinctive perspectives and experience to the learning of our group.', 'David Barnard, ACC', 'Founder and Director, Pracsy Advisory Limited' ),
 		ezh_testi( $testi['brighton-ochieng'] ?? '', 'Brighton Ochieng', 'It was very refreshing for me, especially to fully understand what coaching is and is not. I was able to learn from the best on how to truly coach. The mentor coaching sessions were a real revelation, helping me fully understand and experience the ICF Core Competencies in practice.', 'Brighton Ochieng', 'Chief Operations/Technical Officer, Promasidor Nigeria' )
 	);
-	$tcar_js = '(function(){var r=document.getElementById("ezs-tcar");if(!r||r._ez){return;}r._ez=1;var tr=r.querySelector(".ezs-tcar__track"),pv=r.querySelector(".ezs-tcar__prev"),nx=r.querySelector(".ezs-tcar__next"),dots=r.querySelector(".ezs-tcar__dots"),cards=tr.children,pages=1;'
-		. 'function per(){return window.matchMedia("(min-width:768px)").matches?2:1;}'
-		. 'function build(){pages=Math.max(1,Math.ceil(cards.length/per()));dots.innerHTML="";for(var i=0;i<pages;i++){(function(i){var b=document.createElement("button");b.type="button";b.className="ezs-tcar__dot";b.setAttribute("aria-label","Show testimonials "+(i+1));b.addEventListener("click",function(){go(i);});dots.appendChild(b);})(i);}r.classList.toggle("is-single",pages<2);upd();}'
-		. 'function cur(){var w=tr.clientWidth;return w?Math.round(tr.scrollLeft/w):0;}'
-		. 'function go(i){tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"});}'
-		. 'function upd(){var c=Math.min(cur(),pages-1);[].forEach.call(dots.children,function(d,k){d.classList.toggle("is-on",k===c);});pv.disabled=c<=0;nx.disabled=c>=pages-1;}'
-		. 'pv.addEventListener("click",function(){go(cur()-1);});nx.addEventListener("click",function(){go(cur()+1);});tr.addEventListener("scroll",function(){window.requestAnimationFrame(upd);},{passive:true});window.addEventListener("resize",build);build();})();';
+	$tcar_js = ezh_tcar_js( 'ezs-tcar' );
 	$arrow_l = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 	$arrow_r = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 	return ezh_section(

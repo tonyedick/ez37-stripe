@@ -499,6 +499,30 @@
 .ez37 .ezl-for__img { border-radius: 0; }
 @media (max-width: 860px) { .ez37 .ezl-band__img { inset: 0; height: 100%; } }
 
+/* Overview stats, audience list, cost, actions (disabled enrol) */
+.ez37 .ezl-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 10px; max-width: 680px; }
+.ez37 .ezl-stat { background: var(--ez37-tint); border-left: 4px solid var(--ez37-coral-deep); padding: 16px 20px; }
+.ez37 .ezl-stat b { display: block; font: 600 38px/1.1 Poppins, sans-serif; color: var(--ez37-indigo-deep); }
+.ez37 .ezl-stat span { display: block; margin-top: 6px; font: 400 15px/1.5 Inter, sans-serif; color: var(--ez37-body); }
+.ez37 .ezl-band__text p.ezl-source { margin: 0; font-size: 13px; color: var(--ez37-body); }
+.ez37 .ezl-list { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
+.ez37 .ezl-list li { position: relative; padding-left: 34px; font: 500 18px/1.5 Inter, sans-serif; color: var(--ez37-ink); }
+.ez37 .ezl-list li::before { content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--ez37-coral-deep); }
+.ez37 .ezl-list li::after { content: ""; position: absolute; left: 7px; top: 8px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ez37 .ezl-cost { display: inline-flex; align-items: baseline; gap: 10px; margin: 0 0 28px; padding: 16px 24px; background: #fff; border: 1px solid var(--ez37-line); border-left: 4px solid var(--ez37-coral-deep); }
+.ez37 .ezl-cost span { font: 600 13px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ez37-body); }
+.ez37 .ezl-cost b { font: 600 36px/1 Poppins, sans-serif; color: var(--ez37-indigo-deep); }
+.ez37 .ezl-cost em { font: 400 16px/1 Inter, sans-serif; font-style: normal; color: var(--ez37-body); }
+.ez37 .ezl-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.ez37 .ezl-actions .ez37-btn, .ez37 .ezl-actions .ez37-btn-outline { margin-top: 0; display: inline-flex; align-items: center; gap: 8px; }
+.ez37 .ezl-band__text p.ezl-note { margin: 18px 0 0; font-size: 14px; }
+.ez37 .ezl-note a { color: var(--ez37-coral-deep); text-decoration: underline; }
+@media (max-width: 600px) { .ez37 .ezl-stats { grid-template-columns: 1fr; } .ez37 .ezl-actions > * { width: 100%; justify-content: center; } }
+
+/* "Who is this Programme For?" uses the Fee and Enrolment layout: no rule above the list, small enrolment note inside the cost card */
+.ez37 .ezpg-fee__block.ezl-who, .ez37.ezn .e-con.ezpg-fee__block.ezl-who { margin-top: 0; padding-top: 0; border-top: 0; }
+.ez37 .ezpg-fee__card .ezl-note, .ez37.ezn .ezpg-fee__card .ezl-note { margin: 6px 0 0; padding-top: 18px; border-top: 1px solid var(--ez37-line); font: 400 14px/1.6 Inter, sans-serif; color: var(--ez37-body); }
+
 /* ---- ez37-pcert.css ---- */
 /* =========================================================================
    EZ37 PAID PROGRAMME PAGES (v2): PCCP and the other programmes sold through checkout.
@@ -853,6 +877,9 @@
 
 /* No accreditation badge: let the tab content use the full card width. */
 .ez37 .ezpg-about__grid--full { grid-template-columns: minmax(0, 1fr); }
+
+/* Closing enrol band spans the page width, like the homepage sections (was a 1200px centred column) */
+.ez37 .ezp-enrol .ezh-wrap, .ez37.ezn .e-con.ezp-enrol-sec > .e-con.ezh-wrap { width: 100%; max-width: none; margin: 0; padding-left: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); box-sizing: border-box; --width: 100%; }
 
 /* ---- ez37-peer.css ---- */
 /* EZ Peer to Peer Coaching page (alumni, free registration). Uses the design tokens only. */

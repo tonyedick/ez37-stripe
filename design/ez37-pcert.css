@@ -351,3 +351,6 @@
 
 /* No accreditation badge: let the tab content use the full card width. */
 .ez37 .ezpg-about__grid--full { grid-template-columns: minmax(0, 1fr); }
+
+/* Closing enrol band spans the page width, like the homepage sections (was a 1200px centred column) */
+.ez37 .ezp-enrol .ezh-wrap, .ez37.ezn .e-con.ezp-enrol-sec > .e-con.ezh-wrap { width: 100%; max-width: none; margin: 0; padding-left: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); box-sizing: border-box; --width: 100%; }

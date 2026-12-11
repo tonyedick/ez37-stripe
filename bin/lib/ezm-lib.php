@@ -13,6 +13,14 @@ function ezm_t( string $t ): string {
 
 /** Axis range: a tidy multiple of ten below the lowest and above the highest score. */
 function ezm_scale( array $chart ): array {
+	if ( ! empty( $chart['dp'] ) ) { // scores out of 10 (decimals): axis hugs the data, e.g. 6 to 10
+		$w = array();
+		foreach ( $chart['rows'] as $r ) {
+			$w[] = $r[1];
+			$w[] = $r[2];
+		}
+		return array( (int) floor( min( $w ) - 1 ), (int) ceil( max( $w ) + 0.5 ) );
+	}
 	$v = ! empty( $chart['focus'] ) ? array( $chart['focus'][2], $chart['focus'][3] ) : array();
 	foreach ( $chart['rows'] as $r ) {
 		$v[] = $r[1];
@@ -21,9 +29,14 @@ function ezm_scale( array $chart ): array {
 	return array( (int) ( floor( ( min( $v ) - 6 ) / 10 ) * 10 ), (int) ( ceil( ( max( $v ) + 4 ) / 10 ) * 10 ) );
 }
 
-function ezm_delta( $before, $after ): string {
-	$d = $after - $before;
-	return ( $d > 0 ? '+' : ( $d < 0 ? '&minus;' : '' ) ) . abs( $d );
+/** A score with $dp decimals ("8.8"); $dp 0 gives a whole number. */
+function ezm_num( $v, int $dp = 0 ): string {
+	return number_format( (float) $v, $dp, '.', '' );
+}
+
+function ezm_delta( $before, $after, int $dp = 0 ): string {
+	$d = round( $after - $before, $dp );
+	return ( $d > 0 ? '+' : ( $d < 0 ? '&minus;' : '' ) ) . number_format( abs( $d ), $dp, '.', '' );
 }
 
 /* ------------------------------------------------------------------ About the programme */
@@ -86,17 +99,18 @@ function ezm_html_impact( array $i ): string {
 	if ( ! empty( $i['chart'] ) ) {
 		$c = $i['chart'];
 		list( $lo, $hi ) = ezm_scale( $c );
-		$row = static function ( string $label, string $note, $b, $a, bool $focus ): string {
-			return '<div class="ezm__row' . ( $focus ? ' ezm__row--focus' : '' ) . ( $a < $b ? ' is-fall' : '' ) . '" style="--b:' . (int) $b . ';--a:' . (int) $a . '">'
+		$dp  = (int) ( $c['dp'] ?? 0 );
+		$row = static function ( string $label, string $note, $b, $a, bool $focus ) use ( $dp ): string {
+			return '<div class="ezm__row' . ( $focus ? ' ezm__row--focus' : '' ) . ( $a < $b ? ' is-fall' : '' ) . '" style="--b:' . ezm_num( $b, $dp ) . ';--a:' . ezm_num( $a, $dp ) . '">'
 				. '<div class="ezm__label">' . ( $focus ? '<b>' . esc_html( $label ) . '</b><small>' . esc_html( $note ) . '</small>' : '<span>' . ezm_t( $label ) . '</span>' ) . '</div>'
-				. '<div class="ezm__track"><i class="ezm__line"></i><i class="ezm__dot ezm__dot--b"></i><i class="ezm__dot ezm__dot--a"></i><span class="ezm__vb">' . (int) $b . '</span><span class="ezm__va">' . (int) $a . '</span></div>'
-				. '<span class="ezm__ch">' . ezm_delta( $b, $a ) . '</span></div>';
+				. '<div class="ezm__track"><i class="ezm__line"></i><i class="ezm__dot ezm__dot--b"></i><i class="ezm__dot ezm__dot--a"></i><span class="ezm__vb">' . ezm_num( $b, $dp ) . '</span><span class="ezm__va">' . ezm_num( $a, $dp ) . '</span></div>'
+				. '<span class="ezm__ch">' . ezm_delta( $b, $a, $dp ) . '</span></div>';
 		};
 		$rows = ! empty( $c['focus'] ) ? $row( $c['focus'][0], $c['focus'][1], $c['focus'][2], $c['focus'][3], true ) : '';
 		foreach ( $c['rows'] as $r ) {
 			$rows .= $row( $r[0], '', $r[1], $r[2], false );
 		}
-		$out .= '<figure class="ezm ezm-chart" style="--lo:' . $lo . ';--hi:' . $hi . '" role="group" aria-label="' . esc_attr( ezm_t( $c['caption'] ) ) . '"><div class="ezm__head"><b class="ezm__title">' . esc_html( $c['title'] ) . '</b><span class="ezm__sub">' . esc_html( $c['subtitle'] ) . '</span></div>'
+		$out .= '<figure class="ezm ezm-chart' . ( $dp ? ' ezm-chart--s10' : '' ) . '" style="--lo:' . $lo . ';--hi:' . $hi . '" role="group" aria-label="' . esc_attr( ezm_t( $c['caption'] ) ) . '"><div class="ezm__head"><b class="ezm__title">' . esc_html( $c['title'] ) . '</b><span class="ezm__sub">' . esc_html( $c['subtitle'] ) . '</span></div>'
 			. '<div class="ezm__legend"><span class="ezm__lgs"><span class="ezm__lg ezm__lg--b">Before</span><span class="ezm__lg ezm__lg--a">After</span></span><span class="ezm__lgc">Change</span></div>' . $rows
 			. '<figcaption class="ezm__cap">' . esc_html( $c['caption'] ) . '</figcaption></figure>';
 	}
@@ -121,7 +135,8 @@ function ezm_native_impact( array $i ): array {
 	if ( ! empty( $i['chart'] ) ) {
 		$c = $i['chart'];
 		list( $lo, $hi ) = ezm_scale( $c );
-		$row = static function ( string $label, string $note, $b, $a, bool $focus ): array {
+		$dp  = (int) ( $c['dp'] ?? 0 );
+		$row = static function ( string $label, string $note, $b, $a, bool $focus ) use ( $dp ): array {
 			$lab = array( ezn_heading( $focus ? esc_html( $label ) : ezm_t( $label ), 'div', 'ezm__lt ezn-t' ) );
 			if ( $focus ) {
 				$lab[] = ezn_text( '<p>' . esc_html( $note ) . '</p>', 'ezm__note ezn-t' );
@@ -134,15 +149,15 @@ function ezm_native_impact( array $i ): array {
 							ezn_con( array(), 'ezm__line' ),
 							ezn_con( array(), 'ezm__dot ezm__dot--b' ),
 							ezn_con( array(), 'ezm__dot ezm__dot--a' ),
-							ezn_text( '<p>' . (int) $b . '</p>', 'ezm__vb ezn-t' ),
-							ezn_text( '<p>' . (int) $a . '</p>', 'ezm__va ezn-t' ),
+							ezn_text( '<p>' . ezm_num( $b, $dp ) . '</p>', 'ezm__vb ezn-t' ),
+							ezn_text( '<p>' . ezm_num( $a, $dp ) . '</p>', 'ezm__va ezn-t' ),
 						),
 						'ezm__track'
 					),
-					ezn_text( '<p>' . ezm_delta( $b, $a ) . '</p>', 'ezm__ch ezn-t' ),
+					ezn_text( '<p>' . ezm_delta( $b, $a, $dp ) . '</p>', 'ezm__ch ezn-t' ),
 				),
 				'ezm__row' . ( $focus ? ' ezm__row--focus' : '' ) . ( $a < $b ? ' is-fall' : '' ),
-				array( 'custom_css' => 'selector{--b:' . (int) $b . ';--a:' . (int) $a . ';}' )
+				array( 'custom_css' => 'selector{--b:' . ezm_num( $b, $dp ) . ';--a:' . ezm_num( $a, $dp ) . ';}' )
 			);
 		};
 		$rows = array(
@@ -163,7 +178,7 @@ function ezm_native_impact( array $i ): array {
 			$rows[] = $row( $r[0], '', $r[1], $r[2], false );
 		}
 		$rows[] = ezn_text( '<p>' . esc_html( $c['caption'] ) . '</p>', 'ezm__cap ezn-t' );
-		$kids[] = ezn_con( $rows, 'ezm ezm-chart', array( 'custom_css' => 'selector{--lo:' . $lo . ';--hi:' . $hi . ';}' ) );
+		$kids[] = ezn_con( $rows, 'ezm ezm-chart' . ( $dp ? ' ezm-chart--s10' : '' ), array( 'custom_css' => 'selector{--lo:' . $lo . ';--hi:' . $hi . ';}' ) );
 	}
 	if ( ! empty( $i['recommend'] ) ) {
 		$kids[] = ezn_text( '<p>' . wp_kses( $i['recommend'], array() ) . '</p>', 'ezc-outcome__lead ezn-t' );
@@ -240,6 +255,23 @@ function ezg_html_blocks( array $blocks ): string {
 				$o .= '<div class="ezg-commit__card"><h4>' . esc_html( $card[0] ) . '</h4><ul>' . implode( '', array_map( static fn( $t ) => '<li>' . esc_html( $t ) . '</li>', $card[1] ) ) . '</ul></div>';
 			}
 			$o .= '</div>';
+		} elseif ( isset( $b['shifts'] ) ) {
+			$o .= '<div class="ezo-shifts">';
+			foreach ( $b['shifts'] as $sh ) {
+				$o .= '<div class="ezo-shift"><span class="ezo-shift__k">From</span><p class="ezo-shift__f">' . ezm_t( $sh[0] ) . '</p><span class="ezo-shift__k ezo-shift__k--to">To</span><p class="ezo-shift__t">' . ezm_t( $sh[1] ) . '</p></div>';
+			}
+			$o .= '</div>';
+		} elseif ( isset( $b['slider'] ) ) {
+			// Testimonial slider, same cards and arrows/dots as the homepage "Proven results" (2 per view, 1 on phones).
+			static $n = 0;
+			$q  = $b['slider'];
+			$id = 'ezs-tcar-cs' . ( ++$n );
+			$o .= '<h3 class="ezg-bh ezg-start">' . esc_html( $q['label'] ) . '</h3><div class="ezs-tcar" id="' . $id . '"><div class="ezs-tcar__track">';
+			foreach ( $q['items'] as $it ) {
+				$o .= '<div class="ezh-quote"><div class="q">&ldquo;</div><p>' . ezm_t( $it[0] ) . '</p><div class="ezh-person"><div><b>' . ezm_t( $it[1] ) . '</b><span>' . ezm_t( $it[2] ) . '</span></div></div></div>';
+			}
+			$arrow = static fn( string $d ): string => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . $d . '"/></svg>';
+			$o .= '</div><div class="ezs-tcar__nav"><button type="button" class="ezs-tcar__prev" aria-label="Previous testimonials">' . $arrow( 'M15 6l-6 6 6 6' ) . '</button><div class="ezs-tcar__dots"></div><button type="button" class="ezs-tcar__next" aria-label="Next testimonials">' . $arrow( 'M9 6l6 6-6 6' ) . '</button></div><script>' . ezh_tcar_js( $id ) . '</script></div>';
 		} elseif ( isset( $b['quotes'] ) ) {
 			$q  = $b['quotes'];
 			$o .= '<h3 class="ezg-bh ezg-start">' . esc_html( $q['label'] ) . '</h3><div class="ezg-quotes">';
@@ -276,6 +308,36 @@ function ezg_native_blocks( array $blocks ): array {
 				);
 			}
 			$o[] = ezn_con( $cards, 'ezg-commit', array( 'flex_direction' => 'row' ) );
+		} elseif ( isset( $b['shifts'] ) ) {
+			$cards = array();
+			foreach ( $b['shifts'] as $sh ) {
+				$cards[] = ezn_con(
+					array(
+						ezn_heading( 'From', 'div', 'ezo-shift__k ezn-t' ),
+						ezn_text( '<p>' . ezm_t( $sh[0] ) . '</p>', 'ezo-shift__f ezn-t' ),
+						ezn_heading( 'To', 'div', 'ezo-shift__k ezo-shift__k--to ezn-t' ),
+						ezn_text( '<p>' . ezm_t( $sh[1] ) . '</p>', 'ezo-shift__t ezn-t' ),
+					),
+					'ezo-shift'
+				);
+			}
+			$o[] = ezn_con( $cards, 'ezo-shifts', array( 'flex_direction' => 'row' ) );
+		} elseif ( isset( $b['slider'] ) ) {
+			// Same cards as the homepage "Proven results"; assets/tcar.js adds the arrows and dots on the live page.
+			$q     = $b['slider'];
+			$cards = array();
+			foreach ( $q['items'] as $it ) {
+				$cards[] = ezn_con(
+					array(
+						ezn_heading( '&ldquo;', 'div', 'q ezn-t' ),
+						ezn_text( '<p>' . ezm_t( $it[0] ) . '</p>', 'ezn-quote-text' ),
+						ezn_con( array( ezn_text( '<p><b>' . ezm_t( $it[1] ) . '</b><span>' . ezm_t( $it[2] ) . '</span></p>', 'ezn-person-text' ) ), 'ezh-person', array( 'flex_direction' => 'row' ) ),
+					),
+					'ezh-quote'
+				);
+			}
+			$o[] = ezn_heading( esc_html( $q['label'] ), 'h3', 'ezg-bh ezg-start ezn-t' );
+			$o[] = ezn_con( array( ezn_con( $cards, 'ezs-tcar__track', array( 'flex_direction' => 'row' ) ) ), 'ezs-tcar' );
 		} elseif ( isset( $b['quotes'] ) ) {
 			$q   = $b['quotes'];
 			$o[] = ezn_heading( esc_html( $q['label'] ), 'h3', 'ezg-bh ezg-start ezn-t' );

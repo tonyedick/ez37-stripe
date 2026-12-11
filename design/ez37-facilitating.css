@@ -1,0 +1,84 @@
+/* Facilitating Learning page: intro + brochure, programme details, enrolment form. Used by the normal and the editable build. Design tokens only. */
+.ez37 .ezfl-intro, .ez37 .ezfl-det, .ez37 .ezfl-e { box-sizing: border-box; }
+.ez37 .ezfl-intro { background: #fff; padding: 72px clamp(24px, 4vw, 64px) 88px; }
+.ez37 .ezfl-intro__in { width: 100%; max-width: none; margin: 0; }
+.ez37 .ezfl-h2, .ez37 .ezfl-h2 .elementor-heading-title { font: 700 clamp(26px, 3vw, 38px)/1.2 "Poppins", sans-serif; color: var(--ez37-ink, #14123F); margin: 0 0 22px; text-align: left; }
+.ez37 .ezfl-p, .ez37 .ezfl-p p { font: 400 17px/1.75 "Inter", sans-serif; color: var(--ez37-body, #4A4968); margin: 0 0 18px; text-align: left; }
+.ez37 .ezfl-pdf { margin: 36px 0 0; border: 1px solid var(--ez37-line, #E3E2F3); border-radius: 12px; overflow: hidden; background: #323639; box-shadow: var(--ez37-shadow-card, 0 8px 30px rgba(20, 18, 63, .08)); }
+.ez37 .ezfl-pdf iframe { display: block; width: 100%; height: clamp(420px, 62vw, 640px); border: 0; background: #323639; }
+.ez37 .ezfl-pdf__fb { margin: 0; padding: 12px 16px; background: #fff; font: 400 14px/1.5 "Inter", sans-serif; color: var(--ez37-body, #4A4968); }
+.ez37 .ezfl-pdf__fb a { color: var(--ez37-indigo, #4338CA); font-weight: 600; }
+.ez37 .ezfl-cta { text-align: center; margin-top: 36px; }
+.ez37 .ezfl-cta--left { text-align: left; margin-top: 28px; }
+
+/* Programme details: text left, photo filling the full height of the band on the right (same split as the Solutions bands) */
+.ez37 .ezfl-det { background: var(--ez37-mist, #F7F7FF); padding: 0; }
+.ez37 .ezfl-det__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; align-items: stretch; width: 100%; max-width: none; margin: 0; }
+.ez37 .ezfl-det__text { padding: 64px clamp(32px, 5vw, 80px) 64px clamp(24px, 4vw, 64px); align-self: center; min-width: 0; }
+.ez37 p.ezfl-eyebrow, .ez37 .ezfl-eyebrow .elementor-heading-title { display: flex; align-items: center; gap: 18px; font: 600 14px/1 "Poppins", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ez37-coral-deep, #D63424); margin: 0 0 8px; }
+.ez37 p.ezfl-eyebrow::after, .ez37 .ezfl-eyebrow .elementor-heading-title::after { content: ""; flex: 0 0 120px; height: 1.5px; background: var(--ez37-coral-deep, #D63424); }
+.ez37 .ezfl-det .ezfl-h2, .ez37 .ezfl-det .ezfl-h2 .elementor-heading-title { margin: 0 0 8px; }
+.ez37 .ezfl-sub, .ez37 .ezfl-sub p { font: 400 17px/1.5 "Inter", sans-serif; color: var(--ez37-body, #4A4968); margin: 0 0 14px; text-align: left; }
+.ez37 .ezfl-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.ez37 .ezfl-facts li { display: flex; align-items: center; gap: 12px; background: none; border: 0; border-bottom: 1px solid var(--ez37-line, #E3E2F3); border-radius: 0; padding: 9px 0; font: 400 16px/1.4 "Inter", sans-serif; color: var(--ez37-ink, #14123F); }
+.ez37 .ezfl-facts li:last-child { border-bottom: 0; }
+.ez37 .ezfl-facts__ico { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%; background: var(--ez37-tint, #EEF0FF); color: var(--ez37-indigo, #4338CA); display: inline-flex; align-items: center; justify-content: center; }
+.ez37 .ezfl-facts__ico svg { width: 17px; height: 17px; }
+.ez37 .ezfl-facts__k { font-weight: 600; font-family: "Poppins", sans-serif; }
+.ez37 .ezfl-facts__v { color: var(--ez37-body, #4A4968); }
+.ez37 .ezfl-det__media { position: relative; min-height: 420px; overflow: hidden; }
+.ez37 .ezfl-det__media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+
+/* Enrolment: fees and bank details (indigo panel) + the Elementor form */
+.ez37 .ezfl-e { background: #fff; padding: 72px 0 88px; scroll-margin-top: 90px; }
+.ez37 .ezfl-e__wrap { width: 100%; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; scroll-margin-top: 90px; }
+.ez37 .ezfl-e .e-con.ezfl-e__head { align-items: center; text-align: center; margin: 0 auto 40px; max-width: 760px; width: 100%; --width: 100%; }
+.ez37 .ezfl-e__h, .ez37 .ezfl-e__h .elementor-heading-title { font: 600 clamp(28px, 3.2vw, 40px)/1.15 "Poppins", sans-serif; color: var(--ez37-ink, #14123F); text-align: center; margin: 0 0 16px; }
+.ez37 .ezfl-e__lead, .ez37 .ezfl-e__lead p { font: 400 17px/1.6 "Inter", sans-serif; color: var(--ez37-body, #4A4968); text-align: center; margin: 0; }
+.ez37 .ezfl-e .e-con.ezfl-e__card { flex-direction: row; align-items: stretch; width: 100%; --width: 100%; max-width: none; margin: 0; border-radius: 0; overflow: hidden; box-shadow: 0 20px 50px rgba(20, 18, 63, .14); background: #fff; }
+.ez37 .ezfl-e .e-con.ezfl-e__info { flex: 4 1 0; width: auto; --width: auto; min-width: 0; padding: 40px 34px; gap: 14px; color: #fff; background: linear-gradient(160deg, #14123F 0%, #342476 100%); }
+.ez37 .ezfl-e .e-con.ezfl-e__formcol { flex: 7 1 0; width: auto; --width: auto; min-width: 0; padding: 40px 40px 44px; background: #fff; }
+.ez37 .ezfl-e__ih, .ez37 .ezfl-e__ih .elementor-heading-title, .ez37 .ezfl-e__fh, .ez37 .ezfl-e__fh .elementor-heading-title { font: 600 20px/1.3 "Poppins", sans-serif; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 4px; text-align: left; }
+.ez37 .ezfl-e__ih, .ez37 .ezfl-e__ih .elementor-heading-title { color: #fff; }
+.ez37 .ezfl-e__fh, .ez37 .ezfl-e__fh .elementor-heading-title { color: var(--ez37-ink, #14123F); }
+.ez37 .ezfl-e .elementor-widget.ezfl-e__fh { margin-bottom: 20px; }
+.ez37 .ezfl-e .e-con.ezfl-e__item { gap: 2px; width: 100%; --width: 100%; }
+.ez37 .ezfl-e__label, .ez37 .ezfl-e__label .elementor-heading-title { font: 600 11px/1.4 "Poppins", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff; opacity: .8; margin: 0; text-align: left; }
+.ez37 .ezfl-e__v, .ez37 .ezfl-e__v p { font: 500 16px/1.5 "Inter", sans-serif; color: #fff; margin: 0; text-align: left; }
+.ez37 .ezfl-e__note, .ez37 .ezfl-e__note p { font: 400 14.5px/1.55 "Inter", sans-serif; color: rgba(255, 255, 255, .88); margin: 0; text-align: left; }
+.ez37 .ezfl-e .e-con.ezfl-e__rule { border-top: 1px solid rgba(255, 255, 255, .35); width: 100%; --width: 100%; margin: 6px 0; }
+
+/* Elementor Form widget, styled like the Contact form */
+.ez37 .ezfl-form .elementor-field-label { font: 500 15px/1.4 "Poppins", sans-serif; color: var(--ez37-ink, #14123F); margin-bottom: 8px; }
+.ez37 .ezfl-form .elementor-field-textual, .ez37 .ezfl-form .elementor-select-wrapper select {
+	width: 100%; box-sizing: border-box; padding: 14px 16px; background: #fff; border: 1.5px solid #8e8bc2; border-radius: 14px;
+	font: 400 16px/1.4 "Inter", sans-serif; color: var(--ez37-ink, #14123F); min-height: 0; box-shadow: none;
+}
+.ez37 .ezfl-form textarea.elementor-field-textual { min-height: 110px; resize: vertical; }
+.ez37 .ezfl-form .elementor-field-textual:hover, .ez37 .ezfl-form .elementor-select-wrapper select:hover { border-color: var(--ez37-indigo, #4338CA); }
+.ez37 .ezfl-form .elementor-field-textual:focus, .ez37 .ezfl-form .elementor-select-wrapper select:focus { outline: none; border-color: var(--ez37-indigo, #4338CA); box-shadow: 0 0 0 4px rgba(67, 56, 202, .18); }
+.ez37 .ezfl-form .elementor-select-wrapper { position: relative; }
+.ez37 .ezfl-form .elementor-select-wrapper select { appearance: none; -webkit-appearance: none; padding-right: 44px; }
+.ez37 .ezfl-form .elementor-select-wrapper .select-caret-down-wrapper { right: 16px; color: var(--ez37-indigo, #4338CA); }
+.ez37 .ezfl-form .elementor-subgroup-inline { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.ez37 .ezfl-form .elementor-field-subgroup .elementor-field-option label { font: 400 16px/1.5 "Inter", sans-serif; color: var(--ez37-body, #4A4968); cursor: pointer; }
+.ez37 .ezfl-form .elementor-field-subgroup input[type="radio"] { accent-color: var(--ez37-indigo, #4338CA); width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; }
+.ez37 .ezfl-form .elementor-field-type-radio .elementor-subgroup-inline:not(.elementor-subgroup-inline-wrap) .elementor-field-option { display: flex; align-items: center; }
+.ez37 .ezfl-form .ezfl-note { font: 400 14px/1.55 "Inter", sans-serif; color: var(--ez37-body, #4A4968); margin: -6px 0 0; }
+.ez37 .ezfl-form .ezfl-note a { color: var(--ez37-indigo, #4338CA); font-weight: 600; word-break: break-word; }
+.ez37 .ezfl-form .ezfl-subh { font: 600 18px/1.3 "Poppins", sans-serif; color: var(--ez37-ink, #14123F); margin: 12px 0 4px; }
+.ez37 .ezfl-form .elementor-field-type-submit .elementor-button { width: 100%; display: flex; justify-content: center; padding: 19px 40px; border: 0; border-radius: 14px; background: var(--ez37-coral-deep, #D63424); color: #fff; font: 600 17px/1.2 "Poppins", sans-serif; box-shadow: 0 10px 24px rgba(214, 52, 36, .3); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+.ez37 .ezfl-form .elementor-field-type-submit .elementor-button:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(214, 52, 36, .38); }
+.ez37 .ezfl-form .elementor-message { font: 500 15px/1.5 "Inter", sans-serif; margin-top: 12px; }
+.ez37 .ezfl-form .elementor-message-success { color: #0f766e; }
+.ez37 .ezfl-form .elementor-message-danger, .ez37 .ezfl-form .elementor-message.elementor-help-inline { color: var(--ez37-coral-deep, #D63424); }
+
+@media (max-width: 900px) {
+	.ez37 .ezfl-det__grid { grid-template-columns: minmax(0, 1fr); }
+	.ez37 .ezfl-det__text { padding: 44px 24px; }
+	.ez37 .ezfl-det__media { min-height: 0; aspect-ratio: 4 / 3; }
+	.ez37 .ezfl-e .e-con.ezfl-e__card { flex-direction: column; }
+	.ez37 .ezfl-e .e-con.ezfl-e__info, .ez37 .ezfl-e .e-con.ezfl-e__formcol { flex: none; width: 100%; --width: 100%; padding: 32px 22px; }
+	.ez37 .ezfl-intro { padding: 48px 24px 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .ez37 .ezfl-form .elementor-field-type-submit .elementor-button { transition: none; } }

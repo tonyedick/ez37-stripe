@@ -26,6 +26,7 @@ if ( 'local' !== wp_get_environment_type() && false === strpos( home_url(), 'dde
 require_once __DIR__ . '/lib/ezh-lib.php';
 require_once __DIR__ . '/lib/ezn-lib.php';
 require_once __DIR__ . '/lib/ezm-lib.php';
+require_once __DIR__ . '/lib/ezo-lib.php';
 
 $imgs = ezh_media_dir( 'cases', '_ez37_case_img' );
 $book = ezh_calendly_url();
@@ -61,6 +62,7 @@ $cases = array(
 		'title'    => 'A leading Financial Institution',
 		'tagline'  => 'Developing a team of certified coaches across the nation',
 		'img'      => 'case-pccp-hd',
+		'photo'    => 'case-pccp-financial-institution-hd', // this case's own photo; 'img' stays the category banner photo
 		'need'     => array( 'The institution sought to elevate the professionalism of its leadership by developing a team of certified coaches across the nation.' ),
 		'action'   => array( 'Accredited by the International Coaching Federation to deliver the Level 1 program to certify coaches, we introduced a 60-hour synchronous and asynchronous coach training program with 10 hours of mentor coaching (7 hours of group coaching and 3 hours of one-to-one coaching). The sessions covered Coaching and Coaching Mindset, Self-Awareness, Maintains Ethical Standards, Establish and Maintains Agreement, Cultivates Trust and Safety, Maintains Presence, Listens Actively, Evokes Awareness, Facilitates Client Growth and Doing of a Coach with the participants utilizing the LMS and having further interactions in pods.' ),
 		'outcome'  => array(
@@ -83,6 +85,7 @@ $cases = array(
 		'title'    => 'A leading Not for Profit Organisation',
 		'tagline'  => 'One-to-one coaching for a scholar: self-awareness, communication, and decision-making',
 		'img'      => 'case-one-to-one-hd',
+		'photo'    => 'case-one-to-one-foundation-hd', // this case's own photo; 'img' stays the category banner photo
 		'need'     => array( 'The Foundation sought to develop well-rounded scholars by providing coaching focused on three key areas: self-awareness, communication and performance, and problem-solving and decision-making.' ),
 		'action'   => array(
 			'The coaching engagement began with a pre-DISC (DISC) assessment, which provided a comprehensive understanding of the scholar&rsquo;s behavioral style. This assessment helped identify areas for improvement and informed the coaching approach.',
@@ -125,10 +128,27 @@ $cases = array_merge( $cases, $ez37_cs_cases );
 $categories[ $ez37_cs_category ][2] = array_merge( $categories[ $ez37_cs_category ][2], array_keys( $ez37_cs_cases ) );
 $categories[ $ez37_cs_category ][3] = $ez37_cs_about;
 
+/* ---- PCCP: "About the programme" + a second case study (bin/data/cases-pccp.php) ---- */
+require __DIR__ . '/data/cases-pccp.php';
+$cases = array_merge( $cases, $ez37_pp_cases );
+$categories['cases-pccp'][2] = array_merge( $categories['cases-pccp'][2], array_keys( $ez37_pp_cases ) );
+$categories['cases-pccp'][3] = $ez37_pp_about;
+
 /* ---- Group Coaching: category write-up + two case studies (bin/data/cases-group.php) ---- */
 require __DIR__ . '/data/cases-group.php';
 $cases = array_merge( $cases, $ez37_gc_cases );
 $categories[ $ez37_gc_category ] = array( $ez37_gc_title, $ez37_gc_lead, array_keys( $ez37_gc_cases ), $ez37_gc_about );
+
+/* ---- One-to-One Coaching: "About" + a second case study (bin/data/cases-oto.php) ---- */
+require __DIR__ . '/data/cases-oto.php';
+$cases = array_merge( $cases, $ez37_oto_cases );
+$categories['cases-one-to-one-coaching'][2] = array_merge( $categories['cases-one-to-one-coaching'][2], array_keys( $ez37_oto_cases ) );
+$categories['cases-one-to-one-coaching'][3] = $ez37_oto_about;
+
+/* ---- Facilitating Learning: category + one case study (bin/data/cases-facilitating.php) ---- */
+require __DIR__ . '/data/cases-facilitating.php';
+$cases = array_merge( $cases, $ez37_fl_cases );
+$categories[ $ez37_fl_category ] = array( $ez37_fl_title, $ez37_fl_lead, array_keys( $ez37_fl_cases ), array() );
 
 /* ---- Section-by-section review: raise as each section is approved (category pages: 1 banner, 2 + list, 3 + call to action) ---- */
 $show_cat = 4;
@@ -153,7 +173,7 @@ foreach ( $categories as $slug => $cat ) {
 	$tiles = array();
 	foreach ( $cat[2] as $cs ) {
 		$c       = $cases[ $cs ];
-		$tiles[] = array( $c['title'], $c['tagline'], $imgs[ $c['img'] ] ?? '', ezh_url( $cs . '-editable' ) );
+		$tiles[] = array( $c['title'], $c['tagline'], $imgs[ $c['photo'] ?? $c['img'] ] ?? '', ezh_url( $cs . '-editable' ) );
 	}
 	$ph_img     = $imgs['case-team-coaching-hd'] ?? ( $imgs ? reset( $imgs ) : '' );
 	$first_img  = $imgs[ $cases[ $cat[2][0] ]['img'] ] ?? '';
@@ -170,19 +190,22 @@ foreach ( $categories as $slug => $cat ) {
 }
 
 /* ---- One page per case study (the full story). Sections: 1 banner, 2 + story, 3 + outcome, 4 + call to action ---- */
-$show_case = 5;
+$show_case = 99;
 foreach ( $cases as $slug => $c ) {
 	$cat        = $categories[ $c['category'] ];
 	$page       = $page_for( $slug, $c['title'] );
-	$img        = $imgs[ $c['img'] ] ?? '';
+	$img        = $imgs[ $c['photo'] ?? $c['img'] ] ?? '';
 	$sections   = array();
 	$sections[] = ezn_section_bhero( $c['title'], $img, $c['title'], array( array( 'Case Studies', ezh_url( 'case-studies' ) ), array( $cat[0], ezh_url( $c['category'] . '-editable' ), true ) ), $c['tagline'] );
 	$sections[] = ezn_section_story( $img, $c['title'], $c['title'], $c['need'], $c['action'], $c['summary'] ?? '' );
 	if ( ! empty( $c['journey'] ) ) {
 		$sections[] = ezg_native_journey( $c['journey'] );
 	}
+	foreach ( (array) ( $c['sections'] ?? array() ) as $os ) {
+		$sections[] = ezo_native_section( $os );
+	}
 	$sections[] = ! empty( $c['impact'] ) ? ezm_native_impact( $c['impact'] ) : ezn_section_outcome( $c['outcome'], 'More ' . $cat[0] . ' case studies', ezh_url( $c['category'] . '-editable' ) );
-	$sections[] = ezn_section_cta_band( 'Want Results <span class="ez37-hl">Like These?</span>', 'Tell us what your organisation needs and we will design a coaching programme around it.', 'Book a discovery call', $book );
+	$sections[] = ezn_section_cta_band( $c['cta'][0] ?? 'Want Results <span class="ez37-hl">Like These?</span>', $c['cta'][1] ?? 'Tell us what your organisation needs and we will design a coaching programme around it.', 'Book a discovery call', $book );
 	$sections   = array_slice( $sections, 0, $show_case );
 	ezn_save_page( $page->ID, $sections, 'cases' );
 	WP_CLI::log( 'Case study built (' . count( $sections ) . ' sections): ' . get_permalink( $page->ID ) );

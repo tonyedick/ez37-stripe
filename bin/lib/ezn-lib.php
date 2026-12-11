@@ -1178,7 +1178,7 @@ function ezn_section_cta_band( string $h2_html, string $line, string $label, str
  * @param array $action Paragraph HTML strings.
  */
 function ezn_section_story( string $img_url, string $img_alt, string $client, array $need, array $action, string $summary = '' ): array {
-	$paras = static fn( array $a ): string => implode( '', array_map( static fn( $t ) => 0 === strpos( $t, '<ol' ) ? $t : '<p>' . $t . '</p>', $a ) );
+	$paras = static fn( array $a ): string => implode( '', array_map( static fn( $t ) => ( 0 === strpos( $t, '<ol' ) || 0 === strpos( $t, '<ul' ) ) ? $t : '<p>' . $t . '</p>', $a ) );
 	$glance = '' !== $summary ? array( ezn_con( array( ezn_heading( 'At a <span class="ez37-hl">Glance</span>', 'h2' ), ezn_text( '<p>' . $summary . '</p>' ) ), 'ezc-block' ) ) : array();
 	return ezn_section(
 		'ezc-story',

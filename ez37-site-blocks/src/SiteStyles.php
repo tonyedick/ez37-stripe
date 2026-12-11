@@ -57,7 +57,7 @@ final class SiteStyles {
 		}
 	}
 
-	private const EXTRAS = array( 'about', 'solutions', 'cases', 'testimonials', 'partners', 'contact', 'programmes', 'peer', 'enrol' );
+	private const EXTRAS = array( 'about', 'solutions', 'cases', 'testimonials', 'partners', 'contact', 'programmes', 'peer', 'enrol', 'facilitating', 'mentor', 'leadership' );
 
 	/** A page counts as an EZ37 page if it was flagged by a build script, or by the box below, or is built from the EZ37 wrapper (e.g. from a starter template). */
 	private static function is_ez37_page( int $id ): bool {

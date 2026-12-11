@@ -1,0 +1,38 @@
+/* Facilitating Learning (editable): container layout for the native widgets. Look comes from ez37-facilitating.css. */
+.ez37.ezn .e-con.ezfl-intro { background: #fff; padding: 72px clamp(24px, 4vw, 64px) 88px; align-items: stretch; }
+.ez37.ezn .e-con.ezfl-intro__in { width: 100%; --width: 100%; max-width: none; margin: 0; box-sizing: border-box; }
+.ez37.ezn .elementor-widget.ezfl-h2, .ez37.ezn .elementor-widget.ezfl-p { width: 100%; }
+.ez37.ezn .e-con.ezfl-cta { align-items: center; width: 100%; --width: 100%; margin-top: 36px; padding: 0; }
+.ez37.ezn .e-con.ezfl-cta--left { align-items: flex-start; margin-top: 22px; }
+.ez37.ezn .ezfl-cta > .elementor-widget { width: auto; margin: 0; }
+.ez37.ezn .ezfl-cta .elementor-widget.ez37-btn { padding: 0 !important; margin: 0 !important; background: none; box-shadow: none; border: 0; min-width: 0; }
+.ez37.ezn .ezfl-cta .elementor-button { padding: 19px 40px; font-size: 17px; }
+.ez37.ezn .e-con.ezfl-intro .elementor-widget-html { width: 100%; }
+
+/* Programme details: full-bleed split, photo fills the band's full height */
+.ez37.ezn .e-con.ezfl-det { background: var(--ez37-mist, #F7F7FF); padding: 0; align-items: stretch; }
+.ez37.ezn .e-con.ezfl-det__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; align-items: stretch; width: 100%; --width: 100%; max-width: none; margin: 0; padding: 0; }
+.ez37.ezn .e-con.ezfl-det__text { display: block; align-self: center; width: 100%; --width: 100%; min-width: 0; gap: 0; padding: 64px clamp(32px, 5vw, 80px) 64px clamp(24px, 4vw, 64px); }
+.ez37.ezn .ezfl-det__text > .elementor-widget { margin: 0; }
+.ez37.ezn .e-con.ezfl-det__media { position: relative; width: 100%; --width: 100%; min-width: 0; min-height: 420px; padding: 0; overflow: hidden; }
+.ez37.ezn .ezfl-det__media > .elementor-widget { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.ez37.ezn .ezfl-det__media .elementor-widget-container { width: 100%; height: 100%; }
+.ez37.ezn .ezfl-det__media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+.ez37.ezn .e-con.ezfl-fact { flex-direction: row; align-items: center; gap: 12px; width: 100%; --width: 100%; background: none; border: 0; border-bottom: 1px solid var(--ez37-line, #E3E2F3); border-radius: 0; padding: 9px 0; box-sizing: border-box; }
+.ez37.ezn .e-con.ezfl-fact:last-of-type { border-bottom: 0; }
+.ez37.ezn .elementor-widget.ezfl-fact__ico { flex: 0 0 34px; width: 34px; height: 34px; margin: 0; }
+.ez37.ezn .ezfl-fact__ico .elementor-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--ez37-tint, #EEF0FF); color: var(--ez37-indigo, #4338CA); font-size: 16px; display: inline-flex; align-items: center; justify-content: center; }
+.ez37.ezn .ezfl-fact__ico .elementor-icon svg, .ez37.ezn .ezfl-fact__ico .elementor-icon i { color: var(--ez37-indigo, #4338CA); fill: var(--ez37-indigo, #4338CA); }
+.ez37.ezn .elementor-widget.ezfl-fact__k, .ez37.ezn .elementor-widget.ezfl-fact__v { width: auto; flex: 0 0 auto; margin: 0; }
+.ez37 .ezfl-fact__k, .ez37 .ezfl-fact__k .elementor-heading-title { font: 600 16px/1.4 "Poppins", sans-serif; color: var(--ez37-ink, #14123F); margin: 0; text-align: left; }
+.ez37 .ezfl-fact__v, .ez37 .ezfl-fact__v p { font: 400 16px/1.4 "Inter", sans-serif; color: var(--ez37-body, #4A4968); margin: 0; text-align: left; }
+.ez37.ezn .e-con.ezfl-e { align-items: stretch; }
+.ez37.ezn .e-con.ezfl-e__wrap { width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezfl-e__item { width: 100%; --width: 100%; }
+@media (max-width: 900px) {
+	.ez37.ezn .e-con.ezfl-intro { padding: 48px 24px 56px; }
+	.ez37.ezn .e-con.ezfl-det__grid { grid-template-columns: minmax(0, 1fr); }
+	.ez37.ezn .e-con.ezfl-det__text { padding: 44px 24px; }
+	.ez37.ezn .e-con.ezfl-det__media { min-height: 0; aspect-ratio: 4 / 3; }
+	.ez37.ezn .e-con.ezfl-fact { flex-wrap: wrap; }
+}

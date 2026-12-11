@@ -1,0 +1,25 @@
+/* Leadership/Executive Coaching (editable): bridges ez37-leadership.css to native Elementor containers and widgets. */
+.ez37.ezn .e-con.ezl-band__grid { display: grid; grid-template-columns: 1.3fr 1fr; width: 100%; --width: 100%; align-items: stretch; }
+.ez37.ezn .e-con.ezl-band.is-flip .ezl-band__grid, .ez37.ezn .e-con.ezl-band__grid.is-flip { grid-template-columns: 1fr 1.3fr; }
+.ez37.ezn .e-con.ezl-band__text { display: block; width: 100%; --width: 100%; min-width: 0; align-self: center; padding: 80px 56px 80px clamp(24px, 4vw, 64px); }
+.ez37.ezn .e-con.ezl-band.is-flip .ezl-band__text, .ez37.ezn .is-flip .e-con.ezl-band__text { padding: 80px clamp(24px, 4vw, 64px) 80px 56px; }
+.ez37.ezn .ezl-band__text h2 { margin: 0 0 24px; font: 600 clamp(30px, 3.4vw, 46px)/1.12 Poppins, sans-serif; color: var(--ez37-ink); }
+.ez37.ezn .ezl-band__text .ezl-band__lead p, .ez37.ezn .ezl-band__text p.ezl-band__lead { font: 600 20px/1.55 Poppins, sans-serif; color: var(--ez37-indigo-deep); }
+.ez37.ezn .e-con.ezl-band__media { position: relative; display: block; width: 100%; --width: 100%; min-width: 0; min-height: 520px; }
+.ez37.ezn .ezl-band__media > .elementor-widget:not(.ezl-badge) { position: absolute; inset: 56px 0; width: 100% !important; height: calc(100% - 112px); margin: 0; }
+.ez37.ezn .ezl-band__media > .elementor-widget .elementor-widget-container { height: 100%; width: 100%; }
+@media (max-width: 860px) { .ez37.ezn .ezl-band__media > .elementor-widget:not(.ezl-badge) { inset: 0; height: 100%; } }
+.ez37.ezn .ezl-band__media > .elementor-widget:not(.ezl-badge) img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ez37.ezn .ezl-band__media > .elementor-widget.ezl-badge { position: absolute; z-index: 2; left: -75px; top: 50%; transform: translateY(-50%); width: 150px !important; height: 150px; margin: 0; }
+.ez37.ezn .ezl-band__media > .elementor-widget.ezl-badge img { width: 150px; height: 150px; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(20, 18, 63, 0.25)); }
+.ez37.ezn .e-con.ezl-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 10px; max-width: 680px; width: 100%; --width: 100%; }
+.ez37.ezn .e-con.ezl-stat { width: 100%; --width: 100%; }
+.ez37.ezn .ezl-stat p { margin: 0; }
+.ez37.ezn .ezl-list { margin-bottom: 28px; }
+@media (max-width: 860px) {
+	.ez37.ezn .e-con.ezl-band__grid, .ez37.ezn .e-con.ezl-band__grid.is-flip { grid-template-columns: 1fr; }
+	.ez37.ezn .e-con.ezl-band__media { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+	.ez37.ezn .ezl-band__media > .elementor-widget.ezl-badge { left: 16px; top: auto; bottom: -40px; transform: none; width: 110px !important; height: 110px; }
+	.ez37.ezn .e-con.ezl-band__text, .ez37.ezn .is-flip .e-con.ezl-band__text { padding: 56px 20px 48px; }
+}
+@media (max-width: 600px) { .ez37.ezn .e-con.ezl-stats { grid-template-columns: 1fr; } }

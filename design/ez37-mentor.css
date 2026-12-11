@@ -1,0 +1,101 @@
+/* Mentor Coaching page. The banner, facts strip, tab card, faculty slider, price-style card and closing band come from the
+   programme-page components (ez37-pcert.css, ez37-programme.css); this file only adds what is specific to this page. */
+
+/* ---- Tab card content ---- */
+.ez37 .ezpg-card .ezmc-ov { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.ez37 .ezpg-card .ezmc-ov__text h3 { margin: 0 0 16px; font: 600 clamp(24px, 2.6vw, 34px)/1.2 Poppins, sans-serif; color: var(--ez37-ink); }
+.ez37 .ezpg-card .ezmc-ov__text h3 .ez37-hl { color: var(--ez37-coral-deep); }
+.ez37 .ezpg-card .ezmc-ov__text p { margin: 0 0 24px; font: 400 17px/1.7 Inter, sans-serif; color: var(--ez37-body); }
+/* A button inside rich text keeps the standard button colours (the rich-text link colour must not win) */
+.ez37 .ezpg-rich a.ez37-btn, .ez37.ezn .ezpg-rich a.ez37-btn { color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.ez37 .ezmc-svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
+.ez37 .ezmc-o-ring { fill: none; stroke: #c9c7e8; stroke-width: 1.5; }
+.ez37 .ezmc-o-dash { fill: none; stroke: var(--ez37-coral-deep); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.ez37 .ezmc-o-line { stroke: var(--ez37-ink); stroke-width: 1.5; }
+.ez37 .ezmc-o-mentee { fill: var(--ez37-ink); }
+.ez37 .ezmc-o-mentor { fill: var(--ez37-coral-deep); }
+.ez37 .ezmc-o-txt { fill: #fff; font: 600 9px Poppins, sans-serif; letter-spacing: .1em; }
+.ez37 .ezmc-t-ring { fill: none; stroke: #c9c7e8; stroke-width: 1.5; }
+.ez37 .ezmc-t-tick { stroke: var(--ez37-coral-deep); stroke-width: 2; }
+.ez37 .ezmc-t-dot { fill: var(--ez37-coral-deep); }
+
+/* ---- How it works: numbered circles on a line, as in "From First Call To Real Change" on the home page ---- */
+.ez37 .ezmc-how { background: #fff; padding: 24px 0 72px; align-items: stretch !important; }
+.ez37 .ezpg-about.ezmc-about { padding-bottom: 32px; }
+.ez37 .ezmc-how > .elementor-widget, .ez37 .ezmc-how > .elementor-widget > .elementor-widget-container { width: 100% !important; max-width: none !important; }
+.ez37 .ezmc-in { width: 100%; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37 .ezmc-head { margin: 0 0 40px; text-align: left; }
+.ez37 .ezmc-eyebrow, .ez37.ezn .elementor-widget.ezmc-eyebrow { display: block; margin: 0 0 12px; font: 700 13px/1.2 Poppins, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ez37-indigo); }
+.ez37.ezn .elementor-widget.ezmc-eyebrow .elementor-heading-title { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.ez37 .ezmc-head h2, .ez37.ezn .ezmc-head h2.elementor-heading-title { margin: 0 0 14px; font: 600 clamp(28px, 3.2vw, 42px)/1.15 Poppins, sans-serif; color: var(--ez37-ink); }
+.ez37 .ezmc-head h2 .ez37-hl { color: var(--ez37-coral-deep); }
+.ez37 .ezmc-head p, .ez37.ezn .ezmc-head .elementor-widget-text-editor p { margin: 0; max-width: 680px; font: 400 18px/1.65 Inter, sans-serif; color: var(--ez37-body); }
+.ez37 .ezmc-tl, .ez37.ezn .e-con.ezmc-tl { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; width: 100%; --width: 100%; }
+.ez37 .ezmc-tl::before { content: ""; position: absolute; left: 0; right: 0; top: 44px; height: 2px; background: var(--ez37-line); }
+.ez37 .ezmc-step, .ez37.ezn .e-con.ezmc-step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; width: 100%; --width: 100%; min-width: 0; }
+.ez37 .ezmc-step__dot, .ez37.ezn .elementor-widget.ezmc-step__dot { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 88px; height: 88px; flex: 0 0 88px; border-radius: 50%; background: var(--ez37-indigo); box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--ez37-line); color: #fff; text-align: center; margin: 0; }
+.ez37 .ezmc-step__dot b, .ez37.ezn .ezmc-step__dot b { display: block; font: 600 26px/1 Poppins, sans-serif; color: #fff; }
+.ez37 .ezmc-step__dot small, .ez37.ezn .ezmc-step__dot small { display: block; margin-top: 3px; font: 600 10px/1 Poppins, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
+.ez37.ezn .ezmc-step__dot .elementor-widget-container, .ez37.ezn .ezmc-step__dot .elementor-heading-title { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; margin: 0; font: inherit; color: #fff; }
+.ez37 .ezmc-step__text h3, .ez37.ezn .ezmc-step__text h3.elementor-heading-title { margin: 0 0 8px; font: 600 22px/1.25 Poppins, sans-serif; color: var(--ez37-ink); }
+.ez37 .ezmc-step__text p, .ez37.ezn .ezmc-step__text p { margin: 0 auto; max-width: 300px; font: 400 16px/1.6 Inter, sans-serif; color: var(--ez37-body); }
+.ez37.ezn .e-con.ezmc-step__text { width: 100%; --width: 100%; }
+
+/* Hours bar */
+.ez37 .ezmc-chart { border: 1px solid var(--ez37-line); padding: 24px; background: #fff; }
+.ez37 .ezmc-chart__title { margin: 0 0 16px; font: 600 12px/1 Poppins, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ez37-ink); }
+.ez37 .ezmc-bar { display: flex; height: 40px; }
+.ez37 .ezmc-bar span { display: flex; align-items: center; padding-left: 14px; font: 600 13px Poppins, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; box-sizing: border-box; }
+.ez37 .ezmc-bar__a { background: var(--ez37-coral-deep); }
+.ez37 .ezmc-bar__b { background: var(--ez37-indigo-deep); }
+.ez37 .ezmc-scale { position: relative; height: 22px; margin-top: 8px; font: 500 12px Inter, sans-serif; color: var(--ez37-body); }
+.ez37 .ezmc-scale span { position: absolute; transform: translateX(-50%); }
+.ez37 .ezmc-scale span:first-child { transform: none; }
+.ez37 .ezmc-scale span:last-child { transform: translateX(-100%); }
+.ez37 .ezmc-legend { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 12px 0 0; padding: 0; list-style: none; font: 400 14px Inter, sans-serif; color: var(--ez37-body); }
+.ez37 .ezmc-legend li { display: flex; align-items: center; gap: 8px; }
+.ez37 .ezmc-legend i { width: 12px; height: 12px; display: inline-block; background: var(--ez37-coral-deep); }
+.ez37 .ezmc-legend i.is-b { background: var(--ez37-indigo-deep); }
+
+/* ---- Faculty (left) beside the sticky "Choose your path" card (right) ---- */
+.ez37 .ezmc-fee .ezpg-fee__text > .ezpg-eyebrow, .ez37.ezn .ezmc-fee .ezpg-fee__text > .elementor-widget.ezpg-eyebrow { margin-bottom: 8px; }
+.ez37 .ezmc-way__letter { display: inline-flex; flex: none; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px solid var(--ez37-coral-deep); font: 600 15px Poppins, sans-serif; color: var(--ez37-coral-deep); background: #fff; }
+.ez37 .ezmc-path, .ez37.ezn .e-con.ezmc-path { display: flex; flex-direction: row; gap: 16px; align-items: flex-start; width: 100%; --width: 100%; padding-top: 18px; border-top: 1px solid var(--ez37-line); }
+.ez37 .ezmc-path__body, .ez37.ezn .e-con.ezmc-path__body { min-width: 0; width: auto; --width: auto; flex: 1 1 0; }
+.ez37 .ezmc-path > p, .ez37.ezn .ezmc-path > .elementor-widget { margin: 0; width: auto; flex: none; }
+.ez37 .ezmc-path__body small, .ez37.ezn .ezmc-path__body small { display: block; margin: 0 0 4px; font: 600 11px/1.3 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ez37-body); }
+.ez37 .ezmc-path__body h3, .ez37.ezn .ezmc-path__body h3.elementor-heading-title { margin: 0 0 8px; font: 600 18px/1.3 Poppins, sans-serif; color: var(--ez37-ink); }
+.ez37 .ezmc-path__body p, .ez37.ezn .ezmc-path__body p { margin: 0; font: 400 15px/1.6 Inter, sans-serif; color: var(--ez37-body); }
+.ez37 .ezmc-path__body > .elementor-widget, .ez37.ezn .ezmc-path__body > .elementor-widget { margin: 0; }
+
+@media (max-width: 860px) {
+	.ez37 .ezmc-how { padding: 56px 0; }
+	.ez37 .ezmc-tl::before { display: none; }
+	.ez37 .ezmc-tl, .ez37.ezn .e-con.ezmc-tl { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+	.ez37 .ezmc-step, .ez37.ezn .e-con.ezmc-step { flex-direction: row; text-align: left; align-items: flex-start; gap: 16px; }
+	.ez37 .ezmc-step__text p, .ez37.ezn .ezmc-step__text p { margin: 0; max-width: none; }
+}
+@media (max-width: 767px) {
+	.ez37 .ezpg-card .ezmc-ov { grid-template-columns: minmax(0, 1fr); }
+	.ez37 .ezmc-ov__visual { order: -1; }
+	.ez37 .ezmc-svg { max-width: 240px; }
+}
+
+/* Hours bar sits at the top of the left column beside the sticky card */
+.ez37 .ezmc-fee .ezmc-chartwrap { margin: 0 0 48px; width: 100%; }
+.ez37 .ezmc-chartwrap > .ezpg-eyebrow { display: block; margin-bottom: 12px; }
+.ez37 .ezmc-fee .ezmc-chart { width: 100%; box-sizing: border-box; }
+.ez37.ezn .ezmc-fee .ezpg-fee__text > .elementor-widget-html { width: 100%; margin: 0; }
+@media (max-width: 860px) { .ez37 .ezpg-about.ezmc-about { padding-bottom: 16px; } .ez37 .ezmc-how { padding: 16px 0 48px; } }
+
+/* Tighter spacing around "How it works" */
+.ez37 .ezmc-how { padding: 8px 0 8px !important; }
+.ez37 .ezpg-about.ezmc-about { padding-bottom: 16px; }
+.ez37 .ezpg-fee.ezmc-fee, .ez37.ezn .e-con.ezpg-fee.ezmc-fee { padding-top: 24px !important; }
+
+/* The Practice tab: quote-style statement, top-aligned and smaller */
+.ez37 .ezpg-card .ezmc-ov--q { align-items: start; }
+.ez37 .ezpg-card .ezmc-ov--q .ezmc-ov__text h3 { font: 600 clamp(20px, 2vw, 26px)/1.35 Poppins, sans-serif; margin: 0 0 14px; }
+.ez37 .ezpg-card .ezmc-ov--q .ezmc-ov__text p { margin-bottom: 0; }
+.ez37 .ezpg-card .ezmc-ov--q .ezmc-ov__visual { align-self: start; }
+.ez37 .ezmc-how { padding-bottom: 48px !important; }
