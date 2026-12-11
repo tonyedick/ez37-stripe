@@ -87,6 +87,9 @@ foreach ( $defs as $slug => $d ) {
 		'<div class="ezh-wrap ezen__hero">' . ezh_head( $d['badge'], $d['title'] ) . '<p class="ezen__lead">' . esc_html( $d['lead'] ) . '</p>' . $stepper . '</div>'
 	);
 
+	// Flat style on every enrolment page: add the body class, and make the current step a link down to the form (when the page has one).
+	$hero['elements'][0]['settings']['html'] .= '<script>(function(){document.body.classList.add("ezen-flat");function f(){var c=document.querySelector(".ezen-steps__item.is-current");if(c&&!c.querySelector("a")&&document.getElementById("ezen-form")){c.innerHTML="<a href=\\"#ezen-form\\">"+c.innerHTML+"</a>";}}f();document.addEventListener("DOMContentLoaded",f);window.addEventListener("load",f);})();</script>';
+
 	// The checkout page serves every offering (/checkout/?offering=key): swap the hero to match it. PCCP is the default markup.
 	if ( 'checkout' === $slug ) {
 		$hero_map = array(
@@ -98,11 +101,12 @@ foreach ( $defs as $slug => $d ) {
 			'coaching-skills' => array( 'title' => 'Coaching Skills Training for Managers and Leaders', 'name' => 'Coaching Skills', 'url' => ezh_url( 'coaching-skills-training' ), 'head' => 'Enrol in <span class="ez37-hl">Coaching Skills Training</span>', 'lead' => 'Complete your enrolment details for the Coaching Skills Training for Managers and Leaders course, then pay securely with Stripe.' ),
 		);
 		$hero['elements'][0]['settings']['html'] .= '<script>(function(){var m=' . wp_json_encode( $hero_map ) . ',k=new URLSearchParams(location.search).get("offering"),d=m[k];if(!d||k==="pccp")return;'
+			. 'if(k==="coaching-skills"){document.body.classList.add("ezen-flat");}'
 			. 'var h=document.querySelector(".ezs-bhero__copy h1");if(h)h.textContent=d.title;'
 			. 'var a=document.querySelectorAll(".ezs-bhero__crumbs a");if(a[1]){a[1].textContent=d.name;a[1].href=d.url;}'
 			. 'var t=document.querySelector(".ezen .ezh-h2");if(t)t.innerHTML=d.head;'
 			. 'var l=document.querySelector(".ezen__lead");if(l)l.textContent=d.lead;'
-			. 'function late(){var w=document.querySelector(".ezen__aside h3");if(w)w.textContent="How "+d.name+" enrolment works";'
+			. 'function late(){if(k==="coaching-skills"){var f=document.querySelector(".ezen-steps__item");if(f&&!f.querySelector("a")){f.innerHTML="<a href=\"#ezen-form\">"+f.innerHTML+"</a>";}}var w=document.querySelector(".ezen__aside h3");if(w)w.textContent="How "+d.name+" enrolment works";'
 			. 'if(k==="peer-to-peer"){var lp=document.querySelectorAll(".ezen__list li");if(lp[2])lp[2].style.display="none";if(lp[1]){var sp1=lp[1].querySelector("b");if(sp1)sp1.textContent="Accept the Peer-to-Peer Agreement";}if(lp[3]){var b3=lp[3].querySelector("b"),s3=lp[3].querySelector("span");if(b3)b3.textContent="Get your list of participants";if(s3)s3.textContent="We email you the link to the participant list so you can choose your peer coach.";}if(lp[0]){var s0=lp[0].querySelector("span");if(s0)s0.textContent="Your contact details and your coaching hours.";}var stp=document.querySelectorAll(".ezen-steps__item");if(stp[1])stp[1].style.display="none";var n2=0;stp.forEach(function(e){if(e.style.display==="none")return;n2++;var dt=e.querySelector(".ezen-steps__dot");if(dt&&!dt.querySelector("svg"))dt.textContent=n2;});var ol2=document.querySelector(".ezen-steps");if(ol2)ol2.classList.add("ezen-steps--two");}if(k==="coaching-skills"||k==="amcmp"||k==="mcs"){var li=document.querySelectorAll(".ezen__list li");if(li[1])li[1].style.display="none";if(li[0]){var sp=li[0].querySelector("span");if(sp)sp.textContent="Your contact details and why you are taking the course.";}'
 			. 'var st=document.querySelectorAll(".ezen-steps__item");if(st[1])st[1].style.display="none";var ol=document.querySelector(".ezen-steps");if(ol)ol.classList.add("ezen-steps--two");var n=0;st.forEach(function(e){if(e.style.display==="none")return;n++;var dot=e.querySelector(".ezen-steps__dot");if(dot&&!dot.querySelector("svg"))dot.textContent=n;});}}'
 			. 'late();document.addEventListener("DOMContentLoaded",late);window.addEventListener("load",late);'
@@ -130,7 +134,7 @@ foreach ( $defs as $slug => $d ) {
 				'id'         => substr( md5( 'ezen-sc-' . $slug ), 0, 7 ),
 				'elType'     => 'widget',
 				'widgetType' => 'shortcode',
-				'settings'   => array( 'shortcode' => $d['shortcode'], '_css_classes' => 'ezen__card' ),
+				'settings'   => array( 'shortcode' => $d['shortcode'], '_css_classes' => 'ezen__card', '_element_id' => 'ezen-form' ),
 				'elements'   => array(),
 			),
 		),

@@ -67,9 +67,7 @@ $area_anchors = array(
 	'facilitation-and-learning'        => 'facilitation',
 	'story-telling'                    => 'storytelling',
 	'design-thinking'                  => 'design-thinking',
-	'hr-advisory'                      => 'consulting',
 	'public-sector-solutions'          => 'public-sector',
-	'assessments'                      => 'assessments',
 );
 
 $GLOBALS['area_anchors'] = $area_anchors;
@@ -146,6 +144,8 @@ $case_pages = array(
 	'peer-to-peer-coaching-editable'           => 'EZ Peer to Peer Coaching (editable)',
 	'mentor-coaching-editable'                 => 'Mentor Coaching (editable)',
 	'leadership-executive-coaching-editable'   => 'Leadership/Executive Coaching (editable)',
+	'hr-advisory-editable'                    => 'HR Advisory (editable)',
+	'assessments-editable'                    => 'Assessments (editable)',
 	'pccp-editable'                            => 'PCCP (editable)',
 	'accp-editable'                            => 'ACCP (editable)',
 	'mcs-editable'                             => 'MCS Training (editable)',
@@ -317,7 +317,7 @@ $sol_url = isset( $page_ids['solutions'] ) ? (string) get_permalink( $page_ids['
 $menu_solutions = ez37h_menu_links(
 	'New Design Footer Solutions',
 	array(
-		array( 'HR Advisory & Solutions', $sol_url . '#consulting' ),
+		array( 'HR Advisory & Solutions', isset( $page_ids['hr-advisory'] ) ? (string) get_permalink( $page_ids['hr-advisory'] ) : $sol_url . '#consulting' ),
 		array( 'Facilitating Learning', isset( $page_ids['facilitating-learning'] ) ? (string) get_permalink( $page_ids['facilitating-learning'] ) : $sol_url . '#facilitation' ),
 		array( 'Coaching', $sol_url . '#coaching' ),
 		array( 'Coach Certification', $sol_url . '#coach-certification' ),
@@ -508,10 +508,10 @@ function ez37h_icon( string $name ): string {
 function ez37h_fly_html( array $page_ids ): string {
 	$sol  = ez37h_url( 'solutions', $page_ids );
 	$tree = array(
-		array( 'HR Advisory & Solutions', '#consulting', array(
-			array( 'Assessments', '#assessments' ),
+		array( 'HR Advisory & Solutions', 'hr-advisory', array(
+			array( 'Assessments', 'assessments' ),
 			array( 'Design Thinking', '#design-thinking' ),
-			array( 'HR Advisory', '#consulting' ),
+			array( 'HR Advisory', 'hr-advisory' ),
 			array( 'Public Sector Solutions', '#public-sector' ),
 			array( 'Storytelling', '#storytelling' ),
 		) ),

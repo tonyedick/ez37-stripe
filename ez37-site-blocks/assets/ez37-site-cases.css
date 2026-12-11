@@ -1536,3 +1536,34 @@
 .ez37 .ezc-impact .ezs-tcar { max-width: none; width: 100%; margin: 0; }
 .ez37 .ezg-bh + .ezs-tcar, .ez37.ezn .elementor-widget.ezg-bh + .e-con.ezs-tcar { margin-top: 20px; }
 @media (max-width: 767px) { .ez37 .ezs-tcar__track > .ezh-quote { flex-basis: 100%; } .ez37 .ezs-tcar__track { gap: 16px; } }
+
+/* ---- Optional eyebrow and button on a section (HR Advisory framework) ---- */
+.ez37 .ezc-oto .ezpg-eyebrow, .ez37 .ezc-oto .ezpg-eyebrow p { margin: 0 0 10px; }
+.ez37 .ezo-cta { margin: 36px 0 0; }
+.ez37.ezn .elementor-widget.ezo-cta { margin: 36px 0 0; width: auto; }
+
+/* ---- HR Advisory page ---- */
+/* Overview photo: same gutter on the right as the text has on the left (4vw, 24px min, 64px max). */
+.ez37 .ezhr-band .ezl-band__media img { inset: 56px auto 56px 0 !important; width: calc(100% - clamp(24px, 4vw, 64px)) !important; max-width: none; }
+@media (max-width: 860px) { .ez37 .ezhr-band .ezl-band__media img { inset: 0 !important; width: 100% !important; } }
+/* Step numbers are white on the indigo circle. */
+.ez37 .ezo-step .ezg-step__n, .ez37 .ezo-step .ezg-step__n p, .ez37 .ezo-step .ezg-step__n .elementor-widget-container, .ez37 .ezo-step .ezg-step__n .elementor-heading-title { color: #fff !important; }
+/* Button starts on the section's left margin. */
+.ez37 .ezo-cta, .ez37.ezn .elementor-widget.ezo-cta { margin-left: 0 !important; margin-right: auto !important; padding-left: 0 !important; text-align: left; align-self: flex-start; }
+.ez37 .ezo-cta .ez37-btn, .ez37.ezn .ezo-cta .elementor-button { margin-left: 0 !important; }
+
+/* Plain edges (no rounded corners) on the HR Advisory and Assessments panels. Number/tick circles stay round. */
+.ez37 .ezhr-plain .ezc-about__card, .ez37 .ezhr-plain .ezc-about__who, .ez37 .ezhr-plain .ezo-step, .ez37 .ezhr-plain .ezpg-fee__card,
+.ez37.ezn .ezhr-plain .e-con.ezc-about__card, .ez37.ezn .ezhr-plain .e-con.ezc-about__who, .ez37.ezn .ezhr-plain .e-con.ezo-step, .ez37.ezn .ezhr-plain .e-con.ezpg-fee__card { border-radius: 0 !important; }
+/* Assessments: two pillar cards, closing button band */
+.ez37 .ezas-two .ezo-steps, .ez37.ezn .ezas-two .e-con.ezo-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .ez37 .ezas-two .ezo-steps, .ez37.ezn .ezas-two .e-con.ezo-steps { grid-template-columns: 1fr; } }
+.ez37 .ezas-cta { padding: 8px 0 72px; background: #fff; }
+.ez37 .ezas-cta .ezo-cta { margin: 0; }
+.ez37 .ezl-band__text p a { color: var(--ez37-coral-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* "Why EZ37 Solutions": tighter space above and below the title (no rule, smaller gaps). */
+.ez37 .ezpg-fee.ezhr-plain { padding: 56px 0 64px; }
+.ez37 .ezpg-fee.ezhr-plain h2 { margin: 0 0 16px; }
+.ez37 .ezpg-fee.ezhr-plain .ezpg-fee__block, .ez37.ezn .ezpg-fee.ezhr-plain .e-con.ezpg-fee__block { margin-top: 0; padding-top: 0; border-top: 0; }
+/* Mobile: breathing room between the banner and the overview photo. */
+@media (max-width: 860px) { .ez37 .ezhr-band .ezl-band__media { margin-top: 28px; } }

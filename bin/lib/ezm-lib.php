@@ -46,8 +46,10 @@ function ezm_html_about( array $a ): string {
 	foreach ( $a['list'] as $t ) {
 		$li .= '<li>' . wp_kses( $t, array() ) . '</li>';
 	}
-	return '<div class="ezc-wrap"><div class="ezc-about__grid"><div class="ezc-about__main"><h2>' . ( $a['title'] ?? 'About the <span class="ez37-hl">Programme</span>' ) . '</h2><p class="ezc-about__lead">' . wp_kses( $a['lead'], array() ) . '</p>'
-		. '<p class="ezc-about__who"><b>' . wp_kses( $a['who_label'], array() ) . '</b>' . wp_kses( $a['who'], array() ) . '</p></div>'
+	$who = ! empty( $a['who'] ) ? '<p class="ezc-about__who"><b>' . wp_kses( $a['who_label'], array() ) . '</b>' . wp_kses( $a['who'], array() ) . '</p>' : '';
+	$eye = ! empty( $a['eyebrow'] ) ? '<span class="ezpg-eyebrow">' . esc_html( $a['eyebrow'] ) . '</span>' : '';
+	return '<div class="ezc-wrap"><div class="ezc-about__grid"><div class="ezc-about__main">' . $eye . '<h2>' . ( $a['title'] ?? 'About the <span class="ez37-hl">Programme</span>' ) . '</h2><p class="ezc-about__lead">' . wp_kses( $a['lead'], array() ) . '</p>'
+		. $who . '</div>'
 		. '<div class="ezc-about__card"><h3>' . esc_html( $a['list_in'] ) . '</h3><ul>' . $li . '</ul></div></div>' . ezg_html_principles( $a['principles'] ?? array() ) . '</div>';
 }
 
@@ -61,15 +63,16 @@ function ezm_native_about( array $a ): array {
 						array(
 							ezn_con(
 								array(
+									...( ! empty( $a['eyebrow'] ) ? array( ezn_text( '<p>' . esc_html( $a['eyebrow'] ) . '</p>', 'ezpg-eyebrow' ) ) : array() ),
 									ezn_heading( $a['title'] ?? 'About the <span class="ez37-hl">Programme</span>', 'h2' ),
 									ezn_text( '<p>' . wp_kses( $a['lead'], array() ) . '</p>', 'ezc-about__lead ezn-t' ),
-									ezn_con(
+									...( ! empty( $a['who'] ) ? array( ezn_con(
 										array(
 											ezn_heading( wp_kses( $a['who_label'], array() ), 'div', 'ezc-about__wl ezn-t' ),
 											ezn_text( '<p>' . wp_kses( $a['who'], array() ) . '</p>', 'ezc-about__wt ezn-t' ),
 										),
 										'ezc-about__who'
-									),
+									) ) : array() ),
 								),
 								'ezc-about__main'
 							),

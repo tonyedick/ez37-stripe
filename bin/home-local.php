@@ -130,16 +130,16 @@ $img_case    = ezh_media_dir( 'case', '_ez37_case' );
 $img_sol     = ezh_media_dir( 'solutions', '_ez37_solutions' );
 /* The five core services (same structure as the Solutions mega menu) plus Business and Management Consulting. Anchors point at the sections on the Solutions page. */
 $cards = array(
-	array( $img_sol['assessment-services'] ?? '', 'HR Advisory & Solutions', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', $solution . '#consulting' ),
-	array( $img_sol['facilitation-training'] ?? '', 'Facilitating Learning', 'Practical, engaging facilitation and training that turns learning into lasting change.', $solution . '#facilitation' ),
-	array( $img_proc['step-1'] ?? '', 'Coaching', 'Leadership and executive coaching, group and team coaching, and coaching skills training for managers and leaders.', $solution . '#coaching' ),
-	array( $img_sol['coach-certification'] ?? '', 'Coach Certification', 'ICF-accredited Level 1 (PCCP) and Level 2 (ACCP) programmes that take you from foundations to advanced coaching practice.', $solution . '#coach-certification' ),
+	array( $img_sol['assessment-services'] ?? '', 'HR Advisory & Solutions', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'hr-advisory' ) ),
+	array( $img_sol['facilitation-training'] ?? '', 'Facilitating Learning', 'Practical, engaging facilitation and training that turns learning into lasting change.', ezh_url( 'facilitating-learning' ) ),
+	array( $img_proc['step-1'] ?? '', 'Coaching', 'Leadership and executive coaching, group and team coaching, and coaching skills training for managers and leaders.', ezh_url( 'leadership-executive-coaching' ) ),
+	array( $img_sol['coach-certification'] ?? '', 'Coach Certification', 'ICF-accredited Level 1 (PCCP) and Level 2 (ACCP) programmes that take you from foundations to advanced coaching practice.', ezh_url( 'pccp' ) ),
 	array( $img_proc['step-2'] ?? '', 'Mentor Coaching', 'Mentor coaching, the Mentor Coach Specialisation (MCS) and the Advanced Mentor Coaching Mastery Program (AAMC) for experienced coaches.', ezh_url( 'mentor-coaching' ) ),
-	array( $img_sol['business-consulting'] ?? '', 'Business and Management Consulting', 'We work alongside leadership, HR and talent teams to design the frameworks, structures and processes that enable people to perform effectively.', $solution . '#consulting' ),
+	array( $img_sol['business-consulting'] ?? '', 'Business and Management Consulting', 'We work alongside leadership, HR and talent teams to design the frameworks, structures and processes that enable people to perform effectively.', ezh_url( 'contact-us' ) ),
 );
 $ch = '';
 foreach ( $cards as $c ) {
-	$ch .= '<article class="ezs-card"><div class="ezs-card__img">' . ( $c[0] ? '<img src="' . esc_url( $c[0] ) . '" alt="" loading="lazy">' : '' ) . '</div><div class="ezs-card__body"><h3>' . esc_html( $c[1] ) . '</h3><p>' . esc_html( $c[2] ) . '</p><a class="ezs-link" href="' . esc_url( $c[3] ) . '">' . esc_html( 'Explore ' . $c[1] ) . '</a></div></article>';
+	$ch .= '<article class="ezs-card"><div class="ezs-card__img">' . ( $c[0] ? '<img src="' . esc_url( $c[0] ) . '" alt="" loading="lazy">' : '' ) . '</div><div class="ezs-card__body"><h3>' . esc_html( $c[1] ) . '</h3><p>' . esc_html( $c[2] ) . '</p><a class="ezs-link" href="' . esc_url( $c[3] ) . '">' . esc_html( 'Business and Management Consulting' === $c[1] ? 'Talk to Us' : 'Explore ' . $c[1] ) . '</a></div></article>';
 }
 $sections[] = ezh_section( 'ezs-grid', '<div class="ezh-wrap"><span class="ezs-eyebrow">Our Solutions</span><h2 class="ezs-h2">How We <span>Support You</span></h2><div class="ezs-cards">' . $ch . '</div></div>' );
 $ezs_grid_idx = count( $sections ) - 1;

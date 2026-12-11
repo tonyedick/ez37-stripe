@@ -4,7 +4,7 @@
  * Each exists twice: ezo_html_section() for the normal pages and ezo_native_section() for the editable pages (native Elementor widgets).
  * Class names are shared, so one stylesheet (design/ez37-oto.css) styles both.
  *
- * A section is [ 'title' => html, 'lead' => [paragraph html, ...], 'kind' => 'steps' | 'bars' | 'dims', 'data' => ..., 'callout' => [label, text] (optional) ]
+ * A section is [ 'eyebrow' => text (optional), 'button' => [label, url] (optional), 'title' => html, 'lead' => [paragraph html, ...], 'kind' => 'steps' | 'bars' | 'dims', 'data' => ..., 'callout' => [label, text] (optional) ]
  *   steps: [ [stage, title, text], ... ]                      (five journey cards)
  *   bars:  [ 'title' =>, 'sub' =>, 'rows' => [ [label, percent], ... ] ]
  *   dims:  [ 'cards' => [ [title, text], ... ], 'points' => [ label, ... ] ]
@@ -16,7 +16,7 @@ function ezo_kses( string $t ): string {
 }
 
 function ezo_html_section( array $s ): string {
-	$o = '<div class="ezc-wrap"><h2>' . $s['title'] . '</h2>';
+	$o = '<div class="ezc-wrap">' . ( ! empty( $s['eyebrow'] ) ? '<span class="ezpg-eyebrow">' . esc_html( $s['eyebrow'] ) . '</span>' : '' ) . '<h2>' . $s['title'] . '</h2>';
 	foreach ( (array) ( $s['lead'] ?? array() ) as $p ) {
 		$o .= '<p class="ezo-lead">' . ezo_kses( $p ) . '</p>';
 	}
@@ -24,7 +24,7 @@ function ezo_html_section( array $s ): string {
 	if ( 'steps' === $s['kind'] ) {
 		$o .= '<div class="ezo-steps">';
 		foreach ( $d as $n => $st ) {
-			$o .= '<div class="ezo-step"><span class="ezg-step__n">' . ( $n + 1 ) . '</span><span class="ezo-step__k">' . ezm_t( $st[0] ) . '</span><h3>' . ezm_t( $st[1] ) . '</h3><p>' . ezm_t( $st[2] ) . '</p></div>';
+			$o .= '<div class="ezo-step"><span class="ezg-step__n">' . ( $n + 1 ) . '</span>' . ( '' !== $st[0] ? '<span class="ezo-step__k">' . ezm_t( $st[0] ) . '</span>' : '' ) . '<h3>' . ezm_t( $st[1] ) . '</h3><p>' . ezm_t( $st[2] ) . '</p></div>';
 		}
 		$o .= '</div>';
 	} elseif ( 'bars' === $s['kind'] ) {
@@ -44,6 +44,9 @@ function ezo_html_section( array $s ): string {
 		}
 		$o .= '</div>';
 	}
+	if ( ! empty( $s['button'] ) ) {
+		$o .= '<p class="ezo-cta"><a class="ez37-btn ez37-btn--lg" href="' . esc_url( $s['button'][1] ) . '">' . esc_html( $s['button'][0] ) . ' ' . ezh_i( 'arrow' ) . '</a></p>';
+	}
 	if ( ! empty( $s['callout'] ) ) {
 		$o .= '<p class="ezc-about__who ezo-callout"><b>' . ezm_t( $s['callout'][0] ) . '</b>' . ezo_kses( $s['callout'][1] ) . '</p>';
 	}
@@ -51,7 +54,11 @@ function ezo_html_section( array $s ): string {
 }
 
 function ezo_native_section( array $s ): array {
-	$kids = array( ezn_heading( $s['title'], 'h2' ) );
+	$kids = array();
+	if ( ! empty( $s['eyebrow'] ) ) {
+		$kids[] = ezn_text( '<p>' . esc_html( $s['eyebrow'] ) . '</p>', 'ezpg-eyebrow' );
+	}
+	$kids[] = ezn_heading( $s['title'], 'h2' );
 	foreach ( (array) ( $s['lead'] ?? array() ) as $p ) {
 		$kids[] = ezn_text( '<p>' . ezo_kses( $p ) . '</p>', 'ezo-lead ezn-t' );
 	}
@@ -62,7 +69,7 @@ function ezo_native_section( array $s ): array {
 			$cards[] = ezn_con(
 				array(
 					ezn_text( '<p>' . ( $n + 1 ) . '</p>', 'ezg-step__n ezn-t' ),
-					ezn_heading( ezm_t( $st[0] ), 'div', 'ezo-step__k ezn-t' ),
+					...( '' !== $st[0] ? array( ezn_heading( ezm_t( $st[0] ), 'div', 'ezo-step__k ezn-t' ) ) : array() ),
 					ezn_heading( ezm_t( $st[1] ), 'h3', 'ezo-step__t ezn-t' ),
 					ezn_text( '<p>' . ezm_t( $st[2] ) . '</p>', 'ezo-step__p ezn-t' ),
 				),
@@ -105,6 +112,9 @@ function ezo_native_section( array $s ): array {
 			$pts[] = ezn_con( array( ezn_con( array(), 'ezo-time__d' ), ezn_heading( ezm_t( $p ), 'div', 'ezo-time__l ezn-t' ) ), 'ezo-time__p' );
 		}
 		$kids[] = ezn_con( $pts, 'ezo-time', array( 'flex_direction' => 'row' ) );
+	}
+	if ( ! empty( $s['button'] ) ) {
+		$kids[] = ezn_button( $s['button'][0] . ' →', $s['button'][1], 'ez37-btn', false, 'ez37-btn--lg ezo-cta' );
 	}
 	if ( ! empty( $s['callout'] ) ) {
 		$kids[] = ezn_con(

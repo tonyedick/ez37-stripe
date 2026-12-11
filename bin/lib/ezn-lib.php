@@ -275,7 +275,7 @@ function ezn_section_cards( array $cards ): array {
 					array(
 						ezn_heading( $c[1], 'h3' ),
 						ezn_text( '<p>' . $c[2] . '</p>' ),
-						ezn_heading( 'Explore ' . $c[1], 'div', 'ezs-link ezn-t', $c[3] ),
+						ezn_heading( 'Business and Management Consulting' === $c[1] ? 'Talk to Us' : 'Explore ' . $c[1], 'div', 'ezs-link ezn-t', $c[3] ),
 					),
 					'ezs-card__body'
 				),

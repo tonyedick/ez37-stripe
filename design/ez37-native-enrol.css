@@ -38,3 +38,21 @@
 .ez37.ezn .ezen__help a { color: var(--ez37-indigo) !important; font-weight: 600; }
 .ez37.ezn .ezen__grid > .elementor-widget.ezen__card { width: 100% !important; min-width: 0; margin: 0; }
 @media (max-width: 900px) { .ez37.ezn .e-con.ezen__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 16px 16px 56px; } .ez37.ezn .e-con.ezh-sec.ezen { padding-top: 24px; } }
+
+/* ---- Flat style (square form borders, steps as plain text links). Applied per page with the .ezen--flat class. ---- */
+.ez37.ezn .e-con.ezen-steps.ezen-steps--flat { display: flex !important; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 44px; max-width: none; margin: 32px auto 0; }
+.ez37.ezn .ezen-steps--flat > .elementor-widget { width: auto !important; margin: 0; flex: 0 0 auto; --container-widget-width: auto; --container-widget-flex-grow: 0; }
+.ez37.ezn .ezen-steps__txt p { margin: 0; font: 400 18px/1.2 Poppins, sans-serif; color: var(--ez37-muted, #6b6b85); cursor: default; }
+.ez37.ezn .ezen-steps__txt a, .ez37.ezn .ezen-steps__txt span { display: inline-block; padding: 6px 0 8px; border-bottom: 2px solid transparent; color: inherit; text-decoration: none; }
+.ez37.ezn .ezen-steps__txt b { margin-right: 10px; font-weight: 500; color: var(--ez37-indigo); opacity: .7; }
+.ez37.ezn .ezen-steps__txt.is-current b { font-weight: 700; opacity: 1; }
+.ez37.ezn .ezen-steps__txt.is-current p, .ez37.ezn .ezen-steps__txt.is-current a { color: var(--ez37-ink); font-weight: 600; cursor: pointer; }
+.ez37.ezn .ezen-steps__txt a { border-bottom-color: var(--ez37-indigo); }
+.ez37.ezn .ezen-steps__txt a:hover { color: var(--ez37-indigo); }
+.ez37.ezn .ezen__grid.ezen--flat .ezen__card .elementor-shortcode > div { border-radius: 0; }
+.ez37.ezn .ezen__grid.ezen--flat .ezen__card .ez37-checkout__field input,
+.ez37.ezn .ezen__grid.ezen--flat .ezen__card .ez37-checkout__field select,
+.ez37.ezn .ezen__grid.ezen--flat .ezen__card .ez37-checkout__field textarea,
+.ez37.ezn .ezen__grid.ezen--flat .ezen__card .ez37-checkout__test-notice,
+.ez37.ezn .ezen__grid.ezen--flat .ezen__card .ez37-checkout__error { border-radius: 0; }
+@media (max-width: 700px) { .ez37.ezn .e-con.ezen-steps.ezen-steps--flat { gap: 8px 28px; } }

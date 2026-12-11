@@ -33,6 +33,9 @@ $contact    = ezh_url( 'contact-us' );
 $lead_photo = ( ezh_media_dir( 'case', '_ez37_case' )['case-study-meeting'] ?? '' );
 $only       = array_filter( array_map( 'trim', explode( ',', (string) getenv( 'ONLY_SLUGS' ) ) ) );
 
+// Enrolment pages shown in the "flat" style (square form borders; the steps are plain text links, no pills). Add a key here to switch another programme over.
+$flat = array( 'coaching-skills' );
+
 $steps3 = array( 'Your details', 'Secure payment', 'Confirmation' );
 $steps2 = array( 'Your details', 'Confirmation' );
 
@@ -81,9 +84,16 @@ foreach ( $enrol as $key => $d ) {
 		$page = get_post( $id );
 	}
 
-	// Step pills: first is "current", the rest are upcoming.
+	$is_flat = true; // every enrolment page uses the flat style now
+
+	// Steps: first is "current", the rest are upcoming. Flat style = plain text; the first step is a link down to the form.
 	$pills = array();
 	foreach ( $steps as $i => $label ) {
+		if ( $is_flat ) {
+			$txt     = '<b>' . ( $i + 1 ) . '</b>' . esc_html( $label );
+			$pills[] = ezn_text( '<p>' . ( 0 === $i ? '<a href="#ezen-form">' . $txt . '</a>' : '<span>' . $txt . '</span>' ) . '</p>', 'ezen-steps__txt' . ( 0 === $i ? ' is-current' : '' ) );
+			continue;
+		}
 		$pills[] = ezn_con(
 			array(
 				ezn_text( '<p>' . ( $i + 1 ) . '</p>', 'ezen-steps__dot' ),
@@ -103,13 +113,13 @@ foreach ( $enrol as $key => $d ) {
 	$sections   = array();
 	$sections[] = ezn_section_bhero( $btitle, $lead_photo, 'Coaches in a certification session', array( array( $cname, ezh_url( $pslug ) ), 'Enrol' ) );
 	$sections[] = ezn_section(
-		'ezen',
+		'ezen' . ( $is_flat ? ' ezen--flat' : '' ),
 		array(
 			ezn_con(
 				array(
 					ezn_heading( $head, 'h2', 'ezen__h ezn-t' ),
 					ezn_text( '<p>' . esc_html( $lead ) . '</p>', 'ezen__lead' ),
-					ezn_con( $pills, 'ezen-steps' . ( 2 === count( $steps ) ? ' ezen-steps--two' : '' ) ),
+					ezn_con( $pills, 'ezen-steps' . ( 2 === count( $steps ) ? ' ezen-steps--two' : '' ) . ( $is_flat ? ' ezen-steps--flat' : '' ), $is_flat ? array( 'flex_direction' => 'row' ) : array() ),
 				),
 				'ezen__hero'
 			),
@@ -125,9 +135,9 @@ foreach ( $enrol as $key => $d ) {
 				),
 				'ezen__aside'
 			),
-			ezn_widget( 'shortcode', array( 'shortcode' => '[ez37_checkout offering="' . $key . '"]', '_css_classes' => 'ezen__card' ) ),
+			ezn_widget( 'shortcode', array( 'shortcode' => '[ez37_checkout offering="' . $key . '"]', '_css_classes' => 'ezen__card', '_element_id' => 'ezen-form' ) ),
 		),
-		'ezen__grid',
+		'ezen__grid' . ( $is_flat ? ' ezen--flat' : '' ),
 		array( 'flex_direction' => 'row' )
 	);
 
