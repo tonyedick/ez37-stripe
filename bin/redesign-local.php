@@ -29,22 +29,22 @@ if ( 'local' !== wp_get_environment_type() && false === strpos( home_url(), 'dde
 /* ------------------------------------------------------------------ tokens */
 
 $colors = array(
-	'New - Ink'          => '#14123F',
-	'New - Body Text'    => '#4A4968',
-	'New - Brand Indigo' => '#4338CA',
-	'New - Indigo Deep'  => '#1E1B6B',
-	'New - Indigo Tint'  => '#EEF0FF',
-	'New - Indigo Mist'  => '#F7F7FF',
-	'New - Accent Coral' => '#FF5A47',
-	'New - Coral Deep'   => '#D63424',
-	'New - Coral Hover'  => '#B42318',
+	'New - Ink'          => '#19233e',
+	'New - Body Text'    => '#4a5068',
+	'New - Brand Indigo' => '#19233e',
+	'New - Indigo Deep'  => '#19233e',
+	'New - Indigo Tint'  => '#edf0f6',
+	'New - Indigo Mist'  => '#f6f8fb',
+	'New - Accent Coral' => '#54bd8f',
+	'New - Coral Deep'   => '#387a79',
+	'New - Coral Hover'  => '#2a6160',
 	'New - Coral Tint'   => '#FFEDEA',
 	'New - Teal'         => '#0E9F8E',
 	'New - Teal Tint'    => '#E3F7F4',
 	'New - Amber'        => '#F5A524',
 	'New - Amber Tint'   => '#FFF4DC',
 	'New - White'        => '#FFFFFF',
-	'New - Line'         => '#E3E2F3',
+	'New - Line'         => '#e1e5ee',
 );
 
 // name => [family, weight, [desktop, tablet, mobile], line-height em, letter-spacing em, uppercase].
@@ -270,7 +270,7 @@ function ez37_swatches( array $colors ): array {
 					'html',
 					array(
 						'html' => sprintf(
-							'<div style="width:120px"><div style="height:56px;border-radius:12px;background:%1$s;border:1px solid #E3E2F3"></div><div style="font:600 12px Poppins,sans-serif;margin-top:8px;color:#14123F">%2$s</div><div style="font:400 12px Inter,sans-serif;color:#4A4968">%1$s</div></div>',
+							'<div style="width:120px"><div style="height:56px;border-radius:12px;background:%1$s;border:1px solid #e1e5ee"></div><div style="font:600 12px Poppins,sans-serif;margin-top:8px;color:#19233e">%2$s</div><div style="font:400 12px Inter,sans-serif;color:#4a5068">%1$s</div></div>',
 							esc_attr( $hex ),
 							esc_html( $title )
 						),

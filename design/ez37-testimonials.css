@@ -114,3 +114,24 @@
 .ez37 a.ezt-li .ezh-ico, .ez37 a.ezt-li .ezh-ico svg { color: inherit !important; stroke: currentColor !important; transition: transform .3s ease; }
 .ez37 a.ezt-li:hover .ezh-ico { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { .ez37 a.ezt-li, .ez37 a.ezt-li .ezh-ico { transition: none !important; } }
+
+/* "Ready to write your own story?" on phones: button lines up with the text on the left */
+@media (max-width: 767px) {
+	.ez37 .ezt-cta__row, .ez37.ezn .e-con.ezt-cta__row { flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; }
+	.ez37 .ezt-cta__row > a.ez37-btn, .ez37 .ezt-cta__row > .elementor-widget.ez37-btn, .ez37.ezn .ezt-cta__row > .elementor-widget-button { margin: 0 !important; align-self: flex-start !important; width: auto !important; text-align: left !important; }
+	.ez37.ezn .ezt-cta__row > .elementor-widget-button .elementor-widget-container, .ez37.ezn .ezt-cta__row > .elementor-widget-button .elementor-button-wrapper { margin: 0 !important; padding: 0 !important; text-align: left !important; justify-content: flex-start !important; }
+}
+
+/* Phones: stop the text block stretching (it had a 360px flex-basis that became a height), and pin the button to the left edge */
+@media (max-width: 767px) {
+	.ez37 .ezt-cta__row, .ez37.ezn .e-con.ezt-cta__row { gap: 20px !important; }
+	.ez37 .ezt-cta__text, .ez37.ezn .e-con.ezt-cta__text { flex: 0 0 auto !important; width: 100% !important; min-height: 0 !important; height: auto !important; }
+	.ez37 .ezt-cta__row .ez37-btn, .ez37 .ezt-cta__row .elementor-button, .ez37 .ezt-cta__row .elementor-widget-button, .ez37 .ezt-cta__row .elementor-widget-button * { margin-left: 0 !important; margin-right: auto !important; left: 0 !important; translate: none !important; transform: none !important; }
+	.ez37 .ezt-cta__row .elementor-widget-button .elementor-button { display: inline-flex !important; width: auto !important; }
+}
+
+/* Phones: the Elementor button widget wrapper carries the large-button padding (40px each side), which pushed the visible button in. Zero it so the button starts at the left text edge. */
+@media (max-width: 767px) {
+	.ez37.ezn .ezt-cta__row > .elementor-widget-button, .ez37.ezn .ezt-cta__row > .elementor-widget-button.ez37-btn, .ez37.ezn .ezt-cta__row > .elementor-widget-button.ez37-btn--lg { padding: 0 !important; margin: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; width: auto !important; max-width: none !important; float: none !important; }
+	.ez37.ezn .ezt-cta__row > .elementor-widget-button .elementor-button { padding: 19px 40px !important; }
+}

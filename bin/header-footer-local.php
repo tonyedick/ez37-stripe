@@ -231,9 +231,24 @@ foreach ( array_diff_key( array_merge( $main, $areas, $programmes, $case_items, 
 	ez37h_page( $slug, $title, $page_ids );
 }
 
+/* Link mode (set with bin/link-mode-local.php): 'editable' points every menu / footer / CTA link at the
+ * <slug>-editable-v2 page when one exists, so clients stay on the editable design. Falls back to the normal page. */
+$all_page_ids = array_values( $page_ids ); // header/footer must show on BOTH designs, whatever the link mode.
+if ( 'editable' === get_option( 'ez37_link_mode', 'normal' ) ) {
+	$swapped = 0;
+	foreach ( array_keys( $page_ids ) as $slug ) {
+		if ( '-editable' === substr( $slug, -9 ) || ! isset( $page_ids[ $slug . '-editable' ] ) ) {
+			continue;
+		}
+		$page_ids[ $slug ] = $page_ids[ $slug . '-editable' ];
+		$swapped++;
+	}
+	WP_CLI::log( "Link mode: editable ({$swapped} links point at editable pages)." );
+}
+
 // Pages made by redesign-local.php (components page) also get the new header/footer.
 $components = get_page_by_path( 'components-v2', OBJECT, 'page' );
-$condition_ids = array_values( $page_ids );
+$condition_ids = array_values( array_unique( array_merge( $all_page_ids, array_values( $page_ids ) ) ) );
 if ( $components ) {
 	$condition_ids[] = (int) $components->ID;
 }

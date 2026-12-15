@@ -41,7 +41,7 @@ $calendly = ezh_calendly_url(); // single source: lib/ezh-lib.php
 
 // Placeholder photography (replace with real photos; keep file names or edit the keys).
 $imgs   = ezh_media_dir( 'about', '_ez37_about' );
-$bg     = $imgs['main'] ?? '';
+$bg     = $imgs['who-we-are'] ?? ( $imgs['hero-workshop'] ?? '' ); // same image as the About hero banner
 $formph = $imgs['hero-workshop'] ?? ( $imgs['inset'] ?? '' );
 
 /* ----------------------------------------------------------- hero builders */
@@ -108,16 +108,7 @@ $sections[] = ezh_section(
 	</div></div>'
 );
 
-/* ------------------------------------------------- closing CTA (moved from Home) */
-$logo_urls = ezh_logo_urls();
-$sections[] = ezh_section(
-	'ezh-close',
-	'<div class="ezh-close__banner"><div class="ezh-close__card"><h2 class="ezh-h2">Ready To Build <span class="ez37-hl">Leaders Worth Following?</span></h2>
-	<p class="ezh-lead">Whether you know exactly what you need or are still working it out, we will meet you where you are.</p>
-	<div class="ezh-btnrow"><a class="ez37-btn" href="' . esc_url( $calendly ) . '" target="_blank" rel="noopener">Book a Consultation</a><a class="ez37-btn-outline" href="' . esc_url( ezh_url( 'solutions' ) ) . '">Explore Solutions</a></div>
-	<p class="ezh-note">30-minute call. No pitch, just diagnosis.</p><hr>
-	<p class="ezh-note" style="margin:0 0 16px">Join the organisations building their next generation of leaders</p>' . ezh_logo_row( $logo_urls, array( 'AXA', 'FirstBank', 'MTN', 'TotalEnergies', 'GTCO' ) ) . '</div></div>'
-);
+/* The closing 'Ready To Build Leaders Worth Following?' CTA was removed from the Contact page. */
 
 /* ------------------------------------------------- form behaviour (preview) */
 $js_file = __DIR__ . '/../design/ez37-components.js';

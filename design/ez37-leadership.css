@@ -16,14 +16,14 @@
 .ez37 .ezl-band__text .ez37-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
 .ez37 .ezl-band__media { position: relative; min-height: 520px; }
 .ez37 .ezl-band__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.ez37 .ezl-badge { position: absolute; z-index: 2; left: -75px; top: 50%; transform: translateY(-50%); width: 150px; height: 150px; filter: drop-shadow(0 10px 24px rgba(20, 18, 63, 0.25)); }
+.ez37 .ezl-badge { position: absolute; z-index: 2; left: -75px; top: 50%; transform: translateY(-50%); width: 150px; height: 150px; filter: drop-shadow(0 10px 24px rgba(25, 35, 62, 0.25)); }
 /* Who this course is for */
-.ez37 .ezl-for { background: radial-gradient(circle at 12% 110%, rgba(255, 90, 71, 0.4), rgba(255, 90, 71, 0) 55%), linear-gradient(135deg, #1E1B6B 0%, #4338CA 100%); padding: 88px 0; }
+.ez37 .ezl-for { background: radial-gradient(circle at 12% 110%, rgba(74, 165, 159, 0.4), rgba(74, 165, 159, 0) 55%), linear-gradient(135deg, var(--ez37-dark-1) 0%, var(--ez37-dark-2) 100%); padding: 88px 0; }
 .ez37 .ezl-for__inner { padding: 0 clamp(24px, 4vw, 64px); }
 .ez37 .ezl-for h2 { margin: 0 0 16px; text-align: center; color: #fff; font: 600 clamp(30px, 3.4vw, 46px)/1.12 Poppins, sans-serif; }
 .ez37 .ezl-for__sub { margin: 0 auto 48px; max-width: 880px; text-align: center; color: rgba(255, 255, 255, 0.9); font-size: 18px; line-height: 1.6; }
 .ez37 .ezl-for__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.ez37 .ezl-for__card { background: #fff; border-radius: 20px; padding: 24px 24px 32px; box-shadow: 0 14px 40px rgba(20, 18, 63, 0.25); }
+.ez37 .ezl-for__card { background: #fff; border-radius: 20px; padding: 24px 24px 32px; box-shadow: 0 14px 40px rgba(25, 35, 62, 0.25); }
 .ez37 .ezl-for__img { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--ez37-tint); margin-bottom: 20px; }
 .ez37 .ezl-for__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ez37 .ezl-for__card h3 { margin: 0 0 10px; font: 600 20px/1.3 Poppins, sans-serif; color: var(--ez37-ink); }

@@ -13,7 +13,7 @@
 
 /* Privacy Policy / Terms & Conditions tabs (radio buttons, no JavaScript). */
 .ez37 .ezl-tabs__in { position: absolute; opacity: 0; pointer-events: none; }
-.ez37 .ezl-tabs__bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 36px; padding: 8px; background: #fff; border: 1px solid var(--ez37-line); border-radius: 14px; box-shadow: 0 8px 24px rgba(20, 18, 63, .08); }
+.ez37 .ezl-tabs__bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 36px; padding: 8px; background: #fff; border: 1px solid var(--ez37-line); border-radius: 14px; box-shadow: 0 8px 24px rgba(25, 35, 62, .08); }
 .ez37 .ezl-tabs__bar label { padding: 12px 22px; border-radius: 10px; font: 600 16px/1.2 "Inter", sans-serif; color: var(--ez37-indigo); cursor: pointer; transition: background .2s ease, color .2s ease; }
 .ez37 .ezl-tabs__bar label:hover { background: var(--ez37-tint, #eef0fc); }
 .ez37 .ezl-tabs__panel { display: none; }
@@ -21,5 +21,5 @@
 .ez37 #ezl-tab-terms:checked ~ .ezl-tabs__bar label[for="ezl-tab-terms"] { background: var(--ez37-indigo); color: #fff; }
 .ez37 #ezl-tab-privacy:checked ~ .ezl-tabs__panel--privacy,
 .ez37 #ezl-tab-terms:checked ~ .ezl-tabs__panel--terms { display: block; }
-.ez37 .ezl-tabs__in:focus-visible ~ .ezl-tabs__bar { outline: 3px solid rgba(67, 56, 202, .4); outline-offset: 2px; }
+.ez37 .ezl-tabs__in:focus-visible ~ .ezl-tabs__bar { outline: 3px solid rgba(25, 35, 62, .4); outline-offset: 2px; }
 .ez37 .ezl-tabs__panel > .ezl-sec:first-of-type { border-top: 0; padding-top: 0; }

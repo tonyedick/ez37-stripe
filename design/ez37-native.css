@@ -210,7 +210,7 @@
 /* Photo slides: the widget wrapper is the fading layer; the picture fills it. Focal point per slide position. */
 .ez37 .ezs-hero__slide > .elementor-widget-container { height: 100%; width: 100%; }
 .ez37 .ezs-hero__slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 68% 30%); display: block; }
-.ez37 .ezs-hero__slide--1 { --pos: 68% 30%; --posm: 62% 30%; }
+.ez37 .ezs-hero__slide--1 { --pos: 50% 25%; --posm: 50% 25%; }
 .ez37 .ezs-hero__slide--2 { --pos: 72% 30%; --posm: 70% 30%; }
 .ez37 .ezs-hero__slide--3 { --pos: 70% 30%; --posm: 66% 30%; }
 .ez37 .ezs-hero__slide--4 { --pos: 60% 30%; --posm: 60% 30%; }
@@ -226,7 +226,7 @@
 .ez37 .ezs-hero__ghostw .elementor-button:hover { background: #fff; color: var(--ez37-ink); }
 /* Elementor editor: show every photo and text block side by side / one under another so each can be edited. */
 .elementor-editor-active .ez37 .ezs-hero__stage { flex-direction: column; align-items: stretch; }
-.elementor-editor-active .ez37 .ezs-hero__slides { position: relative; inset: auto; display: flex; flex-direction: row; gap: 12px; padding: 12px; background: #14123f; }
+.elementor-editor-active .ez37 .ezs-hero__slides { position: relative; inset: auto; display: flex; flex-direction: row; gap: 12px; padding: 12px; background: #19233e; }
 .elementor-editor-active .ez37 .ezs-hero__slide { position: relative; inset: auto; opacity: 1; flex: 1; height: 160px; }
 .elementor-editor-active .ez37 .ezs-hero__shade { display: none; }
 .elementor-editor-active .ez37 .ezs-hero__copies .ezs-hero__copy { grid-area: auto; opacity: 1; visibility: visible; transform: none; margin-bottom: 24px; }

@@ -126,3 +126,15 @@
 .ez37 .ezt-linkedin a.elementor-button:hover .elementor-button-content-wrapper,
 .ez37 .ezt-linkedin a.elementor-button:hover .elementor-button-text,
 .ez37 .ezt-linkedin a.elementor-button:focus-visible .elementor-button-text { color: #fff !important; }
+@media (max-width: 767px) {
+	.ez37.ezn .e-con.ezt-cta__row { flex-direction: column !important; align-items: flex-start !important; }
+	.ez37.ezn .ezt-cta__row > .elementor-widget-button { margin: 0 !important; align-self: flex-start !important; width: auto !important; }
+	.ez37.ezn .ezt-cta__row > .elementor-widget-button .elementor-widget-container, .ez37.ezn .ezt-cta__row > .elementor-widget-button .elementor-button-wrapper { margin: 0 !important; padding: 0 !important; text-align: left !important; justify-content: flex-start !important; }
+}
+@media (max-width: 767px) {
+	.ez37.ezn .e-con.ezt-cta__row { gap: 20px !important; }
+	.ez37.ezn .e-con.ezt-cta__text { flex: 0 0 auto !important; width: 100% !important; --width: 100% !important; min-height: 0 !important; height: auto !important; }
+}
+@media (max-width: 767px) {
+	.ez37.ezn .ezt-cta__row > .elementor-widget-button, .ez37.ezn .ezt-cta__row > .elementor-widget-button.ez37-btn--lg { padding: 0 !important; margin: 0 !important; background: none !important; box-shadow: none !important; width: auto !important; }
+}

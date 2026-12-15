@@ -47,7 +47,7 @@ $sections[] = ezh_section(
 );
 
 /* ---- Background screening: lead + callout + card of offerings ---- */
-$sections[] = ezh_section( 'ezc-about ezhr-plain', ezm_html_about( $d['screening'] ) );
+$sections[] = ezh_section( 'ezc-about ezhr-plain ezhr-screen', ezm_html_about( $d['screening'] ) );
 
 /* ---- Framework: five numbered cards + button ---- */
 $f          = $d['framework'];

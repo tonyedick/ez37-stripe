@@ -13,7 +13,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function ezh_url( string $slug ): string {
-	$p = get_page_by_path( $slug . '-v2', OBJECT, 'page' );
+	$p = null;
+	if ( 'editable' === get_option( 'ez37_link_mode', 'normal' ) && '-editable' !== substr( $slug, -9 ) ) {
+		$p = get_page_by_path( $slug . '-editable-v2', OBJECT, 'page' ); // client-review mode: prefer the editable twin.
+	}
+	if ( ! $p ) {
+		$p = get_page_by_path( $slug . '-v2', OBJECT, 'page' );
+	}
 	return $p ? get_permalink( $p ) : '#';
 }
 
@@ -333,12 +339,12 @@ function ezh_section_framework( string $about ): array {
 			<p class="ezh-lead">Placeholder copy. A sequential framework: build the foundation before the next layer. Each level shows where a team is today and exactly what to work on next.</p>
 			<a class="ez37-btn" href="' . esc_url( $about ) . '">See The Full Framework ' . ezh_i( 'arrow' ) . '</a></div>
 		<div><svg viewBox="0 0 520 440" role="img" aria-label="Six-level framework pyramid"><g stroke="#fff" stroke-width="3" stroke-linejoin="round">
-			<polygon points="260,20 310,100 210,100" fill="#1e1b6b"/>
-			<polygon points="210,100 310,100 350,165 170,165" fill="#4338ca"/>
-			<polygon points="170,165 350,165 390,230 130,230" fill="#d63424"/>
+			<polygon points="260,20 310,100 210,100" fill="#19233e"/>
+			<polygon points="210,100 310,100 350,165 170,165" fill="#19233e"/>
+			<polygon points="170,165 350,165 390,230 130,230" fill="#387a79"/>
 			<polygon points="130,230 390,230 430,295 90,295" fill="#f5a524"/>
 			<polygon points="90,295 430,295 470,360 50,360" fill="#0e9f8e"/>
-			<polygon points="50,360 470,360 500,420 20,420" fill="#14123f"/></g>
+			<polygon points="50,360 470,360 500,420 20,420" fill="#19233e"/></g>
 			<g font-family="Poppins,sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle"><text x="260" y="85">6</text><text x="260" y="140">5</text><text x="260" y="205">4</text><text x="260" y="270">3</text><text x="260" y="335">2</text><text x="260" y="396">1</text></g></svg></div>
 		</div></div>'
 	);
@@ -531,7 +537,7 @@ function ezh_nav_switch( bool $with_button = false ): string {
  * Page banner: photo background under a dark indigo overlay, large left-aligned page title with a small breadcrumb.
  * $buttons / $img_url / $alt are kept for compatibility but no longer rendered.
  */
-function ezh_banner_hero( string $title, string $lead, array $buttons, string $img_url, string $alt = '', $crumb = '', bool $show_title = true ): array {
+function ezh_banner_hero( string $title, string $lead, array $buttons, string $img_url, string $alt = '', $crumb = '', bool $show_title = true, bool $top = false ): array {
 	$crumb = $crumb ? $crumb : $title;
 	$home_v2 = get_page_by_path( 'home-v2', OBJECT, 'page' );
 	$trail   = '<a href="' . esc_url( $home_v2 ? get_permalink( $home_v2 ) : home_url( '/' ) ) . '">Home</a>';
@@ -541,7 +547,7 @@ function ezh_banner_hero( string $title, string $lead, array $buttons, string $i
 	}
 	return ezh_section(
 		'ezs-bhero',
-		'<div class="ezs-bhero__stage"' . ( $img_url ? ' style="--bh-img:url(\'' . esc_url( $img_url ) . '\')"' : '' ) . '>' . ezh_nav_switch() . '
+		'<div class="ezs-bhero__stage"' . ( $img_url ? ' style="--bh-img:url(\'' . esc_url( $img_url ) . '\')' . ( $top ? ';--bh-pos:0%' : '' ) . '"' : '' ) . '>' . ezh_nav_switch() . '
 		<div class="ezs-bhero__copy">
 		<nav class="ezs-bhero__crumbs" aria-label="Breadcrumb">' . $trail . '</nav>
 		<h1>' . esc_html( $title ) . '</h1>'
@@ -624,7 +630,7 @@ function ezh_section_impact(): array {
 	<div class="ezim__creds">' . $ch . '</div>
 	<span class="ezs-eyebrow ezim__also">Also recognised by</span>
 	<p class="ezim__rec">Chartered Institute of Bankers of Nigeria (CIBN) <i>&middot;</i> Signatory to the GLC Principles of Learning</p>
-	<div class="ezim__cta">' . ezh_i( 'mail' ) . '<p><b>Find out how we can partner with you.</b> Schedule a call with our CEO, Adaora Ayoade: <a href="mailto:adaora@ez37solutions.org">adaora@ez37solutions.org</a></p></div>
+	<div class="ezim__cta">' . ezh_i( 'mail' ) . '<p><b>Find out how we can partner with you.</b> Schedule a call with our CEO, Adaora Ayoade: <a href="mailto:info@ez37solutions.org">info@ez37solutions.org</a></p></div>
 	</div>'
 	);
 }

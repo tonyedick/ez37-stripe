@@ -28,24 +28,40 @@ $d       = ezas_data();
 $contact = ezh_url( 'contact-us' );
 $sol     = ezh_media_dir( 'solutions', '_ez37_solutions' );
 
-$band = static function ( array $b, string $img, string $alt, bool $flip ) use ( $contact ): string {
-	$paras = '';
-	foreach ( $b['text'] as $i => $t ) {
-		$paras .= '<p' . ( 0 === $i ? '' : '' ) . '>' . str_replace( '%CONTACT%', esc_url( $contact ), $t ) . '</p>';
+$bold = static function ( string $t ): string {
+	$p = strpos( $t, ':' );
+	return false === $p ? esc_html( $t ) : '<strong>' . esc_html( substr( $t, 0, $p + 1 ) ) . '</strong>' . esc_html( substr( $t, $p + 1 ) );
+};
+$ticks = static function ( array $items ) use ( $bold ): string {
+	$o = '<ul class="ezx-list">';
+	foreach ( $items as $t ) {
+		$o .= '<li>' . ezh_i( 'check' ) . '<span class="ezx-list__t">' . $bold( $t ) . '</span></li>';
 	}
-	$text  = '<div class="ezl-band__text"><span class="ezpg-eyebrow">' . esc_html( $b['eyebrow'] ) . '</span><h2>' . $b['title'] . '</h2>' . $paras . '</div>';
-	$media = '<div class="ezl-band__media">' . ( $img ? '<img class="ezl-band__img" src="' . esc_url( $img ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy">' : '' ) . '</div>';
-	return '<div class="ezl-band__grid">' . ( $flip ? $media . $text : $text . $media ) . '</div>';
+	return $o . '</ul>';
+};
+$para = static function ( array $b ) use ( $contact ): string {
+	$o = '';
+	foreach ( (array) ( $b['text'] ?? array( $b['lead'] ?? '' ) ) as $t ) {
+		$o .= '<p>' . str_replace( '%CONTACT%', esc_url( $contact ), $t ) . '</p>';
+	}
+	return $o;
 };
 
 $sections   = array();
-$sections[] = ezh_banner_hero( 'Assessments', $d['banner_lead'], array(), $sol['solutions-hero'] ?? '', 'Colleagues in a meeting', array( array( 'Solutions', ezh_url( 'solutions' ) ), 'Assessments' ), true );
+$sections[] = ezh_banner_hero( 'Assessments', $d['banner_lead'], array(), $sol['assessments-hero'] ?? ( $sol['solutions-hero'] ?? '' ), 'Colleagues reviewing an assessment report together', array( array( 'Solutions', ezh_url( 'solutions' ) ), 'Assessments' ), true );
 $sections[] = ezh_section( 'ezc-oto ezas-two ezhr-plain', ezo_html_section( $d['intro'] ) );
-$sections[] = ezh_section( 'ezc-about ezhr-plain', ezm_html_about( $d['360'] ) );
-$sections[] = ezh_section( 'ezl-band ezhr-band is-flip', $band( $d['disc'], $sol['coaching-skills-leaders'] ?? '', 'Leaders in a coaching conversation', true ) );
-$sections[] = ezh_section( 'ezl-band ezhr-band', $band( $d['wave'], $sol['assessment-services'] ?? '', 'People around a meeting table', false ) );
-$sections[] = ezh_section( 'ezc-about ezhr-plain', ezm_html_about( $d['mercer'] ) );
-$sections[] = ezh_section( 'ezas-cta', '<div class="ezc-wrap"><p class="ezo-cta"><a class="ez37-btn ez37-btn--lg" href="' . esc_url( $contact ) . '">' . esc_html( $d['cta'] ) . ' ' . ezh_i( 'arrow' ) . '</a></p></div>' );
+
+/* All four write-ups scroll on the left; the two lists sit in one sticky card on the right (same layout as the programme fee card). */
+$left = '';
+foreach ( array( '360', 'disc', 'wave', 'mercer' ) as $k ) {
+	$b     = $d[ $k ];
+	$eb    = ( 'disc' === $k || 'mercer' === $k ) ? '' : '<span class="ezpg-eyebrow">' . esc_html( $b['eyebrow'] ) . '</span>'; // Development / Selection shown once per group
+	$left .= '<div class="ezpg-fee__block ezas-block">' . $eb . '<h2>' . $b['title'] . '</h2><div class="ezpg-rich">' . $para( $b ) . '</div></div>';
+}
+$left .= '<p class="ezas-btn-row"><a class="ez37-btn ez37-btn--lg" href="' . esc_url( $contact ) . '">' . esc_html( $d['cta'] ) . ' ' . ezh_i( 'arrow' ) . '</a></p>'; // button at the end of the left column
+$card = '<aside class="ezpg-fee__card ezas-card" aria-label="What the assessments include"><h3>' . esc_html( $d['360']['list_in'] ) . '</h3>' . $ticks( $d['360']['list'] )
+	. '<div class="ezas-card__sep"></div><h3>' . esc_html( $d['mercer']['list_in'] ) . '</h3>' . $ticks( $d['mercer']['list'] ) . '</aside>';
+$sections[] = ezh_section( 'ezpg-fee ezhr-plain ezas-fee', '<div class="ezpg-fee__grid"><div class="ezpg-fee__text">' . $left . '</div>' . $card . '</div>' );
 
 ezh_save_page( $page->ID, $sections, array( 'ez37-redesign.css', 'ez37-home.css', 'ez37-programme.css', 'ez37-bhero.css', 'ez37-leadership.css', 'ez37-components.css', 'ez37-pcert.css', 'ez37-cases.css', 'ez37-group.css', 'ez37-oto.css' ) );
 WP_CLI::success( 'Assessments v2 built: ' . get_permalink( $page->ID ) );

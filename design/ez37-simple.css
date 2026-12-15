@@ -6,7 +6,7 @@
 .ez37 .ezs-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .ez37 .ezs-card { background: #fff; border: 0; border-radius: 0; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }
 .ez37 .ezs-card:hover { transform: translateY(-4px); box-shadow: var(--ez37-shadow-card-hover); }
-.ez37 .ezs-card__img { aspect-ratio: 4 / 3; background: linear-gradient(145deg, var(--ez37-indigo-deep), var(--ez37-indigo)); overflow: hidden; }
+.ez37 .ezs-card__img { aspect-ratio: 4 / 3; background: linear-gradient(145deg, var(--ez37-dark-1), var(--ez37-dark-2)); overflow: hidden; }
 .ez37 .ezs-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
 .ez37 .ezs-card:hover .ezs-card__img img { transform: scale(1.05); }
 .ez37 .ezs-card__body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -23,7 +23,7 @@
 .ez37 .ezs-band__text ul { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 10px; }
 .ez37 .ezs-band__text li { position: relative; padding-left: 22px; font: 500 16px "Inter", sans-serif; color: var(--ez37-ink); }
 .ez37 .ezs-band__text li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--ez37-coral-deep); }
-.ez37 .ezs-band__img { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3.6; background: linear-gradient(145deg, var(--ez37-indigo-deep), var(--ez37-indigo)); box-shadow: var(--ez37-shadow-card-hover); }
+.ez37 .ezs-band__img { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3.6; background: linear-gradient(145deg, var(--ez37-dark-1), var(--ez37-dark-2)); box-shadow: var(--ez37-shadow-card-hover); }
 .ez37 .ezs-band__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 1024px) { .ez37 .ezs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ez37 .ezs-band__grid { gap: 40px; } }
 @media (max-width: 767px) {
@@ -35,12 +35,12 @@
 }
 
 /* ---------- Hero: full-bleed photo carousel (First Ally style) ---------- */
-.ez37 .ezs-hero { background: var(--ez37-indigo-deep); }
-.ez37 .ezs-hero__stage { position: relative; width: 100%; min-height: 600px; display: flex; align-items: center; overflow: hidden; background: var(--ez37-indigo-deep); }
+.ez37 .ezs-hero { background: var(--ez37-dark-1); }
+.ez37 .ezs-hero__stage { position: relative; width: 100%; min-height: 600px; display: flex; align-items: center; overflow: hidden; background: var(--ez37-dark-1); }
 .ez37 .ezs-hero__slides, .ez37 .ezs-hero__shade { position: absolute; inset: 0; }
 .ez37 .ezs-hero__slide { position: absolute; inset: 0; background-size: cover; background-position: var(--pos, center 30%); opacity: 0; transition: opacity 1s ease; }
 .ez37 .ezs-hero__slide.is-on { opacity: 1; }
-.ez37 .ezs-hero__shade { background: linear-gradient(90deg, rgba(20, 18, 63, .88) 0%, rgba(20, 18, 63, .62) 45%, rgba(20, 18, 63, .1) 100%); }
+.ez37 .ezs-hero__shade { background: linear-gradient(90deg, rgba(25, 35, 62, .88) 0%, rgba(25, 35, 62, .62) 45%, rgba(25, 35, 62, .1) 100%); }
 .ez37 .ezs-hero__inner { position: relative; width: 100%; padding-top: 110px; padding-bottom: 110px; }
 .ez37 .ezs-hero__copy { max-width: 640px; }
 .ez37 .ezs-hero h1, .ez37 .ezs-hero .ezs-hero__title { font: 700 56px/1.12 "Poppins", sans-serif; color: #fff; margin: 0 0 20px; }
@@ -58,10 +58,10 @@
 	.ez37 .ezs-hero h1, .ez37 .ezs-hero .ezs-hero__title { font-size: 34px; }
 	.ez37 .ezs-hero p { font-size: 17px; }
 	.ez37 .ezs-hero__inner { padding-top: 72px; padding-bottom: 80px; }
-	.ez37 .ezs-hero__shade { background: linear-gradient(180deg, rgba(20, 18, 63, .8) 0%, rgba(20, 18, 63, .65) 100%); }
+	.ez37 .ezs-hero__shade { background: linear-gradient(180deg, rgba(25, 35, 62, .8) 0%, rgba(25, 35, 62, .65) 100%); }
 }
 
-.ez37 .ezs-hero__shade { background: linear-gradient(90deg, rgba(20, 18, 63, .9) 0%, rgba(20, 18, 63, .66) 42%, rgba(20, 18, 63, .08) 85%); }
+.ez37 .ezs-hero__shade { background: linear-gradient(90deg, rgba(25, 35, 62, .9) 0%, rgba(25, 35, 62, .66) 42%, rgba(25, 35, 62, .08) 85%); }
 .ez37 .ezh-logos { padding-top: 36px; }
 
 /* ---------- Header floats over the hero (Home): no coloured strip behind the rounded bar ---------- */
@@ -69,27 +69,27 @@
 .ez37 .ezs-hero__stage { min-height: calc(600px + var(--ezs-hh)); padding-top: var(--ezs-hh); box-sizing: border-box; }
 .ez37 .ezs-hero__inner { padding-top: 60px; padding-bottom: 100px; }
 .ez37 .ezs-hero__shade { background:
-	linear-gradient(180deg, rgba(20, 18, 63, .55) 0%, rgba(20, 18, 63, 0) 28%),
-	linear-gradient(90deg, rgba(20, 18, 63, .9) 0%, rgba(20, 18, 63, .66) 42%, rgba(20, 18, 63, .08) 85%); }
+	linear-gradient(180deg, rgba(25, 35, 62, .55) 0%, rgba(25, 35, 62, 0) 28%),
+	linear-gradient(90deg, rgba(25, 35, 62, .9) 0%, rgba(25, 35, 62, .66) 42%, rgba(25, 35, 62, .08) 85%); }
 @media (max-width: 767px) {
 	.ez37 .ezs-hero { --ezs-hh: 84px; }
 	.ez37 .ezs-hero__stage { min-height: calc(540px + var(--ezs-hh)); }
 	.ez37 .ezs-hero__inner { padding-top: 24px; padding-bottom: 80px; }
-	.ez37 .ezs-hero__shade { background: linear-gradient(180deg, rgba(20, 18, 63, .85) 0%, rgba(20, 18, 63, .65) 100%); }
+	.ez37 .ezs-hero__shade { background: linear-gradient(180deg, rgba(25, 35, 62, .85) 0%, rgba(25, 35, 62, .65) 100%); }
 }
 
 /* Flat nav sits above the hero in normal flow: no overlap, no extra top padding. */
 body:has(.ezs-navflat) .ez37 .ezs-hero__stage { padding-top: 0; min-height: 600px; }
 body:has(.ezs-navflat) .ez37 .ezs-hero__inner { padding-top: 100px; padding-bottom: 110px; }
-body:has(.ezs-navflat) .ez37 .ezs-hero__shade { background: linear-gradient(90deg, rgba(20, 18, 63, .9) 0%, rgba(20, 18, 63, .66) 42%, rgba(20, 18, 63, .08) 85%); }
+body:has(.ezs-navflat) .ez37 .ezs-hero__shade { background: linear-gradient(90deg, rgba(25, 35, 62, .9) 0%, rgba(25, 35, 62, .66) 42%, rgba(25, 35, 62, .08) 85%); }
 @media (max-width: 767px) {
 	body:has(.ezs-navflat) .ez37 .ezs-hero__stage { min-height: 540px; }
 	body:has(.ezs-navflat) .ez37 .ezs-hero__inner { padding-top: 64px; padding-bottom: 80px; }
-	body:has(.ezs-navflat) .ez37 .ezs-hero__shade { background: linear-gradient(180deg, rgba(20, 18, 63, .85) 0%, rgba(20, 18, 63, .65) 100%); }
+	body:has(.ezs-navflat) .ez37 .ezs-hero__shade { background: linear-gradient(180deg, rgba(25, 35, 62, .85) 0%, rgba(25, 35, 62, .65) 100%); }
 }
 
 /* DEV ONLY nav switch (home-local.php $nav_switch) */
-.ezs-navswitch { position: fixed; left: 12px; bottom: 12px; z-index: 99999; padding: 10px 14px; border: 0; border-radius: 999px; background: #14123f; color: #fff; font: 600 12px "Poppins", sans-serif; box-shadow: 0 8px 24px rgba(20, 18, 63, .35); cursor: pointer; }
+.ezs-navswitch { position: fixed; left: 12px; bottom: 12px; z-index: 99999; padding: 10px 14px; border: 0; border-radius: 999px; background: #19233e; color: #fff; font: 600 12px "Poppins", sans-serif; box-shadow: 0 8px 24px rgba(25, 35, 62, .35); cursor: pointer; }
 
 /* Per-slide copy: stacked in one grid cell, cross-faded with the photo */
 .ez37 .ezs-hero__copies { display: grid; max-width: 640px; }
@@ -103,8 +103,8 @@ body:has(.ezs-navflat) .ez37 .ezs-hero__shade { background: linear-gradient(90de
 .ez37 .ezh-about__text > .ezs-eyebrow { align-self: flex-start; }
 
 /* ---------- Quote band ---------- */
-.ez37 .ezs-quote { background: var(--ez37-indigo-deep); padding: 72px 0; position: relative; overflow: hidden; }
-.ez37 .ezs-quote::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 20%, rgba(255, 90, 71, .22) 0, rgba(255, 90, 71, 0) 45%), radial-gradient(circle at 10% 90%, rgba(67, 56, 202, .55) 0, rgba(67, 56, 202, 0) 50%); pointer-events: none; }
+.ez37 .ezs-quote { background: var(--ez37-dark-1); padding: 72px 0; position: relative; overflow: hidden; }
+.ez37 .ezs-quote::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 20%, rgba(74, 165, 159, .22) 0, rgba(74, 165, 159, 0) 45%), radial-gradient(circle at 10% 90%, rgba(39, 64, 107, .55) 0, rgba(39, 64, 107, 0) 50%); pointer-events: none; }
 .ez37 .ezs-quote__fig { position: relative; margin: 0 auto; max-width: 860px; text-align: center; }
 .ez37 .ezs-quote__mark { display: block; font: 700 96px/0.6 "Poppins", sans-serif; color: var(--ez37-coral); margin-bottom: 18px; }
 .ez37 .ezs-quote blockquote { margin: 0; padding: 0; border: 0; font: 600 32px/1.4 "Poppins", sans-serif; color: #fff; }
@@ -533,9 +533,19 @@ body:has(.ezs-navflat) .ez37 .ezs-hero__inner { padding-top: 56px; padding-botto
 .ez37 .ezpt__img--poster { background: #eef0fc; }
 .ez37 .ezpt__img--poster a { position: absolute; inset: 0; display: block; cursor: zoom-in; }
 .ez37 .ezpt__img--poster img { object-fit: contain; object-position: center; padding: 16px 0; box-sizing: border-box; }
-.ez37 .ezpt__img--poster a::after { content: "Click to enlarge"; position: absolute; right: 16px; bottom: 16px; background: rgba(20, 18, 63, .85); color: #fff; font: 600 12px/1 "Inter", sans-serif; letter-spacing: .04em; padding: 8px 12px; border-radius: 999px; }
+.ez37 .ezpt__img--poster a::after { content: "Click to enlarge"; position: absolute; right: 16px; bottom: 16px; background: rgba(25, 35, 62, .85); color: #fff; font: 600 12px/1 "Inter", sans-serif; letter-spacing: .04em; padding: 8px 12px; border-radius: 999px; }
 
 /* Home: the Peer to Peer band is tinted and the Resources band is white (swapped). */
 .ez37 .ezs-band.is-bleed.ezs-peer-band { background: var(--ez37-tint) !important; }
 .ez37 .ezh-res-band { background: #fff !important; }
-.ez37 .ezh-res-band .ezh-rcard:not(.is-solid) { background: #fff; border: 1px solid var(--ez37-line); box-shadow: 0 8px 24px rgba(20, 18, 63, .06); }
+.ez37 .ezh-res-band .ezh-rcard:not(.is-solid) { background: #fff; border: 1px solid var(--ez37-line); box-shadow: 0 8px 24px rgba(25, 35, 62, .06); }
+
+/* Home "How We Support You": more room between the title and the cards */
+.ez37 .ezs-grid .ezs-h2, .ez37.ezn .ezs-grid .elementor-widget.ezs-h2 { margin: 0 0 48px !important; }
+.ez37.ezn .ezs-grid .elementor-widget.ezs-h2 .elementor-heading-title { margin: 0 !important; }
+@media (max-width: 767px) { .ez37 .ezs-grid .ezs-h2, .ez37.ezn .ezs-grid .elementor-widget.ezs-h2 { margin-bottom: 32px !important; } }
+
+/* >>> TRIAL (15 Dec 2026): home "Discover the EZ37 Difference" photos with square corners. TO REVERT: delete everything from this line to the END TRIAL line, then run bin/build-site-css.sh */
+.ez37 .ezh-about__main, .ez37 .ezh-about__inset, .ez37 .ezh-about__main img, .ez37 .ezh-about__inset img,
+.ez37.ezn .ezh-about__main, .ez37.ezn .ezh-about__inset, .ez37.ezn .ezh-about__main .elementor-widget-container, .ez37.ezn .ezh-about__inset .elementor-widget-container { border-radius: 0 !important; }
+/* <<< END TRIAL */

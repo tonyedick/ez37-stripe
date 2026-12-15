@@ -30,7 +30,8 @@ require_once __DIR__ . '/lib/ezh-lib.php';
 // Placeholder photos (swap for real About-page photography; keep the same file names or edit the keys below).
 $about_imgs = ezh_media_dir( 'about', '_ez37_about' );  // main.jpg, inset.jpg
 $case_imgs  = ezh_media_dir( 'case', '_ez37_case' );    // case-study-meeting.jpg
-$big   = $about_imgs['who-we-are'] ?? $about_imgs['hero-workshop'] ?? ( $case_imgs['case-study-meeting'] ?? '' );
+$big   = $about_imgs['who-we-are-team'] ?? $about_imgs['who-we-are'] ?? $about_imgs['hero-workshop'] ?? ( $case_imgs['case-study-meeting'] ?? '' );
+$hero_img = $about_imgs['who-we-are'] ?? $about_imgs['hero-workshop'] ?? ( $case_imgs['case-study-meeting'] ?? '' ); // About hero banner image (kept as it was; the Who We Are photo is $big)
 $pic_a = $about_imgs['main'] ?? '';
 $pic_b = $about_imgs['inset'] ?? '';
 
@@ -50,7 +51,7 @@ foreach ( $stats as $s ) {
 }
 
 $sections   = array();
-$sections[] = ezh_banner_hero( 'About Us', '', array(), $big, 'EZ37 facilitator leading a leadership workshop', 'About', true );
+$sections[] = ezh_banner_hero( 'About Us', '', array(), $hero_img, 'EZ37 facilitator leading a leadership workshop', 'About', true );
 $sections[] = ezh_section(
 	'ezab-who',
 	'<div class="ezab-who__grid">

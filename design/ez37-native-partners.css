@@ -10,7 +10,7 @@
 .ez37 .ezp-lead { margin: 0 0 28px; }
 .ez37.ezn .e-con.ezp-item { padding: 22px 0; border-top: 1px solid var(--ez37-line); gap: 6px; }
 .ez37 .ezp-item__name, .ez37 .ezp-item__name .elementor-heading-title, .ez37 .ezp-item__name a { font: 600 20px/1.35 "Poppins", sans-serif; color: var(--ez37-indigo); text-decoration: none; text-align: left; }
-.ez37 .ezp-item__name a::after { content: " \2197"; }
+.ez37 .ezp-item__name a::after { content: none; }
 .ez37 .ezp-item__name a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ez37 .ezp-item__desc, .ez37 .ezp-item__desc p { font: 400 17px/1.75 "Inter", sans-serif; color: var(--ez37-body); max-width: 900px; }
 .ez37.ezn .e-con.ezp-logos { flex-direction: row; flex-wrap: wrap; gap: 24px; margin-top: 36px; width: 100%; --width: 100%; }
@@ -20,13 +20,13 @@
 @media (max-width: 900px) { .ez37.ezn .e-con.ezp-sec { padding: 36px 0 48px; } }
 
 /* Tab bar: same look as the Privacy Policy / Terms tabs (one rounded bar, pill labels, active pill in indigo). */
-.ez37.ezn .ezp-tabs .e-con.ezpt__tabs { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 0 0 36px; padding: 8px; width: 100%; --width: 100%; background: #fff; border: 1px solid var(--ez37-line); border-radius: 14px; box-shadow: 0 8px 24px rgba(20, 18, 63, .08); box-sizing: border-box; }
+.ez37.ezn .ezp-tabs .e-con.ezpt__tabs { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 0 0 36px; padding: 8px; width: 100%; --width: 100%; background: #fff; border: 1px solid var(--ez37-line); border-radius: 14px; box-shadow: 0 8px 24px rgba(25, 35, 62, .08); box-sizing: border-box; }
 .ez37.ezn .ezp-tabs .e-con.ezpt__tab { display: flex; flex-direction: row; flex: none; width: auto; --width: auto; padding: 12px 22px; border: 0; border-radius: 10px; background: transparent; color: var(--ez37-indigo); gap: 0; text-align: left; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .ez37.ezn .ezp-tabs .e-con.ezpt__tab:hover { background: var(--ez37-tint, #eef0fc); border: 0; }
 .ez37.ezn .ezp-tabs .e-con.ezpt__tab.is-on { background: var(--ez37-indigo); color: #fff; border: 0; }
 .ez37 .ezp-tabs .ezpt__tab > .elementor-widget { width: auto; }
 .ez37 .ezp-tabs .ezpt__tab b, .ez37 .ezp-tabs .ezpt__tab .elementor-heading-title { font: 600 16px/1.2 "Inter", sans-serif; letter-spacing: 0; text-transform: none; color: inherit; }
-.ez37 .ezp-tabs .ezpt__tab:focus-visible { outline: 3px solid rgba(67, 56, 202, .4); outline-offset: 2px; }
+.ez37 .ezp-tabs .ezpt__tab:focus-visible { outline: 3px solid rgba(25, 35, 62, .4); outline-offset: 2px; }
 
 /* Space under the intro line (Elementor's widget spacing rule was beating the margin). */
 .ez37.ezn .elementor-widget.ezp-lead { margin-bottom: 28px; }

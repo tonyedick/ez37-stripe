@@ -174,6 +174,10 @@
 
 .ez37-checkout__grid > .ez37-checkout__field--half {
 	grid-column: auto;
+	/* Side-by-side fields share a row: when one label wraps to two lines, keep both inputs on the same line. */
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
 }
 
 .ez37-checkout__field select,
@@ -334,7 +338,7 @@
 	position: fixed;
 	z-index: 100000;
 	inset: 0;
-	background: rgba(20, 18, 63, 0.45);
+	background: rgba(25, 35, 62, 0.45);
 }
 
 .ez37-drawer-backdrop[hidden] {
@@ -374,26 +378,26 @@ html body .ez37-drawer a.ez37-drawer__cancel {
 	transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 html body .ez37-drawer button.ez37-drawer__accept {
-	background: #d63424 !important;
-	border: 1.5px solid #d63424 !important;
+	background: #387a79 !important;
+	border: 1.5px solid #387a79 !important;
 	color: #fff !important;
-	box-shadow: 0 10px 24px rgba(214, 52, 36, 0.25);
+	box-shadow: 0 10px 24px rgba(56, 122, 121, 0.25);
 }
 html body .ez37-drawer button.ez37-drawer__accept:hover,
 html body .ez37-drawer button.ez37-drawer__accept:focus-visible {
-	background: #e8503f !important;
-	border-color: #e8503f !important;
+	background: #4a8f8e !important;
+	border-color: #4a8f8e !important;
 	transform: translateY(-1px);
 }
 html body .ez37-drawer a.ez37-drawer__cancel {
 	background: transparent !important;
-	border: 1.5px solid #4338ca !important;
-	color: #4338ca !important;
+	border: 1.5px solid #19233e !important;
+	color: #19233e !important;
 	box-shadow: none;
 }
 html body .ez37-drawer a.ez37-drawer__cancel:hover,
 html body .ez37-drawer a.ez37-drawer__cancel:focus-visible {
-	background: rgba(67, 56, 202, 0.08) !important;
+	background: rgba(25, 35, 62, 0.08) !important;
 }
 
 /* ---- Agreement drawer buttons, final: both ghost; hover fills indigo; left / right edges ---- */
@@ -401,8 +405,8 @@ html body .ez37-drawer .ez37-drawer__foot { justify-content: space-between; }
 html body .ez37-drawer button.ez37-drawer__accept,
 html body .ez37-drawer a.ez37-drawer__cancel {
 	background: transparent !important;
-	border: 1.5px solid #4338ca !important;
-	color: #4338ca !important;
+	border: 1.5px solid #19233e !important;
+	color: #19233e !important;
 	box-shadow: none !important;
 	transform: none !important;
 	transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease !important;
@@ -411,7 +415,7 @@ html body .ez37-drawer button.ez37-drawer__accept:hover,
 html body .ez37-drawer button.ez37-drawer__accept:focus-visible,
 html body .ez37-drawer a.ez37-drawer__cancel:hover,
 html body .ez37-drawer a.ez37-drawer__cancel:focus-visible {
-	background: #4338ca !important;
-	border-color: #4338ca !important;
+	background: #19233e !important;
+	border-color: #19233e !important;
 	color: #fff !important;
 }

@@ -191,7 +191,7 @@ function ezn_section_about( array $about_imgs, string $ceo_img, string $book_url
 	$text = array_merge(
 		ezn_head_group(
 			'Discover the EZ37 Difference',
-			'Excellence in <span class="ez37-hl">Coaching and Beyond</span>',
+			'17 Years of Excellence in <span class="ez37-hl">Coaching and Beyond</span>',
 			'Since 2009, EZ37 Solutions Limited has been a trusted leader in Human Resource and Management Consulting. We specialise in coaching, learning and development, assessments, HR advisory, and public sector solutions.'
 		),
 		array(
@@ -199,14 +199,6 @@ function ezn_section_about( array $about_imgs, string $ceo_img, string $book_url
 			ezn_con(
 				array(
 					ezn_con( $ceo, 'ezh-ceo', array( 'flex_direction' => 'row' ) ),
-					ezn_con(
-						array(
-							ezn_text( '<b>17</b>' ),
-							ezn_text( '<span>Years of<br>Experience</span>' ),
-						),
-						'ezh-years',
-						array( 'flex_direction' => 'row' )
-					),
 				),
 				'ezh-about__meta'
 			),
@@ -503,7 +495,7 @@ function ezn_section_team( array $coaches, array $coach_imgs ): array {
 					'loop'                         => 'yes',
 					'highlight_animation_duration' => 2000,
 					'highlight_iteration_delay'    => 3000,
-					'marker_color'                 => '#c5402f',
+					'marker_color'                 => '#387a79',
 					'stroke_width'                 => array( 'unit' => 'px', 'size' => 3, 'sizes' => array() ),
 					'rounded_edges'                => 'yes',
 					'_css_classes'                 => 'lbl ezn-circle-name',
@@ -588,12 +580,12 @@ function ezn_acc_item( string $q, string $a_html, string $class, bool $open = fa
  * Inner-page banner: photo under an indigo overlay, breadcrumb and large title.
  * Same look as ezh_banner_hero().
  */
-function ezn_section_bhero( string $title, string $img_url, string $img_alt, $crumb, string $lead = '' ): array {
+function ezn_section_bhero( string $title, string $img_url, string $img_alt, $crumb, string $lead = '', bool $top = false ): array {
 	$home = get_page_by_path( 'home-editable-v2', OBJECT, 'page' );
 	$url  = $home ? get_permalink( $home ) : home_url( '/' );
 	$kids = array( ezn_widget( 'html', array( 'html' => '<span class="ezs-navflat" hidden></span>' ) ) );
 	if ( $img_url ) {
-		$kids[] = ezn_image( $img_url, $img_alt, 'ezn-bimg' );
+		$kids[] = ezn_image( $img_url, $img_alt, $top ? 'ezn-bimg ezn-bimg--top' : 'ezn-bimg' );
 	}
 	$trail = '<a href="' . esc_url( $url ) . '">Home</a>';
 	foreach ( (array) $crumb as $i => $c ) {
@@ -718,7 +710,7 @@ function ezn_section_impact( array $stats, array $creds ): array {
 					ezn_con(
 						array(
 							ezn_icon( 'far fa-envelope' ),
-							ezn_text( '<p><b>Find out how we can partner with you.</b> Schedule a call with our CEO, Adaora Ayoade: <a href="mailto:adaora@ez37solutions.org">adaora@ez37solutions.org</a></p>' ),
+							ezn_text( '<p><b>Find out how we can partner with you.</b> Schedule a call with our CEO, Adaora Ayoade: <a href="mailto:info@ez37solutions.org">info@ez37solutions.org</a></p>' ),
 						),
 						'ezim__cta',
 						array( 'flex_direction' => 'row' )
@@ -929,7 +921,7 @@ function ezn_section_peer( string $img_url, string $href ): array {
 									'loop'                         => 'yes',
 									'highlight_animation_duration' => 2000,
 									'highlight_iteration_delay'    => 3000,
-									'marker_color'                 => '#c5402f',
+									'marker_color'                 => '#387a79',
 									'stroke_width'                 => array( 'unit' => 'px', 'size' => 2.5, 'sizes' => array() ),
 									'rounded_edges'                => 'yes',
 									'_css_classes'                 => 'ezs-eyebrow ezn-peer-eyebrow',

@@ -164,7 +164,7 @@ foreach ( $programmes as $key => $p ) {
 		$items[] = ezn_con(
 			array(
 				ezn_con( array( ezn_icon( 'fas fa-check' ) ), 'ezpg-facts__icon' ),
-				ezn_con( array( ezn_text( '<p>' . $price_sc . '</p>', 'ezpg-facts__b' ), ezn_text( '<p>' . esc_html( $p['fee_note'] ?? 'Programme fee, exclusive of VAT' ) . '</p>', 'ezpg-facts__s' ) ), 'ezpg-facts__txt' ),
+				ezn_con( array( ezn_text( '<p>' . esc_html( $p['strip_b'] ?? 'Enrolment open' ) . '</p>', 'ezpg-facts__b' ), ezn_text( '<p>' . esc_html( $p['strip_note'] ?? 'Secure online payment. Fee shown at checkout' ) . '</p>', 'ezpg-facts__s' ) ), 'ezpg-facts__txt' ),
 			),
 			'ezpg-facts__item',
 			array( 'flex_direction' => 'row' )

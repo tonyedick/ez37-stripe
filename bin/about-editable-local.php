@@ -29,10 +29,11 @@ require_once __DIR__ . '/lib/ezn-lib.php';
 
 $about_imgs = ezh_media_dir( 'about', '_ez37_about' );
 $case_imgs  = ezh_media_dir( 'case', '_ez37_case' );
-$big        = $about_imgs['who-we-are'] ?? $about_imgs['hero-workshop'] ?? ( $case_imgs['case-study-meeting'] ?? '' );
+$big        = $about_imgs['who-we-are-team'] ?? $about_imgs['who-we-are'] ?? $about_imgs['hero-workshop'] ?? ( $case_imgs['case-study-meeting'] ?? '' );
 
+$hero_img = $about_imgs['who-we-are'] ?? $about_imgs['hero-workshop'] ?? ( $case_imgs['case-study-meeting'] ?? '' ); // About hero banner image (kept as it was; the Who We Are photo is $big)
 $sections   = array();
-$sections[] = ezn_section_bhero( 'About Us', $big, 'EZ37 facilitator leading a leadership workshop', 'About' );
+$sections[] = ezn_section_bhero( 'About Us', $hero_img, 'EZ37 facilitator leading a leadership workshop', 'About' );
 
 $sections[] = ezn_section_who(
 	$big,

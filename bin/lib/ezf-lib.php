@@ -67,10 +67,24 @@ function ezfl_brochure_url(): string {
 	return (string) wp_get_attachment_url( $att );
 }
 
-/** The brochure viewer: the browser's own PDF reader in a frame, plus a plain download link. */
+/** The brochure block: page previews of the PDF beside a short pitch and download buttons (replaces the old embedded PDF viewer). */
 function ezfl_pdf_html( string $url ): string {
-	return '<div class="ezfl-pdf"><iframe src="' . esc_url( $url ) . '#view=FitH" title="Facilitating Learning brochure" loading="lazy"></iframe>'
-		. '<p class="ezfl-pdf__fb">Cannot see the brochure? <a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">Open or download the PDF</a>.</p></div>';
+	$m    = function_exists( 'ezh_media_dir' ) ? ezh_media_dir( 'facilitating', '_ez37_fl' ) : array();
+	$p1   = $m['flo-brochure-1'] ?? '';
+	$p2   = $m['flo-brochure-2'] ?? '';
+	$imgs = '';
+	if ( $p1 ) {
+		$imgs .= '<a class="ezfl-bro__pg ezfl-bro__pg--1" href="' . esc_url( $url ) . '" target="_blank" rel="noopener"><img src="' . esc_url( $p1 ) . '" alt="Brochure page 1: programme overview" loading="lazy"></a>';
+	}
+	if ( $p2 ) {
+		$imgs .= '<a class="ezfl-bro__pg ezfl-bro__pg--2" href="' . esc_url( $url ) . '" target="_blank" rel="noopener"><img src="' . esc_url( $p2 ) . '" alt="Brochure page 2: programme details" loading="lazy"></a>';
+	}
+	return '<div class="ezfl-bro"><div class="ezfl-bro__text"><span class="ezfl-bro__eyebrow">Programme brochure</span>'
+		. '<h3>Take the programme with you</h3>'
+		. '<p>The two-page brochure covers who the programme is for, what you will learn and how it runs. Download it to read offline or share with your team.</p>'
+		. '<div class="ezfl-bro__btns"><a class="ez37-btn" href="' . esc_url( $url ) . '" download>Download the brochure (PDF)</a>'
+		. '<a class="ez37-btn-outline" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">Open in a new tab</a></div></div>'
+		. '<div class="ezfl-bro__pages">' . $imgs . '</div></div>';
 }
 
 /** The enrolment form (Elementor Form widget). Field ids are what the emails and Submissions list use. */

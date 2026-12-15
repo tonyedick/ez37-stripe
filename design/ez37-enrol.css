@@ -30,9 +30,9 @@
 .ez37 .ezen__card .ez37-checkout__field { margin: 0 0 18px; }
 .ez37 .ezen__card .ez37-checkout__field label { display: block; font: 500 14px "Poppins", sans-serif; color: var(--ez37-ink); margin-bottom: 8px; }
 .ez37 .ezen__card .ez37-checkout__field input { width: 100%; box-sizing: border-box; padding: 14px 16px; border: 1.5px solid #b9b6e6; border-radius: 14px; font: 400 16px "Inter", sans-serif; color: var(--ez37-ink); background: #fff; }
-.ez37 .ezen__card .ez37-checkout__field input:focus { outline: none; border-color: var(--ez37-indigo); box-shadow: 0 0 0 4px rgba(67, 56, 202, .15); }
+.ez37 .ezen__card .ez37-checkout__field input:focus { outline: none; border-color: var(--ez37-indigo); box-shadow: 0 0 0 4px rgba(25, 35, 62, .15); }
 .ez37 .ezen__card .ez37-checkout__submit { margin: 8px 0 0; }
-.ez37 .ezen__card .ez37-checkout__submit button { width: 100%; padding: 16px 24px; border: 0; border-radius: 14px; background: var(--ez37-coral-deep); color: #fff; font: 600 16px "Poppins", sans-serif; cursor: pointer; box-shadow: 0 10px 24px rgba(214, 52, 36, .25); transition: transform .2s ease, background .2s ease; }
+.ez37 .ezen__card .ez37-checkout__submit button { width: 100%; padding: 16px 24px; border: 0; border-radius: 14px; background: var(--ez37-coral-deep); color: #fff; font: 600 16px "Poppins", sans-serif; cursor: pointer; box-shadow: 0 10px 24px rgba(56, 122, 121, .25); transition: transform .2s ease, background .2s ease; }
 .ez37 .ezen__card .ez37-checkout__submit button:hover { background: var(--ez37-coral); transform: translateY(-1px); }
 .ez37 .ezen__card .ez37-checkout__submit button:disabled { opacity: .6; cursor: wait; transform: none; }
 .ez37 .ezen__card .ez37-checkout__small { margin: 14px 0 0; font: 400 13px/1.5 "Inter", sans-serif; color: var(--ez37-body); text-align: center; }
@@ -44,7 +44,7 @@
 .ez37 .ezen__card .ez37-checkout__field select,
 .ez37 .ezen__card .ez37-checkout__field textarea { width: 100%; box-sizing: border-box; padding: 14px 16px; border: 1.5px solid #b9b6e6; border-radius: 14px; font: 400 16px "Inter", sans-serif; color: var(--ez37-ink); background: #fff; }
 .ez37 .ezen__card .ez37-checkout__field select:focus,
-.ez37 .ezen__card .ez37-checkout__field textarea:focus { outline: none; border-color: var(--ez37-indigo); box-shadow: 0 0 0 4px rgba(67, 56, 202, .15); }
+.ez37 .ezen__card .ez37-checkout__field textarea:focus { outline: none; border-color: var(--ez37-indigo); box-shadow: 0 0 0 4px rgba(25, 35, 62, .15); }
 .ez37 .ezen__card .ez37-checkout__optional { font: 400 13px "Inter", sans-serif; color: var(--ez37-body); }
 .ez37 .ezen__card .ez37-checkout__agree { margin: 4px 0 18px; font: 400 15px/1.5 "Inter", sans-serif; color: var(--ez37-body); }
 .ez37 .ezen__card .ez37-checkout__agree input { accent-color: var(--ez37-indigo); }
@@ -81,12 +81,12 @@ html body .ez37-drawer .ez37-drawer__cancel {
 	font: 600 15px/1 "Poppins", sans-serif !important; text-decoration: none !important;
 	cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease;
 }
-html body .ez37-drawer .ez37-drawer__accept { background: var(--ez37-coral-deep, #d63424) !important; color: #fff !important; border: 1.5px solid var(--ez37-coral-deep, #d63424) !important; box-shadow: 0 10px 24px rgba(214, 52, 36, .25); }
+html body .ez37-drawer .ez37-drawer__accept { background: var(--ez37-coral-deep, #387a79) !important; color: #fff !important; border: 1.5px solid var(--ez37-coral-deep, #387a79) !important; box-shadow: 0 10px 24px rgba(56, 122, 121, .25); }
 html body .ez37-drawer .ez37-drawer__accept:hover,
-html body .ez37-drawer .ez37-drawer__accept:focus-visible { background: var(--ez37-coral, #e8503f) !important; border-color: var(--ez37-coral, #e8503f) !important; transform: translateY(-1px); }
-html body .ez37-drawer .ez37-drawer__cancel { background: transparent !important; color: var(--ez37-indigo, #4338ca) !important; border: 1.5px solid var(--ez37-indigo, #4338ca) !important; box-shadow: none; }
+html body .ez37-drawer .ez37-drawer__accept:focus-visible { background: var(--ez37-coral, #4a8f8e) !important; border-color: var(--ez37-coral, #4a8f8e) !important; transform: translateY(-1px); }
+html body .ez37-drawer .ez37-drawer__cancel { background: transparent !important; color: var(--ez37-indigo, #19233e) !important; border: 1.5px solid var(--ez37-indigo, #19233e) !important; box-shadow: none; }
 html body .ez37-drawer .ez37-drawer__cancel:hover,
-html body .ez37-drawer .ez37-drawer__cancel:focus-visible { background: rgba(67, 56, 202, .08) !important; }
+html body .ez37-drawer .ez37-drawer__cancel:focus-visible { background: rgba(25, 35, 62, .08) !important; }
 
 /* Hero: no small badge pill above the title; title sits higher */
 .ez37 .ezen .ezh-badge-row { display: none !important; }

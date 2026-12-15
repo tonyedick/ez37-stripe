@@ -143,3 +143,44 @@
 .ez37 .ezpg-fee.ezhr-plain .ezpg-fee__block, .ez37.ezn .ezpg-fee.ezhr-plain .e-con.ezpg-fee__block { margin-top: 0; padding-top: 0; border-top: 0; }
 /* Mobile: breathing room between the banner and the overview photo. */
 @media (max-width: 860px) { .ez37 .ezhr-band .ezl-band__media { margin-top: 28px; } }
+
+/* Assessments: write-ups on the left, one sticky card (two tick lists) on the right. */
+.ez37 .ezas-fee .ezas-block { margin-top: 48px; padding-top: 0; border-top: 0; }
+.ez37 .ezas-fee .ezas-block:first-child { margin-top: 0; }
+.ez37 .ezas-fee .ezas-block h2 { margin: 0 0 14px; font: 700 clamp(26px, 2.8vw, 36px)/1.2 Poppins, sans-serif; color: var(--ez37-ink); }
+.ez37 .ezas-fee .ezas-block .ezpg-rich p { margin: 0 0 16px; font: 400 17px/1.75 Inter, sans-serif; color: var(--ez37-body); }
+.ez37 .ezas-fee .ezas-block .ezpg-rich a { color: var(--ez37-coral-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ez37 .ezas-card h3, .ez37 .ezas-card .elementor-heading-title { margin: 0 0 16px; font: 600 17px/1.4 Poppins, sans-serif; color: var(--ez37-ink); text-align: left; }
+.ez37 .ezas-card .ezx-list { margin: 0; padding: 0; display: grid; gap: 12px; list-style: none; }
+.ez37 .ezas-card .ezx-list li { display: flex; gap: 12px; align-items: flex-start; font: 400 15.5px/1.55 Inter, sans-serif; color: var(--ez37-ink); }
+.ez37 .ezas-card .ezx-list .ezh-ico { width: 20px; height: 20px; margin-top: 2px; color: var(--ez37-teal); flex: none; }
+.ez37 .ezas-card__sep, .ez37.ezn .e-con.ezas-card__sep { height: 0; min-height: 0; margin: 26px 0; padding: 0; border-top: 1px solid var(--ez37-line); }
+
+/* Assessments: spacing between left write-ups, single tick, tighter divider (Dec 2026) */
+.ez37 .ezpg-fee.ezas-fee .ezpg-fee__block.ezas-block, .ez37.ezn .ezpg-fee.ezas-fee .e-con.ezpg-fee__block.ezas-block { margin-top: 64px !important; }
+.ez37 .ezpg-fee.ezas-fee .ezpg-fee__block.ezas-block:first-child, .ez37.ezn .ezpg-fee.ezas-fee .e-con.ezpg-fee__block.ezas-block:first-child { margin-top: 0 !important; }
+.ez37 .ezas-card li::before, .ez37.ezn .ezas-card li::before, .ez37 .ezas-card .ezpg-rich ul li::before { content: none !important; display: none !important; }
+.ez37 .ezas-card .ezx-list li, .ez37.ezn .ezas-card .ezx-list li { padding-left: 0 !important; }
+.ez37 .ezas-card .ezas-card__sep, .ez37.ezn .ezas-card .e-con.ezas-card__sep { margin: 8px 0 20px !important; }
+
+/* Assessments intro paragraph spans the full section width */
+.ez37 .ezas-two .ezo-lead, .ez37 .ezas-two .ezo-lead p, .ez37.ezn .ezas-two .elementor-widget.ezo-lead, .ez37.ezn .ezas-two .ezo-lead .elementor-widget-container { max-width: none !important; width: 100% !important; }
+
+/* Assessments: Book a consultation button closes the left column */
+.ez37 .ezas-fee .ezas-btn-row { margin: 40px 0 0; }
+.ez37.ezn .ezas-fee .elementor-widget-button.ezas-btn { margin-top: 40px; }
+
+/* Assessments button: flush with the left edge of the text above it */
+.ez37 .ezas-fee .ezas-btn-row, .ez37 .ezas-fee .ezpg-fee__text > .ezas-btn-row { margin-left: 0 !important; padding-left: 0 !important; text-align: left !important; }
+.ez37.ezn .ezas-fee .elementor-widget-button.ezas-btn { margin-left: 0 !important; padding-left: 0 !important; width: auto !important; align-self: flex-start !important; text-align: left !important; }
+.ez37.ezn .ezas-fee .elementor-widget-button.ezas-btn .elementor-widget-container, .ez37.ezn .ezas-fee .elementor-widget-button.ezas-btn .elementor-button-wrapper { margin: 0 !important; padding: 0 !important; text-align: left !important; justify-content: flex-start !important; }
+.ez37 .ezas-fee .ezas-btn-row .ez37-btn { margin-left: 0 !important; }
+
+/* Assessments: DISC four styles on one line (desktop/tablet) */
+@media (min-width: 768px) { .ez37 .ezas-nowrap { white-space: nowrap; } }
+
+/* HR Advisory "Hire With Confidence": tinted brochure-navy band so it separates from the white sections above and below. */
+.ez37 .ezhr-screen, .ez37.ezn .e-con.ezhr-screen { background: var(--ez37-navy-tint, #edf0f6) !important; border-top: 1px solid var(--ez37-line, #e1e5ee); border-bottom: 1px solid var(--ez37-line, #e1e5ee); padding-top: 72px !important; padding-bottom: 72px !important; }
+.ez37 .ezhr-screen .ezc-about__card, .ez37 .ezhr-screen .ezc-about__who,
+.ez37.ezn .ezhr-screen .e-con.ezc-about__card, .ez37.ezn .ezhr-screen .e-con.ezc-about__who { background: #fff !important; }
+@media (max-width: 767px) { .ez37 .ezhr-screen, .ez37.ezn .e-con.ezhr-screen { padding-top: 48px !important; padding-bottom: 48px !important; } }

@@ -1,6 +1,6 @@
 /* Quote band: copied verbatim from ez37-simple.css so it matches the homepage exactly. */
-.ez37 .ezs-quote { background: var(--ez37-indigo-deep); padding: 72px 0; position: relative; overflow: hidden; }
-.ez37 .ezs-quote::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 20%, rgba(255, 90, 71, .22) 0, rgba(255, 90, 71, 0) 45%), radial-gradient(circle at 10% 90%, rgba(67, 56, 202, .55) 0, rgba(67, 56, 202, 0) 50%); pointer-events: none; }
+.ez37 .ezs-quote { background: var(--ez37-dark-1); padding: 72px 0; position: relative; overflow: hidden; }
+.ez37 .ezs-quote::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 20%, rgba(74, 165, 159, .22) 0, rgba(74, 165, 159, 0) 45%), radial-gradient(circle at 10% 90%, rgba(39, 64, 107, .55) 0, rgba(39, 64, 107, 0) 50%); pointer-events: none; }
 .ez37 .ezs-quote__fig { position: relative; margin: 0 auto; max-width: 860px; text-align: center; }
 .ez37 .ezs-quote__mark { display: block; font: 700 96px/0.6 "Poppins", sans-serif; color: var(--ez37-coral); margin-bottom: 18px; }
 .ez37 .ezs-quote blockquote { margin: 0; padding: 0; border: 0; font: 600 32px/1.4 "Poppins", sans-serif; color: #fff; }

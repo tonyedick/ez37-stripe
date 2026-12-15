@@ -68,7 +68,7 @@ $sections[] = ezn_section(
 );
 
 /* ---- Background screening ---- */
-$sections[] = ezhr_class( ezm_native_about( $d['screening'] ), 'ezhr-plain' );
+$sections[] = ezhr_class( ezm_native_about( $d['screening'] ), 'ezhr-plain ezhr-screen' );
 
 /* ---- Framework ---- */
 $f           = $d['framework'];

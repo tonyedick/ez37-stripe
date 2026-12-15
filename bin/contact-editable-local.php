@@ -51,7 +51,7 @@ $social   = array(
 );
 
 $imgs = ezh_media_dir( 'about', '_ez37_about' );
-$bg   = $imgs['main'] ?? '';
+$bg   = $imgs['who-we-are'] ?? ( $imgs['hero-workshop'] ?? '' ); // same image as the About hero banner
 $side = $imgs['hero-workshop'] ?? ( $imgs['inset'] ?? '' );
 
 /* ------------------------------------------------------------------- info panel */
@@ -109,14 +109,14 @@ $info_settings = array( 'flex_direction' => 'column' );
 if ( $side ) {
 	$info_settings += array(
 		'background_background'         => 'classic',
-		'background_color'              => '#1e1b6b',
+		'background_color'              => '#19233e',
 		'background_image'              => array( 'url' => $side, 'id' => (int) attachment_url_to_postid( $side ) ),
 		'background_position'           => 'center center',
 		'background_size'               => 'cover',
 		'background_repeat'             => 'no-repeat',
 		// Same gradient as the normal page, over the photo (opacity 1: Elementor's default overlay opacity is 0.5, which made it too light).
 		'background_overlay_background'     => 'gradient',
-		'background_overlay_color'          => 'rgba(20, 18, 63, 0.95)',
+		'background_overlay_color'          => 'rgba(25, 35, 62, 0.95)',
 		'background_overlay_color_stop'     => array( 'unit' => '%', 'size' => 0 ),
 		'background_overlay_color_b'        => 'rgba(52, 36, 118, 0.92)',
 		'background_overlay_color_b_stop'   => array( 'unit' => '%', 'size' => 100 ),
@@ -125,7 +125,7 @@ if ( $side ) {
 		'background_overlay_opacity'        => array( 'unit' => 'px', 'size' => 1 ),
 	);
 } else {
-	$info_settings += array( 'background_background' => 'classic', 'background_color' => '#1e1b6b' );
+	$info_settings += array( 'background_background' => 'classic', 'background_color' => '#19233e' );
 }
 
 /* ------------------------------------------------------------------- form (Elementor Form widget) */

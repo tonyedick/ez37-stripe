@@ -76,5 +76,5 @@
 .ez37.ezn .e-con.ezh-sec.ezpr-cta { gap: 0; padding: 28px 0; background: #fff; }
 .ez37.ezn .e-con.ezpr-cta__in { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 32px; width: 100%; --width: 100%; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; text-align: center; }
 .ez37.ezn .ezpr-cta__in > .elementor-widget { margin: 0; width: auto; }
-.ez37.ezn .ezpr-cta__h, .ez37.ezn .ezpr-cta__h .elementor-heading-title { margin: 0; color: #14123f; font: 700 clamp(20px, 2vw, 26px)/1.2 Poppins, sans-serif; }
+.ez37.ezn .ezpr-cta__h, .ez37.ezn .ezpr-cta__h .elementor-heading-title { margin: 0; color: #19233e; font: 700 clamp(20px, 2vw, 26px)/1.2 Poppins, sans-serif; }
 @media (max-width: 767px) { .ez37.ezn .e-con.ezpr-cta__in { flex-direction: column; gap: 16px; } }

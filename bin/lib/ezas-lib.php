@@ -28,7 +28,7 @@ function ezas_data(): array {
 			'eyebrow' => 'Development',
 			'title'   => 'DISC <span class="ez37-hl">Assessment</span>',
 			'text'    => array(
-				'DISC Assessment is a simple, practical, easy to remember and universally applicable model. It focuses on individual patterns of external, observable behaviors and measures the intensity of characteristics using scales of directness and openness for each of the four styles: <strong>Dominance (D), Influence (I), Steadiness (S), and Conscientiousness</strong>.',
+				'DISC Assessment is a simple, practical, easy to remember and universally applicable model. It focuses on individual patterns of external, observable behaviors and measures the intensity of characteristics using scales of directness and openness for each of the four styles:<br><strong class="ezas-nowrap">Dominance (D), Influence (I), Steadiness (S), and Conscientiousness</strong>.',
 				'Using the DISC model, it is easy to identify and understand ones own style, recognize and cognitively adapt to different styles, and develop a process to communicate more effectively with others.',
 			),
 		),

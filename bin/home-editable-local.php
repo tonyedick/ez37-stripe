@@ -59,7 +59,7 @@ $copy_two     = array( 'Your Partner in <span>Business Excellence</span>', 'Deli
 $copy_three   = array( 'Navigate Your Career <span>with Coaching</span>', 'We specialise in delivering diverse coaching and learning and development programmes that inspire employees to be more engaged and motivated.' );
 // photo, focal point desktop, focal point mobile, [headline html, paragraph]
 $hero_slides = array(
-	array( $hi['banner-1'] ?? '', '68% 30%', '62% 30%', $copy_default ),
+	array( $hi['banner-1-team'] ?? $hi['banner-1'] ?? '', '50% 25%', '50% 25%', $copy_default ),
 	array( $hi['banner-2'] ?? '', '72% 30%', '70% 30%', $copy_two ),
 	array( $hi['banner-3-sharp'] ?? '', '70% 30%', '66% 30%', $copy_three ),
 );
@@ -111,7 +111,7 @@ $img_sol     = ezh_media_dir( 'solutions', '_ez37_solutions' );
 $cards = array(
 	array( $img_sol['assessment-services'] ?? '', 'HR Advisory & Solutions', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'hr-advisory' ) ),
 	array( $img_sol['facilitation-training'] ?? '', 'Facilitating Learning', 'Practical, engaging facilitation and training that turns learning into lasting change.', ezh_url( 'facilitating-learning' ) ),
-	array( $img_proc['step-1'] ?? '', 'Coaching', 'Leadership and executive coaching, group and team coaching, and coaching skills training for managers and leaders.', ezh_url( 'leadership-executive-coaching' ) ),
+	array( $img_sol['coaching-card'] ?? ( $img_proc['step-1'] ?? '' ), 'Coaching', 'Leadership and executive coaching, group and team coaching, and coaching skills training for managers and leaders.', ezh_url( 'leadership-executive-coaching' ) ),
 	array( $img_sol['coach-certification'] ?? '', 'Coach Certification', 'ICF-accredited Level 1 (PCCP) and Level 2 (ACCP) programmes that take you from foundations to advanced coaching practice.', ezh_url( 'pccp' ) ),
 	array( $img_proc['step-2'] ?? '', 'Mentor Coaching', 'Mentor coaching, the Mentor Coach Specialisation (MCS) and the Advanced Mentor Coaching Mastery Program (AAMC) for experienced coaches.', ezh_url( 'mentor-coaching' ) ),
 	array( $img_sol['business-consulting'] ?? '', 'Business and Management Consulting', 'We work alongside leadership, HR and talent teams to design the frameworks, structures and processes that enable people to perform effectively.', ezh_url( 'contact-us' ) ),
@@ -193,7 +193,7 @@ $ezs_prog = ezn_section_programmes(
 			'Professional Coaching Certification Programme (PCCP)',
 			'A 60-hour ICF-accredited programme, including 10 hours of mentor coaching, that gives you a clear pathway to the ICF ACC credential.',
 			array( 'Develop and improve leadership skills', 'Fast track personal and professional development', 'Gain financial independence', 'Work from any location', 'Strengthen relationships', 'Expand professional networks' ),
-			$lead_imgs['team-flipchart'] ?? '',
+			( ezh_media_dir( 'about', '_ez37_about' )['pccp-training'] ?? ( $lead_imgs['team-flipchart'] ?? '' ) ),
 			ezh_url( 'pccp' ),
 		),
 		array(
@@ -202,7 +202,7 @@ $ezs_prog = ezn_section_programmes(
 			'Advanced Coach Certification Programme (ACCP)',
 			'The Advanced Coach Certification Programme (ACCP) aims for participants to demonstrate the ICF core competencies at an advanced level, thus providing excellent value for clients and organisations. The ACCP is designed to meet the Level 2 Coaching Education requirements of the ICF.',
 			array( 'Gain confidence to work with a broader range of clients by developing advanced coaching skills', 'Attain the required training hours to apply for a PCC credential', 'Support to accumulate qualification practice hours for a PCC credential' ),
-			ezh_media_dir( 'about', '_ez37_about' )['accp-meeting'] ?? '',
+			( ezh_media_dir( 'about', '_ez37_about' )['accp-coaching'] ?? ezh_media_dir( 'about', '_ez37_about' )['accp-meeting'] ?? '' ),
 			ezh_url( 'accp' ),
 		),
 	)
