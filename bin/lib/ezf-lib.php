@@ -84,7 +84,17 @@ function ezfl_pdf_html( string $url ): string {
 		. '<p>The two-page brochure covers who the programme is for, what you will learn and how it runs. Download it to read offline or share with your team.</p>'
 		. '<div class="ezfl-bro__btns"><a class="ez37-btn" href="' . esc_url( $url ) . '" download>Download the brochure (PDF)</a>'
 		. '<a class="ez37-btn-outline" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">Open in a new tab</a></div></div>'
-		. '<div class="ezfl-bro__pages">' . $imgs . '</div></div>';
+		. '<div class="ezfl-bro__pages">' . $imgs . '</div>'
+		. '<script>(function(){var w=document.currentScript.parentNode.querySelector(".ezfl-bro__pages");if(!w||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var C=null,last=0;
+function ctx(){if(!C){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{C=new A();}catch(e){return null;}}return C;}
+function unlock(){var c=ctx();if(c&&c.state==="suspended")c.resume();}
+["pointerdown","keydown","touchstart"].forEach(function(e){document.addEventListener(e,unlock,{once:true,passive:true});});
+function swish(){var c=C;if(!c||c.state!=="running")return;var n=performance.now();if(n-last<350)return;last=n;
+var d=0.26,len=Math.floor(c.sampleRate*d),b=c.createBuffer(1,len,c.sampleRate),o=b.getChannelData(0);for(var i=0;i<len;i++)o[i]=Math.random()*2-1;
+var s=c.createBufferSource();s.buffer=b;var f=c.createBiquadFilter();f.type="bandpass";f.Q.value=1.2;var t=c.currentTime;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(3800,t+d);
+var g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.16,t+0.07);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+s.connect(f);f.connect(g);g.connect(c.destination);s.start(t);s.stop(t+d);}
+w.querySelectorAll(".ezfl-bro__pg").forEach(function(a){a.addEventListener("mouseenter",swish);a.addEventListener("focus",swish);});})();</script></div>';
 }
 
 /** The enrolment form (Elementor Form widget). Field ids are what the emails and Submissions list use. */

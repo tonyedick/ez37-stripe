@@ -29,6 +29,10 @@ require_once __DIR__ . '/lib/ezm-lib.php';
 require_once __DIR__ . '/lib/ezo-lib.php';
 
 $imgs = ezh_media_dir( 'cases', '_ez37_case_img' );
+$img_sol = ezh_media_dir( 'solutions', '_ez37_solutions' );
+if ( ! empty( $img_sol['facilitation-training'] ) ) {
+	$imgs['facilitation-training'] = $img_sol['facilitation-training']; // Facilitating Learning hero photo, usable as a case photo.
+}
 $book = ezh_calendly_url();
 
 /* ---- Categories = the Case Studies menu items ---- */
@@ -45,7 +49,8 @@ $cases = array(
 		'category' => 'cases-team-coaching',
 		'title'    => 'A global FMCG Organisation',
 		'tagline'  => 'Building team synergy and high performance in an HR function through a seven-month coaching intervention',
-		'img'      => 'case-team-coaching-hd',
+		'img'      => 'case-team-coaching-banner', // category page banner
+		'photo'    => 'case-team-coaching-meeting', // this case's own photo (tile and case page)
 		'need'     => array( 'To enhance team synergy and cohesion within their Human Resources department to drive improved performance. To cultivate a mindset shift, deeper engagement, self-reflection, and adaptability among team members.' ),
 		'action'   => array( 'We designed a seven-month coaching intervention tailored to the team&rsquo;s specific needs to achieve this. We began with an assessment to pinpoint areas for growth, which guided our coaching sessions focused on team mindset, psychological safety, and high performance. Following each session, participants engaged in reflective activities in smaller groups to deepen their understanding and apply what they had learned.' ),
 		'outcome'  => array(
@@ -104,6 +109,7 @@ $cases = array(
 		'title'    => 'Leading Multi-National Financial Institution',
 		'tagline'  => 'Coaching skills for managers and leaders that lifted performance, communication and retention',
 		'img'      => 'case-coaching-skills-hd',
+		'photo'    => 'case-csm-financial-institution', // this case's own photo (tile, story image and page banner)
 		'need'     => array( 'Provide managers and leaders with techniques to facilitate thought-provoking coaching conversations that inspire team members and enhance performance.' ),
 		'action'   => array( 'Our coaching skills training for managers and leaders facilitated by a team of certified International Coach Federation (ICF) coaches, utilised proven coaching methodologies and resources to deliver a dynamic and engaging learning experience. Participants actively engaged in reflective dialogue, creating a collaborative environment to leverage group strengths and provide valuable feedback. This approach empowered participants to enhance their performance as managers and leaders significantly. To measure the impact of the training, we employed pre- and post-assessments to evaluate its effectiveness across Kirkpatrick&rsquo;s application levels.' ),
 		'outcome'  => array(
@@ -178,7 +184,7 @@ foreach ( $categories as $slug => $cat ) {
 	$ph_img     = $imgs['case-team-coaching-hd'] ?? ( $imgs ? reset( $imgs ) : '' );
 	$first_img  = $imgs[ $cases[ $cat[2][0] ]['img'] ] ?? '';
 	$sections   = array();
-	$sections[] = ezn_section_bhero( $cat[0], $first_img, $cat[0], array( array( 'Case Studies', ezh_url( 'case-studies' ) ), $cat[0] ), $cat[1] );
+	$sections[] = ezn_section_bhero( $cat[0], $first_img, $cat[0], array( array( 'Case Studies', ezh_url( 'case-studies' ) ) ), $cat[1] );
 	if ( ! empty( $cat[3] ) ) {
 		$sections[] = ezm_native_about( $cat[3] );
 	}
@@ -195,16 +201,25 @@ foreach ( $cases as $slug => $c ) {
 	$cat        = $categories[ $c['category'] ];
 	$page       = $page_for( $slug, $c['title'] );
 	$img        = $imgs[ $c['photo'] ?? $c['img'] ] ?? '';
+	$hero       = $imgs[ $c['hero'] ?? $c['photo'] ?? $c['img'] ] ?? '';
 	$sections   = array();
-	$sections[] = ezn_section_bhero( $c['title'], $img, $c['title'], array( array( 'Case Studies', ezh_url( 'case-studies' ) ), array( $cat[0], ezh_url( $c['category'] . '-editable' ), true ) ), $c['tagline'] );
+	$sections[] = ezn_section_bhero( $c['title'], $hero, $c['title'], array( array( 'Case Studies', ezh_url( 'case-studies' ) ), array( $cat[0], ezh_url( $c['category'] . '-editable' ), true ) ), $c['tagline'] );
 	$sections[] = ezn_section_story( $img, $c['title'], $c['title'], $c['need'], $c['action'], $c['summary'] ?? '' );
 	if ( ! empty( $c['journey'] ) ) {
 		$sections[] = ezg_native_journey( $c['journey'] );
+		if ( ! empty( $c['tint_journey'] ) ) {
+			$last = count( $sections ) - 1;
+			$sections[ $last ]['settings']['css_classes'] = trim( ( $sections[ $last ]['settings']['css_classes'] ?? '' ) . ' ezc-journey--tint' );
+		}
 	}
 	foreach ( (array) ( $c['sections'] ?? array() ) as $os ) {
-		$sections[] = ezo_native_section( $os );
+		$osec = ezo_native_section( $os );
+		if ( ! empty( $os['tint'] ) ) {
+			$osec['settings']['css_classes'] = trim( ( $osec['settings']['css_classes'] ?? '' ) . ' ezc-journey--tint' );
+		}
+		$sections[] = $osec;
 	}
-	$sections[] = ! empty( $c['impact'] ) ? ezm_native_impact( $c['impact'] ) : ezn_section_outcome( $c['outcome'], 'More ' . $cat[0] . ' case studies', ezh_url( $c['category'] . '-editable' ) );
+	$sections[] = ! empty( $c['impact'] ) ? ezm_native_impact( $c['impact'] + array( 'tint' => false ) ) : ezn_section_outcome( $c['outcome'], 'More ' . $cat[0] . ' case studies', ezh_url( $c['category'] . '-editable' ) );
 	$sections[] = ezn_section_cta_band( $c['cta'][0] ?? 'Want Results <span class="ez37-hl">Like These?</span>', $c['cta'][1] ?? 'Tell us what your organisation needs and we will design a coaching programme around it.', 'Book a discovery call', $book );
 	$sections   = array_slice( $sections, 0, $show_case );
 	ezn_save_page( $page->ID, $sections, 'cases' );

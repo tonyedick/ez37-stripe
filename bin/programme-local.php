@@ -93,7 +93,7 @@ foreach ( $p['facts'] as $f ) {
 	$facts .= '<li><span class="ezpg-facts__icon">' . ezh_i( $f[0] ) . '</span><span><b>' . esc_html( $f[1] ) . '</b><small>' . esc_html( $f[2] ) . '</small></span></li>';
 }
 if ( '' !== $price ) {
-	$facts .= '<li><span class="ezpg-facts__icon">' . ezh_i( 'check' ) . '</span><span><b>' . esc_html( $p['strip_b'] ?? 'Enrolment open' ) . '</b><small>' . esc_html( $p['strip_note'] ?? 'Secure online payment. Fee shown at checkout' ) . '</small></span></li>';
+	$facts .= '<li><span class="ezpg-facts__icon">' . ezh_i( 'check' ) . '</span><span><b>' . esc_html( $p['strip_b'] ?? 'Enrolment open' ) . '</b><small>' . esc_html( $p['strip_note'] ?? 'Secure online payment' ) . '</small></span></li>';
 }
 $sections[] = ezh_section( 'ezpg-facts', '<ul class="ezpg-facts__list">' . $facts . '</ul>' );
 

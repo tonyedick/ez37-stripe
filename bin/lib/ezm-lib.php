@@ -98,7 +98,8 @@ function ezm_native_about( array $a ): array {
 /* ------------------------------------------------------------------ Measured impact */
 
 function ezm_html_impact( array $i ): string {
-	$out = '<div class="ezc-wrap"><h2>Measured <span class="ez37-hl">Impact</span></h2><p class="ezc-outcome__lead">' . wp_kses( $i['lead'], array() ) . '</p>';
+	$aside = ! empty( $i['aside'] ) ? ezg_html_blocks( array( isset( $i['aside']['quotes'] ) ? $i['aside'] : array( 'slider' => $i['aside'], 'one' => true ) ) ) : '';
+	$out   = ( $aside ? '<div class="ezc-wrap ezc-wrap--split"><div class="ezc-split__main">' : '<div class="ezc-wrap">' ) . '<h2>Measured <span class="ez37-hl">Impact</span></h2><p class="ezc-outcome__lead">' . wp_kses( $i['lead'], array() ) . '</p>';
 	if ( ! empty( $i['chart'] ) ) {
 		$c = $i['chart'];
 		list( $lo, $hi ) = ezm_scale( $c );
@@ -127,7 +128,7 @@ function ezm_html_impact( array $i ): string {
 	}
 	$out .= '<p class="ezm-panels__cap">' . esc_html( $i['panels_title'] ) . '</p><div class="ezm-panels' . ( 2 === count( $i['panels'] ) ? ' ezm-panels--n2' : '' ) . '">' . $panels . '</div>';
 	$out .= ezg_html_blocks( $i['after'] ?? array() );
-	return $out . '</div>';
+	return $out . ( $aside ? '</div><aside class="ezc-split__side">' . $aside . '</aside></div>' : '</div>' );
 }
 
 function ezm_native_impact( array $i ): array {
@@ -206,7 +207,23 @@ function ezm_native_impact( array $i ): array {
 		$kids[] = $b;
 	}
 
-	return ezn_section( 'ezc-impact', array( ezn_con( $kids, 'ezc-wrap' ) ) );
+	$tint = ! empty( $i['tint'] ) ? ' ezc-journey--tint' : '';
+	if ( ! empty( $i['aside'] ) ) {
+		// Desktop: everything on the left, the testimonial slider fixed (sticky) on the right.
+		$side = ezg_native_blocks( array( isset( $i['aside']['quotes'] ) ? $i['aside'] : array( 'slider' => $i['aside'], 'one' => true ) ) );
+		return ezn_section(
+			'ezc-impact' . $tint,
+			array(
+				ezn_con(
+					array( ezn_con( $kids, 'ezc-split__main' ), ezn_con( $side, 'ezc-split__side' ) ),
+					'ezc-wrap ezc-wrap--split',
+					array( 'flex_direction' => 'row' )
+				),
+			)
+		);
+	}
+
+	return ezn_section( 'ezc-impact' . $tint, array( ezn_con( $kids, 'ezc-wrap' ) ) );
 }
 
 
@@ -248,9 +265,17 @@ function ezg_native_principles( array $cards ): array {
 function ezg_html_blocks( array $blocks ): string {
 	$o  = '';
 	$kt = array( 'strong' => array() );
+	$pair = 0; // 1 = a 'pair' text block was opened; the next slider closes the two-column wrapper.
 	foreach ( $blocks as $b ) {
 		if ( isset( $b['p'] ) ) {
+			if ( ! empty( $b['pair'] ) ) {
+				$o .= '<div class="ezg-pair"><div class="ezg-pair__text">';
+				$pair = 1;
+			}
 			$o .= ( ! empty( $b['title'] ) ? '<h3 class="ezg-bh ezg-start">' . esc_html( $b['title'] ) . '</h3><p class="ezg-bl">' : '<p class="ezg-bl ezg-start">' ) . wp_kses( $b['p'], $kt ) . '</p>';
+			if ( $pair ) {
+				$o .= '</div><div class="ezg-pair__media">';
+			}
 		} elseif ( isset( $b['commitments'] ) ) {
 			$c  = $b['commitments'];
 			$o .= '<h3 class="ezg-bh ezg-start">' . esc_html( $c['title'] ) . '</h3><p class="ezg-bl">' . wp_kses( $c['lead'], $kt ) . '</p><div class="ezg-commit">';
@@ -269,15 +294,16 @@ function ezg_html_blocks( array $blocks ): string {
 			static $n = 0;
 			$q  = $b['slider'];
 			$id = 'ezs-tcar-cs' . ( ++$n );
-			$o .= '<h3 class="ezg-bh ezg-start">' . esc_html( $q['label'] ) . '</h3><div class="ezs-tcar" id="' . $id . '"><div class="ezs-tcar__track">';
+			$o .= '<h3 class="ezg-bh ezg-start">' . esc_html( $q['label'] ) . '</h3><div class="ezs-tcar' . ( $pair || ! empty( $b['one'] ) ? ' ezs-tcar--one' : '' ) . '" id="' . $id . '"><div class="ezs-tcar__track">';
 			foreach ( $q['items'] as $it ) {
 				$o .= '<div class="ezh-quote"><div class="q">&ldquo;</div><p>' . ezm_t( $it[0] ) . '</p><div class="ezh-person"><div><b>' . ezm_t( $it[1] ) . '</b><span>' . ezm_t( $it[2] ) . '</span></div></div></div>';
 			}
 			$arrow = static fn( string $d ): string => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . $d . '"/></svg>';
-			$o .= '</div><div class="ezs-tcar__nav"><button type="button" class="ezs-tcar__prev" aria-label="Previous testimonials">' . $arrow( 'M15 6l-6 6 6 6' ) . '</button><div class="ezs-tcar__dots"></div><button type="button" class="ezs-tcar__next" aria-label="Next testimonials">' . $arrow( 'M9 6l6 6-6 6' ) . '</button></div><script>' . ezh_tcar_js( $id ) . '</script></div>';
+			$o .= '</div><div class="ezs-tcar__nav"><button type="button" class="ezs-tcar__prev" aria-label="Previous testimonials">' . $arrow( 'M15 6l-6 6 6 6' ) . '</button><div class="ezs-tcar__dots"></div><button type="button" class="ezs-tcar__next" aria-label="Next testimonials">' . $arrow( 'M9 6l6 6-6 6' ) . '</button></div><script>' . ezh_tcar_js( $id ) . '</script></div>' . ( $pair ? '</div></div>' : '' );
+			$pair = 0;
 		} elseif ( isset( $b['quotes'] ) ) {
 			$q  = $b['quotes'];
-			$o .= '<h3 class="ezg-bh ezg-start">' . esc_html( $q['label'] ) . '</h3><div class="ezg-quotes">';
+			$o .= '<h3 class="ezg-bh ezg-start">' . esc_html( $q['label'] ) . '</h3><div class="ezg-quotes' . ( ! empty( $q['compact'] ) ? ' ezg-quotes--sm' : '' ) . '">';
 			foreach ( $q['items'] as $it ) {
 				$o .= '<blockquote class="ezg-quote"><p>&ldquo;' . esc_html( $it[0] ) . '&rdquo;</p><cite>' . esc_html( $it[1] ) . '</cite></blockquote>';
 			}
@@ -290,12 +316,21 @@ function ezg_html_blocks( array $blocks ): string {
 function ezg_native_blocks( array $blocks ): array {
 	$o  = array();
 	$kt = array( 'strong' => array() );
+	$pair_left = null; // Left-column widgets of a 'pair' block, waiting for the slider.
 	foreach ( $blocks as $b ) {
 		if ( isset( $b['p'] ) ) {
+			$left = array();
 			if ( ! empty( $b['title'] ) ) {
-				$o[] = ezn_heading( esc_html( $b['title'] ), 'h3', 'ezg-bh ezg-start ezn-t' );
+				$left[] = ezn_heading( esc_html( $b['title'] ), 'h3', 'ezg-bh ezg-start ezn-t' );
 			}
-			$o[] = ezn_text( '<p>' . wp_kses( $b['p'], $kt ) . '</p>', 'ezg-bl ezn-t' . ( empty( $b['title'] ) ? ' ezg-start' : '' ) );
+			$left[] = ezn_text( '<p>' . wp_kses( $b['p'], $kt ) . '</p>', 'ezg-bl ezn-t' . ( empty( $b['title'] ) ? ' ezg-start' : '' ) );
+			if ( ! empty( $b['pair'] ) ) {
+				$pair_left = $left;
+			} else {
+				foreach ( $left as $w ) {
+					$o[] = $w;
+				}
+			}
 		} elseif ( isset( $b['commitments'] ) ) {
 			$c     = $b['commitments'];
 			$o[]   = ezn_heading( esc_html( $c['title'] ), 'h3', 'ezg-bh ezg-start ezn-t' );
@@ -339,8 +374,22 @@ function ezg_native_blocks( array $blocks ): array {
 					'ezh-quote'
 				);
 			}
-			$o[] = ezn_heading( esc_html( $q['label'] ), 'h3', 'ezg-bh ezg-start ezn-t' );
-			$o[] = ezn_con( array( ezn_con( $cards, 'ezs-tcar__track', array( 'flex_direction' => 'row' ) ) ), 'ezs-tcar' );
+			$head = ezn_heading( esc_html( $q['label'] ), 'h3', 'ezg-bh ezg-start ezn-t' );
+			$car  = ezn_con( array( ezn_con( $cards, 'ezs-tcar__track', array( 'flex_direction' => 'row' ) ) ), 'ezs-tcar' . ( $pair_left || ! empty( $b['one'] ) ? ' ezs-tcar--one' : '' ) );
+			if ( $pair_left ) {
+				$o[]       = ezn_con(
+					array(
+						ezn_con( $pair_left, 'ezg-pair__text' ),
+						ezn_con( array( $head, $car ), 'ezg-pair__media' ),
+					),
+					'ezg-pair',
+					array( 'flex_direction' => 'row' )
+				);
+				$pair_left = null;
+			} else {
+				$o[] = $head;
+				$o[] = $car;
+			}
 		} elseif ( isset( $b['quotes'] ) ) {
 			$q   = $b['quotes'];
 			$o[] = ezn_heading( esc_html( $q['label'] ), 'h3', 'ezg-bh ezg-start ezn-t' );
@@ -354,7 +403,7 @@ function ezg_native_blocks( array $blocks ): array {
 					'ezg-quote'
 				);
 			}
-			$o[] = ezn_con( $qs, 'ezg-quotes', array( 'flex_direction' => 'row' ) );
+			$o[] = ezn_con( $qs, 'ezg-quotes' . ( ! empty( $q['compact'] ) ? ' ezg-quotes--sm' : '' ), array( 'flex_direction' => 'row' ) );
 		}
 	}
 	return $o;

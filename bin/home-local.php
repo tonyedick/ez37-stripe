@@ -50,9 +50,12 @@ $hi = ezh_media_dir( 'hero', '_ez37_hero' ); // design/hero/banner-1..3.jpg (wid
 /* Navigation style for this page: 'flat' = full-width white bar (second main nav); '' = the rounded floating bar (default site-wide). */
 $nav_flat = true;
 $nav_switch = false; // DEV ONLY: shows a small "Nav: Flat/Rounded" switch bottom-left so both navs can be compared. Set false (or remove) before go-live.
-$copy_default = array( 'From Strategy to Execution <span>at Scale.</span>', 'We equip executives, teams and institutions with the coaching, assessment and learning frameworks to lead confidently, so strategy turns into results people can see.' );
-$copy_two     = array( 'Your Partner in <span>Business Excellence</span>', 'Delivering tailored coaching, HR advisory, and learning programmes for organisational success.' );
-$copy_three   = array( 'Navigate Your Career <span>with Coaching</span>', 'We specialise in delivering diverse coaching and learning and development programmes that inspire employees to be more engaged and motivated.' );
+// Three messages from the client brief (16 Dec 2026): headline, paragraph, the slide's own button label and link.
+$hr_url   = ezh_url( 'hr-advisory' );
+$cert_url = $solution . '#coach-certification';
+$copy_default = array( 'We turn strategy into <span>leaders who execute</span>', 'Coaching, assessment and learning that equip executives and teams to lead confidently - and turn strategy into visible results.', 'Explore Solutions', $solution );
+$copy_two     = array( 'Build the organisation <span>your strategy needs</span>', 'HR advisory that aligns your structure, culture and people with where your organisation is going.', 'Explore HR Advisory', $hr_url );
+$copy_three   = array( 'Develop <span>certified coaches</span> within your organisation', 'We train your people through our ICF-accredited Level 1 and Level 2 programmes. Individuals can join too.', 'Explore Coach Certification', $cert_url );
 // photo, focal point desktop, focal point mobile, [headline html, paragraph]
 $hero_slides = array(
 	array( $hi['banner-1-team'] ?? $hi['banner-1'] ?? '', '50% 25%', '50% 25%', $copy_default ),
@@ -63,8 +66,9 @@ $hero_slides = array_values( array_filter( $hero_slides, static function ( $x ) 
 $hs = '';
 $hd = '';
 $hc = '';
-$btns = '<div class="ezs-hero__btns"><a class="ez37-btn" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a Consultation</a><a class="ezs-hero__ghost" href="' . esc_url( $solution ) . '">Explore Solutions</a></div>';
+$book_btn = '<a class="ez37-btn" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a Consultation</a>';
 foreach ( $hero_slides as $i => $sl ) {
+	$btns = '<div class="ezs-hero__btns">' . $book_btn . '<a class="ezs-hero__ghost" href="' . esc_url( $sl[3][3] ) . '">' . esc_html( $sl[3][2] ) . '</a></div>';
 	$hs .= '<div class="ezs-hero__slide' . ( 0 === $i ? ' is-on' : '' ) . '" style="background-image:url(' . esc_url( $sl[0] ) . ');--pos:' . $sl[1] . ';--posm:' . $sl[2] . '" role="img" aria-label="EZ37 coaching and leadership programmes"></div>';
 	$hc .= '<div class="ezs-hero__copy' . ( 0 === $i ? ' is-on' : '' ) . '"><' . ( 0 === $i ? 'h1' : 'h2' ) . ' class="ezs-hero__title">' . $sl[3][0] . '</' . ( 0 === $i ? 'h1' : 'h2' ) . '><p>' . $sl[3][1] . '</p>' . $btns . '</div>';
 	$hd .= '<button type="button" class="ezs-hero__dot' . ( 0 === $i ? ' is-on' : '' ) . '" aria-label="Show slide ' . ( $i + 1 ) . '"></button>';
@@ -105,7 +109,7 @@ $sections[] = ezh_section(
 		<p class="ezh-lead">Since 2009, EZ37 Solutions Limited has been a trusted leader in Human Resource and Management Consulting. We specialise in coaching, learning and development, assessments, HR advisory, and public sector solutions.</p>
 		<p class="ezh-lead">Our mission is to empower organisations and individuals to unlock their potential, drive performance, and achieve lasting success.</p>
 		<div class="ezh-about__meta">
-			<div class="ezh-ceo">' . ( $ceo_img ? '<img src="' . esc_url( $ceo_img ) . '" alt="Adaora Ayoade" loading="lazy">' : '' ) . '<div><b>Adaora Ayoade</b><span>MD, EZ37 Solutions</span></div></div>
+			<div class="ezh-ceo">' . ( $ceo_img ? '<img src="' . esc_url( $ceo_img ) . '" alt="Adaora Ayoade" loading="lazy">' : '' ) . '<div><b>Adaora Ayoade</b><span>CEO, EZ37 Solutions</span></div></div>
 		</div>
 		<a class="ez37-btn" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a Consultation ' . ezh_i( 'arrow' ) . '</a></div>
 	<div class="ezh-about__visual">'
@@ -129,8 +133,8 @@ $img_case    = ezh_media_dir( 'case', '_ez37_case' );
 $img_sol     = ezh_media_dir( 'solutions', '_ez37_solutions' );
 /* The five core services (same structure as the Solutions mega menu) plus Business and Management Consulting. Anchors point at the sections on the Solutions page. */
 $cards = array(
-	array( $img_sol['assessment-services'] ?? '', 'HR Advisory & Solutions', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'hr-advisory' ) ),
-	array( $img_sol['facilitation-training'] ?? '', 'Facilitating Learning', 'Practical, engaging facilitation and training that turns learning into lasting change.', ezh_url( 'facilitating-learning' ) ),
+	array( $img_sol['assessment-services'] ?? '', 'HR Advisory', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'hr-advisory' ) ),
+	array( $img_sol['facilitation-training-home'] ?? $img_sol['facilitation-training'] ?? '', 'Facilitating Learning', 'Practical, engaging facilitation and training that turns learning into lasting change.', ezh_url( 'facilitating-learning' ) ),
 	array( $img_sol['coaching-card'] ?? ( $img_proc['step-1'] ?? '' ), 'Coaching', 'Leadership and executive coaching, group and team coaching, and coaching skills training for managers and leaders.', ezh_url( 'leadership-executive-coaching' ) ),
 	array( $img_sol['coach-certification'] ?? '', 'Coach Certification', 'ICF-accredited Level 1 (PCCP) and Level 2 (ACCP) programmes that take you from foundations to advanced coaching practice.', ezh_url( 'pccp' ) ),
 	array( $img_proc['step-2'] ?? '', 'Mentor Coaching', 'Mentor coaching, the Mentor Coach Specialisation (MCS) and the Advanced Mentor Coaching Mastery Program (AAMC) for experienced coaches.', ezh_url( 'mentor-coaching' ) ),
@@ -233,7 +237,7 @@ $sections[] = ezh_section(
 );
 
 $ezs_process = ezh_section_process(); // How We Partner With You; placed straight after the Case study (see splice below)
-$show_resources = true;
+$show_resources = false; // Resources band hidden at the client's request; set to true and re-run this script to show it again.
 if ( $show_resources ) {
 	$sections[] = ezh_section_resources( $blog, $cases, $contact );
 }
@@ -353,6 +357,10 @@ array_splice( $sections, $ezs_grid_idx + ( $ezs_case ? 4 : 3 ), 0, array( $ezs_p
 // "Our Coaching Courses & Programs" tabs sit straight before "Our Clients".
 array_splice( $sections, $ezs_grid_idx + ( $ezs_case ? 5 : 4 ), 0, array( $ezs_prog ) );
 array_splice( $sections, $ezs_grid_idx + ( $ezs_case ? 6 : 5 ), 0, array( $ezs_clients ) );
+// Client review 17 Dec 2026: after Our Clients come "Coaching works best...", the brochure form, then the Expo (last section, right above the footer accreditation band).
+// These three are HTML sections on both versions of Home (they hold forms and a pop-up).
+$ezs_new_idx = $ezs_grid_idx + ( $ezs_case ? 7 : 6 );
+array_splice( $sections, $ezs_new_idx, 0, array( ezh_section_every_level( ezh_url( 'coaching-skills-training' ) ), ezh_section_brochure(), ezh_section_ice() ) );
 
 /* FAQ now lives on the About page (ezh_section_faq() in bin/lib/ezh-lib.php). */
 

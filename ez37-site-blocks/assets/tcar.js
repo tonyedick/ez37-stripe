@@ -31,7 +31,7 @@
 		var pages = 1;
 
 		function per() {
-			return window.matchMedia( '(min-width:768px)' ).matches ? 2 : 1;
+			return window.matchMedia( '(min-width:768px)' ).matches && ! root.classList.contains( 'ezs-tcar--one' ) ? 2 : 1;
 		}
 		function cur() {
 			var w = track.clientWidth;

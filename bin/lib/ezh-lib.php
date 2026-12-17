@@ -168,7 +168,17 @@ function ezh_media_dir( string $sub, string $meta ): array {
 		}
 		$url = wp_get_attachment_url( $att );
 		if ( $url ) {
+			$key = pathinfo( $base, PATHINFO_FILENAME );
 			$urls[ pathinfo( $base, PATHINFO_FILENAME ) ] = $url;
+		}
+	}
+	// "name--new.jpg" replaces "name" (a re-imported file keeps its old Media Library copy, so a replacement photo needs a new file name).
+	// Applied after the loop and in name order (--new, then --new2, ...) so the plain "name.jpg" can never win, whatever order files were read in.
+	$keys = array_keys( $urls );
+	natsort( $keys );
+	foreach ( $keys as $key ) {
+		if ( preg_match( '/^(.+?)--[a-z0-9]+$/', $key, $mm ) ) {
+			$urls[ $mm[1] ] = $urls[ $key ];
 		}
 	}
 	return $urls;
@@ -444,7 +454,7 @@ function ezh_section_programmes( array $progs ): array {
 		$panels .= '<div class="ezpt__panel' . ( $on ? ' is-on' : '' ) . '" role="tabpanel" data-ezpt="' . (int) $k . '"' . ( $on ? '' : ' hidden' ) . '>'
 			. '<div class="ezpt__img' . ( 'poster' === ( $p[7] ?? '' ) ? ' ezpt__img--poster' : '' ) . '">' . ( $p[5] ? ( 'poster' === ( $p[7] ?? '' ) ? '<a href="' . esc_url( $p[5] ) . '" target="_blank" rel="noopener" aria-label="Open the full poster"><img src="' . esc_url( $p[5] ) . '" alt="' . esc_attr( $p[2] . ': registration open' ) . '" loading="lazy"></a>' : '<img src="' . esc_url( $p[5] ) . '" alt="" loading="lazy">' ) : '' ) . '</div>'
 			. '<div class="ezpt__text"><h3>' . esc_html( $p[2] ) . '</h3><p>' . wp_kses( $p[3], array( 'p' => array() ) ) . '</p>' . ( $li ? '<ul>' . $li . '</ul>' : '' )
-			. '<a class="ez37-btn" href="' . esc_url( $p[6] ) . '">Explore Program ' . ezh_i( 'arrow' ) . '</a></div></div>';
+			. '<a class="ez37-btn" href="' . esc_url( $p[6] ) . '">Explore Programme ' . ezh_i( 'arrow' ) . '</a></div></div>';
 	}
 	$js = '(function(){var r=document.getElementById("ezpt");if(!r)return;var t=r.querySelectorAll(".ezpt__tab"),p=r.querySelectorAll(".ezpt__panel");'
 		. 't.forEach(function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-ezpt");'
@@ -452,7 +462,7 @@ function ezh_section_programmes( array $progs ): array {
 		. 'p.forEach(function(x){var on=x.getAttribute("data-ezpt")===k;x.classList.toggle("is-on",on);x.hidden=!on;});});});})();';
 	return ezh_section(
 		'ezpt-sec',
-		'<div class="ezh-wrap"><div class="ezh-sec-head ezh-center"><span class="ezs-eyebrow">Your Pathway</span><h2 class="ezh-h2">Our <span class="ez37-hl">Coaching Courses</span> &amp; Programs</h2>'
+		'<div class="ezh-wrap"><div class="ezh-sec-head ezh-center"><span class="ezs-eyebrow">Your Pathway</span><h2 class="ezh-h2">Our <span class="ez37-hl">Coaching Courses</span> &amp; Programmes</h2>'
 		. '</div>'
 		. '<div class="ezpt" id="ezpt"><div class="ezpt__tabs" role="tablist">' . $tabs . '</div><div class="ezpt__panels">' . $panels . '</div><script>' . $js . '</script></div></div>'
 	);
@@ -467,7 +477,7 @@ function ezh_testi( string $img, string $alt, string $quote, string $name, strin
 /** Script for a testimonials carousel (.ezs-tcar) with the given element id: arrows, dots, 2 cards per view on desktop and 1 on phones. */
 function ezh_tcar_js( string $id = 'ezs-tcar' ): string {
 	return '(function(){var r=document.getElementById("' . $id . '");if(!r||r._ez){return;}r._ez=1;var tr=r.querySelector(".ezs-tcar__track"),pv=r.querySelector(".ezs-tcar__prev"),nx=r.querySelector(".ezs-tcar__next"),dots=r.querySelector(".ezs-tcar__dots"),cards=tr.children,pages=1;'
-		. 'function per(){return window.matchMedia("(min-width:768px)").matches?2:1;}'
+		. 'function per(){return window.matchMedia("(min-width:768px)").matches&&!r.classList.contains("ezs-tcar--one")?2:1;}'
 		. 'function build(){pages=Math.max(1,Math.ceil(cards.length/per()));dots.innerHTML="";for(var i=0;i<pages;i++){(function(i){var b=document.createElement("button");b.type="button";b.className="ezs-tcar__dot";b.setAttribute("aria-label","Show testimonials "+(i+1));b.addEventListener("click",function(){go(i);});dots.appendChild(b);})(i);}r.classList.toggle("is-single",pages<2);upd();}'
 		. 'function cur(){var w=tr.clientWidth;return w?Math.round(tr.scrollLeft/w):0;}'
 		. 'function go(i){tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"});}'
@@ -542,7 +552,7 @@ function ezh_banner_hero( string $title, string $lead, array $buttons, string $i
 	$home_v2 = get_page_by_path( 'home-v2', OBJECT, 'page' );
 	$trail   = '<a href="' . esc_url( $home_v2 ? get_permalink( $home_v2 ) : home_url( '/' ) ) . '">Home</a>';
 	foreach ( (array) $crumb as $i => $c ) {
-		$last   = ( count( (array) $crumb ) - 1 === $i );
+		$last   = ( count( (array) $crumb ) - 1 === $i ) && ! ( is_array( $c ) && ! empty( $c[2] ) ); // a 3rd array item = keep as a link even when last
 		$trail .= '<span aria-hidden="true">&rsaquo;</span>' . ( $last || ! is_array( $c ) ? '<span aria-current="page">' . esc_html( is_array( $c ) ? $c[0] : $c ) . '</span>' : '<a href="' . esc_url( $c[1] ) . '">' . esc_html( $c[0] ) . '</a>' );
 	}
 	return ezh_section(
@@ -551,7 +561,7 @@ function ezh_banner_hero( string $title, string $lead, array $buttons, string $i
 		<div class="ezs-bhero__copy">
 		<nav class="ezs-bhero__crumbs" aria-label="Breadcrumb">' . $trail . '</nav>
 		<h1>' . esc_html( $title ) . '</h1>'
-		. ( $lead ? '<p>' . esc_html( $lead ) . '</p>' : '' )
+		. ( $lead ? '<p' . ( 0 === strpos( $lead, 'Who is this for?' ) ? ' class="ezs-bhero__who"' : '' ) . '>' . esc_html( $lead ) . '</p>' : '' )
 		. '</div></div>'
 	);
 }
@@ -632,5 +642,82 @@ function ezh_section_impact(): array {
 	<p class="ezim__rec">Chartered Institute of Bankers of Nigeria (CIBN) <i>&middot;</i> Signatory to the GLC Principles of Learning</p>
 	<div class="ezim__cta">' . ezh_i( 'mail' ) . '<p><b>Find out how we can partner with you.</b> Schedule a call with our CEO, Adaora Ayoade: <a href="mailto:info@ez37solutions.org">info@ez37solutions.org</a></p></div>
 	</div>'
+	);
+}
+
+/* ======================================================================================
+ * Client review 17 Dec 2026: three new Home sections + the brochure form (also used in the footer).
+ * The forms post to the EZ37 Site Blocks plugin (src/Leads.php, assets/leads.js).
+ * ====================================================================================== */
+
+/** The ICE2026 report PDF (shipped with the Site Blocks plugin). Same file as the announcement bar link. */
+function ezh_expo_report_url(): string {
+	return defined( 'EZ37_BLOCKS_URL' ) ? EZ37_BLOCKS_URL . 'assets/docs/from-coaching-to-business-impact-2026.pdf' : '#';
+}
+
+/**
+ * "Get our services brochure" form. $where = 'home' (wide, three fields in a row) or 'footer' (stacked).
+ * The brochure is always emailed; the tick box only controls the mailing list.
+ */
+function ezh_brochure_form_html( string $where = 'home' ): string {
+	static $n = 0;
+	++$n;
+	$id = 'ezlead-' . $where . '-' . $n;
+	return '<form class="ezlead__form ezlead__form--' . esc_attr( $where ) . '" data-ez37-lead="brochure" novalidate>'
+		. '<div class="ezlead__fields">'
+		. '<label for="' . $id . '-n"><span>Name</span><input id="' . $id . '-n" type="text" name="name" placeholder="Your full name" autocomplete="name" required maxlength="100"></label>'
+		. '<label for="' . $id . '-e"><span>Work email</span><input id="' . $id . '-e" type="email" name="email" placeholder="you@yourorganisation.com" autocomplete="email" required maxlength="190"></label>'
+		. '<label for="' . $id . '-o"><span>Organisation</span><input id="' . $id . '-o" type="text" name="org" placeholder="Your organisation" autocomplete="organization" maxlength="150"></label>'
+		. '</div>'
+		. '<input class="ezlead__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
+		. '<label class="ezlead__check" for="' . $id . '-c"><input id="' . $id . '-c" type="checkbox" name="consent" value="1"><span>Yes, please also send me news about EZ37 programmes and events. I can unsubscribe at any time.</span></label>'
+		. '<div class="ezlead__row"><button type="submit" class="ez37-btn">Email me the brochure</button><a class="ezs-link ezlead__link" href="' . esc_url( ezh_url( 'privacy-policy' ) ) . '">How we use your details</a></div>'
+		. '<p class="ezlead__msg" role="status" aria-live="polite"></p></form>';
+}
+
+/** "Coaching works best when it reaches every level": text + button left, two comparison cards right. */
+function ezh_section_every_level( string $coaching_skills_url ): array {
+	$few   = array( 'Reserved for senior leaders', 'Builds individual strength', 'Leaves a gap when a leader moves on' );
+	$every = array( 'Runs from new supervisors to the C-suite', 'Builds shared accountability', 'Equips every manager to coach others' );
+	$li    = static function ( array $a ): string {
+		return '<ul>' . implode( '', array_map( static function ( $t ) { return '<li>' . esc_html( $t ) . '</li>'; }, $a ) ) . '</ul>';
+	};
+	return ezh_section(
+		'ezeach',
+		'<div class="ezh-wrap"><div class="ezeach__grid">'
+		. '<div class="ezeach__text"><h2 class="ezs-h2">Coaching works best when it reaches <span>every level</span></h2><p>Selective coaching develops individuals. Systemic coaching develops the organisation.</p>'
+		. '<a class="ez37-btn-outline" href="' . esc_url( $coaching_skills_url ) . '">Explore Coaching Skills</a></div>'
+		. '<div class="ezeach__card"><h3>Coaching for a few</h3>' . $li( $few ) . '</div>'
+		. '<div class="ezeach__card is-dark"><h3>Coaching for every level</h3>' . $li( $every ) . '</div>'
+		. '</div></div>'
+	);
+}
+
+/** "Get our services brochure" band. */
+function ezh_section_brochure(): array {
+	return ezh_section(
+		'ezlead',
+		'<div class="ezh-wrap"><div class="ezlead__grid"><div class="ezlead__text"><h2 class="ezs-h2">Get our services<br><span>brochure</span></h2><p>See how we support organisations, teams and individuals. We will email you a copy.</p></div>'
+		. '<div class="ezlead__box">' . ezh_brochure_form_html( 'home' ) . '</div></div></div>'
+	);
+}
+
+/** "International Coaching Expo": video placeholder, text, interest form (modal) and the report link. */
+function ezh_section_ice(): array {
+	$modal = '<div class="ez37-modal" id="ezice-modal" role="dialog" aria-modal="true" aria-labelledby="ezice-title" hidden>'
+		. '<div class="ez37-modal__box"><button type="button" class="ez37-modal__close" data-ez37-close aria-label="Close">&times;</button>'
+		. '<h3 id="ezice-title">Register your interest in ICE2028</h3><p>Leave your details and we will tell you as soon as ICE2028 is announced.</p>'
+		. '<form class="ezlead__form ezlead__form--modal" data-ez37-lead="ice2028" novalidate><div class="ezlead__fields">'
+		. '<label for="ezice-n"><span>Name</span><input id="ezice-n" type="text" name="name" placeholder="Your full name" autocomplete="name" required maxlength="100"></label>'
+		. '<label for="ezice-e"><span>Email</span><input id="ezice-e" type="email" name="email" placeholder="you@yourorganisation.com" autocomplete="email" required maxlength="190"></label>'
+		. '<label for="ezice-o"><span>Organisation</span><input id="ezice-o" type="text" name="org" placeholder="Your organisation" autocomplete="organization" maxlength="150"></label></div>'
+		. '<input class="ezlead__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
+		. '<div class="ezlead__row"><button type="submit" class="ez37-btn">Register my interest</button></div><p class="ezlead__msg" role="status" aria-live="polite"></p></form></div></div>';
+	return ezh_section(
+		'ezice',
+		'<div class="ezh-wrap"><div class="ezice__grid"><div class="ezice__video" role="img" aria-label="Video to follow: ICE2026 highlights"><span>Video to follow: ICE2026 highlights</span></div>'
+		. '<div class="ezice__text"><h2 class="ezs-h2">International Coaching Expo</h2><p>Watch highlights from ICE2026, with coaching leaders from around the world. Be among the first to hear about ICE2028.</p>'
+		. '<div class="ezice__btns"><button type="button" class="ez37-btn" data-ez37-open="ezice-modal">Register your interest in ICE2028</button>'
+		. '<a class="ezice__link" href="' . esc_url( ezh_expo_report_url() ) . '" target="_blank" rel="noopener">Read the ICE2026 report</a></div></div></div></div>' . $modal
 	);
 }

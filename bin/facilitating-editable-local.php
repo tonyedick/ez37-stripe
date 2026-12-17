@@ -48,7 +48,6 @@ foreach ( $d['intro'] as $p ) {
 	$intro[] = ezn_text( '<p>' . $p . '</p>', 'ezfl-p ezn-t' );
 }
 $intro[]    = ezn_widget( 'html', array( 'html' => ezfl_pdf_html( $pdf ) ) );
-$intro[]    = ezn_con( array( ezn_button( 'Click to Enrol', '#enrol', 'ez37-btn' ) ), 'ezfl-cta' );
 $sections[] = ezn_section( 'ezfl-intro', array( ezn_con( $intro, 'ezfl-intro__in' ) ) );
 
 $facts = array();
@@ -80,7 +79,7 @@ $sections[] = ezn_section(
 					),
 					'ezfl-det__text'
 				),
-				ezn_con( array( ezn_image( $d['photo'], 'Facilitated learning session on a video call', 'ezfl-det__img' ) ), 'ezfl-det__media' ),
+				ezn_con( array( ezn_image( $img_sol['facilitation-training'] ?? $d['photo'], 'Facilitated learning session on a video call', 'ezfl-det__img' ) ), 'ezfl-det__media' ),
 			),
 			'ezfl-det__grid',
 			array( 'flex_direction' => 'row' )

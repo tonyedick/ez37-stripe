@@ -126,3 +126,9 @@
 .ez37.ezn .ezg-more.is-open > .e-con.ezg-principles { animation: ezg-fade .35s ease; }
 @keyframes ezg-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ez37.ezn .ezg-more.is-open > .e-con.ezg-principles { animation: none; } }
+
+/* Tinted band for a case-study journey section (Executive Leaders Across Sectors). Cards go white so they still read on the tint. */
+.ez37 .ezc-journey--tint, .ez37.ezn .e-con.ezc-journey--tint { background: var(--ez37-mist, #f6f8fb) !important; padding: 64px 0 !important; border-top: 1px solid var(--ez37-line, #e1e5ee); border-bottom: 1px solid var(--ez37-line, #e1e5ee); }
+
+/* White space above a tinted band, matching the 64px of padding inside it. */
+.ez37 .ezc-journey--tint, .ez37.ezn .e-con.ezc-journey--tint { margin-top: 38px !important; }

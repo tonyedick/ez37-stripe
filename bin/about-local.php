@@ -120,7 +120,7 @@ $sections[] = ezh_section(
 	'ezab-ready',
 	'<div class="ezab-ready__in"><h2 class="ezab-ready__h">Ready to Start Your Journey With Us?</h2><a class="ez37-btn-outline ezab-ready__btn" href="' . esc_url( ezh_url( 'contact-us' ) ) . '">Talk to us &rarr;</a></div>'
 );
-$sections[] = ezh_section_faq(); // last section of the page
+/* FAQ removed from the About page (client review 17 Dec 2026). To show it again: $sections[] = ezh_section_faq(); */
 
 ezh_save_page( $page->ID, $sections, array( 'ez37-redesign.css', 'ez37-home.css', 'ez37-about.css', 'ez37-bhero.css' ) );
 

@@ -69,8 +69,10 @@ $body .= '<div class="ezl-tabs__panel ezl-tabs__panel--privacy">' . $build_doc( 
 $body .= '<div class="ezl-tabs__panel ezl-tabs__panel--terms">' . $terms_html . '</div>';
 $body .= '</div>';
 
+$imgs       = ezh_media_dir( 'about', '_ez37_about' );
+$bg         = $imgs['who-we-are'] ?? ( $imgs['hero-workshop'] ?? '' ); // same banner photo as Contact Us / About, so the hero matches the other pages
 $sections   = array();
-$sections[] = ezh_banner_hero( 'Privacy Policy', 'How EZ37 Solutions collects, uses and protects your personal data.', array(), '', '', 'Privacy Policy', true );
+$sections[] = ezh_banner_hero( 'Privacy Policy', 'How EZ37 Solutions collects, uses and protects your personal data.', array(), $bg, 'EZ37 team in conversation', 'Privacy Policy', true );
 $sections[] = ezh_section( 'ezl-doc', $body );
 
 ezh_save_page( $page->ID, $sections, array( 'ez37-redesign.css', 'ez37-home.css', 'ez37-programme.css', 'ez37-bhero.css', 'ez37-components.css', 'ez37-legal.css' ) );

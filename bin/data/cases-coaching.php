@@ -73,6 +73,7 @@ $ez37_cs_cases = array(
 		'title'    => 'An FMCG Company',
 		'tagline'  => 'Leaders and managers moved from telling to coaching: the Advice Trap score fell from 66% to 50%',
 		'img'      => 'case-team-coaching-hd',
+		'photo'    => 'case-csm-fmcg', // this case's own photo (tile, story image and page banner)
 		'summary'  => 'Leaders and managers at a fast-moving consumer goods (FMCG) company made measurable shifts from directing to coaching. Their teams now have leaders who ask before they tell: average coaching skill scores rose from 57&ndash;67% to 81&ndash;91%, and the habit of giving unsolicited advice fell.',
 		'need'     => array(
 			'The company&rsquo;s aim was to support its leaders and managers to get more from their teams by coaching rather than telling, and to build a culture of continuous learning and growth.',

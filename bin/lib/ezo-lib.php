@@ -35,8 +35,8 @@ function ezo_html_section( array $s ): string {
 		$o .= '</figure>';
 	} elseif ( 'dims' === $s['kind'] ) {
 		$o .= '<div class="ezo-dims">';
-		foreach ( $d['cards'] as $c ) {
-			$o .= '<div class="ezo-dim"><i class="ezo-dim__dot"></i><h3>' . ezm_t( $c[0] ) . '</h3><p>' . ezm_t( $c[1] ) . '</p></div>';
+		foreach ( $d['cards'] as $ci => $c ) {
+			$o .= '<div class="ezo-dim"><i class="ezo-dim__dot">' . ( $ci + 1 ) . '</i><h3>' . ezm_t( $c[0] ) . '</h3><p>' . ezm_t( $c[1] ) . '</p></div>';
 		}
 		$o .= '</div><div class="ezo-time">';
 		foreach ( $d['points'] as $p ) {
@@ -96,10 +96,10 @@ function ezo_native_section( array $s ): array {
 		$kids[] = ezn_con( $rows, 'ezo-bars' );
 	} elseif ( 'dims' === $s['kind'] ) {
 		$cards = array();
-		foreach ( $d['cards'] as $c ) {
+		foreach ( $d['cards'] as $ci => $c ) {
 			$cards[] = ezn_con(
 				array(
-					ezn_con( array(), 'ezo-dim__dot' ),
+					ezn_con( array( ezn_heading( (string) ( $ci + 1 ), 'div', 'ezo-dim__n ezn-t' ) ), 'ezo-dim__dot' ),
 					ezn_heading( ezm_t( $c[0] ), 'h3', 'ezo-dim__t ezn-t' ),
 					ezn_text( '<p>' . ezm_t( $c[1] ) . '</p>', 'ezo-dim__p ezn-t' ),
 				),

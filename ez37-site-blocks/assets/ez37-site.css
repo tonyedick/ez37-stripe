@@ -321,6 +321,14 @@ a.ez37-btn-outline:hover {
 	background: var(--ez37-tint);
 	color: var(--ez37-indigo);
 }
+/* Elementor's own active/hover colour (a light blue from its defaults) was winning over ours: pin the brand navy. */
+.ez37-header .e-n-menu-title.e-current .e-n-menu-title-text,
+.ez37-header .e-n-menu-title.e-current a,
+.ez37-header .e-n-menu-title:hover .e-n-menu-title-text,
+.ez37-header .e-n-menu-title:hover a,
+.ez37-header .e-n-menu-item:hover > .e-n-menu-title .e-n-menu-title-text {
+	color: var(--ez37-indigo) !important;
+}
 
 /* ONE thin chevron: hide Elementor's own icon, draw ours */
 .ez37-header .e-n-menu-dropdown-icon svg,
@@ -1218,6 +1226,341 @@ body button.ez37-cookie__btn.is-primary:hover { background: var(--ez37-indigo-de
 
 /* The dev "Nav: Flat (tap to switch)" button is retired. This hides it on any page still built with the old script. */
 .ezs-navswitch { display: none !important; }
+
+/* ===== Header, client brief 16 Dec 2026 ===== */
+/* 1. Announcement bar: two fixed items, side by side (no scrolling, no countdown) */
+.ez37-ticker--static { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 56px; padding: 10px 16px; white-space: normal; text-align: center; }
+.ez37-ticker--static .ez37-ticker__item { display: block; padding: 0; flex: 0 1 auto; font-size: 14px; }
+.ez37-ticker--static .ez37-cd-tag { display: none; }
+@media (max-width: 767px) { .ez37-ticker--static { flex-direction: column; gap: 6px; padding: 10px 14px; } .ez37-ticker--static .ez37-ticker__item { font-size: 13px; } }
+
+/* 2. Utility line: own decorative block on the left, Partnerships and Contact Us on the right */
+.ez37-utility { padding: 0 !important; background: #fff; border-bottom: 1px solid var(--ez37-line); position: relative; z-index: 59; }
+.ez37-utility .elementor-widget-container { width: 100%; }
+.ez37-util__in { position: relative; display: flex; justify-content: flex-end; align-items: center; min-height: 44px; padding: 0 clamp(16px, 4vw, 72px); overflow: hidden; }
+.ez37-util__deco { position: absolute; left: 0; top: 0; bottom: 0; width: 70%; background: radial-gradient(circle at 85% 20%, rgba(74, 165, 159, 0.55) 0, rgba(74, 165, 159, 0) 60%), linear-gradient(135deg, #19233e, #27406b); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%); }
+.ez37-util__links { position: relative; display: flex; gap: 28px; }
+.ez37-util__links a { font: 600 12.5px/1 "Poppins", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ez37-ink); text-decoration: none; padding: 6px 0; }
+.ez37-util__links a:hover, .ez37-util__links a:focus-visible { color: var(--ez37-coral-deep); }
+@media (max-width: 767px) { .ez37-util__deco { width: 22%; } .ez37-util__in { min-height: 38px; } .ez37-util__links { gap: 18px; } .ez37-util__links a { font-size: 11.5px; } }
+
+/* Announcements live inside the gradient block of the utility bar (client brief 16 Dec 2026).
+   The announcement widget itself is the gradient block, pinned to the left 70% of the bar. */
+.ez37-utility { position: relative; overflow: hidden; }
+.ez37-utility .elementor-widget.ez37-util__ann { position: absolute !important; left: 0; top: 0; bottom: 0; width: 70%; margin: 0 !important; z-index: 1; display: flex; align-items: center;
+	background: radial-gradient(circle at 85% 20%, rgba(74, 165, 159, 0.55) 0, rgba(74, 165, 159, 0) 60%), linear-gradient(135deg, #19233e, #27406b);
+	clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%); }
+.ez37-util__ann .elementor-widget-container, .ez37-util__ann .elementor-shortcode { width: 100%; }
+.ez37-util__ann .ez37-ticker--static { justify-content: flex-start; text-align: left; padding: 6px clamp(16px, 4vw, 72px); gap: 2px 40px; color: #fff; }
+.ez37-util__ann .ez37-ticker--static .ez37-ticker__item { font-size: 13px; line-height: 1.35; color: #fff; }
+.ez37-util__ann .ez37-ticker--static a { color: #8fd6cf; font-weight: 600; }
+.ez37-util__in { position: relative; z-index: 2; }
+@media (max-width: 767px) {
+	.ez37-utility .elementor-widget.ez37-util__ann { position: static !important; width: 100%; clip-path: none; }
+	.ez37-util__ann .ez37-ticker--static { flex-direction: column; padding: 8px 16px; gap: 4px; }
+	.ez37-util__ann .ez37-ticker--static .ez37-ticker__item { font-size: 12.5px; }
+}
+
+/* Main nav and header button in uppercase (client brief 16 Dec 2026) */
+.ez37-nav .e-n-menu-title-text,
+.ez37-nav .e-n-menu-title a,
+.ez37-header__cta .elementor-button,
+.ez37-header__cta .elementor-button-text { text-transform: uppercase; letter-spacing: .08em; }
+.ez37-nav .e-n-menu-title-text, .ez37-header__cta .elementor-button { font-size: 14px; }
+
+/* Mobile/tablet header (client brief): Partnerships + Contact Us move into the menu; announcement bar shows MCS only, with a round arrow button */
+@media (min-width: 1025px) {
+	.ez37-nav .e-n-menu-heading > .e-n-menu-item:nth-child(n+4) { display: none !important; }
+}
+@media (max-width: 1024px) {
+	.ez37-util__in { display: none !important; }
+	.ez37-utility { overflow: visible; }
+}
+@media (max-width: 767px) {
+	.ez37-util__ann .ez37-ticker--static { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 16px; text-align: left; }
+	.ez37-util__ann .ez37-ticker--static .ez37-ticker__item:nth-child(n+2) { display: none; }
+	.ez37-util__ann .ez37-ticker--static .ez37-ticker__item { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; font-size: 13px; }
+	.ez37-util__ann .ez37-ticker__item > span { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; }
+	.ez37-util__ann .ez37-ticker--static a { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #19233e; font-size: 0; line-height: 0; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+	.ez37-util__ann .ez37-ticker--static a::after { content: "\2192"; font-size: 20px; line-height: 1; font-weight: 600; }
+}
+
+/* Desktop: both announcements side by side; the gradient stretches right, stopping just short of Partnerships / Contact Us */
+@media (min-width: 1025px) {
+	.ez37-utility .elementor-widget.ez37-util__ann { width: calc(100% - 270px); }
+	.ez37-util__ann .ez37-ticker--static { flex-wrap: nowrap; align-items: center; gap: 0 36px; padding-right: 48px; padding-left: clamp(16px, 2.5vw, 48px); }
+	.ez37-util__ann .ez37-ticker--static .ez37-ticker__item { white-space: nowrap; font-size: 12.5px; flex: 0 0 auto; }
+}
+/* Narrower laptops: not enough room for one line, so they stack as before */
+@media (min-width: 1025px) and (max-width: 1279px) {
+	.ez37-util__ann .ez37-ticker--static { flex-wrap: wrap; gap: 2px 36px; }
+	.ez37-util__ann .ez37-ticker--static .ez37-ticker__item { white-space: normal; }
+}
+
+/* Announcement bar, round 2 (client feedback 16 Dec 2026): bigger text, aligned with page sections, shorter gradient, no arrows */
+@media (min-width: 1025px) {
+	.ez37-utility .elementor-widget.ez37-util__ann { width: calc(100% - 350px); }
+	.ez37-util__ann .ez37-ticker--static { padding-left: max(24px, calc((100vw - 1200px) / 2 + 24px)); padding-right: 40px; }
+	.ez37-util__ann .ez37-ticker--static .ez37-ticker__item { font-size: 14px; }
+}
+@media (min-width: 1025px) and (max-width: 1359px) {
+	.ez37-util__ann .ez37-ticker--static { flex-wrap: wrap; gap: 2px 36px; }
+	.ez37-util__ann .ez37-ticker--static .ez37-ticker__item { white-space: normal; }
+}
+/* Phones: wording on one block, "Register Now" starts on the next line (plain link, no round button) */
+@media (max-width: 767px) {
+	.ez37-util__ann .ez37-ticker--static { display: block; padding: 12px 16px; text-align: left; }
+	.ez37-util__ann .ez37-ticker--static .ez37-ticker__item { display: block; width: auto; font-size: 15px; line-height: 1.45; }
+	.ez37-util__ann .ez37-ticker__item > span { display: block; width: auto; }
+	.ez37-util__ann .ez37-ticker--static a { display: block; width: auto; height: auto; border-radius: 0; background: none; color: #8fd6cf; font-size: 15px; line-height: 1.45; font-weight: 600; text-decoration: underline; margin-top: 2px; }
+	.ez37-util__ann .ez37-ticker--static a::after { content: none; }
+}
+
+/* ===== Solutions mega menu by goal (client brief 16 Dec 2026) ===== */
+.ez37-burger { display: none; }
+/* Desktop: the Results panel, widened to hold three goal columns (same box, border, list and link styles) */
+@media (min-width: 1025px) {
+	.ez37-nav .e-n-menu-content > .ez37-mega.ez37-mega--goals { width: 1180px !important; max-width: calc(100vw - 32px) !important; }
+	.ez37-header .ez37-mega--goals > .e-con-inner { width: 100% !important; max-width: 100% !important; }
+	.ez37-header .ez37-mega--goals .ez37-mega__col { flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important; }
+	.ez37-header .ez37-mega--goals .elementor-widget, .ez37-header .ez37-mega--goals .elementor-widget-container { width: 100% !important; max-width: 100% !important; }
+	.ez37-goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; width: 100%; box-sizing: border-box; padding: 6px 8px 10px; }
+}
+.ez37-goals__col { min-width: 0; }
+.ez37-goals__title { margin: 0 0 6px; padding: 0 12px; font: 600 17px/1.3 "Poppins", sans-serif; color: var(--ez37-ink, #19233e); }
+.ez37-goals__desc { margin: 0 12px 6px; min-height: 44px; padding-bottom: 14px; font: 400 13.5px/1.5 "Inter", sans-serif; color: #5b6177; border-bottom: 2px solid var(--ez37-coral-deep, #387a79); }
+.ez37-goals__sub { display: block; margin-top: 2px; font: 400 13px/1.4 "Inter", sans-serif; color: #5b6177; }
+
+/* Phone / tablet: our own full-screen menu replaces the Elementor hamburger */
+@media (max-width: 1024px) {
+	.ez37-header .ez37-nav { display: none !important; }
+	.ez37-burger { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--ez37-ink, #19233e); cursor: pointer; }
+	.ez37-header__search { display: flex !important; align-items: center; gap: 2px; }
+}
+.ez37-mm { position: fixed; inset: 0; z-index: 99990; background: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch; font-family: "Inter", sans-serif; }
+.ez37-mm[hidden] { display: none; }
+html.ez37-mm-open { overflow: hidden; }
+.ez37-mm__top { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 22px; background: #fff; border-bottom: 1px solid var(--ez37-line, #e1e5ee); position: sticky; top: 0; z-index: 2; }
+.ez37-mm__logo img { display: block; width: 70px; height: auto; }
+.ez37-mm__tools { display: flex; align-items: center; gap: 8px; }
+.ez37-mm__search, .ez37-mm__close { width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--ez37-ink, #19233e); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.ez37-mm__close { background: var(--ez37-tint, #edf0f6); }
+.ez37-mm__row { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; font: 600 16px/1.3 "Poppins", sans-serif; color: var(--ez37-ink, #19233e); text-decoration: none; border-bottom: 1px solid var(--ez37-line, #e1e5ee); }
+.ez37-mm__row--open { border-bottom: 0; }
+.ez37-mm__sol { background: var(--ez37-mist, #f6f8fb); padding: 6px 22px 22px; border-bottom: 1px solid var(--ez37-line, #e1e5ee); }
+.ez37-mm__grp { padding-top: 18px; }
+.ez37-mm__gt { margin: 0 0 4px; font: 600 14px/1.3 "Poppins", sans-serif; color: var(--ez37-coral-deep, #387a79); }
+.ez37-mm__gd { margin: 0 0 8px; font: 400 14px/1.45 "Inter", sans-serif; color: #5b6177; }
+.ez37-mm__it { display: block; padding: 9px 0; text-decoration: none; color: var(--ez37-ink, #19233e); }
+.ez37-mm__it span { display: block; font: 500 17px/1.35 "Inter", sans-serif; }
+.ez37-mm__it small { display: block; margin-top: 1px; font: 400 13.5px/1.4 "Inter", sans-serif; color: #5b6177; }
+.ez37-mm__links { display: flex; gap: 28px; padding: 22px; }
+.ez37-mm__links a { font: 500 16px/1.3 "Inter", sans-serif; color: var(--ez37-ink, #19233e); text-decoration: underline; text-underline-offset: 4px; }
+.ez37-mm__cta { display: block; margin: 0 22px 32px; padding: 16px 20px; border-radius: 14px; background: var(--ez37-coral-deep, #387a79); color: #fff; text-align: center; text-decoration: none; font: 600 16px/1.2 "Poppins", sans-serif; }
+@media (min-width: 1025px) { .ez37-mm { display: none !important; } }
+
+/* Mobile menu: start below the WordPress admin bar when an editor is logged in (it was covering the logo, search and close) */
+body.admin-bar .ez37-mm { top: 46px; }
+@media (min-width: 783px) { body.admin-bar .ez37-mm { top: 32px; } }
+
+/* Solutions panel: titles, descriptions and rules share rows across the three columns, so the teal rules line up */
+@media (min-width: 1025px) {
+	.ez37-goals { grid-template-rows: auto auto 1fr; }
+	.ez37-goals__col { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+	.ez37-goals__desc { min-height: 0; }
+}
+
+/* The theme paints every button raspberry (#c36) on hover, focus and tap. Keep our icon buttons neutral. */
+.ez37-search-btn, .ez37-burger, .ez37-mm__search { background: transparent !important; color: var(--ez37-ink, #19233e) !important; box-shadow: none; }
+.ez37-search-btn:hover, .ez37-search-btn:focus, .ez37-search-btn:active,
+.ez37-burger:hover, .ez37-burger:focus, .ez37-burger:active,
+.ez37-mm__search:hover, .ez37-mm__search:focus, .ez37-mm__search:active { background: var(--ez37-tint, #edf0f6) !important; color: var(--ez37-coral-deep, #387a79) !important; outline: 0; }
+.ez37-burger { border-radius: 50%; }
+.ez37-mm__close, .ez37-mm__close:hover, .ez37-mm__close:focus, .ez37-mm__close:active { background: var(--ez37-tint, #edf0f6) !important; color: var(--ez37-ink, #19233e) !important; }
+.ez37-search__close, .ez37-search__close:focus, .ez37-search__close:active { background: transparent !important; color: #fff !important; }
+.ez37-search__close:hover { background: rgba(255, 255, 255, .12) !important; }
+.ez37-search__form button, .ez37-search__form button:focus, .ez37-search__form button:active { background: transparent !important; color: var(--ez37-coral-deep, #387a79) !important; }
+.ez37-search__form button:hover { background: var(--ez37-tint, #edf0f6) !important; }
+
+/* Solutions panel: keep the links packed at the top of each column (the shared rows were stretching the shorter lists) */
+.ez37-goals__col > .ez37-mega__list { align-self: start; justify-content: flex-start; align-content: flex-start; height: auto; }
+.ez37-goals__col > .ez37-mega__list > li { flex: 0 0 auto; }
+
+
+/* ===== HR Advisory sub nav: four tabs, each showing its own content (client brief 16 Dec 2026) ===== */
+.ezhr-tabsbar { background: #fff; padding: 28px 0 0 !important; }
+.ezhr-tabs__in { position: absolute; opacity: 0; pointer-events: none; }
+.ezhr-tabs__bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; background: #fff; border: 1px solid var(--ez37-line, #e1e5ee); border-radius: 14px; box-shadow: 0 8px 24px rgba(25, 35, 62, .08); }
+.ezhr-tabs__bar label { padding: 12px 22px; border-radius: 10px; font: 600 16px/1.2 "Inter", sans-serif; color: var(--ez37-indigo, #19233e); cursor: pointer; transition: background .2s ease, color .2s ease; }
+.ezhr-tabs__bar label:hover { background: var(--ez37-tint, #edf0f6); }
+.ezhr-tabs__in:focus-visible ~ .ezhr-tabs__bar { outline: 3px solid rgba(25, 35, 62, .4); outline-offset: 2px; }
+#ezhr-tab-hr:checked ~ .ezhr-tabs__bar label[for="ezhr-tab-hr"],
+#ezhr-tab-design:checked ~ .ezhr-tabs__bar label[for="ezhr-tab-design"],
+#ezhr-tab-public:checked ~ .ezhr-tabs__bar label[for="ezhr-tab-public"],
+#ezhr-tab-story:checked ~ .ezhr-tabs__bar label[for="ezhr-tab-story"] { background: var(--ez37-indigo, #19233e); color: #fff; }
+.ezhr-ph { padding: 56px 0 72px !important; }
+.ezhr-ph h2 { margin: 0 0 14px; }
+.ezhr-ph p { margin: 0; color: #5b6177; }
+/* Only the chosen tab's sections show */
+.ezhr-p-design, .ezhr-p-public, .ezhr-p-story { display: none !important; }
+body:has(#ezhr-tab-design:checked) .ezhr-p-hr,
+body:has(#ezhr-tab-public:checked) .ezhr-p-hr,
+body:has(#ezhr-tab-story:checked) .ezhr-p-hr { display: none !important; }
+body:has(#ezhr-tab-design:checked) .ezhr-p-design,
+body:has(#ezhr-tab-public:checked) .ezhr-p-public,
+body:has(#ezhr-tab-story:checked) .ezhr-p-story { display: flex !important; }
+
+/* Banner line "Who is this for? ..." is underlined so it catches the eye (client brief 16 Dec 2026) */
+.ez37 .ezs-bhero__copy p.ezs-bhero__who,
+.ez37 .ezs-bhero__who p, .ez37 .ezs-bhero__who { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: rgba(255, 255, 255, .9); font-weight: 600; color: #fff; }
+
+/* Solutions menu, two groups (client review 17 Dec 2026): the first group is twice as wide, its links run in two columns */
+@media (min-width: 1025px) {
+	.ez37-goals { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 56px; }
+	.ez37-goals__col--wide > .ez37-mega__list { display: block; column-count: 2; column-gap: 40px; }
+	.ez37-goals__col--wide > .ez37-mega__list > li { break-inside: avoid; }
+}
+
+/* ===== Client review 17 Dec 2026: new Home sections, lead forms, pop-up ===== */
+/* Coaching works best when it reaches every level */
+.ez37 .ezeach { background: #fff; padding: 72px 0; }
+.ez37 .ezeach__grid { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 28px; align-items: stretch; }
+.ez37 .ezeach__grid > * { min-width: 0; }
+.ez37 .ezeach__text { align-self: center; }
+.ez37 .ezeach__text .ezs-h2 { margin-bottom: 18px; }
+.ez37 .ezeach__text p { margin: 0 0 24px; font: 400 17px/1.65 "Inter", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezeach__card { padding: 32px 28px; border-radius: 18px; background: var(--ez37-tint, #edf0f6); color: var(--ez37-ink); }
+.ez37 .ezeach__card.is-dark { background: var(--ez37-ink, #19233e); color: #fff; }
+.ez37 .ezeach__card h3 { margin: 0 0 18px; font: 600 22px/1.25 "Poppins", sans-serif; color: inherit; }
+.ez37 .ezeach__card ul { margin: 0; padding-left: 20px; display: grid; gap: 12px; }
+.ez37 .ezeach__card li { font: 400 17px/1.5 "Inter", sans-serif; }
+@media (max-width: 1024px) { .ez37 .ezeach__grid { grid-template-columns: 1fr 1fr; } .ez37 .ezeach__text { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .ez37 .ezeach { padding: 48px 0; } .ez37 .ezeach__grid { grid-template-columns: 1fr; } }
+
+/* Lead forms (brochure, ICE2028) */
+.ezlead__form { display: grid; gap: 14px; }
+.ezlead__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ezlead__form label span { display: block; margin-bottom: 6px; font: 600 14px/1.2 "Poppins", sans-serif; }
+.ezlead__form input[type="text"], .ezlead__form input[type="email"] { width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid #9aa3bf; border-radius: 10px; background: #fff; font: 400 16px "Inter", sans-serif; color: #19233e; }
+.ezlead__form input:focus-visible { outline: 3px solid rgba(56, 122, 121, .35); outline-offset: 1px; border-color: #387a79; }
+.ezlead__hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.ezlead__check { display: flex !important; gap: 10px; align-items: flex-start; font: 400 15px/1.45 "Inter", sans-serif; cursor: pointer; }
+.ezlead__check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #387a79; }
+.ezlead__check span { display: inline !important; margin: 0 !important; font: 400 15px/1.45 "Inter", sans-serif !important; }
+.ezlead__row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.ezlead__link { color: inherit; font: 500 15px/1.3 "Inter", sans-serif; text-decoration: underline; text-underline-offset: 4px; }
+.ezlead__msg { margin: 0; min-height: 1.4em; font: 500 15px/1.4 "Inter", sans-serif; }
+.ezlead__msg.is-ok { color: #1f6b52; }
+.ezlead__msg.is-err { color: #b3261e; }
+/* Brochure band */
+.ez37 .ezlead { background: var(--ez37-tint, #edf0f6); padding: 56px 0; }
+.ez37 .ezlead__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.ez37 .ezlead__text h2 { margin: 0 0 12px; font: 600 32px/1.2 "Poppins", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezlead__text p { margin: 0; font: 400 17px/1.6 "Inter", sans-serif; color: var(--ez37-ink); }
+@media (max-width: 900px) { .ez37 .ezlead__grid { grid-template-columns: 1fr; gap: 28px; } .ezlead__fields { grid-template-columns: 1fr; } }
+/* International Coaching Expo */
+.ez37 .ezice { background: #fff; padding: 72px 0; }
+.ez37 .ezice__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.ez37 .ezice__video { aspect-ratio: 16 / 9; border-radius: 14px; background: #94a3b4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; font: 600 15px "Inter", sans-serif; color: #19233e; }
+.ez37 .ezice__text h2 { margin: 0 0 14px; font: 600 34px/1.2 "Poppins", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezice__text p { margin: 0 0 22px; font: 400 17px/1.6 "Inter", sans-serif; color: var(--ez37-ink); }
+.ez37 .ezice__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.ez37 .ezice__link { color: var(--ez37-ink); font: 600 15px/1.3 "Poppins", sans-serif; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) { .ez37 .ezice__grid { grid-template-columns: 1fr; gap: 28px; } .ez37 .ezice { padding: 48px 0; } }
+/* Pop-up */
+.ez37-modal { position: fixed; inset: 0; z-index: 99995; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(25, 35, 62, .72); }
+.ez37-modal[hidden] { display: none; }
+html.ez37-modal-open { overflow: hidden; }
+.ez37-modal__box { position: relative; width: 100%; max-width: 520px; max-height: calc(100vh - 40px); overflow: auto; padding: 36px 32px 30px; border-radius: 16px; background: #fff; color: #19233e; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+.ez37-modal__box h3 { margin: 0 0 8px; font: 600 24px/1.25 "Poppins", sans-serif; }
+.ez37-modal__box p { margin: 0 0 18px; font: 400 16px/1.55 "Inter", sans-serif; }
+.ez37-modal__box .ezlead__fields { grid-template-columns: 1fr; }
+.ez37-modal__close { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent !important; color: #19233e !important; font-size: 28px; line-height: 1; cursor: pointer; }
+.ez37-modal__close:hover { background: #edf0f6 !important; }
+/* Footer version (dark background, stacked) */
+.ez37-footer__note { margin: 0 0 12px; color: rgba(255, 255, 255, .85); font: 400 14px/1.5 "Inter", sans-serif; }
+.ez37-footer .ezlead__form { gap: 10px; }
+.ez37-footer .ezlead__fields { grid-template-columns: 1fr; gap: 10px; }
+.ez37-footer .ezlead__form label span { color: #fff; font-size: 13px; margin-bottom: 4px; }
+.ez37-footer .ezlead__form input[type="text"], .ez37-footer .ezlead__form input[type="email"] { height: 42px; font-size: 15px; }
+.ez37-footer .ezlead__check span { color: rgba(255, 255, 255, .85) !important; font-size: 13px !important; }
+.ez37-footer .ezlead__link { color: #fff; font-size: 13px; }
+.ez37-footer .ezlead__msg.is-ok { color: #8fd6cf; } .ez37-footer .ezlead__msg.is-err { color: #ffb4ab; }
+.ez37-footer .ezlead__row .ez37-btn { padding: 12px 18px; font-size: 14px; }
+.ez37-footer__col--brochure .ez37-footer__more { display: inline-block; margin: 14px 0 6px; }
+
+/* ===== Home sections, review round 2 (18 Dec 2026): same width as the other Home sections, plain inputs, main button ===== */
+.ez37 .ezeach .ezh-wrap, .ez37 .ezlead .ezh-wrap, .ez37 .ezice .ezh-wrap { width: 100%; max-width: none; margin: 0; padding-left: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37 .ezeach__text .ezs-h2, .ez37 .ezlead__text .ezs-h2, .ez37 .ezice__text .ezs-h2 { margin: 0 0 18px; }
+.ez37 .ezeach__grid { grid-template-columns: 1.1fr 1fr 1fr; }
+/* Plain (square) inputs */
+.ezlead__form input[type="text"], .ezlead__form input[type="email"] { border-radius: 0 !important; }
+/* The main button, also on <button> elements (theme buttons are raspberry) */
+.ez37 button.ez37-btn, .ez37-footer button.ez37-btn, .ez37-modal button.ez37-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+	background: var(--ez37-coral-deep, #387a79) !important; color: #fff !important; border: 0 !important; border-radius: var(--ez37-radius-btn, 14px);
+	padding: 16px 32px; font: 600 16px/1.2 "Poppins", sans-serif; box-shadow: var(--ez37-shadow-cta, 0 10px 24px rgba(56, 122, 121, .32));
+	transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.ez37 button.ez37-btn:hover, .ez37 button.ez37-btn:focus-visible, .ez37-footer button.ez37-btn:hover, .ez37-modal button.ez37-btn:hover { background: var(--ez37-coral-hover, #2a6160) !important; color: #fff !important; transform: translateY(-2px); }
+.ez37 button.ez37-btn[disabled] { opacity: .65; cursor: progress; transform: none; }
+/* "How we use your details" follows the Solutions card links (.ezs-link) */
+.ezlead__link { align-self: center; margin-top: 0; }
+.ez37-footer .ezlead__link { color: #8fd6cf; border-bottom-color: #8fd6cf; }
+@media (max-width: 767px) { .ez37 .ezeach .ezh-wrap, .ez37 .ezlead .ezh-wrap, .ez37 .ezice .ezh-wrap { padding-left: 20px; padding-right: 20px; } }
+.ez37-footer .ezs-link { display: inline-block; font: 600 13px "Poppins", sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border-bottom: 2px solid #8fd6cf; padding-bottom: 3px; }
+.ez37-footer .ezs-link:hover { color: #fff; border-bottom-color: #fff; }
+
+/* Announcement links must be clickable: lift the gradient block above the Partnerships/Contact layer,
+   and make that layer (and its old decorative gradient) ignore the pointer except on its own links. */
+.ez37-utility .elementor-widget.ez37-util__ann { z-index: 5 !important; pointer-events: auto; }
+.ez37-util__ann a { position: relative; z-index: 6; pointer-events: auto; cursor: pointer; }
+.ez37-util__in, .ez37-util__deco { pointer-events: none; }
+.ez37-util__links, .ez37-util__links a { pointer-events: auto; }
+
+/* Brochure section: title at the standard large section-title size, top-aligned with the form's first labels. */
+.ez37 .ezlead__text h2.ezs-h2 { font: 600 40px/1.2 "Poppins", sans-serif; color: var(--ez37-ink); margin: 0 0 18px; }
+.ez37 .ezlead__grid { align-items: start; }
+.ez37 .ezlead__text { padding-top: 0; }
+@media (max-width: 1024px) { .ez37 .ezlead__text h2.ezs-h2 { font-size: 30px; } }
+
+/* Brochure form: more air between the consent checkbox and the button/link row. */
+.ez37 .ezlead__box .ezlead__row { margin-top: 20px; }
+.ez37 .ezlead__box .ezlead__form { gap: 18px; }
+
+/* "Coaching works best…" section: restore tablet/phone stacking (the desktop 3-column rule above was overriding it). */
+@media (max-width: 1024px) { .ez37 .ezeach__grid { grid-template-columns: 1fr 1fr; } .ez37 .ezeach__text { grid-column: 1 / -1; } }
+@media (max-width: 767px) {
+	.ez37 .ezeach__grid { grid-template-columns: 1fr; gap: 20px; }
+	.ez37 .ezeach__card { padding: 28px 24px; }
+	.ez37 .ezeach__card h3 { font-size: 22px; }
+	.ez37 .ezeach__card li { font-size: 16px; }
+	.ez37 .ezeach__text .ezs-h2 { font-size: 30px; }
+}
+
+/* ICE section: title at the standard large section-title size; more air above the button/link row. */
+.ez37 .ezice__text h2.ezs-h2 { font: 600 40px/1.2 "Poppins", sans-serif; color: var(--ez37-ink); margin: 0 0 18px; }
+.ez37 .ezice__text p { margin-bottom: 36px; }
+@media (max-width: 1024px) { .ez37 .ezice__text h2.ezs-h2 { font-size: 30px; } }
+
+/* ICE section: title starts level with the top edge of the video placeholder. */
+.ez37 .ezice__grid { align-items: start; }
+.ez37 .ezice__text { padding-top: 0; align-self: start; }
+.ez37 .ezice__text h2.ezs-h2 { margin-top: -6px; }
+
+/* ICE section (revised): title, text, button and link as one block, vertically centred against the video placeholder. */
+.ez37 .ezice__grid { align-items: center; }
+.ez37 .ezice__text { align-self: center; padding-top: 0; }
+.ez37 .ezice__text h2.ezs-h2 { margin-top: 0; }
+
+/* ICE video placeholder: same light tint as the brochure section background. */
+.ez37 .ezice__video { background: #edf0f6; }
+
+/* Solutions panel, first group: four items in the first column (Facilitating Learning last), four in the second. */
+@media (min-width: 1025px) {
+	.ez37-goals__col--wide > .ez37-mega__list > li:nth-child(4) { break-after: column; }
+	.ez37-goals__col--wide > .ez37-mega__list > li:nth-child(5) { break-before: column; }
+}
 
 /* ---- ez37-home.css ---- */
 /* =========================================================================

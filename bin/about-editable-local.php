@@ -87,6 +87,7 @@ $sections[] = ezn_section_why(
 
 $sections[] = ezn_section_ready( ezh_url( 'contact-us' ) );
 
+/* FAQ removed from the About page (client review 17 Dec 2026). To show it again, restore:
 $faqs = array(
 			array( 'What are the key roles of human resources?', 'Human resources is responsible for managing talent, fostering employee development, ensuring compliance with labour laws, and implementing organisational policies. HR also handles recruitment, training, performance management, and employee relations to align the workforce with business objectives.' ),
 			array( 'How can I get started with EZ37 Solutions?', 'Starting with EZ37 Solutions is simple! Reach out to us via our contact page, schedule a consultation, and we&rsquo;ll tailor a solution that fits your organisational needs. Our team will guide you through every step of the process to ensure a seamless and impactful partnership.' ),
@@ -94,6 +95,7 @@ $faqs = array(
 			array( 'How can I contact your expert staff?', 'To connect with our expert staff, simply visit our contact page and fill out the inquiry form. Alternatively, you can reach us directly via email or phone, and our team will get back to you promptly to address your needs and provide support.' ),
 );
 $sections[] = ezn_section_faq( $faqs );
+*/
 
 ezn_save_page( $page->ID, $sections, 'about' );
 

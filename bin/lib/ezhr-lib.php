@@ -6,7 +6,7 @@
  */
 function ezhr_data(): array {
 	return array(
-		'banner_lead' => 'HR infrastructure that lets your business scale without losing control of culture, compliance or cost.', // our wording
+		'banner_lead' => 'Who is this for? Organisations', // client brief 16 Dec 2026
 		'overview'    => array(
 			'title' => 'HR Advisory <span class="ez37-hl">Service</span>',
 			'lead'  => 'Most growing organizations don&rsquo;t lack ambition, they lack the HR infrastructure to support it.',
@@ -62,4 +62,35 @@ function ezhr_data(): array {
 function ezhr_class( array $sec, string $cls ): array {
 	$sec['settings']['css_classes'] = trim( ( $sec['settings']['css_classes'] ?? '' ) . ' ' . $cls );
 	return $sec;
+}
+
+
+/** The four tabs on the HR Advisory page (client brief 16 Dec 2026): key => label. HR Advisory is the existing page content. */
+function ezhr_tabs(): array {
+	return array(
+		'hr'     => 'HR Advisory',
+		'design' => 'Design Thinking',
+		'public' => 'Public Sector Solutions',
+		'story'  => 'Storytelling',
+	);
+}
+
+/** Tab bar markup: hidden radios + labels (works without JavaScript; CSS in design/ez37-redesign.css shows the matching panel). */
+function ezhr_tabs_html(): string {
+	$ids = array( 'hr' => 'hr-advisory', 'design' => 'design-thinking', 'public' => 'public-sector', 'story' => 'storytelling' );
+	$in  = '';
+	$bar = '';
+	$i   = 0;
+	foreach ( ezhr_tabs() as $k => $label ) {
+		$in  .= '<input type="radio" name="ezhr-tab" id="ezhr-tab-' . $k . '" class="ezhr-tabs__in" data-hash="' . $ids[ $k ] . '"' . ( 0 === $i ? ' checked' : '' ) . '>';
+		$bar .= '<label for="ezhr-tab-' . $k . '">' . esc_html( $label ) . '</label>';
+		++$i;
+	}
+	$js = '<script>(function(){var h=(location.hash||"").replace("#","");if(!h){return;}var r=document.querySelector(\'.ezhr-tabs__in[data-hash="\'+h+\'"]\');if(r){r.checked=true;}})();</script>';
+	return '<div class="ezh-wrap ezhr-tabs">' . $in . '<div class="ezhr-tabs__bar" role="tablist" aria-label="HR Advisory sections">' . $bar . '</div></div>' . $js;
+}
+
+/** Placeholder text for the three tabs whose content EZ37 has not sent yet. */
+function ezhr_placeholder_text(): string {
+	return 'Text to come from EZ37.';
 }

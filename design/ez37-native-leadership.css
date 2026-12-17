@@ -23,3 +23,10 @@
 	.ez37.ezn .e-con.ezl-band__text, .ez37.ezn .is-flip .e-con.ezl-band__text { padding: 56px 20px 48px; }
 }
 @media (max-width: 600px) { .ez37.ezn .e-con.ezl-stats { grid-template-columns: 1fr; } }
+
+/* Mobile: breathing space between the hero banner and the main photo. */
+@media (max-width: 860px) { .ez37.ezn .ezl-band:not(.ezhr-band) .e-con.ezl-band__media { margin-top: 32px; } }
+
+
+/* Mobile: ICF badge sits inside the photo, near the bottom-left corner. */
+@media (max-width: 860px) { .ez37.ezn .ezl-band__media > .elementor-widget.ezl-badge { bottom: 16px; } }

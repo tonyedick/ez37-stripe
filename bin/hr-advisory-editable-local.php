@@ -44,10 +44,13 @@ $row     = array( 'flex_direction' => 'row' );
 $sections   = array();
 $sections[] = ezn_section_bhero( 'HR Advisory', $hero, 'Colleagues in a meeting', array( array( 'Solutions', ezh_url( 'solutions-editable' ) ), 'HR Advisory' ), $d['banner_lead'] );
 
+/* ---- Sub nav: four tabs; the existing HR Advisory content is the first one ---- */
+$sections[] = ezn_section( 'ezhr-tabsbar', array( ezn_widget( 'html', array( 'html' => ezhr_tabs_html() ) ) ) );
+
 /* ---- Overview: text left, photo right ---- */
 $o          = $d['overview'];
 $sections[] = ezn_section(
-	'ezl-band ezhr-band',
+	'ezl-band ezhr-band ezhr-p-hr',
 	array(
 		ezn_con(
 			array(
@@ -67,37 +70,42 @@ $sections[] = ezn_section(
 	)
 );
 
-/* ---- Background screening ---- */
-$sections[] = ezhr_class( ezm_native_about( $d['screening'] ), 'ezhr-plain ezhr-screen' );
-
-/* ---- Framework ---- */
-$f           = $d['framework'];
-$f['button'] = array( $f['button'], $contact );
-$sections[]  = ezhr_class( ezo_native_section( $f ), 'ezhr-plain' );
-
-/* ---- Why EZ37 ---- */
+/* ---- Hire With Confidence + Why EZ37 in one band ---- */
+$sc    = $d['screening'];
 $w     = $d['why'];
 $ticks = '';
 foreach ( $w['points'] as $t ) {
 	$ticks .= '<li>' . ezh_i( 'check' ) . '<span class="ezx-list__t">' . esc_html( html_entity_decode( $t ) ) . '</span></li>';
 }
+$offers = '';
+foreach ( $sc['list'] as $t ) {
+	$offers .= '<li>' . ezh_i( 'check' ) . '<span class="ezx-list__t">' . wp_kses( $t, array() ) . '</span></li>';
+}
 $sections[] = ezn_section(
-	'ezpg-fee ezhr-plain',
+	'ezpg-fee ezhr-plain ezhr-screen ezhr-combined ezhr-p-hr',
 	array(
 		ezn_con(
 			array(
 				ezn_con(
 					array(
-						ezn_heading( $w['title'], 'h2' ),
+						ezn_heading( $sc['title'], 'h2' ),
+						ezn_text( '<p>' . wp_kses( $sc['lead'], array() ) . '</p>', 'ezc-about__lead ezn-t' ),
+						ezn_con(
+							array(
+								ezn_heading( wp_kses( $sc['who_label'], array() ), 'div', 'ezc-about__wl ezn-t' ),
+								ezn_text( '<p>' . wp_kses( $sc['who'], array() ) . '</p>', 'ezc-about__wt ezn-t' ),
+							),
+							'ezc-about__who'
+						),
+						ezn_heading( $w['title'], 'h2', 'ezhr-why-h' ),
 						ezn_con( array( ezn_text( '<p>' . $w['text'] . '</p><ul class="ezx-list">' . $ticks . '</ul>', 'ezpg-rich' ) ), 'ezpg-fee__block' ),
 					),
 					'ezpg-fee__text'
 				),
 				ezn_con(
 					array(
-						ezn_text( '<p>' . esc_html( $w['card'][0] ) . '</p>', 'ezpg-fee__label' ),
-						ezn_text( '<p class="ezl-note">' . esc_html( $w['card'][1] ) . '</p>', 'ezn-t' ),
-						ezn_button( $w['card'][2] . ' →', $contact, 'ez37-btn', false, 'ez37-btn--lg ezpg-fee__btn' ),
+						ezn_text( '<p>' . esc_html( $sc['list_in'] ) . '</p>', 'ezpg-fee__label' ),
+						ezn_text( '<ul class="ezx-list">' . $offers . '</ul>', 'ezpg-rich' ),
 					),
 					'ezpg-fee__card'
 				),
@@ -108,6 +116,19 @@ $sections[] = ezn_section(
 	)
 );
 
+/* ---- Framework ---- */
+$f           = $d['framework'];
+$f['button'] = array( $f['button'], $contact );
+$sections[]  = ezhr_class( ezo_native_section( $f ), 'ezhr-plain ezhr-p-hr' );
+
+
+/* ---- The other three tabs: placeholders until EZ37 sends the text ---- */
+foreach ( array_slice( ezhr_tabs(), 1, null, true ) as $k => $label ) {
+	$sections[] = ezn_section(
+		'ezhr-ph ezhr-p-' . $k,
+		array( ezn_con( array( ezn_heading( $label, 'h2' ), ezn_text( '<p>' . esc_html( ezhr_placeholder_text() ) . '</p>', 'ezn-t' ) ), 'ezh-wrap' ) )
+	);
+}
 ezn_save_page( $page->ID, $sections, 'hr' );
 
 WP_CLI::success( 'HR Advisory (editable) built: ' . get_permalink( $page->ID ) );

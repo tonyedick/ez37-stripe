@@ -41,6 +41,7 @@ $ez37_oto_cases = array(
 		'sections' => array(
 			array(
 				'title'   => 'Every Leader&rsquo;s <span class="ez37-hl">Journey</span>',
+				'tint'    => true, // tinted band so this section stands apart from the white sections around it
 				'lead'    => array( 'The great stories follow a familiar path, which the mythologist Joseph Campbell called the hero&rsquo;s journey: a call to grow, a guide, real trials, a turning point, and a return, changed, to share what was learned. One-to-one coaching follows the same arc. The leader is the hero of their story; our coach is the guide who walks alongside them.' ),
 				'kind'    => 'steps',
 				'data'    => array(
@@ -74,6 +75,7 @@ $ez37_oto_cases = array(
 			array(
 				'title' => 'How We Measure <span class="ez37-hl">Success</span>',
 				'lead'  => array( 'We believe in evidence-based impact. Success is measured against the goals agreed at the start of each engagement, across five dimensions, so the organisation gets a clear answer to the question: did it work?' ),
+				'tint'  => true,
 				'kind'  => 'dims',
 				'data'  => array(
 					'cards'  => array(
@@ -106,8 +108,8 @@ $ez37_oto_cases = array(
 					),
 				),
 				array( 'title' => 'The return', 'p' => 'Leaders bring what they have learned back to their teams and organisations. Several asked for coaching to be extended to colleagues, and some are now training to become coaches themselves.' ),
-				array(
-					'slider' => array(
+			),
+			'aside'        => array(
 						'label' => 'What leaders said',
 						'items' => array(
 							array( 'Listen to understand, lead with empathy and trust the process.', 'Leader', 'One-to-one coaching' ),
@@ -118,8 +120,6 @@ $ez37_oto_cases = array(
 							array( 'Having a dedicated, objective and deeply empathetic thought partner provided a safe space for honest reflection and profound personal growth.', 'Leader', 'One-to-one coaching' ),
 						),
 					),
-				),
-			),
 		),
 		'cta'      => array( 'Ready To Develop <span class="ez37-hl">Your Leaders?</span>', 'Book a free consultation and we will shape a one-to-one coaching engagement around your leaders and your business.' ),
 	),

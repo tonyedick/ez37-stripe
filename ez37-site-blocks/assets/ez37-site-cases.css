@@ -166,6 +166,13 @@
 .ez37 .ezpg-fee__block.ezl-who, .ez37.ezn .e-con.ezpg-fee__block.ezl-who { margin-top: 0; padding-top: 0; border-top: 0; }
 .ez37 .ezpg-fee__card .ezl-note, .ez37.ezn .ezpg-fee__card .ezl-note { margin: 6px 0 0; padding-top: 18px; border-top: 1px solid var(--ez37-line); font: 400 14px/1.6 Inter, sans-serif; color: var(--ez37-body); }
 
+/* Mobile: breathing space between the hero banner and the main photo (Leadership and Executive Coaching). */
+@media (max-width: 860px) { .ez37 .ezl-band:not(.ezhr-band) .ezl-band__media { margin-top: 32px; } }
+
+
+/* Mobile: ICF badge sits inside the photo, near the bottom-left corner. */
+@media (max-width: 860px) { .ez37 .ezl-badge { bottom: 16px; } }
+
 /* ---- ez37-components.css ---- */
 /* =========================================================================
    EZ37 COMPONENT LIBRARY — buttons, forms, tabs, tables, icons, alerts.
@@ -1421,6 +1428,12 @@
 @keyframes ezg-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ez37.ezn .ezg-more.is-open > .e-con.ezg-principles { animation: none; } }
 
+/* Tinted band for a case-study journey section (Executive Leaders Across Sectors). Cards go white so they still read on the tint. */
+.ez37 .ezc-journey--tint, .ez37.ezn .e-con.ezc-journey--tint { background: var(--ez37-mist, #f6f8fb) !important; padding: 64px 0 !important; border-top: 1px solid var(--ez37-line, #e1e5ee); border-bottom: 1px solid var(--ez37-line, #e1e5ee); }
+
+/* White space above a tinted band, matching the 64px of padding inside it. */
+.ez37 .ezc-journey--tint, .ez37.ezn .e-con.ezc-journey--tint { margin-top: 38px !important; }
+
 /* ---- ez37-oto.css ---- */
 /* =========================================================================
    ONE-TO-ONE case study blocks (shared by the normal and editable pages).
@@ -1515,9 +1528,12 @@
 	.ez37 .ezo-bars, .ez37.ezn .e-con.ezo-bars { padding: 22px 18px 24px; }
 	.ez37 .ezo-row, .ez37.ezn .e-con.ezo-row { grid-template-columns: minmax(0, 1fr) 48px; gap: 6px 12px; }
 	.ez37 .ezo-row__l, .ez37 .ezo-row__l p, .ez37.ezn .ezo-row__l { grid-column: 1 / -1; text-align: left; }
-	.ez37 .ezo-time, .ez37.ezn .e-con.ezo-time { flex-wrap: wrap; gap: 20px 28px; }
-	.ez37 .ezo-time::before, .ez37.ezn .e-con.ezo-time::before { display: none; }
-	.ez37 .ezo-time__p:last-child, .ez37.ezn .e-con.ezo-time__p:last-child { align-items: flex-start; }
+	.ez37 .ezo-time, .ez37.ezn .e-con.ezo-time { flex-wrap: nowrap; gap: 8px; }
+	.ez37 .ezo-time::before { top: 11px; }
+	.ez37.ezn .e-con.ezo-time::before { top: 11px; }
+	.ez37 .ezo-time__p { min-width: 0; }
+	.ez37 .ezo-time__l, .ez37 .ezo-time__l .elementor-heading-title { font-size: 12.5px; }
+	.ez37 .ezo-time__p:not(:first-child):not(:last-child) { align-items: center; text-align: center; }
 }
 
 /* ---- "What leaders said": the homepage "Proven results" slider (same cards, arrows and dots), without title or intro ---- */
@@ -1604,7 +1620,413 @@
 @media (min-width: 768px) { .ez37 .ezas-nowrap { white-space: nowrap; } }
 
 /* HR Advisory "Hire With Confidence": tinted brochure-navy band so it separates from the white sections above and below. */
-.ez37 .ezhr-screen, .ez37.ezn .e-con.ezhr-screen { background: var(--ez37-navy-tint, #edf0f6) !important; border-top: 1px solid var(--ez37-line, #e1e5ee); border-bottom: 1px solid var(--ez37-line, #e1e5ee); padding-top: 72px !important; padding-bottom: 72px !important; }
+.ez37 .ezhr-screen, .ez37.ezn .e-con.ezhr-screen { background: var(--ez37-mist, #f6f8fb) !important; border: 0; padding-top: 72px !important; padding-bottom: 72px !important; }
 .ez37 .ezhr-screen .ezc-about__card, .ez37 .ezhr-screen .ezc-about__who,
 .ez37.ezn .ezhr-screen .e-con.ezc-about__card, .ez37.ezn .ezhr-screen .e-con.ezc-about__who { background: #fff !important; }
 @media (max-width: 767px) { .ez37 .ezhr-screen, .ez37.ezn .e-con.ezhr-screen { padding-top: 48px !important; padding-bottom: 48px !important; } }
+
+/* HR Advisory "Why EZ37": the list already has a tick icon, so hide the extra bullet tick from the rich-text list style. */
+.ez37 .ezhr-plain .ezx-list li::before, .ez37 .ezhr-plain .ezpg-rich .ezx-list li::before, .ez37.ezn .ezhr-plain .ezx-list li::before { content: none !important; display: none !important; }
+.ez37 .ezhr-plain .ezpg-rich .ezx-list, .ez37 .ezhr-plain .ezx-list, .ez37.ezn .ezhr-plain .ezx-list { margin-left: 0 !important; padding-left: 0 !important; }
+.ez37 .ezhr-plain .ezx-list li, .ez37.ezn .ezhr-plain .ezx-list li { margin-left: 0 !important; padding-left: 0 !important; }
+
+/* HR "Hire With Confidence": whole band is mist; the callout and offerings panels lose their own fills (callout keeps its teal left rule).
+   :has() makes this work even if the page was built before the ezhr-screen class existed. */
+.ez37 .ezhr-plain:has(.ezc-about__who), .ez37 .ezhr-screen, .ez37.ezn .e-con.ezhr-plain:has(.ezc-about__who), .ez37.ezn .e-con.ezhr-screen { background: var(--ez37-mist, #f6f8fb) !important; padding-top: 72px !important; padding-bottom: 72px !important; }
+.ez37 .ezhr-plain:has(.ezc-about__who) .ezc-about__card, .ez37 .ezhr-screen .ezc-about__card,
+.ez37.ezn .ezhr-plain:has(.ezc-about__who) .e-con.ezc-about__card, .ez37.ezn .ezhr-screen .e-con.ezc-about__card { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+.ez37 .ezhr-plain:has(.ezc-about__who) .ezc-about__who, .ez37 .ezhr-screen .ezc-about__who,
+.ez37.ezn .ezhr-plain:has(.ezc-about__who) .e-con.ezc-about__who, .ez37.ezn .ezhr-screen .e-con.ezc-about__who { background: transparent !important; box-shadow: none !important; }
+
+/* HR Advisory, mobile only: body paragraphs justified edge to edge (list items stay left-aligned). */
+@media (max-width: 767px) {
+	.ez37 .ezhr-band .ezl-band__text p, .ez37 .ezhr-plain .ezc-about p, .ez37 .ezhr-plain .ezpg-rich > p,
+	.ez37.ezn .ezhr-band p, .ez37.ezn .ezhr-plain .ezc-about p, .ez37.ezn .ezhr-plain .ezpg-rich > p,
+	.ez37 .ezhr-screen p, .ez37.ezn .ezhr-screen p { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+	.ez37 .ezhr-plain li, .ez37 .ezhr-plain li p, .ez37 .ezhr-plain li span, .ez37.ezn .ezhr-plain li, .ez37.ezn .ezhr-plain li p { text-align: left; hyphens: manual; }
+	.ez37 .ezhr-plain .ezpg-fee__card p, .ez37 .ezhr-plain .ezl-note { text-align: left; }
+}
+
+/* HR combined band: second heading ("Why EZ37") sits below the data note with room above; offerings card keeps list style. */
+.ez37 .ezhr-combined .ezhr-why-h, .ez37.ezn .ezhr-combined .ezhr-why-h { margin: 56px 0 16px; }
+.ez37 .ezhr-combined .ezc-about__lead { margin-bottom: 28px; }
+.ez37 .ezhr-combined .ezpg-fee__card .ezx-list { margin-top: 6px; }
+.ez37 .ezhr-combined .ezpg-fee__card, .ez37.ezn .ezhr-combined .e-con.ezpg-fee__card { background: #fff !important; }
+
+/* Combined HR band: a thin rule above "Why EZ37 Solutions" separates it from the data note. */
+.ez37 .ezhr-combined .ezhr-why-h, .ez37.ezn .ezhr-combined .ezhr-why-h { margin: 64px 0 20px; padding-top: 56px; border-top: 1px solid var(--ez37-line, #e1e5ee); }
+
+/* "How We Measure Success": the teal dots carry the numbers 1 to 5. */
+.ez37 .ezo-dim__dot { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; font: 700 19px/1 "Poppins", sans-serif; font-style: normal; color: #fff; }
+.ez37.ezn .e-con.ezo-dim__dot { display: flex; align-items: center; justify-content: center; width: 44px; --width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+.ez37.ezn .ezo-dim__dot .ezo-dim__n, .ez37.ezn .ezo-dim__dot .ezo-dim__n .elementor-heading-title { margin: 0; padding: 0; font: 700 19px/1 "Poppins", sans-serif; color: #fff; text-align: center; }
+.ez37.ezn .ezo-dim__dot > .elementor-widget { margin: 0; width: auto; }
+
+/* "The return" beside a one-per-view testimonial slider (Executive Leaders case). */
+.ez37 .ezg-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 72px; }
+.ez37.ezn .e-con.ezg-pair { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.ez37.ezn .e-con.ezg-pair > .e-con { flex: 1 1 0; min-width: 0; width: auto; max-width: none; }
+.ez37 .ezg-pair .ezg-start, .ez37.ezn .ezg-pair .elementor-widget.ezg-start { margin-top: 0; }
+.ez37 .ezg-pair .ezg-bh, .ez37.ezn .ezg-pair .elementor-widget.ezg-bh { margin-top: 0; }
+.ez37 .ezg-pair__media .ezg-bh { font-size: 20px; }
+.ez37 .ezs-tcar--one .ezs-tcar__track > .ezh-quote, .ez37.ezn .ezs-tcar--one .ezs-tcar__track > .e-con.ezh-quote { flex: 0 0 100%; flex-basis: 100%; }
+@media (max-width: 860px) {
+	.ez37 .ezg-pair { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 52px; }
+	.ez37 .ezg-pair__text, .ez37 .ezg-pair__media, .ez37 .ezg-pair .ezs-tcar, .ez37 .ezg-pair .ezs-tcar__track { min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box; }
+	.ez37.ezn .e-con.ezg-pair > .e-con { flex: 0 0 auto; width: 100%; }
+	.ez37.ezn .e-con.ezg-pair { flex-direction: column; gap: 28px; }
+}
+
+.ez37 .ezg-pair__text, .ez37 .ezg-pair__media { min-width: 0; }
+
+/* Measured impact: story on the left, testimonials fixed on the right (desktop). */
+.ez37 .ezc-wrap--split { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.ez37.ezn .e-con.ezc-wrap--split { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.ez37.ezn .e-con.ezc-wrap--split > .ezc-split__main { flex: 1.75 1 0; min-width: 0; width: auto; max-width: none; }
+.ez37.ezn .e-con.ezc-wrap--split > .ezc-split__side { flex: 1 1 0; min-width: 0; width: auto; max-width: none; }
+.ez37 .ezc-split__main, .ez37 .ezc-split__side { min-width: 0; }
+.ez37 .ezc-split__side, .ez37.ezn .e-con.ezc-split__side { position: sticky; top: 120px; align-self: flex-start; }
+.ez37 .ezc-split__side .ezg-bh, .ez37.ezn .ezc-split__side .elementor-widget.ezg-bh { margin-top: 0; font-size: 22px; }
+.ez37 .ezc-split__side .ezs-tcar { margin-top: 18px; }
+@media (max-width: 1024px) {
+	.ez37 .ezc-wrap--split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+	.ez37.ezn .e-con.ezc-wrap--split { flex-direction: column; gap: 40px; }
+	.ez37 .ezc-split__side, .ez37.ezn .e-con.ezc-split__side { position: static; width: 100%; }
+	.ez37.ezn .e-con.ezc-wrap--split > .ezc-split__main, .ez37.ezn .e-con.ezc-wrap--split > .ezc-split__side { flex: 0 0 auto; width: 100%; }
+}
+
+/* Case study pages: square corners on every card and panel, matching the homepage solution cards. */
+.ez37 .ezc-impact .ezg-pcard,
+.ez37.ezn .ezc-impact .e-con.ezg-pcard,
+.ez37 .ezc-impact .ezg-step,
+.ez37.ezn .ezc-impact .e-con.ezg-step,
+.ez37 .ezc-impact .ezg-col,
+.ez37.ezn .ezc-impact .e-con.ezg-col,
+.ez37 .ezc-impact .ezg-commit__card,
+.ez37.ezn .ezc-impact .e-con.ezg-commit__card,
+.ez37 .ezc-impact .ezg-commit__card::before,
+.ez37 .ezc-impact .ezg-quote,
+.ez37.ezn .ezc-impact .e-con.ezg-quote,
+.ez37 .ezc-impact .ezo-step,
+.ez37.ezn .ezc-impact .e-con.ezo-step,
+.ez37 .ezc-impact .ezo-dim,
+.ez37.ezn .ezc-impact .e-con.ezo-dim,
+.ez37 .ezc-impact .ezo-bars,
+.ez37.ezn .ezc-impact .e-con.ezo-bars,
+.ez37 .ezc-impact .ezo-track,
+.ez37.ezn .ezc-impact .e-con.ezo-track,
+.ez37 .ezc-impact .ezo-fill,
+.ez37.ezn .ezc-impact .e-con.ezo-fill,
+.ez37 .ezc-impact .ezo-shift,
+.ez37.ezn .ezc-impact .e-con.ezo-shift,
+.ez37 .ezc-impact .ezc-stat,
+.ez37.ezn .ezc-impact .e-con.ezc-stat,
+.ez37 .ezc-impact .ezc-card,
+.ez37.ezn .ezc-impact .e-con.ezc-card,
+.ez37 .ezc-impact .ezc-quote,
+.ez37.ezn .ezc-impact .e-con.ezc-quote,
+.ez37 .ezc-impact .ezc-tile,
+.ez37.ezn .ezc-impact .e-con.ezc-tile,
+.ez37 .ezc-impact .ezc-outro,
+.ez37.ezn .ezc-impact .e-con.ezc-outro,
+.ez37 .ezc-impact .ezc-about__who,
+.ez37.ezn .ezc-impact .e-con.ezc-about__who,
+.ez37 .ezc-impact .ezc-about__card,
+.ez37.ezn .ezc-impact .e-con.ezc-about__card,
+.ez37 .ezc-impact .ezm-chart,
+.ez37.ezn .ezc-impact .e-con.ezm-chart,
+.ez37 .ezc-impact .ezm__row--focus,
+.ez37.ezn .ezc-impact .e-con.ezm__row--focus,
+.ez37 .ezc-impact .ezm-panel,
+.ez37.ezn .ezc-impact .e-con.ezm-panel,
+.ez37 .ezc-impact .ezh-quote,
+.ez37.ezn .ezc-impact .e-con.ezh-quote,
+.ez37 .ezc-impact .ezc-story__img img,
+.ez37 .ezc-journey .ezg-pcard,
+.ez37.ezn .ezc-journey .e-con.ezg-pcard,
+.ez37 .ezc-journey .ezg-step,
+.ez37.ezn .ezc-journey .e-con.ezg-step,
+.ez37 .ezc-journey .ezg-col,
+.ez37.ezn .ezc-journey .e-con.ezg-col,
+.ez37 .ezc-journey .ezg-commit__card,
+.ez37.ezn .ezc-journey .e-con.ezg-commit__card,
+.ez37 .ezc-journey .ezg-commit__card::before,
+.ez37 .ezc-journey .ezg-quote,
+.ez37.ezn .ezc-journey .e-con.ezg-quote,
+.ez37 .ezc-journey .ezo-step,
+.ez37.ezn .ezc-journey .e-con.ezo-step,
+.ez37 .ezc-journey .ezo-dim,
+.ez37.ezn .ezc-journey .e-con.ezo-dim,
+.ez37 .ezc-journey .ezo-bars,
+.ez37.ezn .ezc-journey .e-con.ezo-bars,
+.ez37 .ezc-journey .ezo-track,
+.ez37.ezn .ezc-journey .e-con.ezo-track,
+.ez37 .ezc-journey .ezo-fill,
+.ez37.ezn .ezc-journey .e-con.ezo-fill,
+.ez37 .ezc-journey .ezo-shift,
+.ez37.ezn .ezc-journey .e-con.ezo-shift,
+.ez37 .ezc-journey .ezc-stat,
+.ez37.ezn .ezc-journey .e-con.ezc-stat,
+.ez37 .ezc-journey .ezc-card,
+.ez37.ezn .ezc-journey .e-con.ezc-card,
+.ez37 .ezc-journey .ezc-quote,
+.ez37.ezn .ezc-journey .e-con.ezc-quote,
+.ez37 .ezc-journey .ezc-tile,
+.ez37.ezn .ezc-journey .e-con.ezc-tile,
+.ez37 .ezc-journey .ezc-outro,
+.ez37.ezn .ezc-journey .e-con.ezc-outro,
+.ez37 .ezc-journey .ezc-about__who,
+.ez37.ezn .ezc-journey .e-con.ezc-about__who,
+.ez37 .ezc-journey .ezc-about__card,
+.ez37.ezn .ezc-journey .e-con.ezc-about__card,
+.ez37 .ezc-journey .ezm-chart,
+.ez37.ezn .ezc-journey .e-con.ezm-chart,
+.ez37 .ezc-journey .ezm__row--focus,
+.ez37.ezn .ezc-journey .e-con.ezm__row--focus,
+.ez37 .ezc-journey .ezm-panel,
+.ez37.ezn .ezc-journey .e-con.ezm-panel,
+.ez37 .ezc-journey .ezh-quote,
+.ez37.ezn .ezc-journey .e-con.ezh-quote,
+.ez37 .ezc-journey .ezc-story__img img,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezg-pcard,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezg-pcard,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezg-step,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezg-step,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezg-col,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezg-col,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezg-commit__card,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezg-commit__card,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezg-commit__card::before,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezg-quote,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezg-quote,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezo-step,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezo-step,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezo-dim,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezo-dim,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezo-bars,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezo-bars,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezo-track,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezo-track,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezo-fill,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezo-fill,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezo-shift,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezo-shift,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezc-stat,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezc-stat,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezc-card,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezc-card,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezc-quote,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezc-quote,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezc-tile,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezc-tile,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezc-outro,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezc-outro,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezc-about__who,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezc-about__who,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezc-about__card,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezc-about__card,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezm-chart,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezm-chart,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezm__row--focus,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezm__row--focus,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezm-panel,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezm-panel,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezh-quote,
+.ez37.ezn .ezc-oto:not(.ezhr-plain) .e-con.ezh-quote,
+.ez37 .ezc-oto:not(.ezhr-plain) .ezc-story__img img,
+.ez37 .ezc-about .ezg-pcard,
+.ez37.ezn .ezc-about .e-con.ezg-pcard,
+.ez37 .ezc-about .ezg-step,
+.ez37.ezn .ezc-about .e-con.ezg-step,
+.ez37 .ezc-about .ezg-col,
+.ez37.ezn .ezc-about .e-con.ezg-col,
+.ez37 .ezc-about .ezg-commit__card,
+.ez37.ezn .ezc-about .e-con.ezg-commit__card,
+.ez37 .ezc-about .ezg-commit__card::before,
+.ez37 .ezc-about .ezg-quote,
+.ez37.ezn .ezc-about .e-con.ezg-quote,
+.ez37 .ezc-about .ezo-step,
+.ez37.ezn .ezc-about .e-con.ezo-step,
+.ez37 .ezc-about .ezo-dim,
+.ez37.ezn .ezc-about .e-con.ezo-dim,
+.ez37 .ezc-about .ezo-bars,
+.ez37.ezn .ezc-about .e-con.ezo-bars,
+.ez37 .ezc-about .ezo-track,
+.ez37.ezn .ezc-about .e-con.ezo-track,
+.ez37 .ezc-about .ezo-fill,
+.ez37.ezn .ezc-about .e-con.ezo-fill,
+.ez37 .ezc-about .ezo-shift,
+.ez37.ezn .ezc-about .e-con.ezo-shift,
+.ez37 .ezc-about .ezc-stat,
+.ez37.ezn .ezc-about .e-con.ezc-stat,
+.ez37 .ezc-about .ezc-card,
+.ez37.ezn .ezc-about .e-con.ezc-card,
+.ez37 .ezc-about .ezc-quote,
+.ez37.ezn .ezc-about .e-con.ezc-quote,
+.ez37 .ezc-about .ezc-tile,
+.ez37.ezn .ezc-about .e-con.ezc-tile,
+.ez37 .ezc-about .ezc-outro,
+.ez37.ezn .ezc-about .e-con.ezc-outro,
+.ez37 .ezc-about .ezc-about__who,
+.ez37.ezn .ezc-about .e-con.ezc-about__who,
+.ez37 .ezc-about .ezc-about__card,
+.ez37.ezn .ezc-about .e-con.ezc-about__card,
+.ez37 .ezc-about .ezm-chart,
+.ez37.ezn .ezc-about .e-con.ezm-chart,
+.ez37 .ezc-about .ezm__row--focus,
+.ez37.ezn .ezc-about .e-con.ezm__row--focus,
+.ez37 .ezc-about .ezm-panel,
+.ez37.ezn .ezc-about .e-con.ezm-panel,
+.ez37 .ezc-about .ezh-quote,
+.ez37.ezn .ezc-about .e-con.ezh-quote,
+.ez37 .ezc-about .ezc-story__img img,
+.ez37 .ezc-list .ezg-pcard,
+.ez37.ezn .ezc-list .e-con.ezg-pcard,
+.ez37 .ezc-list .ezg-step,
+.ez37.ezn .ezc-list .e-con.ezg-step,
+.ez37 .ezc-list .ezg-col,
+.ez37.ezn .ezc-list .e-con.ezg-col,
+.ez37 .ezc-list .ezg-commit__card,
+.ez37.ezn .ezc-list .e-con.ezg-commit__card,
+.ez37 .ezc-list .ezg-commit__card::before,
+.ez37 .ezc-list .ezg-quote,
+.ez37.ezn .ezc-list .e-con.ezg-quote,
+.ez37 .ezc-list .ezo-step,
+.ez37.ezn .ezc-list .e-con.ezo-step,
+.ez37 .ezc-list .ezo-dim,
+.ez37.ezn .ezc-list .e-con.ezo-dim,
+.ez37 .ezc-list .ezo-bars,
+.ez37.ezn .ezc-list .e-con.ezo-bars,
+.ez37 .ezc-list .ezo-track,
+.ez37.ezn .ezc-list .e-con.ezo-track,
+.ez37 .ezc-list .ezo-fill,
+.ez37.ezn .ezc-list .e-con.ezo-fill,
+.ez37 .ezc-list .ezo-shift,
+.ez37.ezn .ezc-list .e-con.ezo-shift,
+.ez37 .ezc-list .ezc-stat,
+.ez37.ezn .ezc-list .e-con.ezc-stat,
+.ez37 .ezc-list .ezc-card,
+.ez37.ezn .ezc-list .e-con.ezc-card,
+.ez37 .ezc-list .ezc-quote,
+.ez37.ezn .ezc-list .e-con.ezc-quote,
+.ez37 .ezc-list .ezc-tile,
+.ez37.ezn .ezc-list .e-con.ezc-tile,
+.ez37 .ezc-list .ezc-outro,
+.ez37.ezn .ezc-list .e-con.ezc-outro,
+.ez37 .ezc-list .ezc-about__who,
+.ez37.ezn .ezc-list .e-con.ezc-about__who,
+.ez37 .ezc-list .ezc-about__card,
+.ez37.ezn .ezc-list .e-con.ezc-about__card,
+.ez37 .ezc-list .ezm-chart,
+.ez37.ezn .ezc-list .e-con.ezm-chart,
+.ez37 .ezc-list .ezm__row--focus,
+.ez37.ezn .ezc-list .e-con.ezm__row--focus,
+.ez37 .ezc-list .ezm-panel,
+.ez37.ezn .ezc-list .e-con.ezm-panel,
+.ez37 .ezc-list .ezh-quote,
+.ez37.ezn .ezc-list .e-con.ezh-quote,
+.ez37 .ezc-list .ezc-story__img img,
+.ez37 .ezc-outcome .ezg-pcard,
+.ez37.ezn .ezc-outcome .e-con.ezg-pcard,
+.ez37 .ezc-outcome .ezg-step,
+.ez37.ezn .ezc-outcome .e-con.ezg-step,
+.ez37 .ezc-outcome .ezg-col,
+.ez37.ezn .ezc-outcome .e-con.ezg-col,
+.ez37 .ezc-outcome .ezg-commit__card,
+.ez37.ezn .ezc-outcome .e-con.ezg-commit__card,
+.ez37 .ezc-outcome .ezg-commit__card::before,
+.ez37 .ezc-outcome .ezg-quote,
+.ez37.ezn .ezc-outcome .e-con.ezg-quote,
+.ez37 .ezc-outcome .ezo-step,
+.ez37.ezn .ezc-outcome .e-con.ezo-step,
+.ez37 .ezc-outcome .ezo-dim,
+.ez37.ezn .ezc-outcome .e-con.ezo-dim,
+.ez37 .ezc-outcome .ezo-bars,
+.ez37.ezn .ezc-outcome .e-con.ezo-bars,
+.ez37 .ezc-outcome .ezo-track,
+.ez37.ezn .ezc-outcome .e-con.ezo-track,
+.ez37 .ezc-outcome .ezo-fill,
+.ez37.ezn .ezc-outcome .e-con.ezo-fill,
+.ez37 .ezc-outcome .ezo-shift,
+.ez37.ezn .ezc-outcome .e-con.ezo-shift,
+.ez37 .ezc-outcome .ezc-stat,
+.ez37.ezn .ezc-outcome .e-con.ezc-stat,
+.ez37 .ezc-outcome .ezc-card,
+.ez37.ezn .ezc-outcome .e-con.ezc-card,
+.ez37 .ezc-outcome .ezc-quote,
+.ez37.ezn .ezc-outcome .e-con.ezc-quote,
+.ez37 .ezc-outcome .ezc-tile,
+.ez37.ezn .ezc-outcome .e-con.ezc-tile,
+.ez37 .ezc-outcome .ezc-outro,
+.ez37.ezn .ezc-outcome .e-con.ezc-outro,
+.ez37 .ezc-outcome .ezc-about__who,
+.ez37.ezn .ezc-outcome .e-con.ezc-about__who,
+.ez37 .ezc-outcome .ezc-about__card,
+.ez37.ezn .ezc-outcome .e-con.ezc-about__card,
+.ez37 .ezc-outcome .ezm-chart,
+.ez37.ezn .ezc-outcome .e-con.ezm-chart,
+.ez37 .ezc-outcome .ezm__row--focus,
+.ez37.ezn .ezc-outcome .e-con.ezm__row--focus,
+.ez37 .ezc-outcome .ezm-panel,
+.ez37.ezn .ezc-outcome .e-con.ezm-panel,
+.ez37 .ezc-outcome .ezh-quote,
+.ez37.ezn .ezc-outcome .e-con.ezh-quote,
+.ez37 .ezc-outcome .ezc-story__img img,
+.ez37 .ezc-story .ezg-pcard,
+.ez37.ezn .ezc-story .e-con.ezg-pcard,
+.ez37 .ezc-story .ezg-step,
+.ez37.ezn .ezc-story .e-con.ezg-step,
+.ez37 .ezc-story .ezg-col,
+.ez37.ezn .ezc-story .e-con.ezg-col,
+.ez37 .ezc-story .ezg-commit__card,
+.ez37.ezn .ezc-story .e-con.ezg-commit__card,
+.ez37 .ezc-story .ezg-commit__card::before,
+.ez37 .ezc-story .ezg-quote,
+.ez37.ezn .ezc-story .e-con.ezg-quote,
+.ez37 .ezc-story .ezo-step,
+.ez37.ezn .ezc-story .e-con.ezo-step,
+.ez37 .ezc-story .ezo-dim,
+.ez37.ezn .ezc-story .e-con.ezo-dim,
+.ez37 .ezc-story .ezo-bars,
+.ez37.ezn .ezc-story .e-con.ezo-bars,
+.ez37 .ezc-story .ezo-track,
+.ez37.ezn .ezc-story .e-con.ezo-track,
+.ez37 .ezc-story .ezo-fill,
+.ez37.ezn .ezc-story .e-con.ezo-fill,
+.ez37 .ezc-story .ezo-shift,
+.ez37.ezn .ezc-story .e-con.ezo-shift,
+.ez37 .ezc-story .ezc-stat,
+.ez37.ezn .ezc-story .e-con.ezc-stat,
+.ez37 .ezc-story .ezc-card,
+.ez37.ezn .ezc-story .e-con.ezc-card,
+.ez37 .ezc-story .ezc-quote,
+.ez37.ezn .ezc-story .e-con.ezc-quote,
+.ez37 .ezc-story .ezc-tile,
+.ez37.ezn .ezc-story .e-con.ezc-tile,
+.ez37 .ezc-story .ezc-outro,
+.ez37.ezn .ezc-story .e-con.ezc-outro,
+.ez37 .ezc-story .ezc-about__who,
+.ez37.ezn .ezc-story .e-con.ezc-about__who,
+.ez37 .ezc-story .ezc-about__card,
+.ez37.ezn .ezc-story .e-con.ezc-about__card,
+.ez37 .ezc-story .ezm-chart,
+.ez37.ezn .ezc-story .e-con.ezm-chart,
+.ez37 .ezc-story .ezm__row--focus,
+.ez37.ezn .ezc-story .e-con.ezm__row--focus,
+.ez37 .ezc-story .ezm-panel,
+.ez37.ezn .ezc-story .e-con.ezm-panel,
+.ez37 .ezc-story .ezh-quote,
+.ez37.ezn .ezc-story .e-con.ezh-quote,
+.ez37 .ezc-story .ezc-story__img img { border-radius: 0 !important; }
+
+/* Case study listing tiles (category pages), including the "more stories coming soon" placeholder: no curved corners. */
+.ez37 .ezc-tile, .ez37 .ezc-tile--soon, .ez37 .ezc-tile__img, .ez37 .ezc-tile__img img, .ez37 .ezc-tile__body, .ez37 .ezc-soon__badge, .ez37 .ezc-sk,
+.ez37.ezn .e-con.ezc-tile, .ez37.ezn .e-con.ezc-tile__img, .ez37.ezn .e-con.ezc-tile__body, .ez37.ezn .ezc-tile img { border-radius: 0 !important; }
+.ez37 .ezc-split__side .ezg-quotes { grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
+.ez37.ezn .ezc-split__side .e-con.ezg-quotes { flex-direction: column; margin-top: 18px; }
+
+/* Compact single testimonial (smaller type and padding). */
+.ez37 .ezg-quotes--sm { max-width: 760px; }
+.ez37 .ezg-quotes--sm .ezg-quote, .ez37.ezn .ezg-quotes--sm .e-con.ezg-quote { padding: 44px 30px 22px; }
+.ez37 .ezg-quotes--sm .ezg-quote p, .ez37.ezn .ezg-quotes--sm .ezg-quote__t p { font-size: 16px; line-height: 1.6; }
+.ez37 .ezg-quotes--sm .ezg-quote::before { transform: scale(.7); transform-origin: top left; }

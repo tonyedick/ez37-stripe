@@ -15,6 +15,8 @@ $ez37_fl_cases = array(
 		'title'    => 'A Leading National Financial Regulator',
 		'tagline'  => 'How a national financial regulator built an in-house bench of confident trainers',
 		'img'      => 'case-team-coaching-hd',
+		'hero'     => 'case-fl-regulator', // page banner uses the same photo as the story image
+		'photo'    => 'case-fl-regulator', // this case's photo (tile, story image and page banner)
 		'summary'  => '',
 		'need'     => array(
 			'A leading national financial regulator, whose Academy and other departments develop and deliver learning for staff, wanted them to design and deliver training that people actually remember and use.',
@@ -26,6 +28,7 @@ $ez37_fl_cases = array(
 			'<ul><li>Foundations of Learning</li><li>Online Delivery</li><li>Performance Standards</li><li>Learning by Doing</li></ul>',
 		),
 		'impact'   => array(
+			'tint'         => true,
 			'lead'         => '<strong>All 20 participants completed successfully.</strong> Participants finished with practical techniques and the IFC-LPI standard for trainer performance, while the client gained a stronger internal facilitation capability.',
 			'panels_title' => 'Programme results',
 			'panels'       => array(
@@ -35,6 +38,7 @@ $ez37_fl_cases = array(
 			'after'        => array(
 				array(
 					'quotes' => array(
+						'compact' => true,
 						'label' => 'Participant feedback',
 						'items' => array(
 							array( 'Coach Adaora is a very skilled and capable trainer, she gives attention to little details, helps you to realize your potential, and guides you whenever and wherever necessary. I have learned a lot and hope to use this knowledge in the workplace and in life.', 'Participant' ),

@@ -98,21 +98,21 @@ final class Announcements {
 		return array(
 			array(
 				'active'     => true,
-				'message'    => 'Mentor Coach Specialization (MCS) Training: Cohort 3 Registration Is Open.',
+				'message'    => 'Mentor Coach Specialization (MCS) Training Is Open.',
 				'link_text'  => 'Register Now',
 				'link_url'   => self::page_url( array( 'mcs-v2', 'mcs' ) ),
 				'new_tab'    => false,
 				'start'      => 0,
 				'end'        => 0,
-				'countdown'  => true,
+				'countdown'  => false,
 				'cd_label'   => 'Ends in',
-				'cd_end'     => $end->getTimestamp(),
+				'cd_end'     => 0,
 			),
 			array(
 				'active'     => true,
 				'message'    => 'International Coaching Expo 2026.',
-				'link_text'  => 'See Event Recap',
-				'link_url'   => 'https://ice2026.ezcoaching.org/e/1dbc1310-6a32-11f1-afd4-6ba786a688f1',
+				'link_text'  => 'Read Report',
+				'link_url'   => EZ37_BLOCKS_URL . 'assets/docs/from-coaching-to-business-impact-2026.pdf', // the ICE2026 report (PDF shipped with this plugin)
 				'new_tab'    => true,
 				'start'      => 0,
 				'end'        => 0,
@@ -224,12 +224,8 @@ final class Announcements {
 		if ( ! $parts ) {
 			return '';
 		}
-		$one  = str_repeat( implode( '', $parts ), (int) ceil( 6 / count( $parts ) ) );
-		$dupe = str_replace( '<a ', '<a tabindex="-1" ', $one );
-
-		return '<div class="ez37-ticker" role="region" aria-label="Announcement" data-ez37-ann>'
-			. '<div class="ez37-ticker__track"><div class="ez37-ticker__set">' . $one . '</div>'
-			. '<div class="ez37-ticker__set" aria-hidden="true">' . $dupe . '</div></div></div>';
+		// Fixed items side by side: no scrolling strip and no repeats (client brief, 16 Dec 2026).
+		return '<div class="ez37-ticker ez37-ticker--static" role="region" aria-label="Announcement" data-ez37-ann>' . implode( '', $parts ) . '</div>';
 	}
 
 	/** @param array<string,mixed> $item A visible item. */
@@ -238,7 +234,7 @@ final class Announcements {
 		$url  = (string) ( $item['link_url'] ?? '' );
 		$link = (string) ( $item['link_text'] ?? '' );
 		if ( '' !== $url && '' !== $link ) {
-			$text .= ' <a href="' . esc_url( $url ) . '"' . ( ! empty( $item['new_tab'] ) ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html( $link ) . ' &rarr;</a>';
+			$text .= ' <a href="' . esc_url( $url ) . '"' . ( ! empty( $item['new_tab'] ) ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html( $link ) . '</a>';
 		}
 
 		// Client-side hide time (ms): the earlier of "hide after" and the countdown end, for cached pages.
@@ -247,14 +243,7 @@ final class Announcements {
 		);
 		$attr = $hide ? ' data-hide-at="' . esc_attr( (string) ( min( $hide ) * 1000 ) ) . '"' : '';
 
-		$cd_end = ! empty( $item['countdown'] ) ? (int) ( $item['cd_end'] ?? 0 ) : 0;
-		if ( $cd_end > 0 ) {
-			$label = esc_html( (string) ( $item['cd_label'] ?? 'Ends in' ) );
-			return '<span class="ez37-ticker__item ez37-ticker__item--cd"' . $attr . '>'
-				. '<span class="ez37-cd-tag"><i class="ez37-cd-dot"></i><small>' . $label . '</small>'
-				. '<b class="ez37-cd" data-end="' . esc_attr( (string) wp_date( 'c', $cd_end ) ) . '">--</b></span>'
-				. '<span>' . $text . '</span></span>';
-		}
+		// The countdown tag is no longer shown on the bar; the item still hides itself when its countdown date passes.
 		return '<span class="ez37-ticker__item"' . $attr . '>' . $text . '</span>';
 	}
 }

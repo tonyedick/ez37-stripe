@@ -29,6 +29,10 @@ require_once __DIR__ . '/lib/ezo-lib.php';
 
 $css   = array( 'ez37-redesign.css', 'ez37-home.css', 'ez37-programme.css', 'ez37-bhero.css', 'ez37-leadership.css', 'ez37-components.css', 'ez37-pcert.css', 'ez37-cases.css', 'ez37-group.css', 'ez37-oto.css' );
 $imgs  = ezh_media_dir( 'cases', '_ez37_case_img' );
+$img_sol = ezh_media_dir( 'solutions', '_ez37_solutions' );
+if ( ! empty( $img_sol['facilitation-training'] ) ) {
+	$imgs['facilitation-training'] = $img_sol['facilitation-training']; // Facilitating Learning hero photo, usable as a case photo.
+}
 $book  = ezh_calendly_url();
 
 /* ---- Categories = the Case Studies menu items ---- */
@@ -45,7 +49,8 @@ $cases = array(
 		'category' => 'cases-team-coaching',
 		'title'    => 'A global FMCG Organisation',
 		'tagline'  => 'Building team synergy and high performance in an HR function through a seven-month coaching intervention',
-		'img'      => 'case-team-coaching-hd',
+		'img'      => 'case-team-coaching-banner', // category page banner
+		'photo'    => 'case-team-coaching-meeting', // this case's own photo (tile and case page)
 		'need'     => array( 'To enhance team synergy and cohesion within their Human Resources department to drive improved performance. To cultivate a mindset shift, deeper engagement, self-reflection, and adaptability among team members.' ),
 		'action'   => array( 'We designed a seven-month coaching intervention tailored to the team&rsquo;s specific needs to achieve this. We began with an assessment to pinpoint areas for growth, which guided our coaching sessions focused on team mindset, psychological safety, and high performance. Following each session, participants engaged in reflective activities in smaller groups to deepen their understanding and apply what they had learned.' ),
 		'outcome'  => array(
@@ -104,6 +109,7 @@ $cases = array(
 		'title'    => 'Leading Multi-National Financial Institution',
 		'tagline'  => 'Coaching skills for managers and leaders that lifted performance, communication and retention',
 		'img'      => 'case-coaching-skills-hd',
+		'photo'    => 'case-csm-financial-institution', // this case's own photo (tile, story image and page banner)
 		'need'     => array( 'Provide managers and leaders with techniques to facilitate thought-provoking coaching conversations that inspire team members and enhance performance.' ),
 		'action'   => array( 'Our coaching skills training for managers and leaders facilitated by a team of certified International Coach Federation (ICF) coaches, utilised proven coaching methodologies and resources to deliver a dynamic and engaging learning experience. Participants actively engaged in reflective dialogue, creating a collaborative environment to leverage group strengths and provide valuable feedback. This approach empowered participants to enhance their performance as managers and leaders significantly. To measure the impact of the training, we employed pre- and post-assessments to evaluate its effectiveness across Kirkpatrick&rsquo;s application levels.' ),
 		'outcome'  => array(
@@ -178,6 +184,7 @@ foreach ( $cases as $slug => $c ) {
 	$page  = $page_for( $slug, $c['title'] );
 	$o     = $c['outcome'] ?? array();
 	$img   = $imgs[ $c['photo'] ?? $c['img'] ] ?? '';
+	$hero  = $imgs[ $c['hero'] ?? $c['photo'] ?? $c['img'] ] ?? ''; // optional 'hero' keeps the page banner on a different photo
 	$cards = static function ( array $items ): string {
 		$h = '';
 		foreach ( $items as $it ) {
@@ -216,7 +223,7 @@ foreach ( $cases as $slug => $c ) {
 	$out .= '<p class="ezc-more"><a class="ez37-btn-link" href="' . esc_url( ezh_url( $c['category'] ) ) . '"><span>More ' . esc_html( $cat[0] ) . ' case studies</span>' . ezh_i( 'arrow' ) . '</a></p></div>';
 
 	$sections   = array();
-	$sections[] = ezh_banner_hero( $c['title'], $c['tagline'], array(), $img, '', array( array( 'Case Studies', ezh_url( 'case-studies' ) ), array( $cat[0], ezh_url( $c['category'] ) ), $c['title'] ), true );
+	$sections[] = ezh_banner_hero( $c['title'], $c['tagline'], array(), $hero, '', array( array( 'Case Studies', ezh_url( 'case-studies' ) ), array( $cat[0], ezh_url( $c['category'] ), true ) ), true );
 	$sections[] = ezh_section(
 		'ezc-story',
 		'<div class="ezc-wrap"><div class="ezc-story__grid"><div class="ezc-story__img">' . ( $img ? '<img src="' . esc_url( $img ) . '" alt="" loading="lazy">' : '' ) . '<p class="ezc-client">The client<b>' . esc_html( $c['title'] ) . '</b></p></div>'
@@ -224,12 +231,12 @@ foreach ( $cases as $slug => $c ) {
 		. '' . ( $c['action'] ? '<div class="ezc-block"><h2>The <span class="ez37-hl">Intervention</span></h2>' . $paras( $c['action'] ) . '</div>' : '' ) . '</div></div></div>'
 	);
 	if ( ! empty( $c['journey'] ) ) {
-		$sections[] = ezh_section( 'ezc-journey', ezg_html_journey( $c['journey'] ) );
+		$sections[] = ezh_section( 'ezc-journey' . ( ! empty( $c['tint_journey'] ) ? ' ezc-journey--tint' : '' ), ezg_html_journey( $c['journey'] ) );
 	}
 	foreach ( (array) ( $c['sections'] ?? array() ) as $os ) {
-		$sections[] = ezh_section( 'ezc-oto', ezo_html_section( $os ) );
+		$sections[] = ezh_section( 'ezc-oto' . ( ! empty( $os['tint'] ) ? ' ezc-journey--tint' : '' ), ezo_html_section( $os ) );
 	}
-	$sections[] = ! empty( $c['impact'] ) ? ezh_section( 'ezc-impact', ezm_html_impact( $c['impact'] ) ) : ezh_section( 'ezc-outcome', $out );
+	$sections[] = ! empty( $c['impact'] ) ? ezh_section( 'ezc-impact' . ( ! empty( $c['impact']['tint'] ) ? ' ezc-journey--tint' : '' ), ezm_html_impact( $c['impact'] ) ) : ezh_section( 'ezc-outcome', $out );
 	$sections[] = $cta( $c['cta'][0] ?? 'Want Results <span class="ez37-hl">Like These?</span>', $c['cta'][1] ?? 'Tell us what your organisation needs and we will design a coaching programme around it.', 'Book a discovery call', $book );
 	ezh_save_page( $page->ID, $sections, $css );
 	WP_CLI::log( 'Case study built: ' . get_permalink( $page->ID ) );
@@ -253,7 +260,7 @@ foreach ( $categories as $slug => $cat ) {
 			. '<div class="ezc-tile__body"><i class="ezc-sk ezc-sk--tag"></i><i class="ezc-sk ezc-sk--title"></i><i class="ezc-sk ezc-sk--title ezc-sk--short"></i><i class="ezc-sk"></i><i class="ezc-sk"></i><i class="ezc-sk ezc-sk--link"></i></div></article>';
 	}
 	$sections   = array();
-	$sections[] = ezh_banner_hero( $cat[0], $cat[1], array(), $imgs[ $cases[ $cat[2][0] ]['img'] ] ?? '', '', array( array( 'Case Studies', ezh_url( 'case-studies' ) ), $cat[0] ), true );
+	$sections[] = ezh_banner_hero( $cat[0], $cat[1], array(), $imgs[ $cases[ $cat[2][0] ]['img'] ] ?? '', '', array( array( 'Case Studies', ezh_url( 'case-studies' ) ) ), true );
 	if ( ! empty( $cat[3] ) ) {
 		$sections[] = ezh_section( 'ezc-about', ezm_html_about( $cat[3] ) );
 	}

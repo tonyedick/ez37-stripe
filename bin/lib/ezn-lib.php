@@ -186,7 +186,7 @@ function ezn_section_about( array $about_imgs, string $ceo_img, string $book_url
 	if ( $ceo_img ) {
 		$ceo[] = ezn_image( $ceo_img, 'Adaora Ayoade' );
 	}
-	$ceo[] = ezn_text( '<b>Adaora Ayoade</b><span>MD, EZ37 Solutions</span>' );
+	$ceo[] = ezn_text( '<b>Adaora Ayoade</b><span>CEO, EZ37 Solutions</span>' );
 
 	$text = array_merge(
 		ezn_head_group(
@@ -597,7 +597,7 @@ function ezn_section_bhero( string $title, string $img_url, string $img_alt, $cr
 		ezn_heading( $title, 'h1' ),
 	);
 	if ( '' !== $lead ) {
-		$copy[] = ezn_text( '<p>' . esc_html( $lead ) . '</p>', 'ezs-bhero__lead' );
+		$copy[] = ezn_text( '<p>' . esc_html( $lead ) . '</p>', 'ezs-bhero__lead' . ( 0 === strpos( $lead, 'Who is this for?' ) ? ' ezs-bhero__who' : '' ) );
 	}
 	$kids[] = ezn_con( $copy, 'ezs-bhero__copy' );
 	return ezn_con( array( ezn_con( $kids, 'ezs-bhero__stage' ) ), 'ezh-sec ezs-bhero' );
@@ -815,7 +815,7 @@ function ezn_section_hero( array $slides, string $book_url, string $solutions_ur
 				ezn_con(
 					array(
 						ezn_button( 'Book a Consultation', $book_url, 'ez37-btn', true ),
-						ezn_button( 'Explore Solutions', $solutions_url, 'ezs-hero__ghostw' ),
+						ezn_button( (string) ( $sl[3][2] ?? 'Explore Solutions' ), (string) ( $sl[3][3] ?? $solutions_url ), 'ezs-hero__ghostw' ),
 					),
 					'ezs-hero__btns',
 					array( 'flex_direction' => 'row' )
@@ -869,7 +869,7 @@ function ezn_section_programmes( array $progs ): array {
 		if ( ! empty( $p[4] ) ) {
 			$text[] = ezn_text( '<ul><li>' . implode( '</li><li>', $p[4] ) . '</li></ul>' );
 		}
-		$text[]   = ezn_button( 'Explore Program →', $p[6] );
+		$text[]   = ezn_button( 'Explore Programme →', $p[6] );
 		$img      = $p[5] ? array( ezn_image( $p[5], $poster ? $p[2] . ': registration open' : '', '', $poster ) ) : array();
 		$panels[] = ezn_con(
 			array(
@@ -884,7 +884,7 @@ function ezn_section_programmes( array $progs ): array {
 		array(
 			ezn_con(
 				array(
-					ezn_con( ezn_head_group( 'Your Pathway', 'Our <span class="ez37-hl">Coaching Courses</span> &amp; Programs' ), 'ezh-sec-head ezh-center' ),
+					ezn_con( ezn_head_group( 'Your Pathway', 'Our <span class="ez37-hl">Coaching Courses</span> &amp; Programmes' ), 'ezh-sec-head ezh-center' ),
 					ezn_con(
 						array(
 							ezn_con( $tabs, 'ezpt__tabs' ),

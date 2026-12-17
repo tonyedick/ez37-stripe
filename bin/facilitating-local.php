@@ -51,7 +51,7 @@ foreach ( $d['intro'] as $p ) {
 }
 $sections[] = ezh_section(
 	'ezfl-intro',
-	'<div class="ezfl-intro__in"><h2 class="ezfl-h2">Facilitating Learning &ndash; Online &amp; In-Person</h2>' . $paras . ezfl_pdf_html( $pdf ) . '<div class="ezfl-cta">' . $btn . '</div></div>'
+	'<div class="ezfl-intro__in"><h2 class="ezfl-h2">Facilitating Learning &ndash; Online &amp; In-Person</h2>' . $paras . ezfl_pdf_html( $pdf ) . '</div>'
 );
 
 $facts = '';
@@ -63,7 +63,7 @@ $sections[] = ezh_section(
 	'<div class="ezfl-det__grid"><div class="ezfl-det__text"><p class="ezfl-eyebrow">Programme</p><h2 class="ezfl-h2">Programme Details</h2>'
 	. '<p class="ezfl-sub">Practical, flexible and globally recognised training programme.</p><ul class="ezfl-facts">' . $facts . '</ul>'
 	. '<div class="ezfl-cta ezfl-cta--left"><a class="ez37-btn" href="#enrol">Click to Enrol ' . ezh_i( 'arrow' ) . '</a></div></div>'
-	. '<div class="ezfl-det__media"><img src="' . esc_url( $d['photo'] ) . '" alt="Facilitated learning session on a video call" loading="lazy"></div></div>'
+	. '<div class="ezfl-det__media"><img src="' . esc_url( $img_sol['facilitation-training'] ?? $d['photo'] ) . '" alt="Facilitated learning session on a video call" loading="lazy"></div></div>'
 );
 
 // The enrolment form: the same native section (Elementor Form widget) as on the editable page.
