@@ -40,7 +40,7 @@ $categories = array(
 	'cases-team-coaching'       => array( 'Team Coaching', 'How team coaching has helped organisations build synergy, cohesion and high performance.', array( 'case-team-coaching-fmcg' ) ),
 	'cases-pccp'                => array( 'Professional Coaching Certification Programme (PCCP)', 'How our ICF-accredited certification programme has equipped organisations with certified coaches.', array( 'case-pccp-financial-institution' ) ),
 	'cases-one-to-one-coaching' => array( 'One-to-One Coaching', 'How one-to-one coaching has supported individuals to grow in confidence, communication and decision-making.', array( 'case-one-to-one-foundation' ) ),
-	'cases-coaching-skills'     => array( 'Coaching Skills Training for Managers and Leaders', 'How coaching skills training has helped managers and leaders improve performance, communication and retention.', array( 'case-coaching-skills-multinational' ) ),
+	'cases-coaching-skills'     => array( 'Coaching Skills for Leaders and Managers', 'Turn everyday conversations into better engagement, accountability and performance.', array( 'case-coaching-skills-multinational' ) ),
 );
 
 /* ---- Case studies (text from the client PDFs) ---- */

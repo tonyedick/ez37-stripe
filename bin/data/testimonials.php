@@ -41,6 +41,8 @@ $ez37_testi_people = array(
 	'julia-esezobor'        => array( 'Julia Esezobor', 'ACC', 'People and Culture Director', 'Coca-Cola HBC', 'fmcg' ),
 	'philomena-aneke'       => array( 'Philomena Aneke', '', 'Digital and Technology Director', 'Nigerian Breweries Plc', 'fmcg' ),
 	'stanley-eluwa'         => array( 'Stanley Eluwa', '', 'Human Resources Director', 'Promasidor', 'fmcg' ),
+	'brighton-ochieng'      => array( 'Brighton Ochieng', '', 'Chief Operations/Technical Officer', 'Promasidor Nigeria', 'fmcg' ),
+	'hilaria-okolo'         => array( 'Hilaria Okolo', '', 'HR Director', 'Perfetti Van Melle', 'fmcg' ),
 
 	'adeola-kagho'          => array( 'Adeola Kagho', '', 'Country Head of HR, Nigeria', 'ENGIE Energy Access (Africa)', 'energy' ),
 	'adesua-adewole'        => array( 'Adesua Adewole', '', 'General Manager (Human Resources)', 'Total Nigeria', 'energy' ),
@@ -72,7 +74,9 @@ $ez37_testi_links = array(
 	'grace-omo-lamai'       => array( 'linkedin' => 'https://www.linkedin.com/in/grace-omo-lamai-10282518/' ),
 	'julia-esezobor'        => array( 'linkedin' => 'https://www.linkedin.com/in/julia-esezobor-a722621b/' ),
 	'philomena-aneke'       => array( 'linkedin' => 'https://www.linkedin.com/in/mrs-philomena-aneke-56370363/' ),
-	'stanley-eluwa'         => array( 'linkedin' => 'https://www.linkedin.com/in/stanley-eluwa-mcipm-hrmp-shrm-scp-hrpl-640894a/' ),
+	'stanley-eluwa'         => array( 'linkedin' => 'https://www.linkedin.com/in/stanley-eluwa-mcipm-hrmp-shrm-scp-hrpl-640894a/', 'youtube' => 'IlEsn0NzPaY' ),
+	'brighton-ochieng'      => array( 'youtube' => 'toqs_UcFWQE' ),
+	'hilaria-okolo'         => array( 'youtube' => 'F55-REx9pR0' ),
 	'adeola-kagho'          => array( 'linkedin' => 'https://www.linkedin.com/in/adeolakagho/' ),
 	'adesua-adewole'        => array( 'youtube' => 'zP199ejUcU8' ),
 	'margaret-ighalo-larbi' => array( 'linkedin' => 'https://www.linkedin.com/in/margaret-ighalo-larbi-5974a92/' ),
@@ -85,8 +89,11 @@ $ez37_testi_links = array(
 	'omotola-adedapo'       => array( 'linkedin' => 'https://www.linkedin.com/in/dr-omotola-adedapo-gphr-shrm-scp-milr-acipm-63734882/' ),
 );
 
+/* Videos received for Cohort 8 and 10 people who are not on the site yet (need category, role and organisation first):
+   idris-olayinka => VBVeyupBSbk;  akindele-arikawe => GQnOk4-0JsQ */
+
 /* People with no interview: no detail page is built and their card links straight to LinkedIn. */
-$ez37_testi_nopage = array( 'omome-osakue', 'chidera-dimude', 'omotola-adedapo', 'stanley-eluwa', 'margaret-ighalo-larbi' );
+$ez37_testi_nopage = array( 'omome-osakue', 'chidera-dimude', 'omotola-adedapo', 'margaret-ighalo-larbi' );
 
 /* People with a video but no written Q&A and no LinkedIn: the page shows the video only (no placeholder questions). */
 $ez37_testi_videoonly = array( 'adesua-adewole', 'seyi-onasanya' );
@@ -211,5 +218,23 @@ $ez37_testi_qa = array(
 		array( 'What were your reasons for enrolling in the Fundamentals of Coaching and Essentials of Coaching Course?', 'I wanted to have the hands on professional training on coaching so that I could coach better. And obviously that was the best decision I made, because it brought clarity to what coaching actually is.' ),
 		array( 'How do you plan to utilise your new skills as a Certified Coach?', 'I intend to use it to support people and organisations in their quest of becoming a better version of themselves. That has always been my desire and now I can provide it that support in a more credible way.' ),
 		array( 'What was your experience in this journey with EZ37 Solutions Ltd, the approved provider of your coach training programme?', 'The experience has been quite indelible. The quality of facilitators was very high in terms of knowledge, ability to transfer the knowledge and facilitate learning during the sessions. The idea of the pod groups also fostered comradery, learning and feedback to aid skills development. I loved all my pod sessions. It gave me opportunity to develop rapport with all the members of the cohort. Nice!<br><br>The participation of the MD, EZ37 Solutions was encouraging, it sent a clear statement of ownership of the entire process. To me it meant, “I am here also for your success”. The support of the EZ37 coordinating group was superb. They responded promptly, ever resourceful and supportive. Now the calibre of the speakers at the graduation was breathtaking and we could not have had better speakers. It was impartation time for me. Those minutes spent with them have put ‘winds in my sail ‘to success not only as a coach but in every sphere of life.. Thank you very much EZ37 Solutions. Thank you. I will surely recommend your organisation.' ),
+	),
+	'stanley-eluwa' => array(
+		array( 'Please tell us about your professional background and your current or most recent role.', 'People management and development; Human Resources &amp; Corporate Services Director' ),
+		array( 'What were your reasons for enrolling in the Fundamentals of Coaching and Essentials of Coaching Course?', 'To build my coaching muscles and for professional development' ),
+		array( 'How do you plan to utilise your new skills as a Certified Coach?', 'To coach employees and mentees' ),
+		array( 'What was your experience in this journey with EZ37 Solutions Ltd, the training provider of the Professional Coach Certification Programme (PCCP) which is accredited by the International Coaching Federation (ICF)?', 'Great sessions with Adaora and her team. Quite professional in the way they have managed this cohort despite our busy schedule. They have very seamless processes and the sessions were very engaging. I will do this again with them if I have the opportunity.' ),
+	),
+	'brighton-ochieng' => array(
+		array( 'Please tell us about your professional background and your current or most recent role.', 'I am A Chemical Engineer and I complimented by Technical background with Business administration and Supply chain/Operations Management. I am currently the Chief Operations/Technical Officer at Promasidor Nigeria.' ),
+		array( 'What were your reasons for enrolling in the Fundamentals of Coaching and Essentials of Coaching Course?', 'I want to become an Executive and Leadership Mentor Coach in the next 2/3 years.' ),
+		array( 'How do you plan to utilise your new skills as a Certified Coach?', 'Coach my team at work to improve their own capabilities and improve performance of the organisation. Coach leaders in various organisations to exploit their full potential and be the persons they are looking for in terms their ambitions and goals.' ),
+		array( 'What was your experience in this journey with EZ37 Solutions Ltd, the training provider of the Professional Coach Certification Programme (PCCP) which is accredited by the International Coaching Federation (ICF)?', 'It was very refreshing for me especially to fully understand what coaching is and is not. I was able to learn from the best on how to "truly" -  the mentor coach sessions was a true revelation for me to fully be able to comprehend and experience the ICF core competencies in practice. I met new people, created a new network of coaches and future professional colleagues - The class PODs were awesome.' ),
+	),
+	'hilaria-okolo' => array(
+		array( 'Please tell us about your professional background and your current or most recent role.', 'HR Director, Perfetti Van Melle.' ),
+		array( 'What were your reasons for enrolling in the Fundamentals of Coaching and Essentials of Coaching Course?', 'To develop coaching skills to enhance my professional development and impact' ),
+		array( 'How do you plan to utilise your new skills as a Certified Coach?', 'Taking advantage for opportunities to coach in my organisation and outside the organisation.' ),
+		array( 'What was your experience in this journey with EZ37 Solutions Ltd, the training provider of the Professional Coach Certification Programme (PCCP) which is accredited by the International Coaching Federation (ICF)?', 'It was a very well organized program.  It also provided exposure to highly experienced mentor coaches.  Very interactive sessions and group interactions.' ),
 	),
 );

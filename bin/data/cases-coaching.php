@@ -10,14 +10,20 @@
 $ez37_cs_category = 'cases-coaching-skills';
 
 $ez37_cs_about = array(
-	'lead'     => 'Coaching Skills for Managers and Leaders supports people managers to lead through coaching rather than direction. It equips them to hold thought-provoking coaching conversations with their teams, day to day, in a way that drives engagement, accountability and performance.',
-	'list_in'  => 'On completing the programme, participants are able to:',
+	'title'    => 'About the <span class="ez37-hl">Course</span>',
+	'lead'     => 'Leaders and managers talk to their teams every day. This course gives them the skills and techniques to make those conversations thought-provoking, so that team members think for themselves, take ownership and perform.',
+	'list_in'  => 'What participants will learn:',
 	'list'     => array(
+		'How to hold day-to-day coaching conversations with team members',
+		'Techniques that prompt people to think and find their own answers',
+		'A variety of coaching models and frameworks to use at work',
+		/* Previous first five items, kept so they can be restored if the direction changes again:
 		'distinguish coaching from mentoring, counselling and consulting, and know when each fits',
 		'shift behaviour from giving answers to drawing out their team&rsquo;s own thinking',
 		'bring a coaching mindset that supports team empowerment and psychological safety',
 		'listen, question and give feedback in ways that build ownership and accountability',
 		'guide structured coaching conversations from goal to agreed action',
+		*/
 		'adapt their approach to different personalities and generations',
 		'identify personal and organisational roadblocks to coaching, and plan how to overcome them',
 	),

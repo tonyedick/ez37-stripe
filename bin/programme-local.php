@@ -192,7 +192,7 @@ $sections[] = ezh_section(
 		</ol>' ) . $benefits_html . $overview_html . $faculty_html . '
 	</div>
 	<aside class="ezpg-fee__card" aria-label="Programme fee">
-		<span class="ezpg-fee__label">Payment in full</span>'
+		<span class="ezpg-fee__label">Investment</span>'
 	. ( '' !== $price ? '<span class="ezpg-fee__price">' . esc_html( $price ) . '</span>' : '' )
 	. '<span class="ezpg-fee__name">' . esc_html( $p['title'] ) . '</span>
 		<a class="ez37-btn ez37-btn--lg" href="' . esc_url( $checkout ) . '">Enrol Now ' . ezh_i( 'arrow' ) . '</a>

@@ -1562,6 +1562,268 @@ html.ez37-modal-open { overflow: hidden; }
 	.ez37-goals__col--wide > .ez37-mega__list > li:nth-child(5) { break-before: column; }
 }
 
+/* Footer: office addresses in a single column; YouTube link sits under Links, social icons under Case Studies. */
+.ez37-footer__addresses { grid-template-columns: 1fr !important; gap: 22px; }
+.ez37-footer__col--service .ez37-footer__more, .ez37-footer__col--programmes .ez37-footer__social { margin-top: 18px; }
+
+/* Footer row 2 (desktop): brochure | offices (Explore column only) | YouTube link (Links column) | social icons (Case Studies column). */
+.ez37-footer__col--ytlink { grid-area: ytlink; padding-top: 64px; }
+.ez37-footer__col--socials { grid-area: socials; padding-top: 58px; }
+.ez37-footer__col--ytlink .ez37-footer__more, .ez37-footer__col--socials .ez37-footer__social { margin: 0; }
+.ez37-footer__top:not(:has(> .e-con-inner)),
+.ez37-footer__top > .e-con-inner {
+	grid-template-areas:
+		"logo company service programmes"
+		"video offices ytlink hours";
+}
+.ez37-footer__addresses { grid-template-columns: 1fr !important; }
+@media (max-width: 1024px) {
+	.ez37-footer__top:not(:has(> .e-con-inner)),
+	.ez37-footer__top > .e-con-inner { grid-template-areas: "logo logo" "company service" "programmes programmes" "video video" "offices offices" "ytlink hours"; }
+	.ez37-footer__col--ytlink, .ez37-footer__col--socials { padding-top: 0; }
+}
+@media (max-width: 700px) {
+	.ez37-footer__top:not(:has(> .e-con-inner)),
+	.ez37-footer__top > .e-con-inner { grid-template-areas: "logo" "company" "service" "programmes" "video" "offices" "ytlink" "hours"; }
+}
+
+/* Footer brochure form: no field labels (placeholders carry the meaning). */
+.ez37-footer .ezlead__fields label > span { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Footer: YouTube link with the social icons directly beneath it; Enquiries (opening hours) in the last column. */
+.ez37-footer__col--hours { grid-area: hours; padding-top: 0; }
+.ez37-footer__col--ytlink .ez37-footer__social { margin-top: 18px; }
+.ez37-footer__hours { margin: 0; font: 400 16px/1.8 "Inter", sans-serif; color: #c9c6ff; }
+@media (max-width: 1024px) { .ez37-footer__col--hours { padding-top: 0; } }
+
+/* HR Advisory (and its extra tabs): the band title starts level with the top of the photo (photo is inset 56px). */
+@media (min-width: 861px) {
+	.ez37 .ezhr-band .ezl-band__text, .ez37.ezn .e-con.ezhr-band .ezl-band__text, .ez37.ezn .ezhr-band .e-con.ezl-band__text { align-self: start; padding-top: 52px; padding-bottom: 56px; }
+}
+
+/* HR Advisory extra tabs: Design Thinking, Storytelling, Public Sector Solutions. */
+.ez37 .ezhr-body { background: #f6f8fb; padding: 56px 0 40px !important; }
+.ez37 .ezhr-body .ezh-wrap, .ez37 .ezhr-cta .ezh-wrap { width: 100%; max-width: none; margin: 0; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37 .ezhr-eyebrow { margin: 0 0 22px; font: 700 13px/1.2 "Poppins", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #387a79; }
+.ez37 .ezhr-steps__row { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.ez37 .ezhr-steps__row li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.ez37 .ezhr-steps__row li b { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%; background: #387a79; color: #fff; font: 700 20px "Poppins", sans-serif; }
+.ez37 .ezhr-steps__row li:not(:last-child)::after { content: ""; position: absolute; top: 26px; left: calc(50% + 34px); width: calc(100% - 68px); height: 2px; background: #d3dae8; }
+.ez37 .ezhr-steps__row li span { font: 600 17px "Poppins", sans-serif; color: #19233e; }
+.ez37 .ezhr-scene { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.ez37 .ezhr-scene li { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 12px; border-radius: 14px; background: #19233e; color: #fff; text-align: center; }
+.ez37 .ezhr-scene li.is-alt { background: #27406b; }
+.ez37 .ezhr-scene li b { font: 700 46px/1 "Poppins", sans-serif; color: #8fd6cf; }
+.ez37 .ezhr-scene li span { font: 600 16px "Poppins", sans-serif; }
+.ez37 .ezhr-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.ez37 .ezhr-card { padding: 28px 30px; border-radius: 14px; background: #fff; border: 1px solid #e1e5ee; }
+.ez37 .ezhr-card h3 { margin: 0 0 10px; font: 600 21px/1.3 "Poppins", sans-serif; color: #19233e; }
+.ez37 .ezhr-card p { margin: 0; font: 400 17px/1.6 "Inter", sans-serif; color: #4a5168; }
+.ez37 .ezhr-cta { background: #f6f8fb; padding: 0 0 72px !important; }
+.ez37 .ezhr-cta__in { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; padding: 24px 32px; border-radius: 14px; background: #387a79; color: #fff; }
+.ez37 .ezhr-cta__in p { margin: 0; font: 400 17px/1.5 "Inter", sans-serif; color: #fff; }
+.ez37 .ezhr-cta__in p b { font-weight: 700; }
+.ez37 .ezhr-cta__in .ez37-btn { background: #fff !important; color: #19233e !important; border-color: #fff !important; box-shadow: none; }
+.ez37 .ezhr-cta__in .ez37-btn:hover, .ez37 .ezhr-cta__in .ez37-btn:focus-visible { background: #edf0f6 !important; }
+@media (max-width: 860px) {
+	.ez37 .ezhr-scene { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.ez37 .ezhr-cards { grid-template-columns: 1fr; }
+	.ez37 .ezhr-steps__row { grid-template-columns: 1fr; gap: 20px; }
+	.ez37 .ezhr-steps__row li { flex-direction: row; text-align: left; }
+	.ez37 .ezhr-steps__row li:not(:last-child)::after { display: none; }
+}
+
+/* Footer "Follow Us": heading level with Visit our offices / Enquiries, icons first, YouTube link beneath. */
+.ez37-footer__col--ytlink { padding-top: 9px; }
+.ez37-footer__col--hours { padding-top: 9px; }
+.ez37-footer__col--ytlink .ez37-footer__social { margin-top: 8px; }
+.ez37-footer__col--ytlink .ez37-footer__more { margin: 18px 0 0; }
+@media (max-width: 1024px) { .ez37-footer__col--ytlink, .ez37-footer__col--hours { padding-top: 0; } }
+
+/* Coach Certification landing page */
+.ez37 .ezcc-levels, .ez37 .ezcc-who { padding: 72px 0 !important; }
+.ez37 .ezcc-levels { background: #f6f8fb; }
+.ez37 .ezcc-who { background: #fff; }
+.ez37 .ezcc-levels .ezh-wrap, .ez37 .ezcc-who .ezh-wrap { width: 100%; max-width: none; margin: 0; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37 .ezcc-levels__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 8px; }
+.ez37 .ezcc-level { display: flex; flex-direction: column; gap: 16px; padding: 36px 36px 32px; background: #fff; border: 1px solid #e1e5ee; border-top: 4px solid #387a79; box-shadow: 0 14px 36px rgba(25, 35, 62, .08); }
+.ez37 .ezcc-level__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ez37 .ezcc-tag, .ez37 .ezcc-who__tag { display: inline-block; padding: 6px 12px; background: #edf0f6; color: #19233e; font: 700 12px/1 "Poppins", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.ez37 .ezcc-level__badge { height: 84px; width: auto; max-width: 140px; object-fit: contain; }
+.ez37 .ezcc-level h3 { margin: 0; font: 600 26px/1.25 "Poppins", sans-serif; color: #19233e; }
+.ez37 .ezcc-level__lead { margin: 0; font: 400 17px/1.65 "Inter", sans-serif; color: #4a5168; }
+.ez37 .ezcc-facts { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; }
+.ez37 .ezcc-facts li { display: flex; align-items: center; gap: 12px; font: 600 16px "Inter", sans-serif; color: #19233e; }
+.ez37 .ezcc-facts .ezh-ico { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; flex: none; background: #edf0f6; color: #387a79; }
+.ez37 .ezcc-facts .ezh-ico svg { width: 19px; height: 19px; }
+.ez37 .ezcc-entry { margin: 4px 0 8px; padding: 16px 18px; background: #f6f8fb; font: 400 16px/1.55 "Inter", sans-serif; color: #4a5168; }
+.ez37 .ezcc-entry b { display: block; margin-bottom: 4px; font: 700 12px "Poppins", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #387a79; }
+.ez37 .ezcc-level .ez37-btn { align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 8px; }
+.ez37 .ezcc-level .ez37-btn .ezh-ico svg { width: 18px; height: 18px; }
+.ez37 .ezcc-who__lead { max-width: 760px; margin: -8px 0 32px; font: 400 18px/1.65 "Inter", sans-serif; color: #4a5168; }
+.ez37 .ezcc-who__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+.ez37 .ezcc-who__card { grid-column: span 2; position: relative; padding: 28px 28px 30px; background: #f6f8fb; border: 1px solid #e1e5ee; }
+.ez37 .ezcc-who__card:nth-child(4) { grid-column: 1 / span 2; }
+.ez37 .ezcc-who__card:nth-child(5) { grid-column: 3 / span 2; }
+.ez37 .ezcc-who__icon { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; margin-bottom: 16px; background: #19233e; color: #8fd6cf; }
+.ez37 .ezcc-who__icon .ezh-ico svg { width: 26px; height: 26px; }
+.ez37 .ezcc-who__tag { position: absolute; top: 28px; right: 28px; }
+.ez37 .ezcc-who__card h3 { margin: 0 0 8px; font: 600 21px/1.3 "Poppins", sans-serif; color: #19233e; }
+.ez37 .ezcc-who__card p { margin: 0; font: 400 16.5px/1.6 "Inter", sans-serif; color: #4a5168; }
+.ez37 .ezcc-cta { padding-top: 0 !important; }
+@media (max-width: 1024px) { .ez37 .ezcc-who__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ez37 .ezcc-who__card, .ez37 .ezcc-who__card:nth-child(4), .ez37 .ezcc-who__card:nth-child(5) { grid-column: auto; } }
+@media (max-width: 860px) { .ez37 .ezcc-levels__grid, .ez37 .ezcc-who__grid { grid-template-columns: 1fr; } .ez37 .ezcc-level { padding: 28px 22px; } .ez37 .ezcc-levels, .ez37 .ezcc-who { padding: 48px 0 !important; } }
+
+/* Public Sector tab: "Why EZ37 Solutions" is the first block, so its divider line goes beneath the title instead of above it. */
+.ez37 .ezhr-p-public .ezhr-why-h, .ez37.ezn .ezhr-p-public .ezhr-why-h { margin: 0 0 24px; padding: 0 0 20px; border-top: 0; border-bottom: 1px solid var(--ez37-line, #e1e5ee); }
+
+/* Extra HR Advisory tabs and the Coach Certification call-to-action: plain square corners, ghost button on the teal bar. */
+.ez37 .ezhr-card, .ez37 .ezhr-scene li, .ez37 .ezhr-steps__row li b, .ez37 .ezhr-cta__in { border-radius: 0 !important; }
+.ez37 .ezhr-cta__in .ez37-btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border: 2px solid #fff; border-radius: 0; background: transparent !important; color: #fff !important; font: 600 16px/1.2 "Poppins", sans-serif; text-decoration: none; box-shadow: none; transition: background .2s ease, color .2s ease; }
+.ez37 .ezhr-cta__in .ez37-btn-ghost:focus-visible { outline: 3px solid rgba(255, 255, 255, .6); outline-offset: 3px; }
+
+/* Extra HR Advisory tabs: booking button under the overview text. */
+.ez37 .ezhr-band .ezl-band__text > .ez37-btn { margin-top: 14px; }
+
+/* Public Sector tab (override of the HR combined-band divider, which loads later): title first, single rule beneath it. */
+.ez37 .ezhr-combined.ezhr-p-public .ezhr-why-h, .ez37.ezn .ezhr-combined.ezhr-p-public .ezhr-why-h, .ez37.ezn .e-con.ezhr-combined.ezhr-p-public .ezhr-why-h { margin: 0 0 24px !important; padding: 0 0 20px !important; border-top: 0 !important; border-bottom: 1px solid var(--ez37-line, #e1e5ee) !important; }
+.ez37 .ezhr-p-public .ezpg-fee__block { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+
+/* ICE2028 pop-up form: square corners throughout (box, close button, inputs, submit button). */
+.ez37-modal__box, .ez37-modal__close, .ez37-modal .ezlead__form input, .ez37-modal button.ez37-btn { border-radius: 0 !important; }
+
+/* Footer: "EZ37 Alumni Community" link is highlighted so it reads as a community entry, not an ordinary page link. */
+.ez37-footer .menu-item.ez37-footer-alumni { margin-top: 14px !important; }
+.ez37-footer .menu-item.ez37-footer-alumni > a { display: inline-flex !important; align-items: center; gap: 8px; padding: 9px 16px !important; background: rgba(74,165,159,.18) !important; border: 1px solid #4aa59f; color: #fff !important; font-weight: 600 !important; line-height: 1.3 !important; transition: background .2s ease, color .2s ease; }
+.ez37-footer .menu-item.ez37-footer-alumni > a::before { content: "\2605"; color: #8fd6cf; font-size: 14px; }
+.ez37-footer .menu-item.ez37-footer-alumni > a:hover, .ez37-footer .menu-item.ez37-footer-alumni > a:focus-visible { background: #4aa59f !important; color: #fff !important; }
+
+/* Coach Certification intro: large light title, bold lead, body copy and a button on the left; tall rounded photo on the right with the two ICF badges overlapping its top-left corner. */
+.ez37 .ezcc-intro { padding: 72px 0 !important; background: #fff; }
+.ez37 .ezcc-intro__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 72px); align-items: start; width: 100%; padding: 0 clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37 .ezcc-intro__text h2 { margin: 0 0 24px; font: 500 clamp(34px, 3.6vw, 52px)/1.18 "Poppins", sans-serif; color: #19233e; }
+.ez37 .ezcc-intro__lead { margin: 0 0 22px; font: 600 clamp(19px, 1.6vw, 23px)/1.45 "Poppins", sans-serif; color: #27406b; }
+.ez37 .ezcc-intro__text p:not(.ezcc-intro__lead) { margin: 0 0 18px; font: 400 17.5px/1.7 "Inter", sans-serif; color: #4a5168; }
+.ez37 .ezcc-intro__text .ez37-btn { margin-top: 10px; }
+.ez37 .ezcc-intro__media { position: relative; }
+.ez37 .ezcc-intro__img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center top; border-radius: 18px; box-shadow: 0 18px 40px rgba(25,35,62,.16); }
+.ez37 .ezcc-intro__badges { position: absolute; z-index: 2; top: -30px; left: -34px; display: flex; gap: 10px; }
+.ez37 .ezcc-intro__badges img { display: block; height: 104px; width: auto; filter: drop-shadow(0 8px 18px rgba(25,35,62,.28)); }
+@media (max-width: 860px) {
+	.ez37 .ezcc-intro { padding: 48px 0 !important; }
+	.ez37 .ezcc-intro__grid { grid-template-columns: 1fr; }
+	.ez37 .ezcc-intro__media { margin-top: 36px; }
+	.ez37 .ezcc-intro__badges { top: -26px; left: 12px; }
+	.ez37 .ezcc-intro__badges img { height: 80px; }
+}
+.ez37 .ezcc-intro__text h2 { margin-top: -.14em; }
+
+/* Coach Certification level cards: reserve three lines for the intro paragraph so both cards' facts, entry boxes and buttons line up side by side. */
+@media (min-width: 861px) { .ez37 .ezcc-level__lead { min-height: calc(3 * 1.65em); } }
+
+/* Coach Certification: one explicit heading style for both the normal and the editable page (the normal page does not load the shared .ezs-h2 rule, so they used to differ). */
+.ez37 .ezcc-levels h2.ezs-h2, .ez37 .ezcc-who h2.ezs-h2 { margin: 0 0 28px; font: 500 clamp(30px, 3vw, 42px)/1.2 "Poppins", sans-serif; color: #19233e; }
+.ez37 .ezcc-levels h2.ezs-h2 .ez37-hl, .ez37 .ezcc-who h2.ezs-h2 .ez37-hl, .ez37 .ezcc-levels h2.ezs-h2 span, .ez37 .ezcc-who h2.ezs-h2 span { color: #387a79; }
+.ez37 .ezcc-who__lead { margin-top: -10px; }
+@media (min-width: 1025px) { .ez37 .ezcc-intro__text h2 .ez37-hl { white-space: nowrap; } }
+
+/* Coach Certification closing bar: centred inside its section (equal space above and below); the button is the normal rounded site button, white on the teal bar. */
+.ez37 .ezcc-cta { padding: 56px 0 !important; background: #f6f8fb; }
+
+/* Coach Certification intro: title matches the HR Advisory band title (600, 46px); plain square photo; ICF badges sit over its bottom-left corner. */
+.ez37 .ezcc-intro__text h2 { font: 600 clamp(30px, 3.4vw, 46px)/1.12 "Poppins", sans-serif; }
+.ez37 .ezcc-intro__img { border-radius: 0; }
+.ez37 .ezcc-intro__badges { top: auto; bottom: -30px; left: -34px; }
+@media (max-width: 860px) { .ez37 .ezcc-intro__badges { top: auto; bottom: -26px; left: 12px; } }
+
+/* Same look as the homepage "17 Years of Excellence" main photo: a soft offset panel behind the picture. Used on the Coach Certification intro and the four HR Advisory tab bands (HR Advisory, Design Thinking, Public Sector, Storytelling). */
+.ez37 .ezcc-intro__img,
+.ez37 .ezhr-band .ezl-band__media img,
+.ez37.ezn .ezhr-band .ezl-band__media > .elementor-widget:not(.ezl-badge) img { box-shadow: 16px 16px 0 rgba(25, 35, 62, .14), 0 18px 40px rgba(25, 35, 62, .16) !important; border-radius: 0; }
+
+/* Public Sector tab: closing paragraph under the "Why EZ37 Solutions" list. */
+.ez37 .ezhr-combined .ezhr-after { margin: 24px 0 0; font: 400 17.5px/1.7 "Inter", sans-serif; color: #4a5168; }
+
+/* HR Advisory tab bar: full page width like the other sections, with square corners. */
+.ez37 .ezhr-tabsbar .ezh-wrap, .ez37 .ezhr-tabsbar .ezhr-tabs { width: 100%; max-width: none !important; margin: 0 !important; padding: 0 clamp(24px, 4vw, 64px) !important; box-sizing: border-box; }
+.ez37 .ezhr-tabs__bar, .ez37 .ezhr-tabs__bar label { border-radius: 0 !important; }
+
+/* Closing-bar ghost button (HR tabs): site-style rounded button, white fill at rest, turning into the outlined ghost on hover. */
+
+/* Closing-bar ghost button: same diagonal sweep as the site's outline buttons. White at rest; on hover the bar's teal slides in from the top-left corner to the bottom-right, leaving the white-outlined ghost. */
+.ez37 .ezhr-cta__in .ez37-btn-ghost {
+	background-color: #fff !important;
+	background-image: linear-gradient(135deg, #387a79 0%, #387a79 48%, rgba(56, 122, 121, 0) 52%, rgba(56, 122, 121, 0) 100%) !important;
+	background-repeat: no-repeat !important;
+	background-size: 300% 300% !important;
+	background-position: 100% 100% !important;
+	color: #19233e !important;
+	transform: none !important;
+	transition: background-position .9s cubic-bezier(.22, 1, .36, 1), color .5s ease !important;
+}
+.ez37 .ezhr-cta__in .ez37-btn-ghost:hover, .ez37 .ezhr-cta__in .ez37-btn-ghost:focus-visible { background-color: #fff !important; background-position: 0 0 !important; color: #fff !important; }
+
+/* Coach Certification intro: ICF Level 1 sits inside the photo's bottom-left corner, Level 2 inside its bottom-right corner. */
+.ez37 .ezcc-intro__badges { top: auto !important; bottom: 18px !important; left: 18px !important; right: 18px !important; justify-content: space-between; gap: 12px; pointer-events: none; }
+.ez37 .ezcc-intro__badges img { height: 96px; }
+@media (max-width: 860px) {
+	.ez37 .ezcc-intro__badges { bottom: 12px !important; left: 12px !important; right: 12px !important; }
+	.ez37 .ezcc-intro__badges img { height: 64px; }
+}
+@media (max-width: 420px) { .ez37 .ezcc-intro__badges img { height: 54px; } }
+
+/* Closing-bar ghost button: keep the sweep gradient on hover (older rules used the background shorthand and cleared it). */
+.ez37 .ezhr-cta__in .ez37-btn-ghost:hover, .ez37 .ezhr-cta__in .ez37-btn-ghost:focus-visible { background-image: linear-gradient(135deg, #387a79 0%, #387a79 48%, rgba(56, 122, 121, 0) 52%, rgba(56, 122, 121, 0) 100%) !important; }
+
+/* Coach Certification intro badges: centred on the photo's bottom edge, so each sticks out by half its height. Level 1 bottom-left, Level 2 bottom-right. */
+.ez37 .ezcc-intro__badges { bottom: 0 !important; left: 18px !important; right: 18px !important; transform: translateY(50%); }
+@media (max-width: 860px) { .ez37 .ezcc-intro__badges { bottom: 0 !important; left: 12px !important; right: 12px !important; } .ez37 .ezcc-intro__media { margin-bottom: 36px; } }
+
+/* Coach Certification "Who this training is for": no icons; the level tag sits at the top-left, then the title and description. */
+.ez37 .ezcc-who__tag { position: static; margin: 0 0 16px; }
+.ez37 .ezcc-who__card { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* Closing-bar ghost button, final: rounded like every other site button (an earlier clean-up removed its radius), and the label only turns white once the teal sweep has passed under it. */
+.ez37 .ezhr-cta__in a.ez37-btn-ghost { border-radius: 14px !important; overflow: hidden; transition: background-position .9s cubic-bezier(.22, 1, .36, 1), color .3s ease !important; }
+.ez37 .ezhr-cta__in a.ez37-btn-ghost:hover, .ez37 .ezhr-cta__in a.ez37-btn-ghost:focus-visible { transition: background-position .9s cubic-bezier(.22, 1, .36, 1), color .3s ease .3s !important; }
+
+/* Closing call-to-action rows (Coach Certification and the HR Advisory tabs): no coloured bar. Just the section background, the text, and the standard outline ("ghost") button with its diagonal sweep. */
+.ez37 .ezhr-cta__in { background: transparent !important; color: #19233e !important; padding: 8px 0 !important; border-radius: 0 !important; }
+.ez37 .ezhr-cta__in p { color: #19233e !important; }
+.ez37 .ezhr-cta__in p b { color: #19233e !important; }
+
+/* Closing rows: Coach Certification is slimmer (less vertical space); the HR Advisory tab rows sit on white. */
+.ez37 .ezcc-cta { padding: 28px 0 !important; }
+.ez37 .ezhr-cta:not(.ezcc-cta) { background: #fff !important; }
+
+/* HR Advisory tab closing rows: slimmer, with equal space above and below so the text and button sit vertically centred. */
+.ez37 .ezhr-cta:not(.ezcc-cta) { padding: 28px 0 !important; }
+
+/* Home: "Coaching works best when it reaches every level" uses the same background as the brochure section below it. The light card turns white so it still stands out. */
+.ez37 .ezeach { background: var(--ez37-tint, #edf0f6) !important; }
+.ez37 .ezeach__card:not(.is-dark) { background: #fff; }
+
+/* Home: brochure section is white; its Submit is the outline ("ghost") button with the diagonal sweep. The International Coaching Expo section takes the soft grey-blue, with a white video placeholder. */
+.ez37 .ezlead { background: #fff !important; }
+.ez37 button.ez37-btn-outline {
+	background-color: transparent;
+	background-image: linear-gradient(135deg, var(--ez37-coral-deep) 0%, var(--ez37-coral-deep) 48%, rgba(56, 122, 121, 0) 52%, rgba(56, 122, 121, 0) 100%);
+	background-repeat: no-repeat; background-size: 300% 300%; background-position: 100% 100%;
+	color: var(--ez37-coral-deep); border: 1.5px solid var(--ez37-coral-deep); border-radius: var(--ez37-radius-btn, 14px);
+	padding: 14px 30px; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2; cursor: pointer; box-shadow: none;
+	transition: background-position .9s cubic-bezier(.22, 1, .36, 1), color .5s ease;
+}
+.ez37 button.ez37-btn-outline:hover, .ez37 button.ez37-btn-outline:focus-visible { background-color: transparent !important; background-position: 0 0; color: #fff !important; }
+.ez37 .ezice { background: var(--ez37-tint, #edf0f6) !important; }
+.ez37 .ezice__video { background: #fff !important; }
+
+/* Home "Coaching works best…": plain square cards. */
+.ez37 .ezeach__card, .ez37.ezn .ezeach__card { border-radius: 0 !important; }
+
+/* Partnerships tab bar: square (plain) corners, normal + editable. */
+.ez37 .ezp-tabs__bar, .ez37 a.ezp-tab, .ez37 a.ezp-tab:visited,
+.ez37.ezn .ezp-tabs .e-con.ezpt__tabs, .ez37.ezn .ezp-tabs .e-con.ezpt__tab { border-radius: 0 !important; }
+
 /* ---- ez37-home.css ---- */
 /* =========================================================================
    EZ37 HOME (v2) — section styles. Loads AFTER ez37-redesign.css.

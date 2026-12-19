@@ -112,7 +112,7 @@ final class Announcements {
 				'active'     => true,
 				'message'    => 'International Coaching Expo 2026.',
 				'link_text'  => 'Read Report',
-				'link_url'   => EZ37_BLOCKS_URL . 'assets/docs/from-coaching-to-business-impact-2026.pdf', // the ICE2026 report (PDF shipped with this plugin)
+				'link_url'   => wp_make_link_relative( EZ37_BLOCKS_URL . 'assets/docs/from-coaching-to-business-impact-2026.pdf' ), // the ICE2026 report (PDF shipped with this plugin)
 				'new_tab'    => true,
 				'start'      => 0,
 				'end'        => 0,

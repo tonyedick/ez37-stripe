@@ -294,7 +294,7 @@ foreach ( $programmes as $key => $p ) {
 		$dl[] = '<p><b>Language of delivery:</b> ' . esc_html( $p['language'] ) . '</p>';
 	}
 	$card = array(
-		ezn_text( '<p>Payment in full</p>', 'ezpg-fee__label' ),
+		ezn_text( '<p>Investment</p>', 'ezpg-fee__label' ),
 	);
 	if ( $offering ) {
 		$card[] = ezn_text( '<p>' . $price_sc . '</p>', 'ezpg-fee__price' );

@@ -78,7 +78,7 @@ $programmes = array(
 	'advanced-mastery'             => 'Advanced Mentor Coaching Mastery Program (AAMC)',
 	'pccp'                         => 'Professional Coaching Certification Programme (PCCP)',
 	'accp'                         => 'Advanced Coach Certification Programme (ACCP)',
-	'coaching-skills-training'     => 'Coaching Skills Training for Managers and Leaders',
+	'coaching-skills-training'     => 'Coaching Skills for Leaders and Managers',
 	'group-team-coaching'          => 'Group/Team Coaching',
 	'leadership-executive-coaching' => 'Leadership/Executive Coaching',
 	'mentor-coaching'              => 'Mentor Coaching',
@@ -91,7 +91,7 @@ $case_items = array(
 	'cases-team-coaching'       => 'Team Coaching',
 	'cases-group-coaching'      => 'Group Coaching',
 	'cases-facilitating-learning' => 'Facilitating Learning',
-	'cases-coaching-skills'     => 'Coaching Skills Training for Managers and Leaders',
+	'cases-coaching-skills'     => 'Coaching Skills for Leaders and Managers',
 );
 
 $partners = array(
@@ -142,6 +142,7 @@ $case_pages = array(
 	'enrol-coaching-skills-editable' => 'Enrol Coaching Skills (editable)',
 	'enrol-peer-to-peer-editable' => 'Enrol Peer to Peer (editable)',
 	'peer-to-peer-coaching-editable'           => 'EZ Peer to Peer Coaching (editable)',
+	'coach-certification-editable'             => 'Coach Certification (editable)',
 	'mentor-coaching-editable'                 => 'Mentor Coaching (editable)',
 	'leadership-executive-coaching-editable'   => 'Leadership/Executive Coaching (editable)',
 	'hr-advisory-editable'                    => 'HR Advisory (editable)',
@@ -323,6 +324,7 @@ function ez37h_menu_links( string $name, array $items ): string {
 				'menu-item-url'    => $it[1],
 				'menu-item-type'   => 'custom',
 				'menu-item-status' => 'publish',
+				'menu-item-classes' => isset( $it[2] ) ? (string) $it[2] : '',
 			)
 		);
 	}
@@ -331,7 +333,7 @@ function ez37h_menu_links( string $name, array $items ): string {
 }
 
 ez37h_menu( 'New Design Main Menu', array( 'about' => 'About', 'solutions' => 'Solutions', 'case-studies' => 'Results' ), $page_ids ); // client brief 16 Dec 2026: three items; Blog, Home, Testimonials, Partnerships and Contact Us are not in the main bar // Blog page stays (it still gets the header/footer) but is not in the menu
-$menu_company    = ez37h_menu( 'New Design Footer Company', array( 'about' => 'About', 'solutions' => 'Solutions', 'testimonials' => 'Testimonials', 'contact-us' => 'Contact Us' ), $page_ids );
+$menu_company    = ez37h_menu( 'New Design Footer Company', array( 'about' => 'About', 'partnerships' => 'Partnerships', 'testimonials' => 'Testimonials', 'contact-us' => 'Contact Us' ), $page_ids );
 // Footer "Links": the five services of the Solutions mega menu (same order and targets).
 $sol_url = isset( $page_ids['solutions'] ) ? (string) get_permalink( $page_ids['solutions'] ) : '#';
 $menu_solutions = ez37h_menu_links(
@@ -339,12 +341,15 @@ $menu_solutions = ez37h_menu_links(
 	array(
 		array( 'HR Advisory', isset( $page_ids['hr-advisory'] ) ? (string) get_permalink( $page_ids['hr-advisory'] ) : $sol_url . '#consulting' ),
 		array( 'Facilitating Learning', isset( $page_ids['facilitating-learning'] ) ? (string) get_permalink( $page_ids['facilitating-learning'] ) : $sol_url . '#facilitation' ),
-		array( 'Coaching', $sol_url . '#coaching' ),
-		array( 'Coach Certification', $sol_url . '#coach-certification' ),
+		array( 'Assessments', isset( $page_ids['assessments'] ) ? (string) get_permalink( $page_ids['assessments'] ) : $sol_url . '#assessments' ),
+		array( 'Coach Certification', isset( $page_ids['coach-certification'] ) ? (string) get_permalink( $page_ids['coach-certification'] ) : $sol_url . '#coach-certification' ),
 		array( 'Mentor Coaching', isset( $page_ids['mentor-coaching'] ) ? (string) get_permalink( $page_ids['mentor-coaching'] ) : '#' ),
+		array( 'EZ37 Alumni Community', isset( $page_ids['peer-to-peer-coaching'] ) ? (string) get_permalink( $page_ids['peer-to-peer-coaching'] ) : '#', 'ez37-footer-alumni' ),
 	)
 );
-$menu_programmes = ez37h_menu( 'New Design Footer Case Studies', $case_items, $page_ids );
+$footer_case_items = $case_items;
+$footer_case_items['cases-coaching-skills'] = 'Coaching Skills for Managers and Leaders'; // footer wording only (client, 18 Dec 2026)
+$menu_programmes   = ez37h_menu( 'New Design Footer Case Studies', $footer_case_items, $page_ids );
 
 WP_CLI::log( 'Menus ready (not assigned to any theme location).' );
 
@@ -542,7 +547,7 @@ function ez37h_fly_html( array $page_ids ): string {
 			array( 'Group Coaching', '#' ), // no page yet: does not link anywhere
 			array( 'Team Coaching', '#' ), // no page yet: does not link anywhere
 			array( 'Leadership/Executive Coaching', 'leadership-executive-coaching' ),
-			array( 'Coaching Skills Training for Managers and Leaders', 'coaching-skills-training' ),
+			array( 'Coaching Skills for Leaders and Managers', 'coaching-skills-training' ),
 		) ),
 		array( 'Coach Certification', '#coach-certification', array(
 			array( 'ICF Level 1 &ndash; Professional Coaching Certification Programme', 'pccp' ),
@@ -609,6 +614,7 @@ function ez37h_goals( array $page_ids ): array {
 			'desc'  => 'Train, qualify and grow as a professional coach',
 			'wide'  => false,
 			'items' => array(
+				array( 'Advanced Mentor Coaching Mastery Program', '', $to( 'advanced-mastery' ) ),
 				array( 'Coach Certification', '', $to( 'coach-certification', 'coach-certification' ) ),
 				array( 'MCS Training', '', $to( 'mcs' ) ),
 				array( 'Mentor Coaching', '', $to( 'mentor-coaching' ) ),
@@ -821,7 +827,7 @@ $mega = array(
 
 /** Announcement bar: two fixed items side by side (no scrolling, no countdown), per the client brief of 16 Dec 2026. */
 function ez37h_topbar_html( string $mcs_url ): string {
-	$url  = defined( 'EZ37_BLOCKS_URL' ) ? EZ37_BLOCKS_URL . 'assets/docs/from-coaching-to-business-impact-2026.pdf' : '#'; // the ICE2026 report PDF, shipped with the Site Blocks plugin
+	$url  = defined( 'EZ37_BLOCKS_URL' ) ? wp_make_link_relative( EZ37_BLOCKS_URL . 'assets/docs/from-coaching-to-business-impact-2026.pdf' ) : '#'; // root-relative so it follows the page's own scheme/host (wp-cli bakes http otherwise) // the ICE2026 report PDF, shipped with the Site Blocks plugin
 	$expo = '<span class="ez37-ticker__item">International Coaching Expo 2026. <a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">Read Report</a></span>';
 	$mcs  = '<span class="ez37-ticker__item"><span>Mentor Coach Specialization (MCS) Training Is Open. <a href="' . esc_url( $mcs_url ) . '">Register Now</a></span></span>';
 	return '<div class="ez37-ticker ez37-ticker--static" role="region" aria-label="Announcement">' . $mcs . $expo . '</div>';
@@ -973,11 +979,11 @@ function ez37h_footer_offices_html(): string {
 }
 
 function ez37h_footer_social_html(): string {
-	// TODO: replace the # links with the real profile URLs (YouTube is the real channel).
+	// Instagram has no profile URL yet (#): replace it when the client supplies one.
 	$social = array(
-		'Facebook'  => array( '#', '<path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9a1 1 0 0 1 1-1z"/>' ),
+		'Facebook'  => array( 'https://web.facebook.com/ez37solutions/?_rdc=1&_rdr#', '<path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9a1 1 0 0 1 1-1z"/>' ),
 		'YouTube'   => array( 'https://www.youtube.com/@ez37solutionsltd', '<path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5 3z"/>' ),
-		'LinkedIn'  => array( '#', '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/>' ),
+		'LinkedIn'  => array( 'https://www.linkedin.com/company/ez37-solutions-limited/', '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/>' ),
 		'Instagram' => array( '#', '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/>' ),
 	);
 	$html = '<div class="ez37-footer__social" aria-label="Follow us">';
@@ -1098,7 +1104,7 @@ $footer_cols = array(
 	),
 	ez37h_container(
 		array(
-			ez37h_heading( 'Case Studies', 'h4', 'New - H4 Subhead', 'New - White' ),
+			ez37h_heading( 'Results', 'h4', 'New - H4 Subhead', 'New - White' ),
 			ez37h_nav_menu_widget( $menu_programmes ),
 		),
 		'ez37-footer__col ez37-footer__col--programmes'
@@ -1107,8 +1113,6 @@ $footer_cols = array(
 		array(
 			ez37h_heading( 'Get our services brochure', 'h4', 'New - H4 Subhead', 'New - White' ),
 			ez37h_html( '<p class="ez37-footer__note">We will email you a copy.</p>' . ezh_brochure_form_html( 'footer' ) ),
-			ez37h_html( ez37h_footer_youtube_html() ),
-			ez37h_html( ez37h_footer_social_html() ),
 		),
 		'ez37-footer__col ez37-footer__col--video ez37-footer__col--brochure'
 	),
@@ -1118,6 +1122,20 @@ $footer_cols = array(
 			ez37h_html( ez37h_footer_offices_html() ),
 		),
 		'ez37-footer__col ez37-footer__col--offices'
+	),
+	ez37h_container(
+		array(
+			ez37h_heading( 'Follow Us', 'h4', 'New - H4 Subhead', 'New - White' ),
+			ez37h_html( ez37h_footer_social_html() . ez37h_footer_youtube_html() ),
+		),
+		'ez37-footer__col ez37-footer__col--ytlink'
+	),
+	ez37h_container(
+		array(
+			ez37h_heading( 'Enquiries', 'h4', 'New - H4 Subhead', 'New - White' ),
+			ez37h_html( '<p class="ez37-footer__hours">Mon - Fri : 9:00 AM - 5:30 PM<br>Saturday: Closed<br>Sunday: Closed</p>' ),
+		),
+		'ez37-footer__col ez37-footer__col--hours'
 	),
 );
 

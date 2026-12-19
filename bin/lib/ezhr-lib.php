@@ -15,14 +15,12 @@ function ezhr_data(): array {
 		),
 		// Shape of ezm_html_about(): lead + callout ("who") + card list.
 		'screening'   => array(
-			'title'     => 'Hire With <span class="ez37-hl">Confidence</span>', // our wording
-			'lead'      => 'Bad hires disrupt productivity and drain resources. EZ37 Solutions safeguards your hiring pipeline with fast, accurate background screening across Nigeria and key international markets&mdash;giving you complete confidence before making an offer.',
+			'title'     => 'Hiring <span class="ez37-hl">Strategy</span>', // our wording
+			'lead'      => 'Bad hires disrupt productivity and drain resources. EZ37 Solutions safeguards your hiring pipeline, giving you complete confidence before making an offer.',
 			'who_label' => 'Your data, handled with care',
 			'who'       => 'We treat candidate data with the highest standard of care. Every check is strictly consent-based and executed in full alignment with the Nigeria Data Protection Act (NDPA) 2023, guaranteeing secure data processing, absolute confidentiality, and complete peace of mind for your business.',
 			'list_in'   => 'Our offerings include:',
 			'list'      => array(
-				'Academic Certificate Check',
-				'Academic Certificate Check (International)',
 				'Personal Reference Check',
 				'Previous Employment Verification (Last Employer)',
 				'Address Confirmation',
@@ -93,4 +91,148 @@ function ezhr_tabs_html(): string {
 /** Placeholder text for the three tabs whose content EZ37 has not sent yet. */
 function ezhr_placeholder_text(): string {
 	return 'Text to come from EZ37.';
+}
+
+
+/**
+ * Content for the three extra HR Advisory tabs. Design Thinking and Storytelling are taken from the client's
+ * Services Brochure 2026-2027 (pages 11 and 10); Public Sector Solutions is the text the client supplied on 18 Dec 2026.
+ */
+function ezhr_tab_data(): array {
+	return array(
+		'design' => array(
+			'title' => 'Design <span class="ez37-hl">Thinking</span>',
+			'lead'  => 'Solve the right problem, with the people closest to it.',
+			'paras' => array( 'Design thinking puts people at the centre of problem-solving. We guide your teams through a structured, collaborative process from understanding challenges to developing and testing solutions. We also apply design thinking in the design and delivery of our own services.' ),
+			'img'   => 'design-thinking',
+			'alt'   => 'Colleagues working through ideas on sticky notes',
+			'steps_label' => 'Our five-step process',
+			'steps' => array( 'Empathise', 'Define', 'Ideate', 'Prototype', 'Test' ),
+			'cards_label' => 'Where we apply it',
+			'cards' => array(
+				array( 'Services & customer experience', 'Map journeys, find friction and redesign touchpoints.' ),
+				array( 'Learning & leadership programmes', 'Build programmes around learner needs, then pilot and refine.' ),
+				array( 'Strategy & stakeholder sessions', 'Co-create priorities with the people who will deliver them.' ),
+				array( 'Culture & process improvement', 'Generate and test practical ideas before scaling.' ),
+			),
+			'cta'   => 'Plan a design thinking workshop.',
+		),
+		'story'  => array(
+			'title' => 'Storytelling <span class="ez37-hl">and Culture</span>',
+			'lead'  => 'Compounding Cultural Capital: Leveraging Storytelling for Measurable Impact.',
+			'paras' => array( 'People forget slides but remember stories. We support leaders and organisations to find, shape and tell stories that build trust, align teams and drive change, and we weave storytelling through our coaching, training and events.' ),
+			'img'   => 'storytelling-culture',
+			'alt'   => 'A speaker addressing an audience',
+			'scene_label' => 'Our SCENE framework',
+			'scene' => array( array( 'S', 'Setting' ), array( 'C', 'Challenge' ), array( 'E', 'Emotion' ), array( 'N', 'New reality' ), array( 'E', 'Essence' ) ),
+			'cards' => array(
+				array( 'Leadership storytelling', 'Help leaders tell authentic stories of purpose, values and vision.' ),
+				array( 'Culture & change narratives', 'Shape the story of your strategy, culture or change so everyone can share it.' ),
+				array( 'Story-led facilitation', 'Anchor learning in real cases and participants\' own work.' ),
+				array( 'Storytelling in coaching', 'Clients tell and reframe their own story, turning awareness into action.' ),
+			),
+			'cta'   => 'Bring storytelling to your organisation.',
+		),
+		'public' => array(
+			'title' => 'Public Sector <span class="ez37-hl">Solutions</span>',
+			'lead'  => 'Public institutions face a distinct leadership challenge in delivering measurable results for citizens within complex political, regulatory, and resource constraints.',
+			'paras' => array(
+				'EZ37 Solutions partners with government agencies, ministries, and public sector organisations to build the leadership capacity and institutional systems needed to turn policy commitments into delivered outcomes grounded in the same dedication we have brought to our private-sector consulting work since 2009.',
+			),
+			'img'   => 'public-sector-whiteboard',
+			'alt'   => 'A facilitator at a whiteboard with public sector colleagues',
+			'list_in' => 'Some of our public sector solutions include:',
+			'list'  => array(
+				'Training Offerings for Public Sector Officials and Civil Servants in MDAs',
+				'Public Sector Project Management (Retreats, Conferences, Workshops, etc.)',
+				'Business Advisory & Professional Consulting Services for MDAs',
+				'Procurement Services',
+				'Coaching/Facilitating Learning (FLO) Training Certification Program for Public Sector Officials',
+			),
+			'why_title' => 'Why <span class="ez37-hl">EZ37 Solutions</span>',
+			'why'   => array(
+				'Our public sector work is informed by the same executive coaching and HR advisory expertise we bring to leading private organisations.',
+				'Established experience working within complex, accountability-driven environments.',
+				'Outcome-focused: every engagement is designed around measurable delivery, not training for training\'s sake.',
+			),
+			'after' => array(
+				'Our Learning and Capacity Development training solutions delivered to hundreds of public sector officials in various state government ministries, Departments and Agencies have led to an increase in performance, communication, Ministries, Departments and Agencies growth and restructuring across the board, improved public sector practices and excellent service delivery.',
+			),
+			'cta'   => 'Discuss your institution or programme.',
+		),
+	);
+}
+
+/**
+ * The sections of one extra tab as [ css classes, inner html ] pairs, shared by the normal and editable builders.
+ * $sol = media URLs from ezh_media_dir( 'solutions', ... ).
+ */
+function ezhr_tab_sections( string $k, array $sol ): array {
+	$all = ezhr_tab_data();
+	$t   = $all[ $k ];
+	$out = array();
+	$e   = static function ( string $x ): string {
+		return esc_html( html_entity_decode( $x ) );
+	};
+
+	// 1. Overview band: text left, photo right (same markup as the HR Advisory band, so it lines up the same way).
+	$img   = $sol[ $t['img'] ] ?? '';
+	$paras = '';
+	foreach ( $t['paras'] as $p ) {
+		$paras .= '<p>' . $e( $p ) . '</p>';
+	}
+	$out[] = array(
+		'ezl-band ezhr-band ezhr-p-' . $k,
+		'<div class="ezl-band__grid"><div class="ezl-band__text"><h2>' . $t['title'] . '</h2><p class="ezl-band__lead">' . $e( $t['lead'] ) . '</p>' . $paras . '<a class="ez37-btn" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a Consultation</a></div>'
+		. '<div class="ezl-band__media">' . ( $img ? '<img class="ezl-band__img" src="' . esc_url( $img ) . '" alt="' . esc_attr( $t['alt'] ) . '" loading="lazy">' : '' ) . '</div></div>',
+	);
+
+	// 2. Body.
+	$cards = static function ( array $cs ) use ( $e ): string {
+		$h = '<div class="ezhr-cards">';
+		foreach ( $cs as $c ) {
+			$h .= '<div class="ezhr-card"><h3>' . $e( $c[0] ) . '</h3><p>' . $e( $c[1] ) . '</p></div>';
+		}
+		return $h . '</div>';
+	};
+	if ( 'design' === $k ) {
+		$steps = '<ol class="ezhr-steps__row">';
+		foreach ( $t['steps'] as $i => $s ) {
+			$steps .= '<li><b>' . ( $i + 1 ) . '</b><span>' . $e( $s ) . '</span></li>';
+		}
+		$steps .= '</ol>';
+		$out[]  = array( 'ezhr-body ezhr-p-' . $k, '<div class="ezh-wrap"><p class="ezhr-eyebrow">' . $e( $t['steps_label'] ) . '</p>' . $steps . '<p class="ezhr-eyebrow">' . $e( $t['cards_label'] ) . '</p>' . $cards( $t['cards'] ) . '</div>' );
+	} elseif ( 'story' === $k ) {
+		$sc = '<ul class="ezhr-scene">';
+		foreach ( $t['scene'] as $i => $s ) {
+			$sc .= '<li class="' . ( 1 === $i % 2 ? 'is-alt' : '' ) . '"><b>' . $e( $s[0] ) . '</b><span>' . $e( $s[1] ) . '</span></li>';
+		}
+		$sc   .= '</ul>';
+		$out[] = array( 'ezhr-body ezhr-p-' . $k, '<div class="ezh-wrap"><p class="ezhr-eyebrow">' . $e( $t['scene_label'] ) . '</p>' . $sc . $cards( $t['cards'] ) . '</div>' );
+	} else {
+		$ticks = '';
+		foreach ( $t['why'] as $w ) {
+			$ticks .= '<li>' . ezh_i( 'check' ) . '<span class="ezx-list__t">' . $e( $w ) . '</span></li>';
+		}
+		$after = '';
+		foreach ( $t['after'] ?? array() as $w ) {
+			$after .= '<p class="ezhr-after">' . $e( $w ) . '</p>';
+		}
+		$offers = '';
+		foreach ( $t['list'] as $w ) {
+			$offers .= '<li>' . ezh_i( 'check' ) . '<span class="ezx-list__t">' . $e( $w ) . '</span></li>';
+		}
+		$out[] = array(
+			'ezpg-fee ezhr-plain ezhr-screen ezhr-combined ezhr-p-' . $k,
+			'<div class="ezpg-fee__grid"><div class="ezpg-fee__text"><h2 class="ezhr-why-h">' . $t['why_title'] . '</h2><div class="ezpg-fee__block ezpg-rich"><ul class="ezx-list">' . $ticks . '</ul></div>' . $after . '</div>'
+			. '<aside class="ezpg-fee__card" aria-label="Public sector solutions"><span class="ezpg-fee__label">' . $e( $t['list_in'] ) . '</span><ul class="ezx-list">' . $offers . '</ul></aside></div>',
+		);
+	}
+
+	// 3. Call to action: the brochure's "Schedule a call with our CEO" line, with a booking button.
+	$out[] = array(
+		'ezhr-cta ezhr-p-' . $k,
+		'<div class="ezh-wrap"><div class="ezhr-cta__in"><p><b>' . $e( $t['cta'] ) . '</b></p><a class="ez37-btn-outline" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a Consultation</a></div></div>',
+	);
+	return $out;
 }

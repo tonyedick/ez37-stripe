@@ -45,7 +45,7 @@ $sections[] = ezh_section( 'ezhr-tabsbar', ezhr_tabs_html() );
 $o          = $d['overview'];
 $sections[] = ezh_section(
 	'ezl-band ezhr-band ezhr-p-hr',
-	'<div class="ezl-band__grid"><div class="ezl-band__text"><h2>' . $o['title'] . '</h2><p class="ezl-band__lead">' . $o['lead'] . '</p><p>' . $o['text'] . '</p></div>'
+	'<div class="ezl-band__grid"><div class="ezl-band__text"><h2>' . $o['title'] . '</h2><p class="ezl-band__lead">' . $o['lead'] . '</p><p>' . $o['text'] . '</p><a class="ez37-btn" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a Consultation</a></div>'
 	. '<div class="ezl-band__media">' . ( $photo ? '<img class="ezl-band__img" src="' . esc_url( $photo ) . '" alt="' . esc_attr( $o['alt'] ) . '" loading="lazy">' : '' ) . '</div></div>'
 );
 
@@ -75,9 +75,11 @@ $f['button'] = array( $f['button'], $contact );
 $sections[] = ezh_section( 'ezc-oto ezhr-plain ezhr-p-hr', ezo_html_section( $f ) );
 
 
-/* ---- The other three tabs: placeholders until EZ37 sends the text ---- */
-foreach ( array_slice( ezhr_tabs(), 1, null, true ) as $k => $label ) {
-	$sections[] = ezh_section( 'ezhr-ph ezhr-p-' . $k, '<div class="ezh-wrap"><h2>' . esc_html( $label ) . '</h2><p>' . esc_html( ezhr_placeholder_text() ) . '</p></div>' );
+/* ---- The other three tabs: Design Thinking and Storytelling from the brochure, Public Sector Solutions from the client's text ---- */
+foreach ( array_keys( array_slice( ezhr_tabs(), 1, null, true ) ) as $k ) {
+	foreach ( ezhr_tab_sections( $k, $sol ) as $sec ) {
+		$sections[] = ezh_section( $sec[0], $sec[1] );
+	}
 }
 ezh_save_page( $page->ID, $sections, array( 'ez37-redesign.css', 'ez37-home.css', 'ez37-programme.css', 'ez37-bhero.css', 'ez37-leadership.css', 'ez37-components.css', 'ez37-pcert.css', 'ez37-cases.css', 'ez37-group.css', 'ez37-oto.css' ) );
 

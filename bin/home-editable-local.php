@@ -56,7 +56,7 @@ $nav_flat = true;
 $nav_switch = false; // DEV ONLY: shows a small "Nav: Flat/Rounded" switch bottom-left so both navs can be compared. Set false (or remove) before go-live.
 // Three messages from the client brief (16 Dec 2026): headline, paragraph, the slide's own button label and link.
 $hr_url   = ezh_url( 'hr-advisory' );
-$cert_url = $solution . '#coach-certification';
+$cert_url = ezh_url( 'coach-certification' );
 $copy_default = array( 'We turn strategy into <span>leaders who execute</span>', 'Coaching, assessment and learning that equip executives and teams to lead confidently - and turn strategy into visible results.', 'Explore Solutions', $solution );
 $copy_two     = array( 'Build the organisation <span>your strategy needs</span>', 'HR advisory that aligns your structure, culture and people with where your organisation is going.', 'Explore HR Advisory', $hr_url );
 $copy_three   = array( 'Develop <span>certified coaches</span> within your organisation', 'We train your people through our ICF-accredited Level 1 and Level 2 programmes. Individuals can join too.', 'Explore Coach Certification', $cert_url );
@@ -115,8 +115,8 @@ $img_sol     = ezh_media_dir( 'solutions', '_ez37_solutions' );
 $cards = array(
 	array( $img_sol['assessment-services'] ?? '', 'HR Advisory', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'hr-advisory' ) ),
 	array( $img_sol['facilitation-training-home'] ?? $img_sol['facilitation-training'] ?? '', 'Facilitating Learning', 'Practical, engaging facilitation and training that turns learning into lasting change.', ezh_url( 'facilitating-learning' ) ),
-	array( $img_sol['coaching-card'] ?? ( $img_proc['step-1'] ?? '' ), 'Coaching', 'Leadership and executive coaching, group and team coaching, and coaching skills training for managers and leaders.', ezh_url( 'leadership-executive-coaching' ) ),
-	array( $img_sol['coach-certification'] ?? '', 'Coach Certification', 'ICF-accredited Level 1 (PCCP) and Level 2 (ACCP) programmes that take you from foundations to advanced coaching practice.', ezh_url( 'pccp' ) ),
+	array( $img_sol['assessments-hero'] ?? ( $img_sol['assessment-services'] ?? '' ), 'Assessments', 'Psychometric evaluations covering personality, behavior, and cognition assessments, tailored to your organisation.', ezh_url( 'assessments' ) ),
+	array( $img_sol['coach-certification-badges'] ?? ( $img_sol['coach-certification'] ?? '' ), 'Coach Certification', 'ICF-accredited Level 1 (PCCP) and Level 2 (ACCP) programmes that take you from foundations to advanced coaching practice.', ezh_url( 'coach-certification' ) ),
 	array( $img_proc['step-2'] ?? '', 'Mentor Coaching', 'Mentor coaching, the Mentor Coach Specialisation (MCS) and the Advanced Mentor Coaching Mastery Program (AAMC) for experienced coaches.', ezh_url( 'mentor-coaching' ) ),
 	array( $img_sol['business-consulting'] ?? '', 'Business and Management Consulting', 'We work alongside leadership, HR and talent teams to design the frameworks, structures and processes that enable people to perform effectively.', ezh_url( 'contact-us' ) ),
 );
@@ -213,8 +213,11 @@ $ezs_prog = ezn_section_programmes(
 );
 
 /* Alumni band: the free Peer to Peer programme sits right under the paid programmes. */
+// HIDDEN at the client's request (Dec 2026): EZ Peer to Peer Coaching band. To restore, delete the opening and closing comment markers below and re-run this script.
+/*
 $peer_imgs  = ezh_media_dir( 'peer', '_ez37_peer_img' );
 $sections[] = ezn_section_peer( $peer_imgs['peer-people-hd'] ?? '', ezh_url( 'peer-to-peer-coaching' ) );
+*/
 
 $ezs_process = ezn_section_process(); // How We Partner With You; placed straight after the Case study (see splice below)
 $show_resources = false; // Resources band hidden at the client's request; set to true and re-run this script to show it again.

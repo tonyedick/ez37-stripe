@@ -652,7 +652,7 @@ function ezh_section_impact(): array {
 
 /** The ICE2026 report PDF (shipped with the Site Blocks plugin). Same file as the announcement bar link. */
 function ezh_expo_report_url(): string {
-	return defined( 'EZ37_BLOCKS_URL' ) ? EZ37_BLOCKS_URL . 'assets/docs/from-coaching-to-business-impact-2026.pdf' : '#';
+	return defined( 'EZ37_BLOCKS_URL' ) ? wp_make_link_relative( EZ37_BLOCKS_URL . 'assets/docs/from-coaching-to-business-impact-2026.pdf' ) : '#'; // root-relative: follows the page's scheme/host
 }
 
 /**
@@ -671,7 +671,7 @@ function ezh_brochure_form_html( string $where = 'home' ): string {
 		. '</div>'
 		. '<input class="ezlead__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
 		. '<label class="ezlead__check" for="' . $id . '-c"><input id="' . $id . '-c" type="checkbox" name="consent" value="1"><span>Yes, please also send me news about EZ37 programmes and events. I can unsubscribe at any time.</span></label>'
-		. '<div class="ezlead__row"><button type="submit" class="ez37-btn">Email me the brochure</button><a class="ezs-link ezlead__link" href="' . esc_url( ezh_url( 'privacy-policy' ) ) . '">How we use your details</a></div>'
+		. '<div class="ezlead__row"><button type="submit" class="' . ( 'footer' === $where ? 'ez37-btn' : 'ez37-btn-outline' ) . '">' . 'Submit' . '</button>' . ( 'footer' === $where ? '' : '<a class="ezs-link ezlead__link" href="' . esc_url( ezh_url( 'privacy-policy' ) ) . '">How we use your details</a>' ) . '</div>'
 		. '<p class="ezlead__msg" role="status" aria-live="polite"></p></form>';
 }
 

@@ -59,6 +59,7 @@ $sections[] = ezn_section(
 						ezn_heading( $o['title'], 'h2', 'ezn-t' ),
 						ezn_text( '<p class="ezl-band__lead">' . $o['lead'] . '</p>', 'ezn-t' ),
 						ezn_text( '<p>' . $o['text'] . '</p>', 'ezn-t' ),
+						ezn_button( 'Book a Consultation', ezh_calendly_url(), 'ez37-btn', true ),
 					),
 					'ezl-band__text'
 				),
@@ -122,12 +123,11 @@ $f['button'] = array( $f['button'], $contact );
 $sections[]  = ezhr_class( ezo_native_section( $f ), 'ezhr-plain ezhr-p-hr' );
 
 
-/* ---- The other three tabs: placeholders until EZ37 sends the text ---- */
-foreach ( array_slice( ezhr_tabs(), 1, null, true ) as $k => $label ) {
-	$sections[] = ezn_section(
-		'ezhr-ph ezhr-p-' . $k,
-		array( ezn_con( array( ezn_heading( $label, 'h2' ), ezn_text( '<p>' . esc_html( ezhr_placeholder_text() ) . '</p>', 'ezn-t' ) ), 'ezh-wrap' ) )
-	);
+/* ---- The other three tabs: Design Thinking and Storytelling from the brochure, Public Sector Solutions from the client's text (HTML widgets) ---- */
+foreach ( array_keys( array_slice( ezhr_tabs(), 1, null, true ) ) as $k ) {
+	foreach ( ezhr_tab_sections( $k, $sol ) as $sec ) {
+		$sections[] = ezn_section( $sec[0], array( ezn_widget( 'html', array( 'html' => $sec[1] ) ) ) );
+	}
 }
 ezn_save_page( $page->ID, $sections, 'hr' );
 
