@@ -2348,6 +2348,9 @@ body .ez37 .ezpg-wcard .ezpg-rich svg, body .ez37 .ezpg-wcard .ezpg-rich svg pat
 .ez37 a.ezs-link.ezice__link, .ez37 a.ezs-link.ezice__link:visited { display: inline-block; align-self: center; margin-top: 0; color: #387a79; font: 600 13px/1.3 Poppins, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border-bottom: 2px solid #387a79; padding-bottom: 3px; }
 .ez37 a.ezs-link.ezice__link:hover { color: #19233e; border-bottom-color: #19233e; }
 
+/* Solutions: Public Sector band, less space above and below. */
+body .ez37 .ezs-band:has(#public-sector), body .ez37 .e-con.ezs-band:has(#public-sector), body .ez37 #public-sector.ezs-band { padding-top: 28px !important; padding-bottom: 28px !important; }
+
 /* ---- ez37-home.css ---- */
 /* =========================================================================
    EZ37 HOME (v2) — section styles. Loads AFTER ez37-redesign.css.

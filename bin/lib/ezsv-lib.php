@@ -103,9 +103,9 @@ function ezsv_pages(): array {
 				),
 				'ezbc-cards--3'
 			)
-			. ezbc_list( 'Training you can request', array( 'Sales Training to improve sales performance', 'Coaching Skills Training', 'Personal Effectiveness Training', 'Other tailored programmes to suit your needs' ) )
+			. '<h3 class="ezbc-h3">Training you can request</h3>' . ezcc2_tickcards( array( 'Sales Training to improve sales performance', 'Coaching Skills Training', 'Personal Effectiveness Training', 'Other tailored programmes to suit your needs' ), 3 )
 			. ezsv_callout( 'Mentoring Programme: leaders who develop others', 'Prepares senior leaders to guide emerging talent with clarity, empathy and professionalism. Hybrid delivery.' )
-			. ezbc_list( 'What your mentors gain', array( 'Listening, powerful questions and feedback', 'Ethical, confidential mentoring practice', 'Structured goals and progress tracking', 'Mentoring aligned to your culture and values', 'Live reviews and feedback on recorded practice' ) )
+			. '<h3 class="ezbc-h3">What your mentors gain</h3>' . ezcc2_tickcards( array( 'Listening, powerful questions and feedback', 'Ethical, confidential mentoring practice', 'Structured goals and progress tracking', 'Mentoring aligned to your culture and values', 'Live reviews and feedback on recorded practice' ), 3 )
 		),
 		ezbc_brochure(),
 		ezsv_cta( 'Plan a bespoke programme with us' ),
