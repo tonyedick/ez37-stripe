@@ -23,14 +23,15 @@ run redesign-local.php
 run pages-local.php
 run header-footer-local.php
 
-# 2. Redesign (v2) pages
-for s in home about solutions hr-advisory coach-certification assessments facilitating leadership-coaching mentor peer partnerships testimonials contact blog blog-single privacy components cases; do run "$s-local.php"; done
-for k in pccp accp coaching-skills amcmp mcs; do run programme-local.php "$k"; done
+# 2. Redesign (v2) pages. First keep the old designs of the replaced pages (service-pages), then build.
+run preserve-old-pages-local.php
+for s in home solutions hr-advisory coach-certification service-pages leadership-coaching mentor partnerships testimonials contact blog blog-single privacy components cases; do run "$s-local.php"; done
+for k in pccp accp amcmp mcs; do run programme-local.php "$k"; done
 run enrol-local.php
 
 # 3. Editable pages (optional)
 if [ "$WITH_EDIT" = "1" ]; then
-  for s in home about solutions hr-advisory coach-certification assessments facilitating leadership-coaching mentor peer partnerships testimonials testimonial-interviews contact cases programmes enrol; do run "$s-editable-local.php"; done
+  for s in home solutions hr-advisory coach-certification service-pages leadership-coaching mentor partnerships testimonial-interviews contact cases programmes enrol; do run "$s-editable-local.php"; done
 fi
 
 # 4. Header and footer once more so every new page has them, then the inventory

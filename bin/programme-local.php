@@ -36,6 +36,9 @@ require __DIR__ . '/data/programmes.php';
 
 $key_args = array_values( array_filter( (array) ( $args ?? array() ), static fn( $a ) => is_string( $a ) && '' !== $a && '--' !== $a ) );
 $key      = (string) ( $key_args[0] ?? 'pccp' );
+if ( 'coaching-skills' === $key ) {
+	WP_CLI::error( 'Retired 21 Dec 2026: the Coaching Skills page is now built by service-pages-local.php (old design kept as coaching-skills-training-old-v2).' );
+}
 if ( ! isset( $programmes[ $key ] ) ) {
 	WP_CLI::error( 'Unknown programme "' . $key . '". Known: ' . implode( ', ', array_keys( $programmes ) ) );
 }

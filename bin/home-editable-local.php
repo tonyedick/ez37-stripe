@@ -55,14 +55,14 @@ $hi = ezh_media_dir( 'hero', '_ez37_hero' ); // design/hero/banner-1..3.jpg (wid
 $nav_flat = true;
 $nav_switch = false; // DEV ONLY: shows a small "Nav: Flat/Rounded" switch bottom-left so both navs can be compared. Set false (or remove) before go-live.
 // Three messages from the client brief (16 Dec 2026): headline, paragraph, the slide's own button label and link.
-$hr_url   = ezh_url( 'hr-advisory' );
+$hr_url   = ezh_url( 'business-management-consulting' );
 $cert_url = ezh_url( 'coach-certification' );
-$copy_default = array( 'We turn strategy into <span>leaders who execute</span>', 'Coaching, assessment and learning that equip executives and teams to lead confidently - and turn strategy into visible results.', 'Explore Solutions', $solution );
-$copy_two     = array( 'Build the organisation <span>your strategy needs</span>', 'HR advisory that aligns your structure, culture and people with where your organisation is going.', 'Explore HR Advisory', $hr_url );
+$copy_default = array( 'We turn<br>strategy into<br><span>leaders who execute</span>', 'Coaching, assessment and learning that equip executives and teams to lead confidently - and turn strategy into visible results.', 'Explore Solutions', $solution );
+$copy_two     = array( 'Build the<br>organisation your<br><span>strategy needs</span>', 'HR advisory that aligns your structure, culture and people with where your organisation is going.', 'Explore HR Advisory', $hr_url );
 $copy_three   = array( 'Develop <span>certified coaches</span> within your organisation', 'We train your people through our ICF-accredited Level 1 and Level 2 programmes. Individuals can join too.', 'Explore Coach Certification', $cert_url );
 // photo, focal point desktop, focal point mobile, [headline html, paragraph]
 $hero_slides = array(
-	array( $hi['banner-1-team'] ?? $hi['banner-1'] ?? '', '50% 25%', '50% 25%', $copy_default ),
+	array( $hi['banner-1-office'] ?? $hi['banner-1-team'] ?? $hi['banner-1'] ?? '', '50% 38%', '50% 38%', $copy_default ), // 22 Dec 2026: boardroom photo (was banner-1-team)
 	array( $hi['banner-2'] ?? '', '72% 30%', '70% 30%', $copy_two ),
 	array( $hi['banner-3-sharp'] ?? '', '70% 30%', '66% 30%', $copy_three ),
 );
@@ -90,6 +90,10 @@ $sections[] = ezn_section_hero( $hero_slides, ezh_calendly_url(), $solution );
 /* ------------------------------------------------------------------ 3 logos */
 $sections[] = ezn_section_logos( $logo_urls );
 
+/* Website update 21 Dec 2026: challenge cards + impact figures (HTML sections, as for the other new Home bands). */
+$sections[] = ezh_section_challenges();
+$sections[] = ezh_section_impact_figures();
+
 
 /* -------------------------------------------------------------- 6 about (EZ37 Difference) */
 $about_imgs = ezh_media_dir( 'about', '_ez37_about' ); // design/about/main.jpg + inset.jpg
@@ -103,7 +107,9 @@ function ezh_about_img( string $url, string $alt, string $cls ): string {
 $sections[] = ezn_section_about( $about_imgs, $ceo_img, ezh_calendly_url() );
 
 /* ------------------------------------------------- quote band (from the live site) */
-$sections[] = ezn_section_quote( 'Visionary companies don’t just demand the best talent – they create it', 'Harvard Business School' );
+/* Quote band removed 21 Dec 2026 (website update deck). To restore, uncomment:
+// $sections[] = ezn_section_quote( 'Visionary companies don’t just demand the best talent – they create it', 'Harvard Business School' );
+*/
 
 /* ------------------------------------------------- 4 solutions card grid */
 /* Plain, standard layout (cards with a photo on top). Placeholder photos: swap files in design/about, design/process, design/case. */
@@ -113,7 +119,7 @@ $img_case    = ezh_media_dir( 'case', '_ez37_case' );
 $img_sol     = ezh_media_dir( 'solutions', '_ez37_solutions' );
 /* The five core services (same structure as the Solutions mega menu) plus Business and Management Consulting. Anchors point at the sections on the Solutions page. */
 $cards = array(
-	array( $img_sol['assessment-services'] ?? '', 'HR Advisory', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'hr-advisory' ) ),
+	array( $img_sol['assessment-services'] ?? '', 'HR Advisory', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'business-management-consulting' ) ),
 	array( $img_sol['facilitation-training-home'] ?? $img_sol['facilitation-training'] ?? '', 'Facilitating Learning', 'Practical, engaging facilitation and training that turns learning into lasting change.', ezh_url( 'facilitating-learning' ) ),
 	array( $img_sol['assessments-hero'] ?? ( $img_sol['assessment-services'] ?? '' ), 'Assessments', 'Psychometric evaluations covering personality, behavior, and cognition assessments, tailored to your organisation.', ezh_url( 'assessments' ) ),
 	array( $img_sol['coach-certification-badges'] ?? ( $img_sol['coach-certification'] ?? '' ), 'Coach Certification', 'ICF-accredited Level 1 (PCCP) and Level 2 (ACCP) programmes that take you from foundations to advanced coaching practice.', ezh_url( 'coach-certification' ) ),

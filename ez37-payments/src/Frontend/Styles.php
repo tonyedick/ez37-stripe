@@ -32,7 +32,10 @@ final class Styles {
 	 * Register (not enqueue) the stylesheet.
 	 */
 	public function register_style(): void {
-		wp_register_style( self::HANDLE, plugins_url( 'assets/ez37-payments.css', EZ37_PAYMENTS_FILE ), array(), EZ37_PAYMENTS_VERSION );
+		// The file's modified time is part of the version, so a changed stylesheet is never served from the browser or CDN cache.
+		$file    = plugin_dir_path( EZ37_PAYMENTS_FILE ) . 'assets/ez37-payments.css';
+		$version = EZ37_PAYMENTS_VERSION . ( file_exists( $file ) ? '.' . filemtime( $file ) : '' );
+		wp_register_style( self::HANDLE, plugins_url( 'assets/ez37-payments.css', EZ37_PAYMENTS_FILE ), array(), $version );
 	}
 
 	/**

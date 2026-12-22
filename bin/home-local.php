@@ -51,14 +51,14 @@ $hi = ezh_media_dir( 'hero', '_ez37_hero' ); // design/hero/banner-1..3.jpg (wid
 $nav_flat = true;
 $nav_switch = false; // DEV ONLY: shows a small "Nav: Flat/Rounded" switch bottom-left so both navs can be compared. Set false (or remove) before go-live.
 // Three messages from the client brief (16 Dec 2026): headline, paragraph, the slide's own button label and link.
-$hr_url   = ezh_url( 'hr-advisory' );
+$hr_url   = ezh_url( 'business-management-consulting' );
 $cert_url = ezh_url( 'coach-certification' );
-$copy_default = array( 'We turn strategy into <span>leaders who execute</span>', 'Coaching, assessment and learning that equip executives and teams to lead confidently - and turn strategy into visible results.', 'Explore Solutions', $solution );
-$copy_two     = array( 'Build the organisation <span>your strategy needs</span>', 'HR advisory that aligns your structure, culture and people with where your organisation is going.', 'Explore HR Advisory', $hr_url );
+$copy_default = array( 'We turn<br>strategy into<br><span>leaders who execute</span>', 'Coaching, assessment and learning that equip executives and teams to lead confidently - and turn strategy into visible results.', 'Explore Solutions', $solution );
+$copy_two     = array( 'Build the<br>organisation your<br><span>strategy needs</span>', 'HR advisory that aligns your structure, culture and people with where your organisation is going.', 'Explore HR Advisory', $hr_url );
 $copy_three   = array( 'Develop <span>certified coaches</span> within your organisation', 'We train your people through our ICF-accredited Level 1 and Level 2 programmes. Individuals can join too.', 'Explore Coach Certification', $cert_url );
 // photo, focal point desktop, focal point mobile, [headline html, paragraph]
 $hero_slides = array(
-	array( $hi['banner-1-team'] ?? $hi['banner-1'] ?? '', '50% 25%', '50% 25%', $copy_default ),
+	array( $hi['banner-1-office'] ?? $hi['banner-1-team'] ?? $hi['banner-1'] ?? '', '50% 38%', '50% 38%', $copy_default ), // 22 Dec 2026: boardroom photo (was banner-1-team)
 	array( $hi['banner-2'] ?? '', '72% 30%', '70% 30%', $copy_two ),
 	array( $hi['banner-3-sharp'] ?? '', '70% 30%', '66% 30%', $copy_three ),
 );
@@ -68,14 +68,16 @@ $hd = '';
 $hc = '';
 $book_btn = '<a class="ez37-btn" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a Consultation</a>';
 foreach ( $hero_slides as $i => $sl ) {
-	$btns = '<div class="ezs-hero__btns">' . $book_btn . '<a class="ezs-hero__ghost" href="' . esc_url( $sl[3][3] ) . '">' . esc_html( $sl[3][2] ) . '</a></div>';
+	$btns = '<div class="ezs-hero__btns">' . $book_btn . '<a class="ezs-hero__ghost' . ( 'Explore Coach Certification' === $sl[3][2] ? ' ezs-hero__ghost--cert' : '' ) . '" href="' . esc_url( $sl[3][3] ) . '">' . esc_html( $sl[3][2] ) . '</a></div>';
+	if ( 0 === $i ) { // 21 Dec 2026: one fixed photo on the right; only the words and buttons on the left change from slide to slide.
 	$hs .= '<div class="ezs-hero__slide' . ( 0 === $i ? ' is-on' : '' ) . '" style="background-image:url(' . esc_url( $sl[0] ) . ');--pos:' . $sl[1] . ';--posm:' . $sl[2] . '" role="img" aria-label="EZ37 coaching and leadership programmes"></div>';
+	}
 	$hc .= '<div class="ezs-hero__copy' . ( 0 === $i ? ' is-on' : '' ) . '"><' . ( 0 === $i ? 'h1' : 'h2' ) . ' class="ezs-hero__title">' . $sl[3][0] . '</' . ( 0 === $i ? 'h1' : 'h2' ) . '><p>' . $sl[3][1] . '</p>' . $btns . '</div>';
 	$hd .= '<button type="button" class="ezs-hero__dot' . ( 0 === $i ? ' is-on' : '' ) . '" aria-label="Show slide ' . ( $i + 1 ) . '"></button>';
 }
 $hero_js = '(function(){var r=document.getElementById("ezs-hero");if(!r||r._ez){return;}r._ez=1;var sl=r.querySelectorAll(".ezs-hero__slide"),cp=r.querySelectorAll(".ezs-hero__copy"),dt=r.querySelectorAll(".ezs-hero__dot"),i=0,t,reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;'
-	. 'function go(n){i=(n+sl.length)%sl.length;sl.forEach(function(s,k){s.classList.toggle("is-on",k===i);});cp.forEach(function(c,k){c.classList.toggle("is-on",k===i);});dt.forEach(function(d,k){d.classList.toggle("is-on",k===i);});}'
-	. 'function start(){if(reduce||sl.length<2){return;}clearInterval(t);t=setInterval(function(){go(i+1);},6000);}'
+	. 'function go(n){i=(n+cp.length)%cp.length;sl.forEach(function(s,k){s.classList.toggle("is-on",k===i);});cp.forEach(function(c,k){c.classList.toggle("is-on",k===i);});dt.forEach(function(d,k){d.classList.toggle("is-on",k===i);});}'
+	. 'function start(){if(reduce||cp.length<2){return;}clearInterval(t);t=setInterval(function(){go(i+1);},6000);}'
 	. 'dt.forEach(function(d,k){d.addEventListener("click",function(){go(k);start();});});r.addEventListener("mouseenter",function(){clearInterval(t);});r.addEventListener("mouseleave",start);start();})();';
 $switch_js = '(function(){var m=document.querySelector(".ezs-navflat");if(!m){return;}var par=m.parentNode,K="ezNav",q=new URLSearchParams(location.search).get("nav"),cur=q||(function(){try{return sessionStorage.getItem(K);}catch(e){return null;}})()||"flat";'
 	. 'var b=document.createElement("button");b.type="button";b.className="ezs-navswitch";document.body.appendChild(b);'
@@ -90,6 +92,10 @@ $sections[] = ezh_section(
 
 /* ------------------------------------------------------------------ 3 logos */
 $sections[] = ezh_section( 'ezh-logos', '<div class="ezh-wrap"><p>Trusted by organisations that invest in their people</p></div>' . ezh_marquee( $logo_urls ) );
+
+/* Website update 21 Dec 2026: challenge cards + impact figures sit straight after the client logos, before the EZ37 Difference. */
+$sections[] = ezh_section_challenges();
+$sections[] = ezh_section_impact_figures();
 
 
 /* -------------------------------------------------------------- 6 about (EZ37 Difference) */
@@ -119,11 +125,13 @@ $sections[] = ezh_section(
 	</div></div>'
 );
 
-/* ------------------------------------------------- quote band (from the live site) */
+/* Quote band removed 21 Dec 2026 (website update deck). To restore, uncomment the block below.
+
 $sections[] = ezh_section(
 	'ezs-quote',
 	'<div class="ezh-wrap"><figure class="ezs-quote__fig"><span class="ezs-quote__mark" aria-hidden="true">&ldquo;</span><blockquote>Visionary companies don&rsquo;t just demand the best talent &ndash; they create it</blockquote><figcaption>Harvard Business School</figcaption></figure></div>'
 );
+*/
 
 /* ------------------------------------------------- 4 solutions card grid */
 /* Plain, standard layout (cards with a photo on top). Placeholder photos: swap files in design/about, design/process, design/case. */
@@ -133,7 +141,7 @@ $img_case    = ezh_media_dir( 'case', '_ez37_case' );
 $img_sol     = ezh_media_dir( 'solutions', '_ez37_solutions' );
 /* The five core services (same structure as the Solutions mega menu) plus Business and Management Consulting. Anchors point at the sections on the Solutions page. */
 $cards = array(
-	array( $img_sol['assessment-services'] ?? '', 'HR Advisory', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'hr-advisory' ) ),
+	array( $img_sol['assessment-services'] ?? '', 'HR Advisory', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'business-management-consulting' ) ),
 	array( $img_sol['facilitation-training-home'] ?? $img_sol['facilitation-training'] ?? '', 'Facilitating Learning', 'Practical, engaging facilitation and training that turns learning into lasting change.', ezh_url( 'facilitating-learning' ) ),
 	array( $img_sol['assessments-hero'] ?? ( $img_sol['assessment-services'] ?? '' ), 'Assessments', 'Psychometric evaluations covering personality, behavior, and cognition assessments, tailored to your organisation.', ezh_url( 'assessments' ) ),
 	array( $img_sol['coach-certification-badges'] ?? ( $img_sol['coach-certification'] ?? '' ), 'Coach Certification', 'ICF-accredited Level 1 (PCCP) and Level 2 (ACCP) programmes that take you from foundations to advanced coaching practice.', ezh_url( 'coach-certification' ) ),

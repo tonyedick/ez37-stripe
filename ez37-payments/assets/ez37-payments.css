@@ -419,3 +419,35 @@ html body .ez37-drawer a.ez37-drawer__cancel:focus-visible {
 	border-color: #19233e !important;
 	color: #fff !important;
 }
+
+/* Dropdowns: same look as the Contact page select (square, solid navy arrow, navy border and ring on focus). */
+.ez37-checkout__field select,
+body .ez37-checkout__field select {
+	width: 100%;
+	box-sizing: border-box;
+	height: 48px;
+	padding: 0 44px 0 16px;
+	border: 2px solid #8f8bb5;
+	border-radius: 0 !important;
+	background-color: #fff;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%2319233e'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 18px center;
+	background-size: 12px 8px;
+	-webkit-appearance: none;
+	appearance: none;
+	color: #19233e;
+	font: 400 16px/1.4 "Inter", sans-serif;
+	cursor: pointer;
+}
+
+.ez37-checkout__field select:hover {
+	border-color: #19233e;
+}
+
+.ez37-checkout__field select:focus,
+.ez37-checkout__field select:focus-visible {
+	outline: none;
+	border-color: #19233e;
+	box-shadow: 0 0 0 1px #19233e, 0 0 0 5px rgba(25, 35, 62, 0.18);
+}

@@ -19,7 +19,7 @@ if ( 'local' !== wp_get_environment_type() && false === strpos( home_url(), 'dde
 
 require_once __DIR__ . '/lib/ezh-lib.php';
 require_once __DIR__ . '/lib/ezn-lib.php';
-require_once __DIR__ . '/lib/ezcc-lib.php';
+require_once __DIR__ . '/lib/ezcc2-lib.php';
 
 $full = 'coach-certification-editable-v2';
 $page = get_page_by_path( $full, OBJECT, 'page' );
@@ -32,14 +32,8 @@ if ( ! $page ) {
 	$page = get_post( $id );
 }
 
-$d    = ezcc_data();
-$abt  = ezh_media_dir( 'about', '_ez37_about' );
-$acc  = ezh_media_dir( 'accreditation', '_ez37_acc' );
-$hero = $abt['accp-conversation'] ?? '';
-
-$sections   = array();
-$sections[] = ezn_section_bhero( 'Coach Certification', $hero, 'Coaches in conversation', array( array( 'Solutions', ezh_url( 'solutions-editable' ) ), 'Coach Certification' ), $d['banner_lead'] );
-foreach ( ezcc_sections( $abt, $acc ) as $sec ) {
+$sections = array();
+foreach ( ezcc2_sections() as $sec ) {
 	$sections[] = ezn_section( $sec[0], array( ezn_widget( 'html', array( 'html' => $sec[1] ) ) ) );
 }
 ezn_save_page( $page->ID, $sections, 'hr' );

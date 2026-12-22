@@ -38,8 +38,9 @@ $main = array(
 	'home'          => 'Home',
 	'about'         => 'About',
 	'solutions'     => 'Solutions',
-	'case-studies'  => 'Case Studies',
+	'case-studies'  => 'Results',
 	'testimonials'  => 'Testimonials',
+	'alumni'        => 'EZ Coaching Alumni',
 	'partnerships'  => 'Partnerships',
 	'blog'          => 'Blog',
 	'contact-us'    => 'Contact Us',
@@ -49,7 +50,7 @@ $main = array(
 $areas = array(
 	'assessments'             => 'Assessments',
 	'coaching'                => 'Coaching',
-	'hr-advisory'             => 'HR Advisory',
+	'business-management-consulting' => 'Business and Management Consulting',
 	'public-sector-solutions' => 'Public Sector Solutions',
 	'facilitation-and-learning' => 'Facilitation and Learning',
 	'coach-certification'     => 'Coach Certification',
@@ -143,9 +144,34 @@ $case_pages = array(
 	'enrol-peer-to-peer-editable' => 'Enrol Peer to Peer (editable)',
 	'peer-to-peer-coaching-editable'           => 'EZ Peer to Peer Coaching (editable)',
 	'coach-certification-editable'             => 'Coach Certification (editable)',
+	// Old designs kept for rollback (21 Dec 2026). Built by bin/*-old-local.php.
+	'testimonials-old' => 'Testimonials (old design)',
+	'testimonials-old-editable' => 'Testimonials (old design, editable)',
+	'about-old' => 'About (old design)',
+	'about-old-editable' => 'About (old design, editable)',
+	'coaching'                                 => 'Coaching',
+	'coaching-editable'                        => 'Coaching (editable)',
+	'case-studies-editable'                    => 'Results (editable)',
+	'alumni-editable'                          => 'EZ Coaching Alumni (editable)',
+	'peer-to-peer-coaching-old'                => 'EZ Peer to Peer Coaching (old design)',
+	'partnerships-old'                         => 'Partnerships (old design)',
+	'contact-us-old'                           => 'Contact Us (old design)',
+	'contact-us-old-editable'                  => 'Contact Us (old design, editable)',
+	'partnerships-old-editable'                => 'Partnerships (old design, editable)',
+	'peer-to-peer-coaching-old-editable'       => 'EZ Peer to Peer Coaching (old design, editable)',
+	'assessments-old' => 'Assessments (old design)',
+	'assessments-old-editable' => 'Assessments (old design, editable)',
+	'facilitating-learning-old' => 'Facilitation and Training (old design)',
+	'facilitating-learning-old-editable' => 'Facilitation and Training (old design, editable)',
+	'coaching-skills-training-old' => 'Coaching Skills for Leaders and Managers (old design)',
+	'coaching-skills-training-old-editable' => 'Coaching Skills for Leaders and Managers (old design, editable)',
+	'coach-certification-old'                  => 'Coach Certification (old design)',
+	'coach-certification-old-editable'         => 'Coach Certification (old design, editable)',
+	'hr-advisory-old'                          => 'HR Advisory (old design)',
+	'hr-advisory-old-editable'                 => 'HR Advisory (old design, editable)',
 	'mentor-coaching-editable'                 => 'Mentor Coaching (editable)',
 	'leadership-executive-coaching-editable'   => 'Leadership/Executive Coaching (editable)',
-	'hr-advisory-editable'                    => 'HR Advisory (editable)',
+	'business-management-consulting-editable' => 'Business and Management Consulting (editable)',
 	'assessments-editable'                    => 'Assessments (editable)',
 	'pccp-editable'                            => 'PCCP (editable)',
 	'accp-editable'                            => 'ACCP (editable)',
@@ -210,7 +236,7 @@ function ez37h_page( string $slug, string $title, array &$page_ids ): int {
 }
 
 // Menu-only parents: they open a mega menu and have NO page of their own.
-$menu_only = array( 'case-studies' ); // Solutions has its own page and ALSO opens a mega menu on hover
+$menu_only = array(); // 22 Dec 2026: Results now has its own page (case-studies-v2), so it is no longer menu-only. Was: array( 'case-studies' ) // Solutions has its own page and ALSO opens a mega menu on hover
 foreach ( $menu_only as $slug ) {
 	$old = get_page_by_path( $slug . '-v2', OBJECT, 'page' );
 	if ( $old ) {
@@ -332,19 +358,30 @@ function ez37h_menu_links( string $name, array $items ): string {
 	return $obj ? (string) $obj->slug : '';
 }
 
-ez37h_menu( 'New Design Main Menu', array( 'about' => 'About', 'solutions' => 'Solutions', 'case-studies' => 'Results' ), $page_ids ); // client brief 16 Dec 2026: three items; Blog, Home, Testimonials, Partnerships and Contact Us are not in the main bar // Blog page stays (it still gets the header/footer) but is not in the menu
+ez37h_menu( 'New Design Main Menu', array( 'about' => 'About', 'solutions' => 'Solutions', 'case-studies' => 'Results', 'contact-us' => 'Contact Us' ), $page_ids ); // client brief 16 Dec 2026: three items; Blog, Home, Testimonials, Partnerships and Contact Us are not in the main bar // Blog page stays (it still gets the header/footer) but is not in the menu
 $menu_company    = ez37h_menu( 'New Design Footer Company', array( 'about' => 'About', 'partnerships' => 'Partnerships', 'testimonials' => 'Testimonials', 'contact-us' => 'Contact Us' ), $page_ids );
 // Footer "Links": the five services of the Solutions mega menu (same order and targets).
 $sol_url = isset( $page_ids['solutions'] ) ? (string) get_permalink( $page_ids['solutions'] ) : '#';
+// Footer links to the editable twin when it exists (client-review mode), else the normal page.
+$ft_url = static function ( string $slug, string $fallback, string $anchor = '' ): string {
+	$p = get_page_by_path( $slug . '-editable-v2', OBJECT, 'page' );
+	if ( ! $p ) {
+		$p = get_page_by_path( $slug . '-v2', OBJECT, 'page' );
+	}
+	return $p ? (string) get_permalink( $p ) . $anchor : $fallback;
+};
 $menu_solutions = ez37h_menu_links(
 	'New Design Footer Solutions',
 	array(
-		array( 'HR Advisory', isset( $page_ids['hr-advisory'] ) ? (string) get_permalink( $page_ids['hr-advisory'] ) : $sol_url . '#consulting' ),
-		array( 'Facilitating Learning', isset( $page_ids['facilitating-learning'] ) ? (string) get_permalink( $page_ids['facilitating-learning'] ) : $sol_url . '#facilitation' ),
-		array( 'Assessments', isset( $page_ids['assessments'] ) ? (string) get_permalink( $page_ids['assessments'] ) : $sol_url . '#assessments' ),
-		array( 'Coach Certification', isset( $page_ids['coach-certification'] ) ? (string) get_permalink( $page_ids['coach-certification'] ) : $sol_url . '#coach-certification' ),
-		array( 'Mentor Coaching', isset( $page_ids['mentor-coaching'] ) ? (string) get_permalink( $page_ids['mentor-coaching'] ) : '#' ),
-		array( 'EZ37 Alumni Community', isset( $page_ids['peer-to-peer-coaching'] ) ? (string) get_permalink( $page_ids['peer-to-peer-coaching'] ) : '#', 'ez37-footer-alumni' ),
+		array( 'Assessments', $ft_url( 'assessments', $sol_url . '#assessments' ) ),
+		array( 'Business and Management Consulting', $ft_url( 'business-management-consulting', $sol_url . '#consulting' ) ),
+		array( 'Coach Certification', $ft_url( 'coach-certification', $sol_url . '#coach-certification' ) ),
+		array( 'EZ Coaching Alumni', $ft_url( 'alumni', '#' ), 'ez37-footer-alumni' ),
+		array( 'Facilitation and Learning', $ft_url( 'facilitating-learning', $sol_url . '#facilitation' ) ),
+		array( 'Group Coaching', $ft_url( 'coaching', '#', '#group' ) ),
+		array( 'Mentor Coaching', $ft_url( 'mentor-coaching', '#' ) ),
+		array( 'One-to-One Coaching', $ft_url( 'coaching', '#', '#one-to-one' ) ),
+		array( 'Team Coaching', $ft_url( 'coaching', '#', '#team' ) ),
 	)
 );
 $footer_case_items = $case_items;
@@ -533,10 +570,10 @@ function ez37h_icon( string $name ): string {
 function ez37h_fly_html( array $page_ids ): string {
 	$sol  = ez37h_url( 'solutions', $page_ids );
 	$tree = array(
-		array( 'HR Advisory & Solutions', 'hr-advisory', array(
+		array( 'HR Advisory & Solutions', 'business-management-consulting', array(
 			array( 'Assessments', 'assessments' ),
 			array( 'Design Thinking', '#design-thinking' ),
-			array( 'HR Advisory', 'hr-advisory' ),
+			array( 'HR Advisory', 'business-management-consulting' ),
 			array( 'Public Sector Solutions', '#public-sector' ),
 			array( 'Storytelling', '#storytelling' ),
 		) ),
@@ -599,14 +636,14 @@ function ez37h_goals( array $page_ids ): array {
 			'desc'  => 'Build leadership and coaching capability across your organisation',
 			'wide'  => true,
 			'items' => array(
-				array( 'Assessments', 'Individual, team and 360', $to( 'assessments' ) ),
+				array( 'Assessments', 'Leadership Effectiveness 360 and DISC', $to( 'assessments' ) ),
+				array( 'Business and Management Consulting', 'Business Diagnostic, HR advisory, design thinking, storytelling and public sector', $to( 'business-management-consulting' ) ),
 				array( 'Coach Certification for Your Staff', 'We train your people to become certified coaches', $to( 'coach-certification', 'coach-certification' ) ),
-				array( 'Coaching Skills for Leaders and Managers', 'Everyday coaching conversations that improve performance', $to( 'coaching-skills-training', 'coaching-skills' ) ),
-				array( 'Facilitating Learning', 'Workshops and programmes we run in-house', $to( 'facilitating-learning', 'facilitation' ) ),
-				array( 'Group Coaching', 'Groups from different divisions and departments in the organisation', $to( 'group-team-coaching', 'coaching' ) ),
-				array( 'HR Advisory', '', $to( 'hr-advisory' ) ),
-				array( 'One-to-One Coaching', '', $to( 'leadership-executive-coaching', 'coaching' ) ),
-				array( 'Team Coaching', '', $to( 'group-team-coaching', 'coaching' ) ),
+				array( 'Coaching Skills for Leaders and Managers', 'Equip every leader to coach', $to( 'coaching-skills-training', 'coaching-skills' ) ),
+				array( 'Facilitation and Training', 'Bespoke learning, sales training and mentoring', $to( 'facilitating-learning', 'facilitation' ) ),
+				array( 'Group Coaching', 'Groups from different divisions and departments in the organisation', $to( 'coaching' ) . '#group' ),
+				array( 'One-to-One Coaching', 'Executive coaching for senior leaders', $to( 'coaching' ) . '#one-to-one' ),
+				array( 'Team Coaching', 'Alignment, trust and performance in one team', $to( 'coaching' ) . '#team' ),
 			),
 		),
 		array(
@@ -614,10 +651,9 @@ function ez37h_goals( array $page_ids ): array {
 			'desc'  => 'Train, qualify and grow as a professional coach',
 			'wide'  => false,
 			'items' => array(
-				array( 'Advanced Mentor Coaching Mastery Program', '', $to( 'advanced-mastery' ) ),
-				array( 'Coach Certification', '', $to( 'coach-certification', 'coach-certification' ) ),
-				array( 'MCS Training', '', $to( 'mcs' ) ),
-				array( 'Mentor Coaching', '', $to( 'mentor-coaching' ) ),
+				array( 'Coach Certification', 'ICF-accredited, Level 1 and Level 2', $to( 'coach-certification', 'coach-certification' ) ),
+				array( 'MCS Training', '10-hour pathway for experienced mentor coaches', $to( 'mcs' ) ),
+				array( 'Mentor Coaching', 'Advanced Mentor Coaching Mastery Programme, 60 hours', $to( 'mentor-coaching' ) ),
 			),
 		),
 	);
@@ -662,7 +698,7 @@ function ez37h_mobile_menu_html( array $page_ids, string $logo_url ): string {
 	}
 	$o .= '</div>';
 	$o .= '<a class="ez37-mm__row" href="' . esc_url( ez37h_url( 'case-studies', $page_ids ) ) . '">Results</a>';
-	$o .= '<div class="ez37-mm__links"><a href="' . esc_url( ez37h_url( 'partnerships', $page_ids ) ) . '">Partnerships</a><a href="' . esc_url( ez37h_url( 'contact-us', $page_ids ) ) . '">Contact Us</a></div>';
+	$o .= '<a class="ez37-mm__row" href="' . esc_url( ez37h_url( 'contact-us', $page_ids ) ) . '">Contact Us</a>';
 	$o .= '<a class="ez37-mm__cta" href="' . esc_url( ez37h_calendly() ) . '" target="_blank" rel="noopener">Book a Consultation</a>';
 	$o .= '</nav></div>';
 	return $o;
@@ -726,7 +762,7 @@ foreach ( array( 'home', 'about', 'solutions', 'case-studies', 'testimonials', '
 
 $menu_items = array();
 $menu_children = array();
-foreach ( array( 'about' => 'About', 'solutions' => 'Solutions', 'case-studies' => 'Results' ) as $slug => $title ) { // client brief 16 Dec 2026: About, Solutions, Results (the Case Studies pages) only
+foreach ( array( 'about' => 'About', 'solutions' => 'Solutions', 'case-studies' => 'Results', 'contact-us' => 'Contact Us' ) as $slug => $title ) { // 21 Dec 2026: Contact Us joins the main menu, after Results; // client brief 16 Dec 2026: About, Solutions, Results (the Case Studies pages) only
 	$has_panel = in_array( $slug, array( 'solutions', 'case-studies', 'partnerships' ), true );
 	$menu_items[] = array(
 		'_id'                   => $item_ids[ $slug ],
@@ -743,7 +779,7 @@ foreach ( array( 'about' => 'About', 'solutions' => 'Solutions', 'case-studies' 
 		$area_icons = array(
 			'assessments'             => 'clipboard',
 			'coaching'                => 'users',
-			'hr-advisory'             => 'briefcase',
+			'business-management-consulting' => 'briefcase',
 			'public-sector-solutions' => 'landmark',
 			'facilitation-and-learning' => 'book',
 			'coach-certification'     => 'award',
@@ -775,17 +811,21 @@ foreach ( array( 'about' => 'About', 'solutions' => 'Solutions', 'case-studies' 
 			)
 		);
 	} elseif ( 'case-studies' === $slug ) {
+		// Results panel (22 Dec 2026): three sections of the Results page.
+		$res = ez37h_url( 'case-studies', $page_ids );
+		$li  = '';
+		foreach ( array( 'case-studies' => 'Case Studies', 'client-testimonials' => 'Client Testimonials', 'alumni' => 'Coach Certification Alumni' ) as $a => $t ) {
+			$li .= '<li><a href="' . esc_url( $res . '#' . $a ) . '"><span class="ez37-mega__text">' . esc_html( $t ) . '</span></a></li>';
+		}
 		$panel = ez37h_container(
 			array(
 				ez37h_container(
-					array(
-						ez37h_html( ez37h_links( $case_items, $page_ids, array( 'cases-one-to-one-coaching' => 'user', 'cases-pccp' => 'award', 'cases-team-coaching' => 'users', 'cases-group-coaching' => 'users', 'cases-facilitating-learning' => 'book', 'cases-coaching-skills' => 'cap' ) ) ),
-					),
+					array( ez37h_html( '<ul class="ez37-mega__list">' . $li . '</ul>' ) ),
 					'ez37-mega__col ez37-mega__col--indigo'
 				),
 			),
 			'ez37-mega ez37-mega--small ez37-mega--cases',
-			array( '_title' => 'Case Studies panel' )
+			array( '_title' => 'Results panel' )
 		);
 	} elseif ( 'partnerships' === $slug ) {
 		$panel = ez37h_container(
@@ -908,12 +948,7 @@ $pill = ez37h_container(
 $utility = ez37h_container(
 	array_merge(
 		$topbar_widgets,
-		array( ez37h_html(
-			'<div class="ez37-util__in">'
-			. '<nav class="ez37-util__links" aria-label="Secondary">'
-			. '<a href="' . esc_url( ez37h_url( 'partnerships', $page_ids ) ) . '">Partnerships</a>'
-			. '<a href="' . esc_url( ez37h_url( 'contact-us', $page_ids ) ) . '">Contact Us</a></nav></div>'
-		) )
+		array() // Partnerships and Contact Us links removed from the top bar (21 Dec 2026): Contact Us is in the main menu, Partnerships in the footer.
 	),
 	'ez37-utility'
 );

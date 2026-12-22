@@ -22,6 +22,7 @@ if ( 'local' !== wp_get_environment_type() && false === strpos( home_url(), 'dde
 
 require_once __DIR__ . '/lib/ezh-lib.php';
 require_once __DIR__ . '/lib/ezn-lib.php';
+require_once __DIR__ . '/lib/ezsv-lib.php';
 
 $page = get_page_by_path( 'contact-us-editable-v2', OBJECT, 'page' );
 if ( ! $page ) {
@@ -176,7 +177,12 @@ $form = ezn_widget(
 
 /* ------------------------------------------------------------------- page */
 $sections   = array();
-$sections[] = ezn_section_bhero( 'Contact Us', $bg, 'EZ37 team in conversation', 'Contact Us' );
+/* 22 Dec 2026: hero follows the About page (navy, photo placeholder on the right). The rest of the page is unchanged. */
+$hero = array(
+	'ezbc-hero ezbc-hero--plain ezbc-hero--slim',
+	'<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow">Contact</p><h1>Contact Us</h1><p>Get in touch with the EZ37 team.</p></div></div>',
+);
+$sections[] = ezn_section( $hero[0], array( ezn_widget( 'html', array( 'html' => $hero[1] ) ) ) );
 $sections[] = ezn_section(
 	'ezc2',
 	array(

@@ -12,6 +12,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( "Run this with WP-CLI eval-file.\n" );
 }
+WP_CLI::error( 'Retired 21 Dec 2026: the About page is now built by service-pages-local.php (old design kept as about-old-v2). (Remove this line to rebuild the old design.)' );
 if ( ! class_exists( '\Elementor\Plugin' ) ) {
 	WP_CLI::error( 'Elementor is not active.' );
 }

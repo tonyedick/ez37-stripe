@@ -12,6 +12,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( "Run this with WP-CLI eval-file.\n" );
 }
+WP_CLI::error( 'Retired 22 Dec 2026: the Testimonials list is now built by service-pages-editable-local.php (old design kept as testimonials-old-editable-v2). Interview pages: testimonial-interviews-editable-local.php. (Remove this line to rebuild the old design.)' );
 if ( ! class_exists( '\Elementor\Plugin' ) ) {
 	WP_CLI::error( 'Elementor is not active.' );
 }

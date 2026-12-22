@@ -75,6 +75,16 @@ foreach ( $ez37_testi_people as $slug => $t ) {
 	}
 }
 
+// 22 Dec 2026: no industries. Previous / Next walk through everyone in one alphabetical list (same order as the Testimonials page).
+$ordered = array();
+foreach ( $ez37_testi_people as $slug => $t ) {
+	if ( ! in_array( $slug, $ez37_testi_nopage, true ) ) {
+		$ordered[ $slug ] = trim( preg_replace( '/^(Dr|Mr|Mrs|Ms|Prof)\.?\s+/i', '', html_entity_decode( $t[0] ) ) );
+	}
+}
+uasort( $ordered, 'strcasecmp' );
+$ordered = array_keys( $ordered );
+
 foreach ( $ez37_testi_people as $slug => $t ) {
 	if ( in_array( $slug, $ez37_testi_nopage, true ) || ( $only && ! in_array( $slug, $only, true ) ) ) {
 		continue;
@@ -100,7 +110,6 @@ foreach ( $ez37_testi_people as $slug => $t ) {
 	$who[] = ezn_heading( $full_name( $t ), 'div', 'ezt-int__name ezn-t' );
 	$who[] = ezn_text( '<p>' . esc_html( $t[2] ) . '</p>', 'ezt-int__role ezn-t' );
 	$who[] = ezn_text( '<p>' . wp_kses( $t[3], array() ) . '</p>', 'ezt-int__org ezn-t' );
-	$who[] = ezn_text( '<p>' . esc_html( $cat ) . '</p>', 'ezt-tagw ezn-t' );
 	if ( $linkedin ) {
 		$who[] = ezn_button( 'View LinkedIn profile', $linkedin, '', true, 'ezt-linkedin' );
 	}
@@ -137,17 +146,17 @@ foreach ( $ez37_testi_people as $slug => $t ) {
 		$full_name( $t ),
 		$big,
 		'Smiling EZ37 clients and business professionals',
-		array( array( 'Testimonials', $list_url, true ), array( $cat, $list_url . '#' . $t[4], true ), $plain ),
+		array( array( 'Testimonials', $list_url, true ), $plain ),
 		$t[2] . ', ' . wp_strip_all_tags( html_entity_decode( $t[3] ) )
 	);
 	$sections[] = ezn_section( 'ezt-int', array( ezn_con( array( ezn_con( $who, 'ezt-int__who' ), ezn_con( $body, 'ezt-int__body' ) ), 'ezt-int__grid' ) ) );
-	$ids  = $by_cat[ $t[4] ];
+	$ids  = $ordered;
 	$pos  = array_search( $slug, $ids, true );
 	$prev = $ids[ ( $pos + count( $ids ) - 1 ) % count( $ids ) ];
 	$next = $ids[ ( $pos + 1 ) % count( $ids ) ];
 	$nav  = array(
-		ezn_text( '<p><a class="ezt-pn" href="' . esc_url( ezh_url( 'testimonial-' . $prev . '-editable' ) ) . '"><small>Previous in ' . esc_html( $cat ) . '</small>' . esc_html( html_entity_decode( $ez37_testi_people[ $prev ][0] ) ) . '</a></p>', 'ezt-pnbox' ),
-		ezn_text( '<p><a class="ezt-pn is-next" href="' . esc_url( ezh_url( 'testimonial-' . $next . '-editable' ) ) . '"><small>Next in ' . esc_html( $cat ) . '</small>' . esc_html( html_entity_decode( $ez37_testi_people[ $next ][0] ) ) . '</a></p>', 'ezt-pnbox is-next' ),
+		ezn_text( '<p><a class="ezt-pn" href="' . esc_url( ezh_url( 'testimonial-' . $prev . '-editable' ) ) . '"><small>Previous</small>' . esc_html( html_entity_decode( $ez37_testi_people[ $prev ][0] ) ) . '</a></p>', 'ezt-pnbox' ),
+		ezn_text( '<p><a class="ezt-pn is-next" href="' . esc_url( ezh_url( 'testimonial-' . $next . '-editable' ) ) . '"><small>Next</small>' . esc_html( html_entity_decode( $ez37_testi_people[ $next ][0] ) ) . '</a></p>', 'ezt-pnbox is-next' ),
 	);
 	$sections[] = ezn_section( 'ezt-pnav', array( ezn_con( $nav, 'ezt-pnav__row', array( 'flex_direction' => 'row' ) ), ezn_text( '<p><a class="ez37-btn-link" href="' . esc_url( $list_url ) . '"><span>Back to all testimonials</span> &rarr;</a></p>', 'ezt-backlink' ) ) );
 

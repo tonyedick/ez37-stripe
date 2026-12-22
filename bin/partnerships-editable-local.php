@@ -18,6 +18,7 @@ if ( 'local' !== wp_get_environment_type() && false === strpos( home_url(), 'dde
 	WP_CLI::error( 'Refusing to run: this does not look like the local DDEV site.' );
 }
 
+WP_CLI::error( 'Retired 22 Dec 2026: the Partnerships page is now built by service-pages(-editable)-local.php (old design kept as partnerships-old-v2).' );
 require_once __DIR__ . '/lib/ezh-lib.php';
 require_once __DIR__ . '/lib/ezn-lib.php';
 require __DIR__ . '/data/partners.php';

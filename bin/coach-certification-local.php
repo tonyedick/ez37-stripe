@@ -1,7 +1,7 @@
 <?php
 /**
  * EZ37 redesign: build the COACH CERTIFICATION landing page (v2, normal). LOCAL DEVELOPMENT ONLY.
- * Introduces Level 1 (PCCP) and Level 2 (ACCP) and links to their programme pages. Content: bin/lib/ezcc-lib.php.
+ * Introduces Level 1 (PCCP) and Level 2 (ACCP) and links to their programme pages. Content: bin/lib/ezcc2-lib.php (redesign 21 Dec 2026; the previous design is bin/coach-certification-old-local.php).
  *
  *   ddev exec wp --path=/var/www/html/wordpress eval-file /var/www/html/bin/coach-certification-local.php
  */
@@ -22,18 +22,12 @@ if ( ! $page ) {
 }
 
 require_once __DIR__ . '/lib/ezh-lib.php';
-require_once __DIR__ . '/lib/ezcc-lib.php';
+require_once __DIR__ . '/lib/ezcc2-lib.php';
 
-$d    = ezcc_data();
-$abt  = ezh_media_dir( 'about', '_ez37_about' );
-$acc  = ezh_media_dir( 'accreditation', '_ez37_acc' );
-$hero = $abt['accp-conversation'] ?? '';
-
-$sections   = array();
-$sections[] = ezh_banner_hero( 'Coach Certification', $d['banner_lead'], array(), $hero, 'Coaches in conversation', array( array( 'Solutions', ezh_url( 'solutions' ) ), 'Coach Certification' ), true );
-foreach ( ezcc_sections( $abt, $acc ) as $sec ) {
+$sections = array();
+foreach ( ezcc2_sections() as $sec ) {
 	$sections[] = ezh_section( $sec[0], $sec[1] );
 }
-ezh_save_page( $page->ID, $sections, array( 'ez37-redesign.css', 'ez37-home.css', 'ez37-programme.css', 'ez37-bhero.css', 'ez37-leadership.css', 'ez37-components.css', 'ez37-oto.css' ) );
+ezh_save_page( $page->ID, $sections, array( 'ez37-redesign.css', 'ez37-home.css' ) );
 
 WP_CLI::success( 'Coach Certification v2 built: ' . get_permalink( $page->ID ) );

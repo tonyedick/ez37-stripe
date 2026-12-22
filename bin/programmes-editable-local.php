@@ -122,6 +122,9 @@ $catalogue = ( class_exists( '\EZ37\Payments\Offerings\OfferingCatalogue' ) && i
 
 $built = 0;
 foreach ( $programmes as $key => $p ) {
+	if ( 'coaching-skills' === $key ) { // retired 21 Dec 2026: built by service-pages-editable-local.php
+		continue;
+	}
 	if ( $only && ! in_array( $key, $only, true ) ) {
 		continue;
 	}

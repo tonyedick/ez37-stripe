@@ -11,22 +11,41 @@
 		function say(t, ok) { if (msg) { msg.textContent = t; msg.className = 'ezlead__msg ' + (ok ? 'is-ok' : 'is-err'); } }
 		if (!name) { say('Please enter your name.', false); form.elements.name.focus(); return; }
 		if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Please enter a valid email address.', false); form.elements.email.focus(); return; }
+		var src = form.elements.source;
+		if (src) {
+			if (!src.value) { say('Please tell us how you heard about us.', false); src.focus(); return; }
+			if (src.value === 'Referral' && (!form.elements.ref_first.value.trim() || !form.elements.ref_last.value.trim())) { say('Please enter the first and last name of the person who referred you.', false); form.elements.ref_first.focus(); return; }
+			if (src.value === 'Other' && !form.elements.source_other.value.trim()) { say('Please tell us how you heard about us.', false); form.elements.source_other.focus(); return; }
+		}
 		if (!cfg.rest) { say('This form is not available right now.', false); return; }
 		var fd = new FormData(form);
 		var body = new URLSearchParams();
 		fd.forEach(function (v, k) { body.append(k, v); });
 		if (form.elements.consent && !form.elements.consent.checked) { body.set('consent', '0'); }
+		body.set('page', location.pathname);
+		var q = new URLSearchParams(location.search);
+		['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) { body.set(k, q.get(k)); } });
 		btn.disabled = true;
 		say('Sending...', true);
 		fetch(cfg.rest + form.getAttribute('data-ez37-lead'), { method: 'POST', body: body })
 			.then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok !== false, j: j }; }); })
 			.then(function (res) {
 				say((res.j && res.j.message) || (res.ok ? 'Thank you.' : 'Something went wrong. Please try again.'), res.ok);
-				if (res.ok) { form.reset(); }
+				if (res.ok) { form.reset(); toggle(form); }
 			})
 			.catch(function () { say('Something went wrong. Please check your connection and try again.', false); })
 			.then(function () { btn.disabled = false; });
 	}
+
+	/* Lead source: Referral asks who referred you, Other opens a text box. */
+	function toggle(form) {
+		var sel = form.elements.source;
+		if (!sel) { return; }
+		form.querySelectorAll('.ezlead__more').forEach(function (b) { b.hidden = b.getAttribute('data-for') !== sel.value; });
+	}
+	document.addEventListener('change', function (e) {
+		if (e.target && e.target.name === 'source' && e.target.form) { toggle(e.target.form); }
+	});
 
 	document.addEventListener('submit', function (e) {
 		var f = e.target;

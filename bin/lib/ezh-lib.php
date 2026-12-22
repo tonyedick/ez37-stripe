@@ -520,7 +520,7 @@ function ezh_section_faq( array $faqs = array() ): array {
 	$fh = '';
 	foreach ( $faqs as $i => $f ) {
 		// Answers may contain entities (e.g. &rsquo;); questions are plain text.
-		$fh .= '<details name="ezh-faq"' . ( 0 === $i ? ' open' : '' ) . '><summary>' . esc_html( $f[0] ) . '</summary><p>' . wp_kses( $f[1], array() ) . '</p></details>';
+		$fh .= '<details name="ezh-faq"' . ( 0 === $i ? ' open' : '' ) . '><summary>' . esc_html( $f[0] ) . '</summary><p>' . wp_kses( $f[1], array( 'a' => array( 'class' => array(), 'href' => array(), 'target' => array(), 'rel' => array() ) ) ) . '</p></details>';
 	}
 	return ezh_section( 'ezh-faq', '<div class="ezh-faq__inner"><div class="ezh-wrap">' . '<div class="ezh-sec-head ezh-center"><h2 class="ezh-h2">Frequently Asked <span class="ez37-hl">Questions</span></h2></div>' . '<div class="ezh-acc">' . $fh . '</div></div></div>' );
 }
@@ -659,6 +659,23 @@ function ezh_expo_report_url(): string {
  * "Get our services brochure" form. $where = 'home' (wide, three fields in a row) or 'footer' (stacked).
  * The brochure is always emailed; the tick box only controls the mailing list.
  */
+/** Lead-source options, in the order agreed with EZ37 (deck slide 12). Same list on every form; the server checks against it (ez37-site-blocks/src/Leads.php). */
+function ezh_lead_sources(): array {
+	return array( 'LinkedIn', 'Facebook', 'Instagram', 'YouTube', 'TikTok', 'WhatsApp', 'Email', 'Search engine', 'Webinar', 'Event or Expo', 'Referral', 'Other' );
+}
+
+/** "How did you hear about us?" (required). Referral asks who referred you (first and last name); Other opens a text box. */
+function ezh_lead_source_html( string $id ): string {
+	$opts = '<option value="">Choose one</option>';
+	foreach ( ezh_lead_sources() as $o ) {
+		$opts .= '<option value="' . esc_attr( $o ) . '">' . esc_html( $o ) . '</option>';
+	}
+	return '<div class="ezlead__source"><label for="' . $id . '-s"><span>How did you hear about us?</span><select id="' . $id . '-s" name="source" required>' . $opts . '</select></label>'
+		. '<div class="ezlead__more ezlead__more--two" data-for="Referral" hidden><label for="' . $id . '-rf"><span>Who referred you? First name</span><input id="' . $id . '-rf" type="text" name="ref_first" maxlength="60" autocomplete="off"></label>'
+		. '<label for="' . $id . '-rl"><span>Last name</span><input id="' . $id . '-rl" type="text" name="ref_last" maxlength="60" autocomplete="off"></label></div>'
+		. '<div class="ezlead__more" data-for="Other" hidden><label for="' . $id . '-so"><span>Please tell us how you heard about us</span><input id="' . $id . '-so" type="text" name="source_other" maxlength="100" autocomplete="off"></label></div></div>';
+}
+
 function ezh_brochure_form_html( string $where = 'home' ): string {
 	static $n = 0;
 	++$n;
@@ -669,6 +686,7 @@ function ezh_brochure_form_html( string $where = 'home' ): string {
 		. '<label for="' . $id . '-e"><span>Work email</span><input id="' . $id . '-e" type="email" name="email" placeholder="you@yourorganisation.com" autocomplete="email" required maxlength="190"></label>'
 		. '<label for="' . $id . '-o"><span>Organisation</span><input id="' . $id . '-o" type="text" name="org" placeholder="Your organisation" autocomplete="organization" maxlength="150"></label>'
 		. '</div>'
+		. ezh_lead_source_html( $id )
 		. '<input class="ezlead__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
 		. '<label class="ezlead__check" for="' . $id . '-c"><input id="' . $id . '-c" type="checkbox" name="consent" value="1"><span>Yes, please also send me news about EZ37 programmes and events. I can unsubscribe at any time.</span></label>'
 		. '<div class="ezlead__row"><button type="submit" class="' . ( 'footer' === $where ? 'ez37-btn' : 'ez37-btn-outline' ) . '">' . 'Submit' . '</button>' . ( 'footer' === $where ? '' : '<a class="ezs-link ezlead__link" href="' . esc_url( ezh_url( 'privacy-policy' ) ) . '">How we use your details</a>' ) . '</div>'
@@ -719,5 +737,50 @@ function ezh_section_ice(): array {
 		. '<div class="ezice__text"><h2 class="ezs-h2">International Coaching Expo</h2><p>Watch highlights from ICE2026, with coaching leaders from around the world. Be among the first to hear about ICE2028.</p>'
 		. '<div class="ezice__btns"><button type="button" class="ez37-btn" data-ez37-open="ezice-modal">Register your interest in ICE2028</button>'
 		. '<a class="ezice__link" href="' . esc_url( ezh_expo_report_url() ) . '" target="_blank" rel="noopener">Read the ICE2026 report</a></div></div></div></div>' . $modal
+	);
+}
+
+/**
+ * HOME: "If this is your challenge, this is our solution" (eight cards) - website update deck, 20 Dec 2026, slide 3.
+ * Each card is one link: client wording on top, service name on the navy bar. Links follow the menu mapping on slide 5.
+ */
+function ezh_section_challenges(): array {
+	$hr    = ezh_url( 'business-management-consulting' );
+	$cards = array(
+		array( 'We want to maximise the potential of our leaders.', 'Coaching', ezh_url( 'coaching' ) ),
+		array( 'We want to build a coaching culture led by our own certified coaches.', 'Coach Certification', ezh_url( 'coach-certification' ) ),
+		array( 'We want learning that changes how our people work.', 'Facilitation and Training', ezh_url( 'facilitating-learning' ) ),
+		array( 'We want our people to understand, believe in and act on our strategy.', 'Storytelling', $hr . '#storytelling' ),
+		array( 'We want to solve the right problems, faster.', 'Design Thinking', $hr . '#design-thinking' ),
+		array( 'We want to know what is holding us back.', 'Business and Management Consulting', $hr ),
+		array( 'We want objective data to make better people decisions.', 'Assessments', ezh_url( 'assessments' ) ),
+		array( 'We want stronger institutions that deliver measurable public value.', 'Public Sector Solutions', $hr . '#public-sector' ),
+	);
+	$h = '';
+	foreach ( $cards as $c ) {
+		$h .= '<a class="ezch__card" href="' . esc_url( $c[2] ) . '"><span class="ezch__q">&ldquo;' . esc_html( $c[0] ) . '&rdquo;</span><span class="ezch__bar"><b>' . esc_html( $c[1] ) . '</b>' . ezh_i( 'arrow' ) . '</span></a>';
+	}
+	return ezh_section(
+		'ezch',
+		'<div class="ezh-wrap"><h2 class="ezs-h2">If this is your challenge, <span>this is our solution</span></h2><div class="ezch__grid">' . $h . '</div></div>'
+	);
+}
+
+/** HOME: "Our impact" - the five approved figures (deck slide 16: use these in place of any other impact figures). */
+function ezh_section_impact_figures(): array {
+	$stats = array(
+		array( '165', 'Coaches certified' ),
+		array( '500+', 'Leaders coached' ),
+		array( '10,000+', 'Coaching hours delivered' ),
+		array( '700+', 'Employees trained' ),
+		array( '45+', 'Clients retained' ),
+	);
+	$h = '';
+	foreach ( $stats as $s ) {
+		$h .= '<div class="ezif__stat"><b>' . esc_html( $s[0] ) . '</b><span>' . esc_html( $s[1] ) . '</span></div>';
+	}
+	return ezh_section(
+		'ezif',
+		'<div class="ezh-wrap"><h2 class="ezif__h">Our impact</h2><div class="ezif__stats">' . $h . '</div></div>'
 	);
 }

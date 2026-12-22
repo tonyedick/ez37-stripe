@@ -1267,7 +1267,7 @@ body button.ez37-cookie__btn.is-primary:hover { background: var(--ez37-indigo-de
 
 /* Mobile/tablet header (client brief): Partnerships + Contact Us move into the menu; announcement bar shows MCS only, with a round arrow button */
 @media (min-width: 1025px) {
-	.ez37-nav .e-n-menu-heading > .e-n-menu-item:nth-child(n+4) { display: none !important; }
+	.ez37-nav .e-n-menu-heading > .e-n-menu-item:nth-child(n+5) { display: none !important; }
 }
 @media (max-width: 1024px) {
 	.ez37-util__in { display: none !important; }
@@ -1820,3 +1820,429 @@ html.ez37-modal-open { overflow: hidden; }
 /* Partnerships tab bar: square (plain) corners, normal + editable. */
 .ez37 .ezp-tabs__bar, .ez37 a.ezp-tab, .ez37 a.ezp-tab:visited,
 .ez37.ezn .ezp-tabs .e-con.ezpt__tabs, .ez37.ezn .ezp-tabs .e-con.ezpt__tab { border-radius: 0 !important; }
+
+/* Home: "If this is your challenge..." cards + "Our impact" figures (deck 20 Dec 2026, slide 3). */
+.ez37 .ezch { background: #fff; padding: 56px 0 64px; }
+.ez37 .ezch .ezs-h2 { margin: 0 0 28px; }
+.ez37 .ezch__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.ez37 a.ezch__card, .ez37 a.ezch__card:visited { display: flex; flex-direction: column; text-decoration: none; background: #e5f1ef; border-radius: 6px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+.ez37 a.ezch__card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(25, 35, 62, .16); }
+.ez37 .ezch__q { flex: 1; padding: 22px 22px 24px; min-height: 112px; color: #19233e; font: 400 17px/1.45 Inter, sans-serif; }
+.ez37 .ezch__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px 22px; background: #19233e; color: #fff; }
+.ez37 .ezch__bar b { font: 600 15px/1.25 Inter, sans-serif; color: #fff; }
+.ez37 .ezch__bar svg { flex: none; width: 18px; height: 18px; color: #4aa59f; transition: transform .25s ease; }
+.ez37 a.ezch__card:hover .ezch__bar svg { transform: translateX(4px); }
+.ez37 .ezif { background: #19233e; padding: 52px 0 56px; }
+.ez37 .ezif__h { margin: 0 0 28px; color: #fff; font: 600 clamp(24px, 2.4vw, 30px)/1.2 Poppins, sans-serif; }
+.ez37 .ezif__stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.ez37 .ezif__stat b { display: block; color: #4aa59f; font: 700 clamp(34px, 3.6vw, 48px)/1.1 Poppins, sans-serif; }
+.ez37 .ezif__stat span { display: block; margin-top: 6px; color: #fff; font: 400 16px/1.4 Inter, sans-serif; }
+@media (max-width: 1024px) { .ez37 .ezch__grid { grid-template-columns: repeat(2, 1fr); } .ez37 .ezif__stats { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .ez37 .ezch { padding: 40px 0 48px; } .ez37 .ezch__grid { grid-template-columns: 1fr; gap: 14px; } .ez37 .ezch__q { min-height: 0; } .ez37 .ezif__stats { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; } }
+
+/* 21 Dec 2026: announcement bar fills the whole top bar (the Partnerships / Contact Us links left it). */
+.ez37-utility { background: #19233e; border-bottom: 0; }
+.ez37-utility .elementor-widget.ez37-util__ann { position: static !important; width: 100% !important; clip-path: none !important; margin: 0 !important;
+	background: radial-gradient(circle at 85% 20%, rgba(74, 165, 159, 0.45) 0, rgba(74, 165, 159, 0) 55%), linear-gradient(135deg, #19233e, #27406b); }
+@media (min-width: 1025px) {
+	.ez37-util__ann .ez37-ticker--static { padding-right: max(24px, calc((100vw - 1200px) / 2 + 24px)); padding-top: 9px; padding-bottom: 9px; }
+}
+
+/* 21 Dec 2026: four main-menu links (About, Solutions, Results, Contact Us) with larger text. */
+.ez37-nav .e-n-menu-title-text { font-size: 16px; letter-spacing: .06em; }
+@media (min-width: 1025px) and (max-width: 1199px) { .ez37-nav .e-n-menu-title-text { font-size: 14.5px; letter-spacing: .04em; } }
+
+/* 21 Dec 2026: larger announcement text, kept inside the normal page width (wraps rather than running wider). */
+.ez37-util__ann .ez37-ticker--static .ez37-ticker__item { font-size: 15px; }
+@media (min-width: 1025px) {
+	.ez37-util__ann .ez37-ticker--static { flex-wrap: wrap !important; gap: 2px 40px; padding-left: max(24px, calc((100vw - 1200px) / 2 + 24px)); padding-right: max(24px, calc((100vw - 1200px) / 2 + 24px)); box-sizing: border-box; }
+	.ez37-util__ann .ez37-ticker--static .ez37-ticker__item { font-size: 16px; white-space: normal !important; }
+}
+@media (max-width: 767px) { .ez37-util__ann .ez37-ticker--static .ez37-ticker__item { font-size: 14px; } }
+
+/* 21 Dec 2026: challenge cards + impact figures use the full home page width (same side padding as Our Solutions), contents scaled up to fill it. */
+.ez37 .ezch .ezh-wrap, .ez37 .ezif .ezh-wrap { width: 100%; max-width: none; margin: 0; padding-left: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); box-sizing: border-box; }
+@media (max-width: 767px) { .ez37 .ezch .ezh-wrap, .ez37 .ezif .ezh-wrap { padding-left: 20px; padding-right: 20px; } }
+.ez37 .ezch { padding: 72px 0 80px; }
+.ez37 .ezch .ezs-h2 { margin-bottom: 36px; }
+.ez37 .ezch__grid { gap: 24px; }
+.ez37 .ezch__q { padding: 28px 28px 32px; min-height: 150px; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.45; }
+.ez37 .ezch__bar { min-height: 80px; padding: 14px 28px; }
+.ez37 .ezch__bar b { font-size: clamp(15px, 1.2vw, 18px); }
+.ez37 .ezch__bar svg { width: 22px; height: 22px; }
+.ez37 .ezif { padding: 68px 0 76px; }
+.ez37 .ezif__h { margin-bottom: 36px; font-size: clamp(28px, 2.8vw, 40px); }
+.ez37 .ezif__stats { gap: 32px; }
+.ez37 .ezif__stat b { font-size: clamp(40px, 4.6vw, 68px); }
+.ez37 .ezif__stat span { font-size: clamp(16px, 1.3vw, 19px); }
+@media (max-width: 1024px) { .ez37 .ezch__q { min-height: 0; } }
+@media (max-width: 560px) { .ez37 .ezch { padding: 44px 0 52px; } .ez37 .ezch__q { padding: 22px 22px 24px; font-size: 17px; } .ez37 .ezch__bar { min-height: 64px; padding: 12px 22px; } .ez37 .ezif { padding: 48px 0 52px; } .ez37 .ezif__stat b { font-size: 40px; } }
+
+/* 21 Dec 2026: announcements centred in the top bar (desktop and tablet; phones keep their own layout). */
+@media (min-width: 768px) {
+	.ez37-util__ann .ez37-ticker--static { justify-content: center !important; text-align: center !important; }
+	.ez37-util__ann .ez37-ticker--static .ez37-ticker__item { text-align: center; }
+}
+
+/* 21 Dec 2026: Our impact band made shorter and tighter; figures sized so the columns do not crowd each other. */
+.ez37 .ezif { padding: 36px 0 40px; }
+.ez37 .ezif__h { margin: 0 0 20px; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
+.ez37 .ezif__stats { gap: 24px; }
+.ez37 .ezif__stat b { font-size: clamp(34px, 3.8vw, 56px); line-height: 1.05; }
+.ez37 .ezif__stat span { margin-top: 4px; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.3; }
+@media (max-width: 560px) { .ez37 .ezif { padding: 32px 0 36px; } .ez37 .ezif__stat b { font-size: 36px; } }
+
+/* ---------- Home hero, new direction (21 Dec 2026): words + buttons on a plain navy panel on the left, one fixed photo on the right.
+   Phones: the photo is not shown. Same CSS serves the normal and the editable Home. ---------- */
+.ez37 .ezs-hero, .ez37 .ezs-hero__stage { background: #19233e; }
+.ez37 .ezs-hero__stage { display: grid !important; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); grid-template-rows: 1fr; align-items: stretch; }
+.ez37 .ezs-hero__stage > .elementor-widget { display: none; }
+.ez37 .ezs-hero__slides { position: relative !important; inset: auto !important; grid-column: 2; grid-row: 1; min-height: 100%; }
+.ez37 .ezs-hero__slide { position: absolute !important; inset: 0 !important; opacity: 1 !important; transition: none; }
+.ez37 .ezs-hero__slide, .ez37 .ezs-hero__slide img { background-size: cover; }
+.ez37 .ezs-hero__shade { display: none !important; }
+.ez37 .ezs-hero__inner { grid-column: 1; grid-row: 1; align-self: center; width: 100%; max-width: none !important; margin: 0 !important; padding-left: clamp(24px, 4vw, 64px) !important; padding-right: clamp(24px, 3vw, 48px) !important; box-sizing: border-box; }
+.ez37 .ezs-hero .ezs-hero__title { font-size: clamp(32px, 3.6vw, 48px); }
+.ez37 .ezs-hero p { font-size: clamp(16px, 1.45vw, 19px); }
+.ez37 .ezs-hero__dots { left: clamp(24px, 4vw, 64px); right: auto; width: auto; justify-content: flex-start; bottom: 26px; z-index: 3; }
+@media (max-width: 767px) {
+	.ez37 .ezs-hero__stage { display: flex !important; flex-direction: column; }
+	.ez37 .ezs-hero__slides { display: none !important; }
+	.ez37 .ezs-hero__inner { padding-left: 20px !important; padding-right: 20px !important; }
+	.ez37 .ezs-hero__dots { left: 20px; }
+	.ez37 .ezs-hero .ezs-hero__title { font-size: 32px; }
+}
+
+/* ---------- Business and Management Consulting page (21 Dec 2026): plain layout, square corners, in-page navigation ---------- */
+.ez37 .ezbc-wrap { width: 100%; max-width: none; margin: 0; padding-left: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); box-sizing: border-box; }
+.ez37 .ezbc-hero { background: #19233e; color: #fff; padding: 56px 0 60px; }
+.ez37 .ezbc-hero__grid { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.ez37 .ezbc-eyebrow { margin: 0 0 12px; color: #4aa59f; font: 600 15px/1.3 Inter, sans-serif; letter-spacing: .02em; }
+.ez37 .ezbc-hero h1 { margin: 0 0 18px; color: #fff; font: 700 clamp(32px, 3.6vw, 50px)/1.12 Poppins, sans-serif; }
+.ez37 .ezbc-hero__text > p:not(.ezbc-eyebrow) { margin: 0 0 28px; max-width: 680px; color: #fff; font: 400 clamp(16px, 1.4vw, 19px)/1.65 Inter, sans-serif; }
+.ez37 .ezbc-ph { display: flex; align-items: center; justify-content: center; min-height: 280px; background: #bfd5d1; border-radius: 0; color: #19233e; font: 600 16px/1.3 Inter, sans-serif; }
+.ez37 .ezbc-nav { background: #fff; border-bottom: 1px solid #e1e5ee; }
+.ez37 .ezbc-nav__in { display: flex; flex-wrap: wrap; gap: 8px 36px; padding-top: 18px; padding-bottom: 18px; }
+.ez37 .ezbc-nav a, .ez37 .ezbc-nav a:visited { color: #19233e; font: 600 15px/1.3 Inter, sans-serif; text-decoration: none; }
+.ez37 .ezbc-nav a:hover { color: #387a79; }
+.ez37 .ezbc-sec { background: #fff; padding: 56px 0; }
+.ez37 .ezbc-sec--first { padding-top: 44px; }
+.ez37 .ezbc-sec + .ezbc-sec > .ezbc-wrap { border-top: 1px solid #e1e5ee; padding-top: 56px; }
+.ez37 .ezbc-sec [id] { scroll-margin-top: 90px; }
+.ez37 .ezbc-diag { margin: 0 0 40px; padding: 28px clamp(22px, 2.4vw, 36px); background: #19233e; border-radius: 0; color: #fff; }
+.ez37 .ezbc-diag h2 { margin: 0 0 10px; color: #fff; font: 600 clamp(20px, 1.8vw, 24px)/1.3 Poppins, sans-serif; }
+.ez37 .ezbc-diag p { margin: 0; max-width: 760px; color: #fff; font: 400 16px/1.6 Inter, sans-serif; }
+.ez37 .ezbc-h2 { margin: 0 0 12px; color: #19233e; font: 700 clamp(30px, 3.2vw, 44px)/1.15 Poppins, sans-serif; }
+.ez37 .ezbc-sub { margin: 0 0 12px; color: #19233e; font: 600 clamp(17px, 1.5vw, 20px)/1.4 Inter, sans-serif; }
+.ez37 .ezbc-lead { margin: 0 0 36px; max-width: 900px; color: #4a5064; font: 400 clamp(16px, 1.3vw, 18px)/1.7 Inter, sans-serif; }
+.ez37 .ezbc-h3 { margin: 40px 0 16px; color: #19233e; font: 600 clamp(20px, 1.8vw, 24px)/1.3 Poppins, sans-serif; }
+.ez37 .ezbc-lead + .ezbc-h3 { margin-top: 8px; }
+.ez37 .ezbc-cards { display: grid; gap: 16px; }
+.ez37 .ezbc-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ez37 .ezbc-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ez37 .ezbc-cards--gap { margin-top: 40px; }
+.ez37 .ezbc-card { padding: 22px 24px 24px; background: #e5f1ef; border-radius: 0; }
+.ez37 .ezbc-card h3 { margin: 0 0 8px; color: #19233e; font: 600 17px/1.35 Poppins, sans-serif; }
+.ez37 .ezbc-card p { margin: 0; color: #4a5064; font: 400 15.5px/1.6 Inter, sans-serif; }
+.ez37 .ezbc-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.ez37 .ezbc-steps li { padding-top: 14px; border-top: 3px solid #4aa59f; }
+.ez37 .ezbc-steps__n { display: block; margin-bottom: 6px; color: #4a5064; font: 500 13px/1 Inter, sans-serif; }
+.ez37 .ezbc-steps b { display: block; color: #19233e; font: 600 17px/1.3 Poppins, sans-serif; }
+.ez37 .ezbc-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 32px; margin: 0; padding: 0; list-style: none; }
+.ez37 .ezbc-list li { display: flex; align-items: flex-start; gap: 12px; color: #4a5064; font: 400 16px/1.5 Inter, sans-serif; }
+.ez37 .ezbc-tick { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #4aa59f; color: #fff; }
+.ez37 .ezbc-tick svg { width: 13px; height: 13px; stroke-width: 3; }
+.ez37 .ezbc-sec > .ezbc-wrap > .ezbc-h3:first-of-type { margin-top: 36px; }
+.ez37 .ezbc-cta { background: #e5f1ef; padding: 28px 0; }
+.ez37 .ezbc-cta__in { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.ez37 .ezbc-cta p { margin: 0; color: #19233e; font: 600 clamp(20px, 1.8vw, 24px)/1.3 Poppins, sans-serif; }
+@media (max-width: 1024px) {
+	.ez37 .ezbc-cards--3, .ez37 .ezbc-cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.ez37 .ezbc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 20px; }
+	.ez37 .ezbc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+	.ez37 .ezbc-wrap { padding-left: 20px; padding-right: 20px; }
+	.ez37 .ezbc-hero { padding: 40px 0 44px; }
+	.ez37 .ezbc-hero__grid { grid-template-columns: 1fr; gap: 28px; }
+	.ez37 .ezbc-ph { min-height: 200px; }
+	.ez37 .ezbc-nav__in { flex-wrap: nowrap; overflow-x: auto; gap: 26px; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+	.ez37 .ezbc-nav__in::-webkit-scrollbar { display: none; }
+	.ez37 .ezbc-sec { padding: 40px 0; }
+	.ez37 .ezbc-sec + .ezbc-sec > .ezbc-wrap { padding-top: 40px; }
+	.ez37 .ezbc-cards--3, .ez37 .ezbc-cards--4, .ez37 .ezbc-list { grid-template-columns: 1fr; }
+	.ez37 .ezbc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.ez37 .ezbc-cta__in { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Coach Certification, redesign 21 Dec 2026 (shares the ezbc-* look; old design kept as coach-certification-old) ---------- */
+.ez37 .ezbc-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ez37 .ezcc2-h2 { margin: 0 0 18px; color: #19233e; font: 700 clamp(22px, 2vw, 26px)/1.25 Poppins, sans-serif; }
+.ez37 .ezcc2-h2--gap { margin-top: 48px; }
+.ez37 .ezcc2-card { display: flex; align-items: flex-start; gap: 18px; }
+.ez37 .ezcc2-card__body { display: flex; flex-direction: column; flex: 1; min-width: 0; align-self: stretch; }
+.ez37 .ezcc2-card .ezcc2-acc { margin: 0 0 8px; color: #387a79; font: 600 14.5px/1.4 Inter, sans-serif; }
+.ez37 .ezcc2-badge { flex: none; width: 72px; height: 72px; object-fit: contain; display: block; }
+.ez37 a.ezcc2-link, .ez37 a.ezcc2-link:visited { margin-top: auto; padding-top: 14px; align-self: flex-start; color: #19233e; font: 600 14.5px/1.4 Inter, sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+.ez37 .ezbc-list a.ezcc2-link { margin: 0; padding: 0; font: 400 16px/1.5 Inter, sans-serif; }
+.ez37 a.ezcc2-link:hover { color: #387a79; }
+.ez37 .ezcc2-sec .ezbc-list { margin-top: 0; }
+@media (max-width: 1024px) { .ez37 .ezbc-cards--2 { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .ez37 .ezcc2-badge { width: 56px; height: 56px; } .ez37 .ezcc2-card { gap: 14px; } .ez37 .ezcc2-h2--gap { margin-top: 36px; } }
+
+/* Home hero: the photo melts into the navy panel (no hard edge). The fade sits on the left of the photo, in the panel's colour. */
+.ez37 .ezs-hero__slides::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 48%; z-index: 2; pointer-events: none;
+	background: linear-gradient(90deg, #19233e 0%, rgba(25, 35, 62, .92) 14%, rgba(25, 35, 62, .72) 32%, rgba(25, 35, 62, .38) 58%, rgba(25, 35, 62, .12) 82%, rgba(25, 35, 62, 0) 100%); }
+@media (max-width: 767px) { .ez37 .ezs-hero__slides::after { display: none; } }
+
+/* Home hero, round 2: photo given more room and a shorter, lighter fade so it reads further left. */
+@media (min-width: 768px) { .ez37 .ezs-hero__stage { grid-template-columns: minmax(0, 50fr) minmax(0, 50fr); } }
+.ez37 .ezs-hero__slides::after { width: 26%;
+	background: linear-gradient(90deg, #19233e 0%, rgba(25, 35, 62, .7) 25%, rgba(25, 35, 62, .35) 55%, rgba(25, 35, 62, .1) 80%, rgba(25, 35, 62, 0) 100%); }
+
+/* Home hero: the slide dots belong to the left text panel, so they sit centred across that panel, under the buttons. */
+@media (min-width: 768px) {
+	.ez37 .ezs-hero__dots { left: 0 !important; right: auto !important; width: 50% !important; justify-content: center !important; bottom: 28px; }
+}
+@media (max-width: 767px) { .ez37 .ezs-hero__dots { left: 0 !important; right: 0 !important; width: auto !important; justify-content: center !important; } }
+
+/* Consulting page: Design Thinking section on a light tint; photo placeholders hidden on phones (Consulting and Coach Certification heroes). */
+.ez37 .ezbc-sec--tint { background: #f2f5f9; }
+.ez37 .ezbc-sec--tint > .ezbc-wrap, .ez37 .ezbc-sec--tint + .ezbc-sec > .ezbc-wrap { border-top: 0 !important; padding-top: 0 !important; }
+@media (max-width: 767px) { .ez37 .ezbc-ph { display: none !important; } }
+
+/* ---------- Service pages (Coaching, Coaching Skills, Facilitation and Training, Assessments), 21 Dec 2026 ---------- */
+.ez37 .ezbc-steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ez37 .ezbc-steps--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ez37 .ezbc-steps li p { margin: 6px 0 0; color: #4a5064; font: 400 14.5px/1.5 Inter, sans-serif; }
+.ez37 .ezsv-callout { margin: 40px 0 0; }
+.ez37 .ezcc2-sec .ezbc-cards + .ezbc-h3 { margin-top: 40px; }
+.ez37 .ezbc-h3.ezsv-first { margin-top: 0; }
+.ez37 .ezcc2-sec .ezbc-diag + .ezbc-h3 { margin-top: 40px; }
+@media (max-width: 1024px) { .ez37 .ezbc-steps--3, .ez37 .ezbc-steps--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .ez37 .ezbc-steps--3, .ez37 .ezbc-steps--4 { grid-template-columns: 1fr; } }
+
+/* Service pages: the brochure request band sits on a light tint (not white) so it separates from the content above it. */
+.ez37 .ezlead.ezlead--tint { background: #f2f5f9 !important; }
+
+/* Brochure form: "How did you hear about us?" (required) - full width under the three fields; Referral / Other open extra boxes. */
+.ezlead__source { display: grid; gap: 14px; }
+.ezlead__more { display: grid; gap: 16px; }
+.ezlead__more--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ezlead__more[hidden] { display: none; }
+.ezlead__form select { width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid #9aa3bf; border-radius: 0; background: #fff; color: #19233e; font: 400 16px "Inter", sans-serif; }
+.ezlead__form select:focus-visible { outline: 3px solid rgba(56, 122, 121, .35); outline-offset: 1px; border-color: #387a79; }
+.ezlead__source > label > span, .ezlead__more label > span { display: block; margin-bottom: 6px; font: 600 14px/1.2 "Poppins", sans-serif; }
+.ez37-footer .ezlead__form select { height: 42px; font-size: 15px; }
+.ez37-footer .ezlead__source > label > span, .ez37-footer .ezlead__more label > span { color: #fff; }
+@media (max-width: 560px) { .ezlead__more--two { grid-template-columns: 1fr; } }
+
+/* ---------- About, redesign 21 Dec 2026 ---------- */
+.ez37 .ezab2-impact { margin: 0 0 24px; padding: 28px clamp(22px, 2.4vw, 36px) 32px; background: #19233e; border-radius: 0; color: #fff; }
+.ez37 .ezab2-impact h2 { margin: 0 0 20px; color: #fff; font: 600 clamp(20px, 1.8vw, 24px)/1.3 Poppins, sans-serif; }
+.ez37 .ezab2-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.ez37 .ezab2-stat b { display: block; color: #4aa59f; font: 700 clamp(32px, 3.2vw, 46px)/1.1 Poppins, sans-serif; }
+.ez37 .ezab2-stat span { display: block; margin-top: 4px; color: #fff; font: 400 15px/1.4 Inter, sans-serif; }
+.ez37 .ezab2-creds .ezbc-card h3 { margin-bottom: 6px; }
+.ez37 .ezab2-sub { margin: -6px 0 22px; color: #4a5064; font: 400 16px/1.5 Inter, sans-serif; }
+.ez37 .ezab2-h3 { margin: 44px 0 20px; color: #19233e; font: 600 clamp(19px, 1.7vw, 22px)/1.3 Poppins, sans-serif; }
+.ez37 .ezab2-photo { flex: none; display: block; border-radius: 50%; border: 3px solid #4aa59f; background: #bfd5d1; overflow: hidden; box-sizing: border-box; }
+.ez37 .ezab2-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.ez37 .ezab2-photo--lg { width: 112px; height: 112px; }
+.ez37 .ezab2-photo--sm { width: 68px; height: 68px; }
+.ez37 .ezab2-leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ez37 .ezab2-leader { display: flex; gap: 22px; align-items: flex-start; padding: 26px; background: #fff; border: 1px solid #e1e5ee; border-radius: 0; }
+.ez37 .ezab2-leader h3 { margin: 0 0 4px; color: #19233e; font: 600 18px/1.35 Poppins, sans-serif; }
+.ez37 .ezab2-role { margin: 0 0 12px; color: #19233e; font: 600 14.5px/1.4 Inter, sans-serif; }
+.ez37 .ezab2-leader ul { margin: 0; padding-left: 18px; color: #4a5064; font: 400 15px/1.55 Inter, sans-serif; }
+.ez37 .ezab2-leader li + li { margin-top: 6px; }
+.ez37 .ezab2-partners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+.ez37 .ezab2-partner { display: flex; gap: 18px; align-items: flex-start; }
+.ez37 .ezab2-partner h3 { margin: 0 0 4px; color: #19233e; font: 600 16.5px/1.35 Poppins, sans-serif; }
+.ez37 .ezab2-partner p { margin: 0; color: #4a5064; font: 400 15px/1.55 Inter, sans-serif; }
+.ez37 .ezcc2-sec .ezab2-impact + .ezbc-cards { margin-top: 0; }
+@media (max-width: 1024px) { .ez37 .ezab2-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ez37 .ezab2-leaders, .ez37 .ezab2-partners { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .ez37 .ezab2-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ez37 .ezab2-leader { flex-direction: column; padding: 22px; } .ez37 .ezab2-photo--lg { width: 96px; height: 96px; } }
+
+/* About: "Also recognised by" is a 50/50 row */
+.ez37 .ezbc-list.ezab2-recog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 767px) { .ez37 .ezbc-list.ezab2-recog { grid-template-columns: 1fr; } }
+
+/* ---------- Results page, 22 Dec 2026 ---------- */
+.ez37 .ezbc-hero--plain .ezbc-hero__grid { grid-template-columns: minmax(0, 1fr); }
+.ez37 .ezbc-hero--plain .ezbc-hero__text { max-width: 760px; }
+.ez37 .ezrs-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ez37 .ezrs-quote { display: flex; flex-direction: column; padding: 28px clamp(22px, 2.4vw, 34px); background: #e5f1ef; border-radius: 0; }
+.ez37 .ezrs-quote p { margin: 0 0 14px; color: #4a5064; font: 400 16px/1.65 Inter, sans-serif; }
+.ez37 .ezrs-quote__by { margin-top: auto; padding-top: 10px; }
+.ez37 .ezrs-quote__by b { display: block; color: #19233e; font: 600 16px/1.4 Poppins, sans-serif; }
+.ez37 .ezrs-quote__by span { display: block; margin-top: 2px; color: #4a5064; font: 400 14.5px/1.5 Inter, sans-serif; }
+.ez37 .ezrs-count { margin: -6px 0 22px; color: #4a5064; font: 400 16px/1.4 Inter, sans-serif; }
+.ez37 .ezrs-count b { margin-right: 6px; color: #19233e; font: 700 clamp(30px, 3vw, 40px)/1.1 Poppins, sans-serif; }
+.ez37 .ezrs-more { margin: 24px 0 0; }
+@media (max-width: 767px) { .ez37 .ezrs-quotes { grid-template-columns: 1fr; } }
+
+/* Brochure band: equal space above and below. The empty status line (min-height + form gap) was adding ~40px under the Submit button. */
+.ez37 .ezlead .ezlead__msg:empty { display: none; }
+
+/* ---------- Testimonials page, 22 Dec 2026: one grid, no industries ---------- */
+.ez37 .ezt2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.ez37 .ezt2-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 20px 24px; background: #fff; border: 1px solid #e1e5ee; border-radius: 0; text-align: center; text-decoration: none; transition: box-shadow .2s ease, transform .2s ease; }
+.ez37 .ezt2-card:hover { box-shadow: 0 10px 28px rgba(25, 35, 62, .12); transform: translateY(-3px); }
+.ez37 .ezt2-av { display: flex; align-items: center; justify-content: center; width: 124px; height: 124px; margin-bottom: 10px; border-radius: 50%; border: 3px solid #4aa59f; background: #d4e6e3; overflow: hidden; box-sizing: border-box; }
+.ez37 .ezt2-av img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.ez37 .ezt2-av i { color: #387a79; font: 600 34px/1 Poppins, sans-serif; font-style: normal; }
+.ez37 .ezt2-name { color: #387a79; font: 600 17px/1.35 Poppins, sans-serif; }
+.ez37 .ezt2-role { color: #19233e; font: 500 15px/1.45 Inter, sans-serif; }
+.ez37 .ezt2-org { color: #4a5064; font: 400 14.5px/1.5 Inter, sans-serif; }
+.ez37 .ezt2-go { margin-top: auto; padding-top: 14px; color: #19233e; font: 600 15px/1.3 Inter, sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1099px) { .ez37 .ezt2-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 799px) { .ez37 .ezt2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (max-width: 519px) { .ez37 .ezt2-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Alumni and Peer to Peer pages, 22 Dec 2026 ---------- */
+.ez37 .ezpe2-video { max-width: 900px; }
+.ez37 .ezpe2-video video { display: block; width: 100%; height: auto; background: #19233e; }
+.ez37 .ezpe2-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.ez37 .ezbc-list.ezpe2-list { grid-template-columns: 1fr; }
+.ez37 .ezpe2-qa { column-count: 2; column-gap: 48px; }
+.ez37 .ezpe2-q { break-inside: avoid; margin: 0 0 26px; }
+.ez37 .ezpe2-q h3 { margin: 0 0 6px; color: #19233e; font: 600 17px/1.4 Poppins, sans-serif; }
+.ez37 .ezpe2-q p { margin: 0; color: #4a5064; font: 400 16px/1.6 Inter, sans-serif; }
+@media (max-width: 900px) { .ez37 .ezpe2-cols { grid-template-columns: 1fr; gap: 28px; } .ez37 .ezpe2-qa { column-count: 1; } }
+
+/* Home "Our impact": thin vertical line between the figures, as on the About page. */
+.ez37 .ezif__stat { padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, .22); }
+.ez37 .ezif__stat:first-child { padding-left: 0; border-left: 0; }
+@media (max-width: 1024px) { .ez37 .ezif__stat:nth-child(4) { padding-left: 0; border-left: 0; } }
+@media (max-width: 560px) { .ez37 .ezif__stat:nth-child(odd) { padding-left: 0; border-left: 0; } }
+
+/* Alumni page: "Hear from our alumni" on navy. */
+.ez37 .ezbc-sec--navy { background: #19233e; }
+.ez37 .ezbc-sec--navy .ezbc-h2 { color: #fff; }
+.ez37 .ezbc-sec--navy .ezbc-lead { margin-bottom: 20px; color: #fff; }
+.ez37 .ezbc-sec--navy .ezcc2-link, .ez37 .ezbc-sec--navy .ezcc2-link:visited { color: #fff; }
+.ez37 .ezbc-sec--navy .ezrs-more { margin: 0; }
+
+/* Alumni page: Credential Accelerator section is two columns, text left and a photo that fills the height on the right. */
+.ez37 .ezbc-sec--split { padding: 0; }
+.ez37 .ezcap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+.ez37 .ezcap__text { padding: 48px clamp(24px, 4vw, 64px); }
+.ez37 .ezcap__text .ezbc-lead { max-width: none; }
+.ez37 .ezcap__img { position: relative; min-height: 100%; overflow: hidden; background: #bfd5d1; }
+.ez37 .ezcap__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+@media (max-width: 899px) { .ez37 .ezcap { grid-template-columns: 1fr; } .ez37 .ezcap__text { padding: 40px 24px; } .ez37 .ezcap__img { min-height: 260px; } }
+
+/* Home "Our impact" band: more compact (22 Dec 2026). */
+.ez37 .ezif { padding: 24px 0 26px; }
+.ez37 .ezif__h { margin: 0 0 12px; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.1; }
+.ez37 .ezif__stats { gap: 20px; }
+.ez37 .ezif__stat { padding-left: 20px; }
+.ez37 .ezif__stat:first-child { padding-left: 0; }
+.ez37 .ezif__stat b { font-size: clamp(28px, 2.9vw, 42px); line-height: 1; }
+.ez37 .ezif__stat span { margin-top: 2px; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.25; }
+@media (max-width: 1024px) { .ez37 .ezif__stat:nth-child(4) { padding-left: 0; } }
+@media (max-width: 560px) { .ez37 .ezif { padding: 22px 0 24px; } .ez37 .ezif__stat b { font-size: 30px; } .ez37 .ezif__stat:nth-child(odd) { padding-left: 0; } }
+
+/* Home hero, mobile (22 Dec 2026): same layout on every slide. Text starts near the top, the two buttons sit side by side
+   at equal size, and the slide dots follow the text instead of floating at the bottom of a tall empty box. */
+@media (max-width: 767px) {
+	.ez37 .ezs-hero__stage, body:has(.ezs-navflat) .ez37 .ezs-hero__stage { min-height: 0 !important; justify-content: flex-start; }
+	.ez37 .ezs-hero__inner { align-self: flex-start; padding-top: 36px !important; padding-bottom: 0 !important; }
+	.ez37 .ezs-hero__dots { position: static !important; width: auto !important; justify-content: center !important; padding: 28px 20px 32px; margin: 0; }
+	.ez37 .ezs-hero__btns { flex-wrap: nowrap !important; gap: 10px; align-items: stretch; }
+	.ez37 .ezs-hero__btns > * { flex: 1 1 0; min-width: 0; display: flex; }
+	.ez37 .ezs-hero__btns .ez37-btn, .ez37 .ezs-hero__btns .ezs-hero__ghost, .ez37 .ezs-hero__btns .elementor-button { width: 100%; box-sizing: border-box; justify-content: center; align-items: center; text-align: center; padding: 12px 10px; font-size: 14px; line-height: 1.25; white-space: normal; }
+}
+
+/* Home "Our impact", phones: two columns, so every right-hand stat (2nd and 4th) keeps its divider line. */
+@media (max-width: 560px) {
+	.ez37 .ezif__stat:nth-child(even) { padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, .22); }
+	.ez37 .ezif__stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+
+/* Home hero buttons, phones (22 Dec 2026), second pass: identical height, no stray margins, less side padding, one line each. */
+@media (max-width: 767px) {
+	.ez37 .ezs-hero__btns { margin: 0 !important; padding: 0 !important; }
+	.ez37 .ezs-hero__btns > *, .ez37 .ezs-hero__btns .elementor-widget-container { margin: 0 !important; padding: 0 !important; align-self: stretch; }
+	.ez37 .ezs-hero__btns .ez37-btn, .ez37 .ezs-hero__btns .ezs-hero__ghost, .ez37 .ezs-hero__btns .elementor-button { margin: 0 !important; min-height: 52px; height: 100%; padding: 10px 6px !important; font-size: 13.5px; line-height: 1.2; border-radius: 14px; }
+	.ez37 .ezs-hero__btns .ezs-hero__ghost, .ez37 .ezs-hero__btns .ezs-hero__ghostw .elementor-button { border: 2px solid rgba(255, 255, 255, .7); }
+	/* Slide 3: shorter label on phones ("Explore Coaching"); the full label stays in the page for desktop and screen readers. */
+	.ez37 a.ezs-hero__ghost--cert, .ez37 .ezs-hero__ghost--cert .elementor-button, .ez37 .ezs-hero__ghost--cert .elementor-button-text { font-size: 0 !important; }
+	.ez37 a.ezs-hero__ghost--cert::after, .ez37 .ezs-hero__ghost--cert .elementor-button-text::after { content: "Explore Coaching"; font-size: 13.5px; line-height: 1.2; }
+}
+
+/* Home "Our impact": the heading becomes a small eyebrow label, like "Our Solutions" (22 Dec 2026). */
+.ez37 .ezif { padding: 20px 0 22px; }
+.ez37 .ezif__h { margin: 0 0 10px; font: 600 13px/1.2 Poppins, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+@media (max-width: 560px) { .ez37 .ezif { padding: 20px 0 22px; } }
+
+/* About "Our impact": thin vertical divider between the figures (22 Dec 2026), same as the Home band. */
+.ez37 .ezab2-stat { padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, .22); }
+.ez37 .ezab2-stat:first-child { padding-left: 0; border-left: 0; }
+@media (max-width: 1024px) { .ez37 .ezab2-stat:nth-child(3n+1) { padding-left: 0; border-left: 0; } .ez37 .ezab2-stat:nth-child(3n+1) ~ .ezab2-stat { } }
+@media (max-width: 560px) { .ez37 .ezab2-stat:nth-child(odd) { padding-left: 0; border-left: 0; } .ez37 .ezab2-stat:nth-child(even) { padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, .22); } }
+
+/* Home hero buttons, phones: third pass. Two equal columns, equal height, text centred both ways (22 Dec 2026). */
+@media (max-width: 767px) {
+	.ez37 .ezs-hero .ezs-hero__btns { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; margin: 0 !important; padding: 0 !important; }
+	.ez37 .ezs-hero .ezs-hero__btns > * { display: flex !important; margin: 0 !important; padding: 0 !important; min-width: 0; height: auto; }
+	.ez37 .ezs-hero .ezs-hero__btns .elementor-widget-container { display: flex; width: 100%; margin: 0 !important; padding: 0 !important; }
+	.ez37 .ezs-hero .ezs-hero__btns a.ez37-btn, .ez37 .ezs-hero .ezs-hero__btns a.ezs-hero__ghost, .ez37 .ezs-hero .ezs-hero__btns .elementor-button {
+		display: flex !important; align-items: center; justify-content: center; text-align: center;
+		flex: 1 1 auto; width: 100%; height: auto; min-height: 56px; margin: 0 !important; padding: 8px 6px !important;
+		position: static !important; transform: none !important; box-sizing: border-box; font-size: 13.5px; line-height: 1.2;
+	}
+	.ez37 .ezs-hero .ezs-hero__btns .elementor-button-content-wrapper, .ez37 .ezs-hero .ezs-hero__btns .elementor-button-text { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; }
+}
+
+/* Partnerships page (22 Dec 2026): partner names are links, logos sit in a quiet row. */
+.ez37 .ezpt-cards .ezbc-card h3 a, .ez37 .ezpt-cards .ezbc-card h3 a:visited { color: inherit; text-decoration: none; }
+.ez37 .ezpt-cards .ezbc-card h3 a:hover { color: #387a79; text-decoration: underline; }
+.ez37 .ezpt-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; margin-top: 32px; }
+.ez37 .ezpt-logo { display: flex; align-items: center; justify-content: center; min-width: 140px; height: 72px; padding: 10px 20px; background: #fff; border: 1px solid #e1e5ee; color: #19233e; font: 600 15px/1.2 Poppins, sans-serif; }
+.ez37 .ezpt-logo img { max-height: 48px; width: auto; max-width: 180px; object-fit: contain; display: block; }
+
+/* Select fields everywhere (brochure forms in the footer, page bands and pop-ups, "How did you hear about us?"):
+   same look as the Contact page select (22 Dec 2026): square, 1.5px border, solid navy arrow, navy border and ring on focus. */
+.ezlead__form select, .ezlead__source select {
+	width: 100%; box-sizing: border-box; height: 52px; padding: 0 44px 0 16px; border: 1.5px solid #8f8bb5; border-radius: 0 !important; background-color: #fff;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%2319233e'/%3E%3C/svg%3E");
+	background-repeat: no-repeat; background-position: right 18px center; background-size: 12px 8px;
+	-webkit-appearance: none; appearance: none; color: #19233e; font: 400 16px/1.4 "Inter", sans-serif; cursor: pointer;
+	transition: border-color .18s ease, box-shadow .18s ease;
+}
+.ezlead__form select:hover, .ezlead__source select:hover { border-color: #19233e; }
+.ezlead__form select:focus, .ezlead__form select:focus-visible, .ezlead__source select:focus, .ezlead__source select:focus-visible { outline: none; border-color: #19233e; box-shadow: 0 0 0 1px #19233e, 0 0 0 5px rgba(25, 35, 62, .18); }
+.ez37-footer .ezlead__form select, .ez37-footer .ezlead__source select { height: 44px; font-size: 15px; padding-left: 14px; }
+
+/* Slim hero (Contact Us, 22 Dec 2026): title and one line only, no button or photo, much shorter. */
+.ez37 .ezbc-hero--slim { padding: 28px 0 30px; }
+.ez37 .ezbc-hero--slim h1 { margin-bottom: 8px; font-size: clamp(28px, 3vw, 40px); }
+.ez37 .ezbc-hero--slim .ezbc-hero__text > p:not(.ezbc-eyebrow) { margin: 0; }
+.ez37 .ezbc-hero--slim .ezbc-eyebrow { margin-bottom: 6px; }
+@media (max-width: 767px) { .ez37 .ezbc-hero--slim { padding: 22px 0 24px; } }
+
+/* Peer to Peer registration (checkout) form: its dropdowns follow the Contact page select too (22 Dec 2026). */
+body .ez37-checkout__field select {
+	width: 100%; box-sizing: border-box; height: 48px; padding: 0 44px 0 16px; border: 1.5px solid #8f8bb5; border-radius: 0 !important; background-color: #fff;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%2319233e'/%3E%3C/svg%3E");
+	background-repeat: no-repeat; background-position: right 18px center; background-size: 12px 8px;
+	-webkit-appearance: none; appearance: none; color: #19233e; font: 400 16px/1.4 "Inter", sans-serif; cursor: pointer;
+	transition: border-color .18s ease, box-shadow .18s ease;
+}
+body .ez37-checkout__field select:hover { border-color: #19233e; }
+body .ez37-checkout__field select:focus, body .ez37-checkout__field select:focus-visible { outline: none; border-color: #19233e; box-shadow: 0 0 0 1px #19233e, 0 0 0 5px rgba(25, 35, 62, .18); }
+
+/* Contact (and Facilitation enquiry) form select: draw the dark arrow on the select itself, so it never depends on the icon font (22 Dec 2026). */
+body .ez37 .ezc2-form .elementor-select-wrapper select, body .ez37 .ezfl-form .elementor-select-wrapper select {
+	background-color: #fff;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%2319233e'/%3E%3C/svg%3E");
+	background-repeat: no-repeat; background-position: right 18px center; background-size: 12px 8px;
+}
+body .ez37 .ezc2-form .elementor-select-wrapper .select-caret-down-wrapper, body .ez37 .ezfl-form .elementor-select-wrapper .select-caret-down-wrapper { display: none !important; }
+/* The normal (non-Elementor) Contact form select too. */
+body .ez37 .ez37-select {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%2319233e'/%3E%3C/svg%3E");
+	background-repeat: no-repeat; background-position: right 18px center; background-size: 12px 8px; padding-right: 44px;
+}

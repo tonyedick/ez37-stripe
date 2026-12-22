@@ -4,6 +4,8 @@
  *
  * - Brochure: the visitor always gets the brochure by email (attached; never opened on the page). Every request is saved
  *   in Brevo; only people who ticked the box are also added to the mailing list.
+ * - Every brochure request also needs "How did you hear about us?" (required) and is kept on this website as a private "Lead" entry
+ *   (lead source, form, page, UTM tags, date). Brevo is not used for lead sources.
  * - ICE2028: name, email and organisation go to their own Brevo list.
  *
  * Brevo settings are NOT stored in the code. Put them in wp-config.php (or the server environment):
@@ -31,6 +33,7 @@ final class Leads {
 	private const BREVO_ENDPOINT = 'https://api.brevo.com/v3/contacts';
 
 	public static function boot(): void {
+		add_action( 'init', array( self::class, 'register_post_type' ) );
 		add_action( 'rest_api_init', array( self::class, 'routes' ) );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ), 110 );
 	}
@@ -71,6 +74,11 @@ final class Leads {
 			return $in;
 		}
 		$consent = ! empty( $req->get_param( 'consent' ) ) && '0' !== (string) $req->get_param( 'consent' );
+		$src = self::read_source( $req );
+		if ( $src instanceof \WP_REST_Response ) {
+			return $src;
+		}
+		self::store_entry( 'brochure', $in, $src, $consent, $req );
 
 		// 1. Save in Brevo (every request); mailing list only when the box was ticked. A Brevo problem never blocks the email.
 		$lists = array_filter( array( self::list_id( 'EZ37_BREVO_LIST_BROCHURE' ) ) );
@@ -121,6 +129,84 @@ final class Leads {
 			return new \WP_REST_Response( array( 'ok' => false, 'message' => 'Please shorten the organisation name.' ), 422 );
 		}
 		return array( 'name' => $name, 'email' => $email, 'org' => $org );
+	}
+
+	/** Lead sources, same list and order as the forms (bin/lib/ezh-lib.php ezh_lead_sources()). */
+	private const SOURCES = array( 'LinkedIn', 'Facebook', 'Instagram', 'YouTube', 'TikTok', 'WhatsApp', 'Email', 'Search engine', 'Webinar', 'Event or Expo', 'Referral', 'Other' );
+
+	/** Validates "How did you hear about us?" (required). Returns the clean values or an error response. */
+	private static function read_source( \WP_REST_Request $req ) {
+		$source = sanitize_text_field( (string) $req->get_param( 'source' ) );
+		if ( ! in_array( $source, self::SOURCES, true ) ) {
+			return new \WP_REST_Response( array( 'ok' => false, 'message' => 'Please tell us how you heard about us.' ), 422 );
+		}
+		$out = array( 'source' => $source, 'referrer' => '', 'other' => '' );
+		if ( 'Referral' === $source ) {
+			$first = sanitize_text_field( (string) $req->get_param( 'ref_first' ) );
+			$last  = sanitize_text_field( (string) $req->get_param( 'ref_last' ) );
+			if ( '' === $first || '' === $last || mb_strlen( $first ) > 60 || mb_strlen( $last ) > 60 ) {
+				return new \WP_REST_Response( array( 'ok' => false, 'message' => 'Please enter the first and last name of the person who referred you.' ), 422 );
+			}
+			$out['referrer'] = $first . ' ' . $last;
+		} elseif ( 'Other' === $source ) {
+			$other = sanitize_text_field( (string) $req->get_param( 'source_other' ) );
+			if ( '' === $other || mb_strlen( $other ) > 100 ) {
+				return new \WP_REST_Response( array( 'ok' => false, 'message' => 'Please tell us how you heard about us.' ), 422 );
+			}
+			$out['other'] = $other;
+		}
+		return $out;
+	}
+
+	/** Keeps every request on this website (not in Brevo): a private "Lead" entry with the lead source, form name, page, UTM tags and date. */
+	private static function store_entry( string $form, array $in, array $src, bool $consent, \WP_REST_Request $req ): void {
+		$id = wp_insert_post(
+			array(
+				'post_type'   => 'ez37_lead',
+				'post_status' => 'private',
+				'post_title'  => $in['name'] . ' <' . $in['email'] . '>',
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			error_log( '[EZ37 leads] Could not store the entry: ' . $id->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			return;
+		}
+		$meta = array(
+			'form'         => $form,
+			'name'         => $in['name'],
+			'email'        => $in['email'],
+			'organisation' => $in['org'],
+			'lead_source'  => $src['source'],
+			'referred_by'  => $src['referrer'],
+			'source_other' => $src['other'],
+			'news_consent' => $consent ? 'yes' : 'no',
+			'page'         => sanitize_text_field( (string) $req->get_param( 'page' ) ),
+			'utm_source'   => sanitize_text_field( (string) $req->get_param( 'utm_source' ) ),
+			'utm_medium'   => sanitize_text_field( (string) $req->get_param( 'utm_medium' ) ),
+			'utm_campaign' => sanitize_text_field( (string) $req->get_param( 'utm_campaign' ) ),
+		);
+		foreach ( $meta as $k => $v ) {
+			update_post_meta( $id, '_ez37_' . $k, $v );
+		}
+	}
+
+	/** Admin list "Leads" (entries are created by the forms; no public pages). */
+	public static function register_post_type(): void {
+		register_post_type(
+			'ez37_lead',
+			array(
+				'labels'          => array( 'name' => 'Leads', 'singular_name' => 'Lead' ),
+				'public'          => false,
+				'show_ui'         => true,
+				'show_in_menu'    => true,
+				'menu_icon'       => 'dashicons-email-alt',
+				'supports'        => array( 'title' ),
+				'capability_type' => 'post',
+				'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
+				'map_meta_cap'    => true,
+			)
+		);
 	}
 
 	private static function rate_limited(): bool {

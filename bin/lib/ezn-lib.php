@@ -772,7 +772,7 @@ function ezn_section_ready( string $contact_url ): array {
 function ezn_section_faq( array $faqs ): array {
 	$rows = array();
 	foreach ( $faqs as $k => $f ) {
-		$rows[] = ezn_acc_item( $f[0], wp_kses( $f[1], array() ), 'ezh-acc__item', 0 === $k );
+		$rows[] = ezn_acc_item( $f[0], wp_kses( $f[1], array( 'a' => array( 'class' => array(), 'href' => array(), 'target' => array(), 'rel' => array() ) ) ), 'ezh-acc__item', 0 === $k );
 	}
 	return ezn_section(
 		'ezh-faq',
@@ -807,7 +807,9 @@ function ezn_section_hero( array $slides, string $book_url, string $solutions_ur
 	$copies = array();
 	foreach ( $slides as $i => $sl ) {
 		$on       = 0 === $i ? ' is-on' : '';
-		$photos[] = ezn_image( (string) $sl[0], 'EZ37 coaching and leadership programmes', 'ezs-hero__slide ezs-hero__slide--' . ( $i + 1 ) . $on );
+		if ( 0 === $i ) { // 21 Dec 2026: one fixed photo on the right; only the words change between slides.
+	$photos[] = ezn_image( (string) $sl[0], 'EZ37 coaching and leadership programmes', 'ezs-hero__slide ezs-hero__slide--' . ( $i + 1 ) . $on );
+		}
 		$copies[] = ezn_con(
 			array(
 				ezn_heading( $sl[3][0], 0 === $i ? 'h1' : 'h2', 'ezs-hero__title ezn-t' ),
@@ -815,7 +817,7 @@ function ezn_section_hero( array $slides, string $book_url, string $solutions_ur
 				ezn_con(
 					array(
 						ezn_button( 'Book a Consultation', $book_url, 'ez37-btn', true ),
-						ezn_button( (string) ( $sl[3][2] ?? 'Explore Solutions' ), (string) ( $sl[3][3] ?? $solutions_url ), 'ezs-hero__ghostw' ),
+						ezn_button( (string) ( $sl[3][2] ?? 'Explore Solutions' ), (string) ( $sl[3][3] ?? $solutions_url ), 'ezs-hero__ghostw' . ( 'Explore Coach Certification' === ( $sl[3][2] ?? '' ) ? ' ezs-hero__ghost--cert' : '' ) ),
 					),
 					'ezs-hero__btns',
 					array( 'flex_direction' => 'row' )

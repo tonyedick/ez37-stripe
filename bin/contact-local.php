@@ -27,6 +27,7 @@ if ( ! $page ) {
 }
 
 require_once __DIR__ . '/lib/ezh-lib.php';
+require_once __DIR__ . '/lib/ezsv-lib.php';
 
 /* ------------------------------------------------------------------- data */
 $emails = array( 'info@ez37solutions.org', 'coaching@ezcoaching.org' );
@@ -55,7 +56,12 @@ foreach ( $phones as $p ) {
 }
 
 $sections   = array();
-$sections[] = ezh_banner_hero( 'Contact Us', '', array(), $bg, 'EZ37 team in conversation', 'Contact Us', true );
+/* 22 Dec 2026: hero follows the About page (navy, photo placeholder on the right). The rest of the page is unchanged. */
+$hero = array(
+	'ezbc-hero ezbc-hero--plain ezbc-hero--slim',
+	'<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow">Contact</p><h1>Contact Us</h1><p>Get in touch with the EZ37 team.</p></div></div>',
+);
+$sections[] = ezh_section( $hero[0], $hero[1] );
 $opts = '<option value="">- Select</option>';
 foreach ( $services as $s ) {
 	$opts .= '<option>' . esc_html( $s ) . '</option>';

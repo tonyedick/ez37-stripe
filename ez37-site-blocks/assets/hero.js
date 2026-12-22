@@ -13,14 +13,14 @@
 	function init( stage ) {
 		var slides = Array.prototype.slice.call( stage.querySelectorAll( '.ezs-hero__slides > .ezs-hero__slide' ) );
 		var copies = Array.prototype.slice.call( stage.querySelectorAll( '.ezs-hero__copies > .ezs-hero__copy' ) );
-		var n = slides.length;
+		var n = copies.length; // the photo is fixed (one image); the text blocks drive the slides
 		if ( n < 2 ) {
 			return;
 		}
 
 		var box = document.createElement( 'div' );
 		box.className = 'ezs-hero__dots';
-		var dots = slides.map( function ( s, k ) {
+		var dots = copies.map( function ( s, k ) {
 			var b = document.createElement( 'button' );
 			b.type = 'button';
 			b.className = 'ezs-hero__dot';
@@ -30,7 +30,7 @@
 		} );
 		stage.appendChild( box );
 
-		var current = Math.max( 0, slides.findIndex( function ( s ) { return s.classList.contains( 'is-on' ); } ) );
+		var current = Math.max( 0, copies.findIndex( function ( s ) { return s.classList.contains( 'is-on' ); } ) );
 		var timer;
 		var reduce = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
@@ -42,7 +42,9 @@
 
 		function go( k ) {
 			current = ( k + n ) % n;
-			show( slides, current );
+			if ( slides.length > 1 ) {
+				show( slides, current );
+			}
 			show( copies, current );
 			show( dots, current );
 		}

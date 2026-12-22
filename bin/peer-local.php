@@ -56,18 +56,15 @@ if ( file_exists( $vfile ) ) {
 }
 
 $img      = ezh_media_dir( 'peer', '_ez37_peer_img' );
-$register = home_url( '/checkout/?offering=peer-to-peer' );
-$btn      = '<a class="ez37-btn ez37-btn--lg" href="' . esc_url( $register ) . '">Get Started ' . ezh_i( 'arrow' ) . '</a>';
+$register = home_url( '/checkout/?offering=peer-to-peer' ); // our own registration form (ez37-payments, free offering)
+$btn      = '<a class="ez37-btn ez37-btn--lg" href="' . esc_url( $register ) . '">Register ' . ezh_i( 'arrow' ) . '</a>';
 
 $sections   = array();
-$sections[] = ezh_banner_hero(
-	'EZ Peer to Peer Coaching',
-	'Free for EZ Coaching alumni: coach and be coached by fellow certified coaches to build your ICF coaching hours.',
-	array(),
-	$img['peer-laptop-hd'] ?? '',
-	'',
-	array( array( 'Solutions', ezh_url( 'solutions' ) ), 'Peer to Peer Coaching' ),
-	true
+$sections[] = ezh_section(
+	'ezbc-hero',
+	'<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow">Peer to Peer</p><h1>EZ Peer to Peer Coaching</h1><p>Free for EZ Coaching alumni: coach and be coached by fellow certified coaches to build your ICF coaching hours.</p>'
+		. '<a class="ez37-btn" href="' . esc_url( $register ) . '">Register</a></div>'
+		. '<div class="ezbc-ph" role="img" aria-label="Photo to be added"><span>Photo</span></div></div>'
 );
 
 $sections[] = ezh_section(
@@ -109,25 +106,25 @@ $sections[] = ezh_section(
 
 $sections[] = ezh_section_faq(
 	array(
-		array( 'What is peer to peer coaching?', 'The exchange of coaching between two people who are coaches is known as peer-to-peer coaching.' ),
-		array( 'How is peer to peer coaching considered as paid hours?', 'Peer-to-peer coaching can be claimed as paid hours if it takes place outside of an educational or training programme.' ),
-		array( 'How do I verify my coaching experience?', 'For information about verification of coaching hours, see the ICF experience requirements: https://coachingfederation.org/experience-requirements' ),
-		array( 'What are the benefits of EZ Coaching Peer to Peer?', '1. Free to enrol. 2. Achieve your goal to become an ICF credentialed coach. 3. Become accountable to your goals.' ),
-		array( 'Are the sessions recorded?', 'EZ Coaching Peer to Peer does not record sessions. Peer coaches can record the session provided both agree to this. The coaching conversation is confidential to both peers.' ),
-		array( 'How many sessions are there?', 'The number of sessions is decided upon by the peer coaches. We advise that you allow 2 hours per session so that a pair of coaches can take turns to coach each other.' ),
-		array( 'What is the cost of Peer to Peer?', 'This is a free opportunity to support coaches. There is no charge.' ),
-		array( 'How are peers selected?', 'You are responsible for contacting the coach to arrange the peer to peer sessions.' ),
-		array( 'How are the sessions held?', 'You may hold sessions via Zoom or a channel that is convenient for you and your peer coach.' ),
-		array( 'What language is spoken for peer coaching?', 'We recommend English.' ),
-		array( 'Do you provide feedback on my coaching?', 'Our mentor coaches are available to provide feedback as required, at a fee. You may also enrol for our virtual coach certification programme, which provides you with coach training and mentor coaching.' ),
-		array( 'What is the minimum/maximum number of sessions I can attend?', 'You determine how many sessions you wish to attend. Please ensure that you keep all the appointments and show respect to your peer.' ),
-		array( 'What resources are available for a coaching session?', 'A sample coaching agreement is available from the ICF: https://coachfederation.org/app/uploads/2017/11/SampleCoachingAgreement.pdf' ),
+	array( 'What is peer to peer coaching?', 'An exchange of coaching between two people who are both coaches.' ),
+	array( 'Does peer to peer coaching count as paid hours?', 'Yes, if it takes place outside an education or training programme.' ),
+	array( 'How do I verify my coaching experience?', 'See the <a href="https://coachingfederation.org/experience-requirements" target="_blank" rel="noopener">experience requirements on the ICF website</a>.' ),
+	array( 'What are the benefits?', 'It is free to join, it supports you to work towards an ICF credential, and it builds accountability.' ),
+	array( 'Are the sessions recorded?', 'We do not record sessions. You and your peer may record if you both agree. The conversation is confidential to the two of you.' ),
+	array( 'How many sessions are there?', 'You and your peer decide. Allow 2 hours for each session, so that you can coach each other.' ),
+	array( 'What does it cost?', 'It is free.' ),
+	array( 'How are peers selected?', 'You contact the coach yourself to arrange your sessions.' ),
+	array( 'How are the sessions held?', 'On Zoom, or any channel that suits you and your peer.' ),
+	array( 'What language is used?', 'We recommend English.' ),
+	array( 'Do you provide feedback on my coaching?', 'Mentor coaches can give feedback on request, for a fee. Our coach certification programmes include training and mentor coaching.' ),
+	array( 'Is there a minimum or maximum number of sessions?', 'No, you choose how many. Please keep your appointments and be respectful to your peer.' ),
+	array( 'What resources are available?', '<a href="https://coachfederation.org/app/uploads/2017/11/SampleCoachingAgreement.pdf" target="_blank" rel="noopener">A sample coaching agreement from ICF</a>.' ),
 	)
 );
 
 $sections[] = ezh_section(
 	'ezpr-cta',
-	'<div class="ezpr-cta__in"><h2 class="ezpr-cta__h">Ready To Coach and Be Coached?</h2><a class="ez37-btn" href="' . esc_url( $register ) . '">Get Started &rarr;</a></div>'
+	'<div class="ezpr-cta__in"><h2 class="ezpr-cta__h">Ready To Coach and Be Coached?</h2><a class="ez37-btn" href="' . esc_url( $register ) . '">Register &rarr;</a></div>'
 );
 
 ezh_save_page( $page->ID, $sections, array( 'ez37-redesign.css', 'ez37-home.css', 'ez37-programme.css', 'ez37-bhero.css', 'ez37-leadership.css', 'ez37-components.css', 'ez37-pcert.css', 'ez37-quote.css', 'ez37-peer.css' ) );

@@ -116,8 +116,9 @@ $sections[] = ezh_section(
 	'<div class="ezt-wrap"><div class="ezt-cta__row"><div><h2>Ready to write <span class="ez37-hl">your own story?</span></h2><p>Start your coaching journey with EZ37 Solutions.</p></div><a class="ez37-btn ez37-btn--lg" href="' . esc_url( ezh_url( 'contact-us' ) ) . '">Get Started ' . ezh_i( 'arrow' ) . '</a></div></div>'
 	. '<script>' . $js . '</script>'
 );
-ezh_save_page( $list_page->ID, $sections, $css );
-WP_CLI::log( 'Testimonials list built: ' . get_permalink( $list_page->ID ) );
+// Retired 22 Dec 2026: the list page is now built by service-pages-local.php (old design kept as testimonials-old-v2). To rebuild the OLD list here, restore the next line.
+// ezh_save_page( $list_page->ID, $sections, $css );
+WP_CLI::log( 'Testimonials list NOT rebuilt here: run service-pages-local.php for the new design. Building interview pages only.' );
 
 /* -------------------------------------------------------- interview pages */
 
@@ -135,6 +136,16 @@ foreach ( $ez37_testi_people as $slug => $t ) {
 		$by_cat[ $t[4] ][] = $slug;
 	}
 }
+
+// 22 Dec 2026: no industries. Previous / Next walk through everyone in one alphabetical list (same order as the Testimonials page).
+$ordered = array();
+foreach ( $ez37_testi_people as $slug => $t ) {
+	if ( ! in_array( $slug, $ez37_testi_nopage, true ) ) {
+		$ordered[ $slug ] = trim( preg_replace( '/^(Dr|Mr|Mrs|Ms|Prof)\.?\s+/i', '', html_entity_decode( $t[0] ) ) );
+	}
+}
+uasort( $ordered, 'strcasecmp' );
+$ordered = array_keys( $ordered );
 
 $built = 0;
 foreach ( $ez37_testi_people as $slug => $t ) {
@@ -165,21 +176,21 @@ foreach ( $ez37_testi_people as $slug => $t ) {
 		$items .= '<div class="ezt-qa"><span class="ezt-qa__n">' . ( $k + 1 ) . '</span><div><h3>' . esc_html( $row[0] ) . '</h3><p>' . wp_kses( $row[1], array( 'strong' => array(), 'em' => array(), 'br' => array() ) ) . '</p></div></div>';
 	}
 
-	$ids  = $by_cat[ $t[4] ];
+	$ids  = $ordered;
 	$pos  = array_search( $slug, $ids, true );
 	$prev = $ids[ ( $pos + count( $ids ) - 1 ) % count( $ids ) ];
 	$next = $ids[ ( $pos + 1 ) % count( $ids ) ];
-	$nav  = '<a class="ezt-pn" href="' . esc_url( ezh_url( 'testimonial-' . $prev ) ) . '"><small>Previous in ' . esc_html( $cat ) . '</small>' . esc_html( $ez37_testi_people[ $prev ][0] ) . '</a>'
-		. '<a class="ezt-pn is-next" href="' . esc_url( ezh_url( 'testimonial-' . $next ) ) . '"><small>Next in ' . esc_html( $cat ) . '</small>' . esc_html( $ez37_testi_people[ $next ][0] ) . '</a>';
+	$nav  = '<a class="ezt-pn" href="' . esc_url( ezh_url( 'testimonial-' . $prev ) ) . '"><small>Previous</small>' . esc_html( $ez37_testi_people[ $prev ][0] ) . '</a>'
+		. '<a class="ezt-pn is-next" href="' . esc_url( ezh_url( 'testimonial-' . $next ) ) . '"><small>Next</small>' . esc_html( $ez37_testi_people[ $next ][0] ) . '</a>';
 
 	$li = ! empty( $ez37_testi_links[ $slug ]['linkedin'] ) ? '<a class="ezt-li" href="' . esc_url( $ez37_testi_links[ $slug ]['linkedin'] ) . '" target="_blank" rel="noopener">View LinkedIn profile ' . ezh_i( 'arrow' ) . '</a>' : '';
 	$yt = ! empty( $ez37_testi_links[ $slug ]['youtube'] ) ? '<div class="ezt-video"><iframe src="https://www.youtube-nocookie.com/embed/' . esc_attr( $ez37_testi_links[ $slug ]['youtube'] ) . '" title="' . esc_attr( wp_strip_all_tags( html_entity_decode( $t[0] ) ) ) . ' interview" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' : '';
 
 	$sec   = array();
-	$sec[] = ezh_banner_hero( $full_name( $t ), $t[2] . ', ' . wp_strip_all_tags( html_entity_decode( $t[3] ) ), array(), $big, 'Smiling EZ37 clients and business professionals', array( array( 'Testimonials', ezh_url( 'testimonials' ) ), array( $cat, ezh_url( 'testimonials' ) . '#' . $t[4] ), $t[0] ), true );
+	$sec[] = ezh_banner_hero( $full_name( $t ), $t[2] . ', ' . wp_strip_all_tags( html_entity_decode( $t[3] ) ), array(), $big, 'Smiling EZ37 clients and business professionals', array( array( 'Testimonials', ezh_url( 'testimonials' ) ), $t[0] ), true );
 	$sec[] = ezh_section(
 		'ezt-int',
-		'<div class="ezt-int__grid"><aside class="ezt-int__who"><span class="ezt-int__img">' . $avatar( $slug, $t[0] ) . '</span><b>' . esc_html( $full_name( $t ) ) . '</b><span>' . esc_html( $t[2] ) . '</span><em>' . wp_kses( $t[3], array() ) . '</em><span class="ezt-tag">' . esc_html( $cat ) . '</span>' . $li . '</aside>'
+		'<div class="ezt-int__grid"><aside class="ezt-int__who"><span class="ezt-int__img">' . $avatar( $slug, $t[0] ) . '</span><b>' . esc_html( $full_name( $t ) ) . '</b><span>' . esc_html( $t[2] ) . '</span><em>' . wp_kses( $t[3], array() ) . '</em>' . $li . '</aside>'
 		. '<div class="ezt-int__body"><h2 class="ezh-h2">' . ( $video_only ? 'Watch the <span class="ez37-hl">interview</span>' : 'A short <span class="ez37-hl">interview</span>' ) . '</h2>' . $yt . ( $real ? '' : '<p class="ezt-draft">Draft layout: the interview questions and answers for this leader are still to be supplied.</p>' ) . $items . '</div></div>'
 	);
 	$sec[] = ezh_section( 'ezt-pnav', '<div class="ezt-wrap"><div class="ezt-pnav__row">' . $nav . '</div><p class="ezt-back"><a class="ez37-btn-link" href="' . esc_url( ezh_url( 'testimonials' ) ) . '"><span>Back to all testimonials</span>' . ezh_i( 'arrow' ) . '</a></p></div>' );
