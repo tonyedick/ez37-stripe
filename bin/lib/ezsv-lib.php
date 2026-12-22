@@ -53,7 +53,9 @@ function ezsv_pages(): array {
 	/* Peer to Peer keeps its previous design (peer-local.php / peer-editable-local.php) with a new hero. ezsv_peer() is no longer used. */
 
 	// ---- Coaching (one page; #one-to-one, #team, #group) ----
-	$expect = ezbc_list( 'What clients can expect', array( 'Clearer goals and stronger accountability', 'Leaders who coach, develop and engage their people', 'Healthier communication, trust and collaboration', 'A coaching culture that becomes part of how you work' ) );
+	$expect = '<h3 class="ezbc-h3">What clients can expect</h3><div class="ezcc2-icards ezcc2-icards--4">'
+		. implode( '', array_map( static function ( $t ) { return '<div class="ezbc-card ezcc2-icard"><span class="ezbc-tick">' . ezh_i( 'check' ) . '</span><span>' . esc_html( $t ) . '</span></div>'; }, array( 'Clearer goals and stronger accountability', 'Leaders who coach, develop and engage their people', 'Healthier communication, trust and collaboration', 'A coaching culture that becomes part of how you work' ) ) )
+		. '</div>';
 	$pages['coaching'] = array(
 		ezsv_hero( 'Coaching', 'Coaching that turns intent into results', 'Our ICF-credentialed coaches support leaders and teams to turn intent into results. Every engagement is built around your organisation\'s goals and grounded in the ICF Code of Ethics.' ),
 		ezsv_body(
@@ -81,7 +83,9 @@ function ezsv_pages(): array {
 				)
 			)
 			. ezsv_callout( 'Systemic, not selective', 'We recommend coaching skills across the management population, alongside one-to-one coaching for senior leaders. A coaching culture is built across the organisation, not in pockets.' )
-			. ezbc_list( 'Designed to support', array( 'Engagement and performance', 'Talent retention', 'Leadership behaviour aligned to your values' ) )
+			. '<h3 class="ezbc-h3">Designed to support</h3><div class="ezcc2-icards ezcc2-icards--3">'
+			. implode( '', array_map( static function ( $t ) { return '<div class="ezbc-card ezcc2-icard"><span class="ezbc-tick">' . ezh_i( 'check' ) . '</span><span>' . esc_html( $t ) . '</span></div>'; }, array( 'Engagement and performance', 'Talent retention', 'Leadership behaviour aligned to your values' ) ) )
+			. '</div>'
 		),
 		ezbc_brochure(),
 		ezsv_cta( 'Equip your managers to coach' ),

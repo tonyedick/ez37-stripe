@@ -149,31 +149,36 @@ foreach ( $programmes as $key => $p ) {
 		}
 		$crumb[] = $c;
 	}
-	$sections[] = ezn_section_bhero( $p['title'] . ( ! empty( $p['short'] ) ? ' (' . $p['short'] . ')' : '' ), $hero_photo, $p['title'], $crumb, $p['lead'] );
+	if ( ! empty( $p['hero_eyebrow'] ) ) { // PCCP, 22 Dec 2026: new hero, then "Programme at a glance" as the first section.
+		$sections[] = ezn_section( 'ezbc-hero ezpg-hero2', array( ezn_widget( 'html', array( 'html' => ezpg_hero2_html( $p, $checkout, $badge_img ) ) ) ) );
+		$sections[] = ezn_section( 'ezpg-glance', array( ezn_widget( 'html', array( 'html' => ezpg_glance_html( $p, $offering ) ) ) ) );
+	} else {
+		$sections[] = ezn_section_bhero( $p['title'] . ( ! empty( $p['short'] ) ? ' (' . $p['short'] . ')' : '' ), $hero_photo, $p['title'], $crumb, $p['lead'] );
 
-	/* 2. Facts strip */
-	$items = array();
-	foreach ( $p['facts'] as $f ) {
-		$items[] = ezn_con(
-			array(
-				ezn_con( array( ezn_icon( $icons[ $f[0] ] ?? 'fas fa-check' ) ), 'ezpg-facts__icon' ),
-				ezn_con( array( ezn_heading( $f[1], 'div', 'ezpg-facts__b ezn-t' ), ezn_text( '<p>' . esc_html( $f[2] ) . '</p>', 'ezpg-facts__s' ) ), 'ezpg-facts__txt' ),
-			),
-			'ezpg-facts__item',
-			array( 'flex_direction' => 'row' )
-		);
+		/* 2. Facts strip */
+		$items = array();
+		foreach ( $p['facts'] as $f ) {
+			$items[] = ezn_con(
+				array(
+					ezn_con( array( ezn_icon( $icons[ $f[0] ] ?? 'fas fa-check' ) ), 'ezpg-facts__icon' ),
+					ezn_con( array( ezn_heading( $f[1], 'div', 'ezpg-facts__b ezn-t' ), ezn_text( '<p>' . esc_html( $f[2] ) . '</p>', 'ezpg-facts__s' ) ), 'ezpg-facts__txt' ),
+				),
+				'ezpg-facts__item',
+				array( 'flex_direction' => 'row' )
+			);
+		}
+		if ( $offering ) {
+			$items[] = ezn_con(
+				array(
+					ezn_con( array( ezn_icon( 'fas fa-check' ) ), 'ezpg-facts__icon' ),
+					ezn_con( array( ezn_text( '<p>' . esc_html( $p['strip_b'] ?? 'Enrolment open' ) . '</p>', 'ezpg-facts__b' ), ezn_text( '<p>' . esc_html( $p['strip_note'] ?? 'Secure online payment' ) . '</p>', 'ezpg-facts__s' ) ), 'ezpg-facts__txt' ),
+				),
+				'ezpg-facts__item',
+				array( 'flex_direction' => 'row' )
+			);
+		}
+		$sections[] = ezn_section( 'ezpg-facts', array( ezn_con( $items, 'ezpg-facts__list' ) ) );
 	}
-	if ( $offering ) {
-		$items[] = ezn_con(
-			array(
-				ezn_con( array( ezn_icon( 'fas fa-check' ) ), 'ezpg-facts__icon' ),
-				ezn_con( array( ezn_text( '<p>' . esc_html( $p['strip_b'] ?? 'Enrolment open' ) . '</p>', 'ezpg-facts__b' ), ezn_text( '<p>' . esc_html( $p['strip_note'] ?? 'Secure online payment' ) . '</p>', 'ezpg-facts__s' ) ), 'ezpg-facts__txt' ),
-			),
-			'ezpg-facts__item',
-			array( 'flex_direction' => 'row' )
-		);
-	}
-	$sections[] = ezn_section( 'ezpg-facts', array( ezn_con( $items, 'ezpg-facts__list' ) ) );
 
 	/* 3. Cohort band (only programmes with a 'cohort' entry; remove the entry when the cohort closes) */
 	if ( ! empty( $p['cohort'] ) ) {
@@ -195,23 +200,29 @@ foreach ( $programmes as $key => $p ) {
 		$sections[] = ezn_section( 'ezpg-cohort', array( $inner( array( ezn_con( $grid, 'ezpg-cohort__grid', array( 'flex_direction' => 'row' ) ) ) ) ) );
 	}
 
-	/* 4. About card: tabs on the left, accreditation badge on the right */
-	$main = array(
-		ezn_text( '<p>' . esc_html( $p['eyebrow'] ?? 'Become a Coach the World Recognises' ) . '</p>', 'ezpg-eyebrow' ),
-		$tabs_native( $p['tabs_about'], 'ezpg-linetabs' ),
-		ezn_text( '<p><a class="ez37-btn-link" href="' . esc_url( $checkout ) . '"><span>Enrol now</span> &rarr;</a></p>', 'ezpg-cta' ),
-	);
-	$grid = array( ezn_con( $main, 'ezpg-about__main' ) );
-	if ( $badge_img ) {
-		$grid[] = ezn_con(
-			array(
-				ezn_image( $badge_img, $p['badge_alt'] ?? 'ICF accredited coaching education' ),
-				ezn_text( '<p><b>ICF-accredited coach education</b><span>' . esc_html( $p['badge_cap'] ?? 'Level 1 accredited coaching education' ) . '</span></p>' ),
-			),
-			'ezpg-about__badge'
+	/* 4. About card: tabs on the left, accreditation badge on the right (PCCP: three cards, 22 Dec 2026) */
+	if ( ! empty( $p['cards_wc'] ) ) {
+		if ( empty( $p['wcards'] ) ) {
+			$sections[] = ezn_section( 'ezpg-about ezpg-about--cards', array( ezn_widget( 'html', array( 'html' => ezpg_cards_html( $p, $checks, $checkout ) ) ) ) );
+		}
+	} else {
+		$main = array(
+			ezn_text( '<p>' . esc_html( $p['eyebrow'] ?? 'Become a Coach the World Recognises' ) . '</p>', 'ezpg-eyebrow' ),
+			$tabs_native( $p['tabs_about'], 'ezpg-linetabs' ),
+			ezn_text( '<p><a class="ez37-btn-link" href="' . esc_url( $checkout ) . '"><span>Enrol now</span> &rarr;</a></p>', 'ezpg-cta' ),
 		);
+		$grid = array( ezn_con( $main, 'ezpg-about__main' ) );
+		if ( $badge_img ) {
+			$grid[] = ezn_con(
+				array(
+					ezn_image( $badge_img, $p['badge_alt'] ?? 'ICF accredited coaching education' ),
+					ezn_text( '<p><b>ICF-accredited coach education</b><span>' . esc_html( $p['badge_cap'] ?? 'Level 1 accredited coaching education' ) . '</span></p>' ),
+				),
+				'ezpg-about__badge'
+			);
+		}
+		$sections[] = ezn_section( 'ezpg-about', array( $inner( array( ezn_con( $grid, 'ezpg-card ezpg-about__grid' . ( $badge_img ? '' : ' ezpg-about__grid--full' ), array( 'flex_direction' => 'row' ) ) ) ) ) );
 	}
-	$sections[] = ezn_section( 'ezpg-about', array( $inner( array( ezn_con( $grid, 'ezpg-card ezpg-about__grid' . ( $badge_img ? '' : ' ezpg-about__grid--full' ), array( 'flex_direction' => 'row' ) ) ) ) ) );
 
 	/* 5. Modules */
 	if ( ! empty( $p['modules'] ) ) {
@@ -245,6 +256,11 @@ foreach ( $programmes as $key => $p ) {
 				),
 			)
 		);
+	}
+
+	/* 5b. Text cards after the modules (ACCP: Practice and evaluation) */
+	if ( ! empty( $p['cards_wc'] ) && ! empty( $p['wcards'] ) ) {
+		$sections[] = ezn_section( 'ezpg-about ezpg-about--cards', array( ezn_widget( 'html', array( 'html' => ezpg_cards_html( $p, $checks, $checkout ) ) ) ) );
 	}
 
 	/* 6. Programme information (accordion) */

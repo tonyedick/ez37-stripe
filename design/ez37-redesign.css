@@ -2246,3 +2246,101 @@ body .ez37 .ez37-select {
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%2319233e'/%3E%3C/svg%3E");
 	background-repeat: no-repeat; background-position: right 18px center; background-size: 12px 8px; padding-right: 44px;
 }
+
+/* PCCP programme page (22 Dec 2026): navy hero with the ICF badge on a white card, then "Programme at a glance". */
+.ez37 .ezpg-hero2 .ezbc-hero__grid { align-items: center; }
+.ez37 .ezpg-hero2 h1 { font-size: clamp(28px, 3vw, 42px); }
+.ez37 .ezpg-hero2__btns { display: flex; flex-wrap: wrap; gap: 14px; }
+.ez37 .ezpg-hero2 .ezbc-hero__text > .ezpg-hero2__btns { margin-top: 4px; }
+.ez37 a.ezpg-ghost, .ez37 a.ezpg-ghost:visited { display: inline-flex; align-items: center; padding: 14px 26px; border: 2px solid rgba(255, 255, 255, .7); border-radius: 14px; color: #fff; font: 600 16px "Poppins", sans-serif; text-decoration: none; transition: background .2s ease, color .2s ease; }
+.ez37 a.ezpg-ghost:hover { background: #fff; color: #19233e; }
+.ez37 .ezpg-hero2__badge { justify-self: end; display: flex; align-items: center; justify-content: center; width: min(320px, 100%); aspect-ratio: 1 / 1; padding: 28px; box-sizing: border-box; background: #fff; }
+.ez37 .ezpg-hero2__badge img { width: 100%; height: auto; max-width: 240px; display: block; }
+.ez37 .ezpg-glance { background: #fff; padding: 48px 0 8px; }
+.ez37 .ezpg-glance__h { margin: 0 0 20px; color: #19233e; font: 600 clamp(20px, 1.8vw, 24px)/1.3 Poppins, sans-serif; }
+.ez37 .ezpg-glance__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.ez37 .ezpg-glance__item { padding: 16px 0 18px; border-top: 1px solid #e1e5ee; }
+.ez37 .ezpg-glance__item b { display: block; color: #19233e; font: 600 17px/1.35 Poppins, sans-serif; }
+.ez37 .ezpg-glance__item span { display: block; margin-top: 4px; color: #4a5470; font: 400 15px/1.5 Inter, sans-serif; }
+@media (max-width: 899px) { .ez37 .ezpg-hero2__badge { justify-self: start; width: 220px; padding: 20px; } .ez37 .ezpg-glance__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ez37 .ezpg-glance__grid { grid-template-columns: 1fr; } .ez37 a.ezpg-ghost { padding: 12px 18px; font-size: 14px; } }
+
+/* PCCP "Become a Coach the World Recognises": three cards instead of tabs (22 Dec 2026). */
+.ez37 .ezpg-about--cards { padding: 56px 0 24px; background: #fff; }
+.ez37 .ezpg-wcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 0; }
+.ez37 .ezpg-wcard { padding: 24px 24px 26px; background: #e5f1ef; border-radius: 0; }
+.ez37 .ezpg-wcard h3 { margin: 0 0 10px; color: #19233e; font: 600 17px/1.35 Poppins, sans-serif; }
+.ez37 .ezpg-wcard .ezpg-rich, .ez37 .ezpg-wcard .ezpg-rich p, .ez37 .ezpg-wcard .ezpg-rich li { font-size: 15px; line-height: 1.55; }
+.ez37 .ezpg-about--cards .ezpg-cta { margin-top: 24px; }
+@media (max-width: 899px) { .ez37 .ezpg-wcards { grid-template-columns: 1fr; } }
+
+/* PCCP cards: one tick per item (the page-wide tick style was drawing a second one) and no extra indent (22 Dec 2026). */
+.ez37 .ezpg-wcard .ezpg-rich ul, .ez37.ezn .ezpg-wcard .ezpg-rich ul { margin: 0 0 14px; padding: 0 !important; list-style: none; }
+.ez37 .ezpg-wcard .ezpg-rich ul li, .ez37.ezn .ezpg-wcard .ezpg-rich ul li { padding-left: 0 !important; margin: 0 0 10px; }
+.ez37 .ezpg-wcard .ezpg-rich ul li::before, .ez37.ezn .ezpg-wcard .ezpg-rich ul li::before, .ez37 .ezpg-wcard .ezpg-rich ul li::marker { content: none !important; display: none !important; }
+.ez37 .ezpg-about--cards { padding-bottom: 48px; }
+
+/* Programme at a glance: small grey label above, bold value below (22 Dec 2026). */
+.ez37 .ezpg-glance__item span { display: block; margin: 0 0 4px; color: #6b7390; font: 400 14px/1.4 Inter, sans-serif; }
+.ez37 .ezpg-glance__item b { display: block; color: #19233e; font: 600 16px/1.45 Poppins, sans-serif; }
+
+/* Heading above the cards (ACCP "Practice and evaluation"). */
+.ez37 .ezpg-about--cards .ezpg-glance__h { margin: 0 0 18px; }
+
+/* Tighter spacing and smaller heading for the cards section (ACCP "Practice and evaluation"). */
+body .ez37 .ezpg-about--cards { padding: 12px 0 12px; }
+body .ez37 .ezpg-about--cards .ezpg-glance__h { margin: 0 0 14px; font: 600 clamp(20px, 1.8vw, 24px)/1.3 Poppins, sans-serif; }
+body .ez37 .ezpg-journey + .ezpg-about--cards { padding-top: 0; }
+
+/* Cards section (PCCP and ACCP): own background, compact spacing. */
+body .ez37 .ezpg-about--cards { background: #e9eef5; padding: 28px 0; }
+body .ez37 .ezpg-journey + .ezpg-about--cards { padding-top: 28px; }
+
+/* Cards sections (PCCP three cards, ACCP Practice and evaluation): force the tinted background over any Elementor/container default. */
+body .ez37 .ezh-sec.ezpg-about--cards,
+body .elementor .ezpg-about--cards,
+body .ezpg-about--cards { background: #e9eef5 !important; padding: 28px 0 !important; }
+
+/* PCCP / ACCP: tighter vertical rhythm around the cards section (neighbouring sections default to 88px padding). */
+body .ez37 .ezpg-about--cards { padding: 20px 0 !important; }
+body .ez37 .ezpg-about--cards .ezpg-inner { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+body .ez37 .ezpg-journey:has(+ .ezpg-about--cards) { padding-bottom: 36px !important; }
+body .ez37 .ezpg-about--cards + .ezpg-journey,
+body .ez37 .ezpg-about--cards + .ezpg-info { padding-top: 36px !important; }
+body .ez37 .ezpg-glance:has(+ .ezpg-about--cards) { padding-bottom: 20px !important; }
+
+/* PCCP / ACCP cards: deep navy (same as the module letter tiles) with white text. */
+body .ez37 .ezpg-wcard { background: linear-gradient(135deg, var(--ez37-dark-1, #19233e), var(--ez37-dark-2, #253f6b)) !important; }
+body .ez37 .ezpg-wcard h3 { color: #fff !important; }
+body .ez37 .ezpg-wcard .ezpg-rich, body .ez37 .ezpg-wcard .ezpg-rich p, body .ez37 .ezpg-wcard .ezpg-rich li, body .ez37 .ezpg-wcard .ezpg-rich span { color: rgba(255,255,255,.88) !important; }
+body .ez37 .ezpg-wcard .ezpg-rich svg, body .ez37 .ezpg-wcard .ezpg-rich svg path { stroke: #7fd1c9; color: #7fd1c9; }
+
+/* Business and Management Consulting: Public Sector and Other Solutions as three navy cards. */
+.ez37 .ezbc-pcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+.ez37 .ezbc-pcard { padding: 24px 24px 18px; background: linear-gradient(135deg, var(--ez37-dark-1, #19233e), var(--ez37-dark-2, #27406b)); border-radius: 0; }
+.ez37 .ezbc-pcard h3 { margin: 0 0 14px; color: #fff; font: 600 17px/1.35 Poppins, sans-serif; }
+.ez37 .ezbc-pcard ul { margin: 0; padding: 0; list-style: none; }
+.ez37 .ezbc-pcard li { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 12px; padding: 0; color: rgba(255,255,255,.88); font: 400 15px/1.55 Inter, sans-serif; }
+.ez37 .ezbc-pcard li::before, .ez37 .ezbc-pcard li::marker { content: none; }
+.ez37 .ezbc-pcard .ezbc-tick { flex: 0 0 auto; margin-top: 2px; }
+@media (max-width: 899px) { .ez37 .ezbc-pcards { grid-template-columns: 1fr; } }
+
+/* Coach Certification: Who should attend / Support items as pale-teal cards. */
+.ez37 .ezcc2-icards { display: grid; gap: 20px; margin-top: 0; }
+.ez37 .ezcc2-icards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ez37 .ezcc2-icards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ez37 .ezcc2-icard { display: flex; align-items: flex-start; gap: 12px; padding: 20px 22px; color: #4a5064; font: 400 15.5px/1.5 Inter, sans-serif; }
+.ez37 .ezcc2-icard .ezbc-tick { flex: 0 0 auto; margin-top: 1px; }
+@media (max-width: 1099px) { .ez37 .ezcc2-icards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .ez37 .ezcc2-icards--3, .ez37 .ezcc2-icards--4 { grid-template-columns: 1fr; } }
+
+/* Coach Certification cards: link sits under the badge/text row, aligned with the card's left edge. */
+.ez37 .ezcc2-card { flex-direction: column; align-items: stretch; gap: 0; }
+.ez37 .ezcc2-card__top { display: flex; align-items: flex-start; gap: 18px; flex: 1 1 auto; }
+.ez37 .ezcc2-card__body { align-self: auto; }
+.ez37 .ezcc2-card > a.ezcc2-link { margin-top: auto; padding-top: 16px; align-self: flex-start; }
+@media (max-width: 767px) { .ez37 .ezcc2-card__top { gap: 14px; } }
+
+/* ICE2026 report link: same design-system link as "How we use your details" (teal, small caps, underline bar). */
+.ez37 a.ezs-link.ezice__link, .ez37 a.ezs-link.ezice__link:visited { display: inline-block; align-self: center; margin-top: 0; color: #387a79; font: 600 13px/1.3 Poppins, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border-bottom: 2px solid #387a79; padding-bottom: 3px; }
+.ez37 a.ezs-link.ezice__link:hover { color: #19233e; border-bottom-color: #19233e; }

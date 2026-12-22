@@ -70,7 +70,10 @@ $programmes = array(
 		'title'    => 'Professional Coach Certification Programme',
 		'short'    => 'PCCP',
 		'crumb'    => array( array( 'Solutions', ezh_url( 'solutions' ) ), array( 'Coach Certification', ezh_url( 'coach-certification' ) ), 'PCCP' ),
-		'lead'     => 'ICF-accredited Level 1 coach education: 60 contact hours and 10 hours of mentor coaching, delivered live online over 16 weeks.',
+		'lead'     => 'Coach training that prepares you for the ICF Associate Certified Coach (ACC) credential. Sixteen weeks of live, interactive online learning with ICF-credentialed facilitators.',
+		'hero_eyebrow' => 'ICF-accredited, Level 1',
+		'cards_wc'  => true, // three cards instead of tabs (PCCP only)
+		'glance'    => array( array( 'Length', '16 weeks' ), array( 'Contact hours', '60, including 10 hours of mentor coaching' ), array( 'Delivery', 'Online, live and interactive' ), array( 'Language', 'English' ), array( 'Next cohort', 'Onboarding 9 May 2027' ), array( 'Fee', '{fee}' ), array( 'Instalments', '{instalments:4}' ) ), // 22 Dec 2026: navy hero with the badge on the right, and a "Programme at a glance" section instead of the facts strip under the hero.
 		'facts'    => array(
 			array( 'clock', '16 weeks', 'Online, live facilitator interface' ),
 			array( 'award', '60 contact hours', 'ICF-accredited Level 1' ),
@@ -141,7 +144,15 @@ $programmes['accp'] = array(
 	'title'      => 'Advanced Coach Certification Programme',
 	'short'      => 'ACCP',
 	'crumb'      => array( array( 'Solutions', ezh_url( 'solutions' ) ), array( 'Coach Certification', ezh_url( 'coach-certification' ) ), 'ACCP' ),
-	'lead'       => 'ICF-accredited Level 2 coach education for coaches ready to demonstrate the ICF core competencies at an advanced level, with 10 hours of mentor coaching included.',
+	'lead'       => 'Coach training that prepares you for the ICF Professional Certified Coach (PCC) credential. You learn to demonstrate the ICF Core Competencies at an advanced level.',
+	'hero_eyebrow' => 'ICF-accredited, Level 2',
+	'cards_wc'   => true,
+	'wcards'     => array( 'h2' => 'Practice and evaluation', 'groups' => array(
+		array( 'Coaching practice', 'Regular opportunities to coach peers and clients. Facilitators observe your sessions and give verbal and written feedback in line with the ICF PCC Markers.' ),
+		array( 'Performance evaluation', 'An evaluation of your coaching at PCC level.' ),
+		array( 'Reflective practice', 'You submit your reflections on our learning platform, in the format you prefer.' ),
+	) ),
+	'glance'     => array( array( 'Contact hours', '130 in total: 60 from Level 1 and 70 in this programme' ), array( 'Mentor coaching', '10 hours over three months' ), array( 'Delivery', 'Online, live and interactive. One 3-hour session a week, on Saturdays' ), array( 'Language', 'English' ), array( 'Next cohort', 'Onboarding 27 November 2027' ), array( 'Fee', '{fee}' ), array( 'Instalments', '{instalments:3,4,5}' ) ),
 	'badge_key'  => 'icf-level-2',
 	'badge_alt'  => 'ICF Level 2 accredited coaching education',
 	'badge_cap'  => 'Level 2 accredited coaching education',
@@ -343,3 +354,64 @@ $quotes_all = array(
 	'stephanie-emodi'    => array( 'Stephanie Emodi', 'The program delivery was of the highest professional quality and I have grown from the experience in confidence, increased self-awareness, actions implemented from the practice coaching sessions all in addition to the actual coaching knowledge gained.', 'Stephanie Emodi', 'PCCP Alumni' ),
 	'julia-esezobor'     => array( 'Julia Esezobor', 'Very positive, EZ37 is professional in their approach. The learning content, team of facilitators and the program support was exceptional! The learning outcomes were clear and the delivery consistently world-class. The program did not just focus on making us coaches but also on helping us be all-round better human beings.', 'Julia Esezobor', 'PCCP Alumni' ),
 );
+
+
+/**
+ * PCCP hero (22 Dec 2026): navy panel, small label, title, one paragraph, Enrol + free call buttons, the ICF badge on a white card at the right.
+ * Returns the section HTML (shared by programme-local.php and programmes-editable-local.php).
+ */
+function ezpg_hero2_html( array $p, string $checkout, string $badge_img ): string {
+	$img = $badge_img ? '<div class="ezpg-hero2__badge"><img src="' . esc_url( $badge_img ) . '" alt="' . esc_attr( $p['badge_alt'] ?? 'ICF Level 1 accredited coaching education' ) . '" width="200" height="200"></div>' : '';
+	return '<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow">' . esc_html( $p['hero_eyebrow'] ) . '</p><h1>' . esc_html( $p['title'] ) . '</h1><p>' . esc_html( $p['lead'] ) . '</p>'
+		. '<div class="ezpg-hero2__btns"><a class="ez37-btn" href="' . esc_url( $checkout ) . '">Enrol</a><a class="ezpg-ghost" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a free one-hour call</a></div></div>' . $img . '</div>';
+}
+
+/**
+ * "Programme at a glance" (22 Dec 2026): label above, value below, thin rule above each. Wording is in $p['glance'];
+ * the tokens {fee} and {instalments} are worked out from the payment plugin's catalogue (never typed), so they cannot drift from the real price.
+ */
+function ezpg_glance_html( array $p, $offering ): string {
+	$money = static function ( float $v ): string {
+		$t = number_format( $v, 2 );
+		return '$' . ( '.00' === substr( $t, -3 ) ? substr( $t, 0, -3 ) : $t );
+	};
+	$items = '';
+	foreach ( (array) ( $p['glance'] ?? array() ) as $g ) {
+		$val = (string) $g[1];
+		if ( '{fee}' === $val || 0 === strpos( $val, '{instalments:' ) ) {
+			if ( ! $offering ) {
+				continue; // no catalogue entry: show no price rather than a wrong one.
+			}
+			$total = $offering->amount / 100;
+			if ( '{fee}' === $val ) {
+				$val = $money( $total ) . ', excluding VAT';
+			} else {
+				$ns   = array_map( 'intval', explode( ',', substr( $val, 13, -1 ) ) );
+				$part = array();
+				foreach ( $ns as $i => $n ) {
+					$part[] = ( 0 === $i ? $n . ' payments of ' : $n . ' of ' ) . $money( $total / $n );
+				}
+				$val = count( $part ) > 1 ? implode( ', ', array_slice( $part, 0, -1 ) ) . ' or ' . end( $part ) : $part[0];
+			}
+		}
+		$items .= '<div class="ezpg-glance__item"><span>' . esc_html( $g[0] ) . '</span><b>' . esc_html( $val ) . '</b></div>';
+	}
+	return '<div class="ezpg-inner"><h2 class="ezpg-glance__h">Programme at a glance</h2><div class="ezpg-glance__grid">' . $items . '</div></div>';
+}
+
+/** PCCP (22 Dec 2026): "Become a Coach the World Recognises" as three cards (title + text on a pale-teal background) instead of the tab component. */
+function ezpg_cards_html( array $p, callable $checks, string $checkout ): string {
+	/* Three cards. PCCP: Who should attend, Entry requirements, What is included. ACCP: Practice and evaluation ($p['wcards'], text cards). 22 Dec 2026. */
+	$h2     = (string) ( $p['wcards']['h2'] ?? '' );
+	$groups = $p['wcards']['groups'] ?? array(
+		array( 'Who should attend', array( 'Aspiring coaches and ICF credential seekers', 'Managers, leaders, HR, L&amp;D and OD professionals', 'Professionals in career transition' ) ),
+		array( 'Entry requirements', array( 'A Bachelor&rsquo;s degree or HND', 'At least 3 years of work experience', 'Commitment to the programme requirements' ) ),
+		array( 'What is included', array( 'Assessment and group work', 'Peer-to-peer coaching practice', 'Certificate of completion', 'Membership of the EZ Coaching Alumni' ) ),
+	);
+	$cards = '';
+	foreach ( $groups as $g ) {
+		$body   = is_array( $g[1] ) ? $checks( '<ul><li>' . implode( '</li><li>', $g[1] ) . '</li></ul>' ) : '<p>' . esc_html( $g[1] ) . '</p>';
+		$cards .= '<div class="ezpg-wcard"><h3>' . esc_html( $g[0] ) . '</h3><div class="ezpg-rich">' . $body . '</div></div>';
+	}
+	return '<div class="ezpg-inner">' . ( '' !== $h2 ? '<h2 class="ezpg-glance__h">' . esc_html( $h2 ) . '</h2>' : '' ) . '<div class="ezpg-wcards">' . $cards . '</div></div>';
+}

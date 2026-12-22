@@ -130,7 +130,7 @@ $ch = '';
 foreach ( $cards as $c ) {
 	$ch .= '<article class="ezs-card"><div class="ezs-card__img">' . ( $c[0] ? '<img src="' . esc_url( $c[0] ) . '" alt="" loading="lazy">' : '' ) . '</div><div class="ezs-card__body"><h3>' . esc_html( $c[1] ) . '</h3><p>' . esc_html( $c[2] ) . '</p><a class="ezs-link" href="' . esc_url( $c[3] ) . '">' . esc_html( 'Explore ' . $c[1] ) . '</a></div></article>';
 }
-$sections[] = ezn_section_cards( $cards );
+/* 'Our Solutions' card grid moved to the Solutions page (22 Dec 2026): bin/solutions-editable-local.php */
 $ezs_grid_idx = count( $sections ) - 1;
 
 /* The three feature bands (Coaching programmes, Assessments, Learning and certification) now live on the Solutions page: bin/solutions-local.php */

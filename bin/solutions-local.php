@@ -25,6 +25,7 @@ if ( ! $page ) {
 }
 
 require_once __DIR__ . '/lib/ezh-lib.php';
+require_once __DIR__ . '/lib/ezsv-lib.php';
 
 $solution  = ezh_url( 'coaching' );
 $img_about = ezh_media_dir( 'about', '_ez37_about' );
@@ -33,7 +34,22 @@ $img_sol = ezh_media_dir( 'solutions', '_ez37_solutions' );
 $big       = $img_sol['solutions-hero'] ?? ( $img_about['hero-workshop'] ?? ( $img_case['case-study-meeting'] ?? '' ) );
 
 $sections   = array();
-$sections[] = ezh_banner_hero( 'Solutions', '', array(), $big, 'Four smiling EZ37 clients and business professionals', 'Solutions', true );
+/* 22 Dec 2026: About-style hero (navy, photo placeholder), then Our Solutions cards (moved from Home), then Coaching. Hero wording is a draft. */
+$hero       = ezsv_hero( 'What we do', 'Solutions', 'Coaching, certification, facilitation, assessments and consulting that help organisations and individuals perform.' );
+$sections[] = ezh_section( $hero[0], $hero[1] );
+$img_proc   = ezh_media_dir( 'process', '_ez37_proc' );
+$cards = array(
+	array( $img_sol['assessment-services'] ?? '', 'HR Advisory', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'business-management-consulting' ) ),
+	array( $img_sol['facilitation-training-home'] ?? $img_sol['facilitation-training'] ?? '', 'Facilitating Learning', 'Practical, engaging facilitation and training that turns learning into lasting change.', ezh_url( 'facilitating-learning' ) ),
+	array( $img_sol['assessments-hero'] ?? ( $img_sol['assessment-services'] ?? '' ), 'Assessments', 'Psychometric evaluations covering personality, behavior, and cognition assessments, tailored to your organisation.', ezh_url( 'assessments' ) ),
+	array( $img_sol['coach-certification-badges'] ?? ( $img_sol['coach-certification'] ?? '' ), 'Coach Certification', 'ICF-accredited Level 1 (PCCP) and Level 2 (ACCP) programmes that take you from foundations to advanced coaching practice.', ezh_url( 'coach-certification' ) ),
+	array( $img_proc['step-2'] ?? '', 'Mentor Coaching', 'Mentor coaching, the Mentor Coach Specialisation (MCS) and the Advanced Mentor Coaching Mastery Program (AAMC) for experienced coaches.', ezh_url( 'mentor-coaching' ) ),
+	array( $img_sol['business-consulting'] ?? '', 'Business and Management Consulting', 'We work alongside leadership, HR and talent teams to design the frameworks, structures and processes that enable people to perform effectively.', ezh_url( 'contact-us' ) ),
+);$ch = '';
+foreach ( $cards as $c ) {
+	$ch .= '<article class="ezs-card"><div class="ezs-card__img">' . ( $c[0] ? '<img src="' . esc_url( $c[0] ) . '" alt="" loading="lazy">' : '' ) . '</div><div class="ezs-card__body"><h3>' . esc_html( $c[1] ) . '</h3><p>' . esc_html( $c[2] ) . '</p><a class="ezs-link" href="' . esc_url( $c[3] ) . '">' . esc_html( 'Business and Management Consulting' === $c[1] ? 'Talk to Us' : 'Explore ' . $c[1] ) . '</a></div></article>';
+}
+$sections[] = ezh_section( 'ezs-grid', '<div class="ezh-wrap"><span class="ezs-eyebrow">Our Solutions</span><h2 class="ezs-h2">How We <span>Support You</span></h2><div class="ezs-cards">' . $ch . '</div></div>' );
 
 
 // Eight service areas, content from the EZ37 brochure. Layout cycles through three looks:
@@ -66,17 +82,25 @@ $ps_txt = '<div class="ezs-band__text"><span class="ezs-eyebrow">Public Sector S
 		'Outcome-focused: every engagement is designed around measurable delivery, not training for training’s sake.',
 	) )
 	. '<a class="ezs-link" href="' . esc_url( ezh_url( 'contact-us' ) ) . '">Talk to us about public sector</a></div>';
-$sections[] = ezh_section( 'ezs-band is-bleed is-flip', '<div class="ezs-band__grid" id="public-sector">' . $ps_img . $ps_txt . '</div>' );
+$ps_section = ezh_section( 'ezs-band is-bleed is-flip', '<div class="ezs-band__grid" id="public-sector">' . $ps_img . $ps_txt . '</div>' );
 
 $band_ids = array( 'coaching', 'coaching-skills', 'coach-certification', 'facilitation', 'storytelling', 'design-thinking', 'consulting', 'assessments' );
+// 22 Dec 2026: the Coaching skills and Coach certification bands are removed from this page (their own pages stay). Order: Coaching, Public Sector, then the rest.
+unset( $bands[1], $bands[2] );
+$band_ids = array( 0 => 'coaching', 3 => 'facilitation', 4 => 'storytelling', 5 => 'design-thinking', 6 => 'consulting', 7 => 'assessments' );
+$pos = 0;
 foreach ( $bands as $i => $b ) {
-	$flip = ( 1 === $i % 2 ); // odd bands = image left, text link; even bands = text left, callout + button
+	$flip = ( $pos > 0 && 0 === $pos % 2 ); // Coaching text left, Public Sector image left, then text left / image left alternately
 	$img  = '<div class="ezs-band__img">' . ( $b[6] ? '<img src="' . esc_url( $b[6] ) . '" alt="" loading="lazy" style="object-position:' . esc_attr( $b[7] ) . '">' : '' ) . '</div>';
 	$txt  = '<div class="ezs-band__text"><span class="ezs-eyebrow">' . esc_html( $b[0] ) . '</span><h2 class="ezs-h2">' . wp_kses( $b[1], array() ) . '</h2><p>' . wp_kses( $b[2] . ( $flip ? ' ' . $b[3] : '' ), array( 'strong' => array(), 'br' => array() ) ) . '</p>'
 		. ( ! empty( $b[8] ) ? '<p class="ezs-band__extra is-callout">' . wp_kses( $b[8], array( 'strong' => array(), 'br' => array() ) ) . '</p>' : ( $flip ? '' : '<p class="ezs-band__extra is-callout">' . wp_kses( $b[3], array( 'strong' => array(), 'br' => array() ) ) . '</p>' ) )
 		. '<a class="' . ( $flip ? 'ezs-link' : 'ez37-btn' ) . '" href="' . esc_url( $b[5] ) . '">' . esc_html( $b[4] ) . ( $flip ? '' : ' ' . ezh_i( 'arrow' ) ) . '</a></div>';
 	$grid = '<div class="ezs-band__grid" id="' . esc_attr( $band_ids[ $i ] ) . '">' . ( $flip ? $img . $txt : $txt . $img ) . '</div>';
 	$sections[] = ezh_section( 'ezs-band is-bleed' . ( $flip ? ' is-flip' : '' ), $grid );
+	if ( 0 === $pos ) {
+		$sections[] = $ps_section;
+	}
+	++$pos;
 }
 
 

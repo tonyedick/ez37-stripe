@@ -736,7 +736,7 @@ function ezh_section_ice(): array {
 		'<div class="ezh-wrap"><div class="ezice__grid"><div class="ezice__video" role="img" aria-label="Video to follow: ICE2026 highlights"><span>Video to follow: ICE2026 highlights</span></div>'
 		. '<div class="ezice__text"><h2 class="ezs-h2">International Coaching Expo</h2><p>Watch highlights from ICE2026, with coaching leaders from around the world. Be among the first to hear about ICE2028.</p>'
 		. '<div class="ezice__btns"><button type="button" class="ez37-btn" data-ez37-open="ezice-modal">Register your interest in ICE2028</button>'
-		. '<a class="ezice__link" href="' . esc_url( ezh_expo_report_url() ) . '" target="_blank" rel="noopener">Read the ICE2026 report</a></div></div></div></div>' . $modal
+		. '<a class="ezs-link ezice__link" href="' . esc_url( ezh_expo_report_url() ) . '" target="_blank" rel="noopener">Read the ICE2026 report</a></div></div></div></div>' . $modal
 	);
 }
 

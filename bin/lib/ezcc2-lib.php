@@ -11,11 +11,15 @@
 require_once __DIR__ . '/ezbc-lib.php';
 
 function ezcc2_card( string $title, string $accred, string $text, string $link_label, string $link_url, string $badge = '', string $id = '' ): string {
+	/* Layout: top row (badge + text), then the link underneath, aligned with the card's left edge (22 Dec 2026). */
 	return '<div class="ezbc-card ezcc2-card' . ( '' !== $badge ? ' ezcc2-card--badge' : '' ) . '"' . ( '' !== $id ? ' id="' . esc_attr( $id ) . '"' : '' ) . '>'
+		. '<div class="ezcc2-card__top">'
 		. ( '' !== $badge ? '<img class="ezcc2-badge" src="' . esc_url( $badge ) . '" alt="" loading="lazy">' : '' )
 		. '<div class="ezcc2-card__body"><h3>' . esc_html( $title ) . '</h3>'
 		. ( '' !== $accred ? '<p class="ezcc2-acc">' . esc_html( $accred ) . '</p>' : '' )
-		. '<p>' . esc_html( $text ) . '</p>' . ( '' !== $link_label ? '<a class="ezcc2-link" href="' . esc_url( $link_url ) . '">' . esc_html( $link_label ) . '</a>' : '' ) . '</div></div>';
+		. '<p>' . esc_html( $text ) . '</p></div></div>'
+		. ( '' !== $link_label ? '<a class="ezcc2-link" href="' . esc_url( $link_url ) . '">' . esc_html( $link_label ) . '</a>' : '' )
+		. '</div>';
 }
 
 function ezcc2_ticks( array $items ): string {
@@ -25,6 +29,16 @@ function ezcc2_ticks( array $items ): string {
 		$h    .= '<li><span class="ezbc-tick">' . ezh_i( 'check' ) . '</span><span>' . $label . '</span></li>';
 	}
 	return $h . '</ul>';
+}
+
+/* Each item as a pale-teal card, like the Mentor coaching cards (22 Dec 2026). $cols = 3 or 4. */
+function ezcc2_tickcards( array $items, int $cols = 3 ): string {
+	$h = '<div class="ezcc2-icards ezcc2-icards--' . $cols . '">';
+	foreach ( $items as $it ) {
+		$label = is_array( $it ) ? '<a class="ezcc2-link" href="' . esc_url( $it[1] ) . '">' . esc_html( $it[0] ) . '</a>' : esc_html( $it );
+		$h    .= '<div class="ezbc-card ezcc2-icard"><span class="ezbc-tick">' . ezh_i( 'check' ) . '</span><span>' . $label . '</span></div>';
+	}
+	return $h . '</div>';
 }
 
 function ezcc2_sections(): array {
@@ -56,9 +70,9 @@ function ezcc2_sections(): array {
 		. ezcc2_card( 'Advanced Mentor Coaching Mastery Programme', '', '60-hour programme. ICF Advanced Accreditation in Mentor Coaching, for credentialed coaches (ACC renewed, PCC, MCC). Live sessions with MCC faculty and observed practice.', 'Enrol', ezh_url( 'enrol-amcmp' ), $aamc )
 		. '</div>'
 		. '<h2 class="ezcc2-h2 ezcc2-h2--gap">Who should attend</h2>'
-		. ezcc2_ticks( array( 'Aspiring coaches and ICF credential seekers', 'Managers, leaders, HR, L&D and OD professionals', 'Professionals in career transition' ) )
+		. ezcc2_tickcards( array( 'Aspiring coaches and ICF credential seekers', 'Managers, leaders, HR, L&D and OD professionals', 'Professionals in career transition' ) )
 		. '<h2 class="ezcc2-h2 ezcc2-h2--gap">Support</h2>'
-		. ezcc2_ticks( array( 'Assessment preparation', array( 'Alumni network', $alum ), array( 'Credential Accelerator Programme', $alum . '#credential-accelerator-programme' ), 'Flexible payment plans' ) )
+		. ezcc2_tickcards( array( 'Assessment preparation', array( 'Alumni network', $alum ), array( 'Credential Accelerator Programme', $alum . '#credential-accelerator-programme' ), 'Flexible payment plans' ), 4 )
 		. '</div>',
 	);
 

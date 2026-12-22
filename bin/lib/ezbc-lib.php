@@ -30,6 +30,19 @@ function ezbc_list( string $title, array $items ): string {
 	return $h . '</ul>';
 }
 
+/* Three navy cards, each a title and its list (Public Sector and Other Solutions; 22 Dec 2026). */
+function ezbc_cards_list( array $groups ): string {
+	$h = '<div class="ezbc-pcards">';
+	foreach ( $groups as $g ) {
+		$h .= '<div class="ezbc-pcard"><h3>' . esc_html( $g[0] ) . '</h3><ul>';
+		foreach ( $g[1] as $t ) {
+			$h .= '<li><span class="ezbc-tick">' . ezh_i( 'check' ) . '</span><span>' . esc_html( $t ) . '</span></li>';
+		}
+		$h .= '</ul></div>';
+	}
+	return $h . '</div>';
+}
+
 function ezbc_sections(): array {
 	$book = '<a class="ez37-btn" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a Consultation</a>';
 	$out  = array();
@@ -112,9 +125,13 @@ function ezbc_sections(): array {
 		'ezbc-sec ezbc-sec--tint',
 		'<div class="ezbc-wrap" id="public-sector"><h2 class="ezbc-h2">Public Sector and Other Solutions</h2><p class="ezbc-sub">For organisations, government institutions and development partners</p>'
 		. '<p class="ezbc-lead">Beyond our core services, we support organisations, public institutions and development agencies to strengthen effectiveness, lead change and deliver lasting impact.</p>'
-		. ezbc_list( 'Public sector and development', array( 'IGR Advisory and Public Private Partnership Facilitation', 'Global Development and Impact Advisory', 'Agribusiness and Youth Programme Interventions' ) )
-		. ezbc_list( 'Organisational effectiveness', array( 'Change Management and Transformation', 'Culture and Values Alignment', 'Workforce Planning and Talent Strategy' ) )
-		. ezbc_list( 'Other services', array( 'Career Fairs', 'Stakeholder Retreats', 'Project Management', 'Strategy Financial Advisory and Transaction Facilitation' ) )
+		. ezbc_cards_list(
+			array(
+				array( 'Public sector and development', array( 'Agribusiness and Youth Programme Interventions', 'Global Development and Impact Advisory', 'IGR Advisory and Public Private Partnership Facilitation' ) ),
+				array( 'Organisational effectiveness', array( 'Change Management and Transformation', 'Culture and Values Alignment', 'Workforce Planning and Talent Strategy' ) ),
+				array( 'Other services', array( 'Career Fairs, Stakeholder Retreats', 'Project Management', 'Strategy Financial Advisory and Transaction Facilitation' ) ),
+			)
+		)
 		. '</div>',
 	);
 

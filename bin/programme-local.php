@@ -88,17 +88,22 @@ $link_enrol = '<a class="ez37-btn-link" href="' . esc_url( $checkout ) . '"><spa
 $btn_enrol = '<a class="ez37-btn" href="' . esc_url( $checkout ) . '">Enrol Now ' . ezh_i( 'arrow' ) . '</a>';
 
 $sections   = array();
-$sections[] = ezh_banner_hero( $p['title'] . ( ! empty( $p['short'] ) ? ' (' . $p['short'] . ')' : '' ), $p['lead'], array(), $hero_photo, '', $p['crumb'], true );
+if ( ! empty( $p['hero_eyebrow'] ) ) { // PCCP, 22 Dec 2026: new hero, then "Programme at a glance" as the first section.
+	$sections[] = ezh_section( 'ezbc-hero ezpg-hero2', ezpg_hero2_html( $p, $checkout, $badge_img ) );
+	$sections[] = ezh_section( 'ezpg-glance', ezpg_glance_html( $p, $offering ?? null ) );
+} else {
+	$sections[] = ezh_banner_hero( $p['title'] . ( ! empty( $p['short'] ) ? ' (' . $p['short'] . ')' : '' ), $p['lead'], array(), $hero_photo, '', $p['crumb'], true );
 
-/* 1. Facts strip (ICF badge + key facts + fee from the server-side catalogue) */
-$facts = '';
-foreach ( $p['facts'] as $f ) {
-	$facts .= '<li><span class="ezpg-facts__icon">' . ezh_i( $f[0] ) . '</span><span><b>' . esc_html( $f[1] ) . '</b><small>' . esc_html( $f[2] ) . '</small></span></li>';
+	/* 1. Facts strip (ICF badge + key facts + fee from the server-side catalogue) */
+	$facts = '';
+	foreach ( $p['facts'] as $f ) {
+		$facts .= '<li><span class="ezpg-facts__icon">' . ezh_i( $f[0] ) . '</span><span><b>' . esc_html( $f[1] ) . '</b><small>' . esc_html( $f[2] ) . '</small></span></li>';
+	}
+	if ( '' !== $price ) {
+		$facts .= '<li><span class="ezpg-facts__icon">' . ezh_i( 'check' ) . '</span><span><b>' . esc_html( $p['strip_b'] ?? 'Enrolment open' ) . '</b><small>' . esc_html( $p['strip_note'] ?? 'Secure online payment' ) . '</small></span></li>';
+	}
+	$sections[] = ezh_section( 'ezpg-facts', '<ul class="ezpg-facts__list">' . $facts . '</ul>' );
 }
-if ( '' !== $price ) {
-	$facts .= '<li><span class="ezpg-facts__icon">' . ezh_i( 'check' ) . '</span><span><b>' . esc_html( $p['strip_b'] ?? 'Enrolment open' ) . '</b><small>' . esc_html( $p['strip_note'] ?? 'Secure online payment' ) . '</small></span></li>';
-}
-$sections[] = ezh_section( 'ezpg-facts', '<ul class="ezpg-facts__list">' . $facts . '</ul>' );
 
 /* 1b. Cohort announcement band (only programmes with a 'cohort' config; remove the key to switch it off when the cohort closes) */
 if ( ! empty( $p['cohort'] ) ) {
@@ -126,11 +131,17 @@ $overview_html = empty( $p['overview'] ) ? '' : '<div class="ezpg-fee__block ezp
 /* Course details: a small note under the sticky fee card. */
 $delivery_html = '<div class="ezpg-fee__facts"><h3>Course details</h3><dl>' . $dl . '</dl><h3>' . esc_html( $p['contact_h3'] ?? 'Weekend cohort' ) . '</h3><p>Contact: ' . esc_html( $p['weekend'] ) . '</p></div>';
 
-/* 2. About / Intended participants / How we are different: ONE tab component */
-$sections[] = ezh_section(
-	'ezpg-about',
-	'<div class="ezpg-inner"><div class="ezpg-card ezpg-about__grid' . ( $badge_html ? '' : ' ezpg-about__grid--full' ) . '"><div class="ezpg-about__main"><span class="ezpg-eyebrow">' . esc_html( $p['eyebrow'] ?? 'Become a Coach the World Recognises' ) . '</span>' . $tabs_html( 'About the programme', $p['tabs_about'] ) . '<div class="ezpg-cta">' . $link_enrol . '</div></div>' . $badge_html . '</div></div>'
-);
+/* 2. About / Intended participants / How we are different: ONE tab component (PCCP: three cards, 22 Dec 2026) */
+if ( ! empty( $p['cards_wc'] ) ) {
+	if ( empty( $p['wcards'] ) ) {
+		$sections[] = ezh_section( 'ezpg-about ezpg-about--cards', ezpg_cards_html( $p, $checks, $checkout ) );
+	}
+} else {
+	$sections[] = ezh_section(
+		'ezpg-about',
+		'<div class="ezpg-inner"><div class="ezpg-card ezpg-about__grid' . ( $badge_html ? '' : ' ezpg-about__grid--full' ) . '"><div class="ezpg-about__main"><span class="ezpg-eyebrow">' . esc_html( $p['eyebrow'] ?? 'Become a Coach the World Recognises' ) . '</span>' . $tabs_html( 'About the programme', $p['tabs_about'] ) . '<div class="ezpg-cta">' . $link_enrol . '</div></div>' . $badge_html . '</div></div>'
+	);
+}
 
 /* 3. Modules A to E */
 $mods = '';
@@ -142,6 +153,11 @@ $sections[] = ezh_section(
 	'ezpg-journey',
 	'<div class="ezpg-inner"><span class="ezpg-eyebrow">Modules</span><h2>' . ( $p['mods_h2'] ?? 'The Programme Guides You Through the <span class="ez37-hl">ABCDE of Coaching</span>' ) . '</h2><ol class="ezpg-mods">' . $mods . '</ol></div>'
 );
+}
+
+/* 3b. Text cards after the modules (ACCP: Practice and evaluation) */
+if ( ! empty( $p['cards_wc'] ) && ! empty( $p['wcards'] ) ) {
+	$sections[] = ezh_section( 'ezpg-about ezpg-about--cards', ezpg_cards_html( $p, $checks, $checkout ) );
 }
 
 /* 6. Programme information: ONE accordion (goals, approaches, DEIJ, entry requirements, philosophy, learning goals) */

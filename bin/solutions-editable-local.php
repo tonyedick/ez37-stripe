@@ -30,6 +30,7 @@ if ( ! $page ) {
 
 require_once __DIR__ . '/lib/ezh-lib.php';
 require_once __DIR__ . '/lib/ezn-lib.php';
+require_once __DIR__ . '/lib/ezsv-lib.php';
 
 // Section-by-section review: raise this number as each section is approved (1 = banner, 2 = + Public Sector, 3 = + Coaching, ...).
 $show = 10;
@@ -40,10 +41,21 @@ $img_sol   = ezh_media_dir( 'solutions', '_ez37_solutions' );
 $big       = $img_sol['solutions-hero'] ?? ( $img_about['hero-workshop'] ?? ( $img_case['case-study-meeting'] ?? '' ) );
 
 $sections   = array();
-$sections[] = ezn_section_bhero( 'Solutions', $big, 'Four smiling EZ37 clients and business professionals', 'Solutions' );
+/* 22 Dec 2026: About-style hero, then Our Solutions cards (moved from Home), then Coaching. Hero wording is a draft. */
+$hero       = ezsv_hero( 'What we do', 'Solutions', 'Coaching, certification, facilitation, assessments and consulting that help organisations and individuals perform.' );
+$sections[] = ezn_section( $hero[0], array( ezn_widget( 'html', array( 'html' => $hero[1] ) ) ) );
+$img_proc   = ezh_media_dir( 'process', '_ez37_proc' );
+$cards = array(
+	array( $img_sol['assessment-services'] ?? '', 'HR Advisory', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'business-management-consulting' ) ),
+	array( $img_sol['facilitation-training-home'] ?? $img_sol['facilitation-training'] ?? '', 'Facilitating Learning', 'Practical, engaging facilitation and training that turns learning into lasting change.', ezh_url( 'facilitating-learning' ) ),
+	array( $img_sol['assessments-hero'] ?? ( $img_sol['assessment-services'] ?? '' ), 'Assessments', 'Psychometric evaluations covering personality, behavior, and cognition assessments, tailored to your organisation.', ezh_url( 'assessments' ) ),
+	array( $img_sol['coach-certification-badges'] ?? ( $img_sol['coach-certification'] ?? '' ), 'Coach Certification', 'ICF-accredited Level 1 (PCCP) and Level 2 (ACCP) programmes that take you from foundations to advanced coaching practice.', ezh_url( 'coach-certification' ) ),
+	array( $img_proc['step-2'] ?? '', 'Mentor Coaching', 'Mentor coaching, the Mentor Coach Specialisation (MCS) and the Advanced Mentor Coaching Mastery Program (AAMC) for experienced coaches.', ezh_url( 'mentor-coaching' ) ),
+	array( $img_sol['business-consulting'] ?? '', 'Business and Management Consulting', 'We work alongside leadership, HR and talent teams to design the frameworks, structures and processes that enable people to perform effectively.', ezh_url( 'contact-us' ) ),
+);$sections[] = ezn_section_cards( $cards );
 
-// Public Sector Solutions (image left, text right, link).
-$sections[] = ezn_section_band(
+// Public Sector Solutions (image left, text right, link). Placed after Coaching.
+$ps_section = ezn_section_band(
 	array(
 		'eyebrow'    => 'Public Sector Solutions',
 		'title'      => 'Turn policy into delivered outcomes',
@@ -76,8 +88,12 @@ $bands = array(
 );
 $band_ids = array( 'coaching', 'coaching-skills', 'coach-certification', 'facilitation', 'storytelling', 'design-thinking', 'consulting', 'assessments' );
 $kses     = array( 'strong' => array(), 'br' => array() );
+// 22 Dec 2026: Coaching skills and Coach certification bands removed from this page.
+unset( $bands[1], $bands[2] );
+$band_ids = array( 0 => 'coaching', 3 => 'facilitation', 4 => 'storytelling', 5 => 'design-thinking', 6 => 'consulting', 7 => 'assessments' );
+$pos      = 0;
 foreach ( $bands as $i => $b ) {
-	$flip  = ( 1 === $i % 2 );
+	$flip  = ( $pos > 0 && 0 === $pos % 2 );
 	$extra = ! empty( $b[8] ) ? $b[8] : ( $flip ? '' : $b[3] );
 	$sections[] = ezn_section_band(
 		array(
@@ -95,6 +111,10 @@ foreach ( $bands as $i => $b ) {
 			'id'         => $band_ids[ $i ],
 		)
 	);
+	if ( 0 === $pos ) {
+		$sections[] = $ps_section;
+	}
+	++$pos;
 }
 
 $sections = array_slice( $sections, 0, $show );
