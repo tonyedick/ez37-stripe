@@ -48,9 +48,9 @@ $defs = array(
 	'enrolment-received' => array(
 		'badge'     => 'Enrolment received',
 		'title'     => 'Enrolment <span class="ez37-hl">Received</span>',
-		'lead'      => 'Your details are with our team. You have not been charged: we will send you an invoice based on the payment option you chose.',
+		'lead'      => 'Your details are with our team. You have not been charged: we will check them, confirm your place, then email you a payment link.',
 		'step'      => 2,
-		'steps'     => array( 1 => 'Your details', 2 => 'Invoice from our team', 3 => 'Payment' ),
+		'steps'     => array( 1 => 'Your details', 2 => 'We confirm your place', 3 => 'Payment' ),
 		'shortcode' => '[ez37_enrolment_received]',
 	),
 	'payment-cancelled' => array(
@@ -92,6 +92,8 @@ foreach ( $defs as $slug => $d ) {
 
 	// The checkout page serves every offering (/checkout/?offering=key): swap the hero to match it. PCCP is the default markup.
 	if ( 'checkout' === $slug ) {
+		// PCCP and ACCP now use the request-first form: send old links to /enrolment-form/ (run bin/enrolment-form-local.php first).
+		$hero['elements'][0]['settings']['html'] .= '<script>(function(){var k=new URLSearchParams(location.search).get("offering");if(k==="pccp"||k==="accp"){location.replace(' . wp_json_encode( home_url( '/enrolment-form/' ) ) . '+location.search);}})();</script>';
 		$hero_map = array(
 			'pccp' => array( 'title' => 'Professional Coach Certification Programme (PCCP)', 'name' => 'PCCP', 'url' => $pccp_url, 'head' => 'Enrol in the <span class="ez37-hl">PCCP</span>', 'lead' => $d['lead'] ),
 			'accp' => array( 'title' => 'Advanced Coach Certification Programme (ACCP)', 'name' => 'ACCP', 'url' => ezh_url( 'accp' ), 'head' => 'Enrol in the <span class="ez37-hl">ACCP</span>', 'lead' => 'Complete your enrolment details for the Advanced Coach Certification Programme, read and accept the Enrolment Agreement, then pay securely with Stripe.' ),

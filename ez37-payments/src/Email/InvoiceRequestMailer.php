@@ -47,7 +47,7 @@ class InvoiceRequestMailer {
 		$team = $this->config->admin_email();
 		if ( null !== $team ) {
 			$lines = array(
-				'An enrolment request needs an invoice. NO payment has been taken.',
+				$offering->confirm_first ? 'A new enrolment request needs checking. NO payment has been taken.' : 'An enrolment request needs an invoice. NO payment has been taken.',
 				'',
 				'Programme: ' . $offering->name . ' (' . $offering->formatted_price() . ')',
 				'Reference: ' . $ref,
@@ -62,14 +62,18 @@ class InvoiceRequestMailer {
 				}
 			}
 			$lines[] = '';
-			$lines[] = 'Next step: send the customer an invoice based on the payment option above. The request is also listed on the Payments page in WordPress.';
+			$lines[] = $offering->confirm_first
+				? 'Next step: check the entry requirements (qualification, experience, ICF credential). If the person is eligible, confirm the place and send the payment link. The request is also listed on the Payments page in WordPress.'
+				: 'Next step: send the customer an invoice based on the payment option above. The request is also listed on the Payments page in WordPress.';
 
-			$this->deliver( $team, sprintf( 'Invoice request: %s [%s]', $offering->name, $ref ), implode( "\n", $lines ), array( 'Reply-To: ' . $email ) );
+			$this->deliver( $team, sprintf( $offering->confirm_first ? 'Enrolment request: %s [%s]' : 'Invoice request: %s [%s]', $offering->name, $ref ), implode( "\n", $lines ), array( 'Reply-To: ' . $email ) );
 		}
 
 		$body = "Hello {$name},\n\n"
 			. "Thank you for enrolling in the {$offering->name}. We have received your enrolment details and your acceptance of the Enrolment Agreement.\n\n"
-			. "You have not been charged. Our team will contact you shortly with an invoice based on the payment option you chose.\n\n"
+			. ( $offering->confirm_first
+				? "You have not been charged. Our team will check your details and confirm your place. Once it is confirmed we will email you a payment link.\n\n"
+				: "You have not been charged. Our team will contact you shortly with an invoice based on the payment option you chose.\n\n" )
 			. "Your reference: {$ref}\n\n"
 			. "Thank you,\nEZ37 Solutions\n";
 		$this->deliver( $email, sprintf( 'We have received your enrolment: %s', $offering->name ), $body, array() );

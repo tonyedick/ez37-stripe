@@ -2347,3 +2347,66 @@ body .ez37 .ezpg-wcard .ezpg-rich svg, body .ez37 .ezpg-wcard .ezpg-rich svg pat
 
 /* Solutions: Public Sector band, less space above and below. */
 body .ez37 .ezs-band:has(#public-sector), body .ez37 .e-con.ezs-band:has(#public-sector), body .ez37 #public-sector.ezs-band { padding-top: 28px !important; padding-bottom: 28px !important; }
+
+/* PCCP / ACCP: alumni title links, "See what we offer" link, and the "Not sure which level?" band. */
+.ez37 .ezpg-acard__head h3 a, .ez37 .ezpg-acard__head h3 a:visited { color: inherit; text-decoration: none; }
+.ez37 .ezpg-acard__head h3 a:hover { color: #387a79; }
+.ez37 .ezpg-alumni__more { margin: 28px 0 0; }
+.ez37 .ezpg-alumni__more .ezs-link { color: #387a79; font: 600 13px/1.3 Poppins, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border-bottom: 2px solid #387a79; padding-bottom: 3px; }
+.ez37 .ezpg-alumni__more .ezs-link:hover { color: #19233e; border-bottom-color: #19233e; }
+.ez37 .ezpg-help { background: #e5f1ef; padding: 28px 0; }
+.ez37 .ezpg-help__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.ez37 .ezpg-help__in > p, .ez37 .ezpg-help__t, .ez37 .ezpg-help__t p { margin: 0; color: #19233e; font: 600 clamp(18px, 1.6vw, 22px)/1.35 Poppins, sans-serif; }
+@media (max-width: 767px) { .ez37 .ezpg-help__in { flex-direction: column; align-items: flex-start; } }
+
+/* "Enrol on a programme" page: who is paying, programme cards. */
+.ez37 .ezen-pay { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ez37 .ezen-pcard { display: flex; flex-direction: column; padding: 28px 28px 26px; background: #fff; border: 1.5px solid #387a79; border-radius: 0; }
+.ez37 .ezen-pcard h3 { margin: 0 0 14px; color: #19233e; font: 600 20px/1.3 Poppins, sans-serif; }
+.ez37 .ezen-ol { margin: 0 0 26px; padding: 0 0 0 22px; color: #4a5064; font: 400 15.5px/1.6 Inter, sans-serif; }
+.ez37 .ezen-ol li { margin: 0 0 8px; padding-left: 4px; }
+.ez37 .ezen-pcard .ez37-btn { margin-top: auto; align-self: flex-start; }
+.ez37 .ezen-links { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 16px; }
+.ez37 .ezen-links .ezcc2-link { padding-top: 0; margin: 0; }
+.ez37 .ezen-links .ezen-enrol { margin-left: auto; padding: 10px 22px; font-size: 14px; }
+@media (max-width: 767px) { .ez37 .ezen-pay { grid-template-columns: 1fr; } }
+
+/* ===== 23 Dec 2026: "Request an invoice" pop-up (same pop-up as ICE2028) + new Enrolment form (request first, no payment) ===== */
+.ezlead__form select { width: 100%; box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid #9aa3bf; border-radius: 10px; background: #fff; font: 400 16px "Inter", sans-serif; color: #19233e; }
+.ezlead__form input[type="number"] { width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid #9aa3bf; border-radius: 10px; background: #fff; font: 400 16px "Inter", sans-serif; color: #19233e; }
+.ezlead__form select:focus-visible, .ezlead__form input[type="number"]:focus-visible { outline: 3px solid rgba(56, 122, 121, .35); outline-offset: 1px; border-color: #387a79; }
+.ezlead__form label em { font: 400 13px "Inter", sans-serif; font-style: normal; color: #4a5470; }
+
+/* Enrolment form page (/enrolment-form/): plain navy hero, form on white, pale help band */
+.ez37 .ezef { background: #fff; padding: 36px 0 56px; }
+.ez37 .ezef .elementor-shortcode > div { max-width: none; padding: 0; background: transparent; border: 0; box-shadow: none; border-radius: 0; }
+.ez37 .ez37-checkout--request { max-width: 880px; margin: 0; }
+.ez37 .ez37-checkout--request .ez37-checkout__error { margin: 0 0 20px; padding: 12px 14px; background: #fdeceb; color: #b3261e; font: 500 15px/1.4 "Inter", sans-serif; }
+.ez37 .ez37-checkout__group { margin: 0 0 28px; padding: 0; border: 0; min-width: 0; }
+.ez37 .ez37-checkout__group legend { padding: 0; margin: 0 0 14px; color: #19233e; font: 600 20px/1.3 Poppins, sans-serif; }
+.ez37 .ez37-checkout--request .ez37-checkout__grid { column-gap: 22px; row-gap: 0; }
+.ez37 .ez37-checkout--request .ez37-checkout__field { margin: 0 0 16px; }
+.ez37 .ez37-checkout--request .ez37-checkout__field[hidden] { display: none; }
+.ez37 .ez37-checkout--request .ez37-checkout__field label { display: block; margin: 0 0 6px; color: #19233e; font: 500 14px/1.35 Poppins, sans-serif; }
+.ez37 .ez37-checkout--request .ez37-checkout__optional { color: #4a5470; font: 400 13px Inter, sans-serif; }
+.ez37 .ez37-checkout--request .ez37-checkout__field input,
+.ez37 .ez37-checkout--request .ez37-checkout__field select,
+.ez37 .ez37-checkout--request .ez37-checkout__field textarea { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid #9aa3bf; border-radius: 0; background: #fff; color: #19233e; font: 400 16px/1.4 Inter, sans-serif; }
+.ez37 .ez37-checkout--request .ez37-checkout__field input,
+.ez37 .ez37-checkout--request .ez37-checkout__field select { height: 46px; padding-top: 0; padding-bottom: 0; }
+.ez37 .ez37-checkout--request .ez37-checkout__field input:focus-visible,
+.ez37 .ez37-checkout--request .ez37-checkout__field select:focus-visible,
+.ez37 .ez37-checkout--request .ez37-checkout__field textarea:focus-visible { outline: 3px solid rgba(56, 122, 121, .35); outline-offset: 1px; border-color: #387a79; }
+/* "How you found us" sits in a pale panel */
+.ez37 .ez37-checkout__group--how-you-found-us { padding: 20px 22px 6px; background: #e5f1ef; }
+.ez37 .ez37-checkout__group--how-you-found-us legend { float: left; width: 100%; margin-bottom: 14px; }
+.ez37 .ez37-checkout__group--how-you-found-us .ez37-checkout__grid { clear: both; }
+.ez37 .ez37-checkout--request .ez37-checkout__agree { margin: 4px 0 20px; color: #19233e; font: 400 15px/1.5 Inter, sans-serif; }
+.ez37 .ez37-checkout--request .ez37-checkout__agree a { color: #387a79; font-weight: 600; }
+.ez37 .ez37-checkout__submit--request { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 0; }
+.ez37 .ez37-checkout__submit--request .ez37-btn { width: auto; cursor: pointer; }
+.ez37 .ez37-checkout__submit--request .ez37-btn:disabled { opacity: .6; cursor: wait; }
+.ez37 .ez37-checkout__privacy { color: #19233e; font: 500 15px/1.3 Inter, sans-serif; text-decoration: underline; text-underline-offset: 4px; }
+.ez37 .ez37-checkout--request .ez37-checkout__small { margin: 14px 0 0; color: #4a5470; font: 400 14px/1.5 Inter, sans-serif; text-align: left; }
+@media (max-width: 600px) { .ez37 .ez37-checkout--request .ez37-checkout__grid { grid-template-columns: 1fr; } .ez37 .ez37-checkout__group--how-you-found-us { padding: 16px 16px 2px; } }
+.ez37 .ezef .ezbc-wrap { width: 100%; box-sizing: border-box; }

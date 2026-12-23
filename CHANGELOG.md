@@ -4,6 +4,13 @@ All notable changes to the EZ37 Payments plugin.
 
 ## [Unreleased]
 
+### Changed (23 Dec 2026): request-first enrolment form for PCCP and ACCP
+- New offering flag `confirm_first`: the enrolment form only requests a place. Nothing is charged; the team checks the entry requirements, confirms the place and sends the payment link. Uses the existing invoice-request path (status "Invoice requested"); the team email says "Enrolment request".
+- Enrolment fields can have a `group` (form section heading), a `show_if` (asked only when an earlier answer matches, for example the referrer's first and last name when "How did you hear about us?" is Referral) and type `email` (marks where the customer's email is asked).
+- PCCP/ACCP fields follow the client review: sponsor removed; qualification, experience and ICF credential added; organisation and gender optional (gender adds "Prefer not to say"); lead sources add YouTube, TikTok and Event or Expo; currency, payment plan, first-payment date and invoice name added. The agreement tick box is kept.
+- Site Blocks: new REST route `ez37/v1/invoice` (Request an invoice pop-up on the Enrol on a programme page). Saved under Leads, emailed to `EZ37_LEADS_NOTIFY_TO` (wp-config.php), acknowledgement to the contact.
+- Not run: PHPUnit and PHPCS (no PHP on the authoring machine). Run `composer test` before deployment.
+
 ### Added
 - Payments screen: rows-per-page filter (10 / 20 / 50 / 100) and export to CSV, Excel (.xlsx) and PDF, for the rows shown or all matching rows (max 5,000). Administrator-only, nonce-protected, logged without customer data; CSV/Excel cells are protected against spreadsheet formula injection. No new libraries.
 

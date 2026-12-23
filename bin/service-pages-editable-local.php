@@ -19,6 +19,7 @@ require_once __DIR__ . '/lib/ezsv-lib.php';
 
 $titles = array(
 	'partnerships'             => 'Partnerships (editable)',
+	'enrol-on-a-programme'     => 'Enrol on a programme (editable)',
 	'about'                    => 'About (editable)',
 	'testimonials'             => 'Testimonials (editable)',
 	'alumni'                   => 'EZ Coaching Alumni (editable)',

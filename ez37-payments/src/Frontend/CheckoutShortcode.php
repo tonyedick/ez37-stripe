@@ -91,7 +91,7 @@ final class CheckoutShortcode {
 
 		Styles::enqueue();
 
-		if ( null === $offering || ! $offering->is_purchasable( $mode ) || ( ! $offering->free && ! $this->config->can_accept_payments() ) ) {
+		if ( null === $offering || ! $offering->is_purchasable( $mode ) || ( ! $offering->free && ! $offering->confirm_first && ! $this->config->can_accept_payments() ) ) {
 			return Template::render(
 				'checkout-unavailable.php',
 				array( 'message' => __( 'This programme is not available for online purchase at the moment. Please contact us for details.', 'ez37-payments' ) )

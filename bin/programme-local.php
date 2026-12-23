@@ -72,6 +72,12 @@ if ( ! get_page_by_path( 'checkout', OBJECT, 'page' ) ) {
 	WP_CLI::warning( 'No /checkout/ page found. Run bin/pages-local.php.' );
 }
 $checkout = home_url( '/checkout/?offering=' . rawurlencode( $p['offering'] ) );
+if ( in_array( $key, array( 'pccp', 'accp', 'mcs' ), true ) ) { // 23 Dec 2026: Enrol buttons go to the 'Enrol on a programme' page
+	$enrol_hub = ezh_url( 'enrol-on-a-programme' );
+	if ( '#' !== $enrol_hub ) {
+		$checkout = $enrol_hub;
+	}
+}
 
 $case_imgs  = ezh_media_dir( 'case', '_ez37_case' );
 $abt_imgs   = ezh_media_dir( 'about', '_ez37_about' );
@@ -125,7 +131,7 @@ foreach ( $p['delivery'] as $d ) {
 if ( ! empty( $p['language'] ) ) {
 	$dl .= '<div><dt>Language of delivery</dt><dd>' . esc_html( $p['language'] ) . '</dd></div>';
 }
-$benefits_html = '<div class="ezpg-fee__block ezpg-rich"><h2>' . ( $p['benefits_h2'] ?? 'Benefits of the <span class="ez37-hl">Programme</span>' ) . '</h2>' . $checks( $ul( $p['benefits'] ) ) . '</div>';
+$benefits_html = '<div class="ezpg-fee__block ezpg-rich"><h2>' . ( $p['benefits_h2'] ?? 'Benefits of the <span class="ez37-hl">Programme</span>' ) . '</h2>' . ( $p['benefits_intro'] ?? '' ) . $checks( $ul( $p['benefits'] ) ) . '</div>';
 /* Overview of the programme: left column of Fee and Enrolment, right before the faculty. */
 $overview_html = empty( $p['overview'] ) ? '' : '<div class="ezpg-fee__block ezpg-fee__block--rule ezpg-rich"><h2>Overview of the <span class="ez37-hl">Programme</span></h2>' . $checks( $ul( $p['overview'] ) ) . '</div>';
 /* Course details: a small note under the sticky fee card. */
@@ -136,7 +142,7 @@ if ( ! empty( $p['cards_wc'] ) ) {
 	if ( empty( $p['wcards'] ) ) {
 		$sections[] = ezh_section( 'ezpg-about ezpg-about--cards', ezpg_cards_html( $p, $checks, $checkout ) );
 	}
-} else {
+} elseif ( empty( $p['no_about'] ) ) {
 	$sections[] = ezh_section(
 		'ezpg-about',
 		'<div class="ezpg-inner"><div class="ezpg-card ezpg-about__grid' . ( $badge_html ? '' : ' ezpg-about__grid--full' ) . '"><div class="ezpg-about__main"><span class="ezpg-eyebrow">' . esc_html( $p['eyebrow'] ?? 'Become a Coach the World Recognises' ) . '</span>' . $tabs_html( 'About the programme', $p['tabs_about'] ) . '<div class="ezpg-cta">' . $link_enrol . '</div></div>' . $badge_html . '</div></div>'
@@ -229,14 +235,14 @@ foreach ( $alumni_cards as $n => $c ) {
 		$tid = 'ezpg-tip-' . $n;
 		$tip = '<span class="ezpg-tip"><button type="button" class="ezpg-tip__btn" aria-describedby="' . $tid . '" aria-label="More about ' . esc_attr( $c[1] ) . '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/></svg></button><span class="ezpg-tip__box" role="tooltip" id="' . $tid . '">' . esc_html( $c[3] ) . '</span></span>';
 	}
-	$ac .= '<article class="ezpg-acard"><div class="ezpg-acard__img">' . ( ! empty( $alumni_imgs[ $c[0] ] ) ? '<img src="' . esc_url( $alumni_imgs[ $c[0] ] ) . '" alt="' . esc_attr( $c[1] ) . '" loading="lazy">' : '' ) . '</div><div class="ezpg-acard__head"><h3>' . esc_html( $c[1] ) . '</h3>' . $tip . '</div><p>' . esc_html( $c[2] ) . '</p></article>';
+	$ac .= '<article class="ezpg-acard"><div class="ezpg-acard__img">' . ( ! empty( $alumni_imgs[ $c[0] ] ) ? '<img src="' . esc_url( $alumni_imgs[ $c[0] ] ) . '" alt="' . esc_attr( $c[1] ) . '" loading="lazy">' : '' ) . '</div><div class="ezpg-acard__head"><h3>' . ( ezpg_alumni_link( $c[0] ) ? '<a class="ezpg-acard__link" href="' . esc_url( ezpg_alumni_link( $c[0] ) ) . '">' . esc_html( $c[1] ) . '</a>' : esc_html( $c[1] ) ) . '</h3>' . $tip . '</div><p>' . esc_html( $c[2] ) . '</p></article>';
 }
 $sections[] = ezh_section(
 	'ezpg-alumni',
 	'<div class="ezpg-inner"><span class="ezpg-eyebrow">After you graduate</span><h2>How We <span class="ez37-hl">Support Our Alumni</span></h2>
 	<p class="ezpg-alumni__lead">The graduation is a landmark event in the coach training calendar. It is a symbol of progression to the start of the next chapter in the life of a Certified Coach.</p>
 	<p class="ezpg-alumni__lead">We provide support to our alumni through a dedicated team led by an ICF credential coach, offering opportunities for alumni to demonstrate their coaching skills to clients and succeed as professional coaches.</p>
-	<div class="ezpg-alumni__grid">' . $ac . '</div></div>'
+	<div class="ezpg-alumni__grid">' . $ac . '</div><p class="ezpg-alumni__more"><a class="ezs-link" href="' . esc_url( ezh_url( 'alumni' ) ) . '">See what we offer our Alumni</a></p></div>'
 );
 }
 
@@ -280,6 +286,20 @@ $sections[] = ezh_section_faq(
 );
 
 /* 10. Closing CTA band (existing component) */
+if ( ! empty( $p['help_cta'] ) ) {
+	$hc   = is_array( $p['help_cta'] ) ? $p['help_cta'] : array();
+	$help = array(
+		'text'   => $hc['text'] ?? 'Not sure which level is right for you?',
+		'button' => $hc['button'] ?? 'Book a free one-hour call',
+		'url'    => ( 'checkout' === ( $hc['to'] ?? '' ) ) ? $checkout : ezh_calendly_url(),
+		'new'    => 'checkout' !== ( $hc['to'] ?? '' ),
+	);
+	/* PCCP and ACCP: pale band, 'Not sure which level?' and the main button (22 Dec 2026) */
+	$sections[] = ezh_section(
+		'ezpg-help',
+		'<div class="ezpg-inner"><div class="ezpg-help__in"><p>' . esc_html( $help['text'] ) . '</p><a class="ez37-btn" href="' . esc_url( $help['url'] ) . '"' . ( $help['new'] ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html( $help['button'] ) . '</a></div></div>'
+	);
+} else {
 $sections[] = ezh_section(
 	'ezp-enrol',
 	'<div class="ezh-wrap"><div class="ezp-enrol">
@@ -289,6 +309,7 @@ $sections[] = ezh_section(
 	<span class="ezp-enrol__note">' . ezh_i( 'lock' ) . 'Secure payment by Stripe</span></div>
 	</div></div>'
 );
+}
 
 $comp_js = file_exists( dirname( __DIR__ ) . '/design/ez37-components.js' ) ? (string) file_get_contents( dirname( __DIR__ ) . '/design/ez37-components.js' ) : '';
 if ( '' === $comp_js ) {

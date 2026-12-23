@@ -50,6 +50,7 @@ function ezsv_pages(): array {
 	$pages['testimonials'] = ezsv_testimonials();
 	$pages['alumni'] = ezsv_alumni();
 	$pages['partnerships'] = ezsv_partnerships();
+	$pages['enrol-on-a-programme'] = ezsv_enrol_hub();
 	/* Peer to Peer keeps its previous design (peer-local.php / peer-editable-local.php) with a new hero. ezsv_peer() is no longer used. */
 
 	// ---- Coaching (one page; #one-to-one, #team, #group) ----
@@ -496,4 +497,94 @@ function ezsv_partnerships(): array {
 	}
 	$out[] = ezsv_cta( 'Interested in partnering with us?' );
 	return $out;
+}
+
+
+/**
+ * "Enrol on a programme" hub (23 Dec 2026, from the review page and the deck's Payment slide). Linked from the Enrol buttons on the PCCP and ACCP pages
+ * and the Mentor coaching Enrol links on Coach Certification. Fees come from the payment plugin's catalogue, never typed here.
+ */
+/**
+ * "Request an invoice" pop-up (same pop-up as ICE2028 interest; ez37-site-blocks/assets/leads.js sends it to the REST route ez37/v1/invoice).
+ * The programme names must match INVOICE_PROGRAMMES in ez37-site-blocks/src/Leads.php. The team's address is set in wp-config.php (EZ37_LEADS_NOTIFY_TO).
+ */
+function ezsv_invoice_modal(): string {
+	$opts = '<option value="">Choose one</option>';
+	foreach ( array( 'Professional Coach Certification Programme', 'Advanced Coach Certification Programme', 'Mentor Coach Specialization (MCS) Training', 'Advanced Mentor Coaching Mastery Programme' ) as $o ) {
+		$opts .= '<option value="' . esc_attr( $o ) . '">' . esc_html( $o ) . '</option>';
+	}
+	return '<div class="ez37-modal" id="ezinv-modal" role="dialog" aria-modal="true" aria-labelledby="ezinv-title" hidden>'
+		. '<div class="ez37-modal__box"><button type="button" class="ez37-modal__close" data-ez37-close aria-label="Close">&times;</button>'
+		. '<h3 id="ezinv-title">Request an invoice</h3><p>Tell us a little about your organisation and we will send a quotation or an invoice.</p>'
+		. '<form class="ezlead__form ezlead__form--modal" data-ez37-lead="invoice" novalidate><div class="ezlead__fields">'
+		. '<label for="ezinv-o"><span>Organisation</span><input id="ezinv-o" type="text" name="org" placeholder="Your organisation" autocomplete="organization" required maxlength="150"></label>'
+		. '<label for="ezinv-n"><span>Contact name</span><input id="ezinv-n" type="text" name="name" placeholder="Your full name" autocomplete="name" required maxlength="100"></label>'
+		. '<label for="ezinv-e"><span>Email</span><input id="ezinv-e" type="email" name="email" placeholder="you@yourorganisation.com" autocomplete="email" required maxlength="190"></label>'
+		. '<label for="ezinv-p"><span>Programme</span><select id="ezinv-p" name="programme" required>' . $opts . '</select></label>'
+		. '<label for="ezinv-c"><span>Number of people</span><input id="ezinv-c" type="number" name="people" min="1" max="500" step="1" inputmode="numeric" placeholder="For example 5" required></label>'
+		. '<label for="ezinv-po"><span>Purchase order number <em>(if you have one)</em></span><input id="ezinv-po" type="text" name="po" maxlength="60" autocomplete="off"></label></div>'
+		. '<input class="ezlead__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
+		. '<div class="ezlead__row"><button type="submit" class="ez37-btn">Send request</button><a class="ezs-link ezlead__link" href="' . esc_url( ezh_url( 'privacy-policy' ) ) . '">How we use your details</a></div>'
+		. '<p class="ezlead__msg" role="status" aria-live="polite"></p></form></div></div>';
+}
+
+function ezsv_enrol_hub(): array {
+	$money = static function ( float $v ): string {
+		$t = number_format( $v, 2 );
+		return '$' . ( '.00' === substr( $t, -3 ) ? substr( $t, 0, -3 ) : $t );
+	};
+	$cat = null;
+	$cfg = dirname( __DIR__, 2 ) . '/ez37-payments/config/offerings.php';
+	if ( class_exists( '\\EZ37\\Payments\\Offerings\\OfferingCatalogue' ) && is_readable( $cfg ) ) {
+		$cat = \EZ37\Payments\Offerings\OfferingCatalogue::from_file( $cfg );
+	}
+	$fee = static function ( string $key, array $ns ) use ( $cat, $money ): string {
+		$o = $cat ? $cat->find( $key ) : null;
+		if ( ! $o ) {
+			return '';
+		}
+		$total = $o->amount / 100;
+		$part  = array();
+		foreach ( $ns as $i => $n ) {
+			$part[] = ( 0 === $i ? $n . ' payments of ' : $n . ' of ' ) . $money( $total / $n );
+		}
+		$plan = count( $part ) > 1 ? implode( ', ', array_slice( $part, 0, -1 ) ) . ' or ' . end( $part ) : $part[0];
+		return ' ' . $money( $total ) . ', or ' . $plan . '.';
+	};
+	$acc  = ezh_media_dir( 'accreditation', '_ez37_acc' );
+	$aamc = $acc['icf-aamc-official'] ?? ( $acc['icf-aamc'] ?? '' );
+	$ol   = static function ( array $a ): string {
+		return '<ol class="ezen-ol">' . implode( '', array_map( static function ( $t ) { return '<li>' . esc_html( $t ) . '</li>'; }, $a ) ) . '</ol>';
+	};
+
+	$hero = array(
+		'ezbc-hero ezbc-hero--plain',
+		'<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow">Coach Certification</p><h1>Enrol on a programme</h1><p>Tell us who is paying, and follow the steps for you.</p><a class="ez37-btn" href="#who-is-paying">Choose who is paying</a></div></div>',
+	);
+
+	$paying = '<h2 class="ezcc2-h2" id="who-is-paying">Who is paying?</h2><div class="ezen-pay">'
+		. '<div class="ezen-pcard"><h3>I am paying for myself</h3>' . $ol( array( 'Choose your programme and start date.', 'Complete the enrolment form.', 'We check the entry requirements and confirm your place.', 'Accept the enrolment agreement and pay online, in full or by instalments.', 'Receive your receipt and joining details by email.' ) ) . '<a class="ez37-btn" href="#programmes">Start enrolment</a></div>'
+		. '<div class="ezen-pcard"><h3>My organisation is paying</h3>' . $ol( array( 'Tell us the programme, the number of people and who to contact.', 'We send a quotation or an invoice.', 'Your organisation approves it and pays by bank transfer.', 'Each person completes their own enrolment form and agreement.', 'We send joining details to each person, and the receipt to your organisation.' ) ) . '<button type="button" class="ez37-btn" data-ez37-open="ezinv-modal">Request an invoice</button></div>'
+		. '</div>' . ezsv_invoice_modal();
+
+	$card = static function ( string $title, string $text, string $badge, string $see_label, string $see_url, string $enrol_url ): string {
+		return '<div class="ezbc-card ezcc2-card' . ( '' !== $badge ? ' ezcc2-card--badge' : '' ) . '"><div class="ezcc2-card__top">'
+			. ( '' !== $badge ? '<img class="ezcc2-badge" src="' . esc_url( $badge ) . '" alt="" loading="lazy">' : '' )
+			. '<div class="ezcc2-card__body"><h3>' . esc_html( $title ) . '</h3><p>' . esc_html( $text ) . '</p></div></div>'
+			. '<div class="ezen-links">' . ( '' !== $see_label ? '<a class="ezcc2-link" href="' . esc_url( $see_url ) . '">' . esc_html( $see_label ) . '</a>' : '' )
+			. '<a class="ez37-btn ezen-enrol" href="' . esc_url( $enrol_url ) . '">Enrol</a></div></div>';
+	};
+	$progs = '<h2 class="ezcc2-h2 ezcc2-h2--gap" id="programmes">Programmes you can enrol on</h2><div class="ezbc-cards ezbc-cards--2">'
+		. $card( 'Professional Coach Certification Programme', 'ICF-accredited, Level 1.' . $fee( 'pccp', array( 4 ) ), '', 'See the Level 1 programme', ezh_url( 'pccp' ), home_url( '/enrolment-form/?offering=pccp&paying=self' ) )
+		. $card( 'Advanced Coach Certification Programme', 'ICF-accredited, Level 2.' . $fee( 'accp', array( 3, 4, 5 ) ), '', 'See the Level 2 programme', ezh_url( 'accp' ), home_url( '/enrolment-form/?offering=accp&paying=self' ) )
+		. $card( 'Mentor Coach Specialization (MCS) Training', 'For experienced mentor coaches, in partnership with InPower One. EZ37 will send you the fees.', '', '', '', ezh_url( 'enrol-mcs' ) )
+		. $card( 'Advanced Mentor Coaching Mastery Programme', 'For credentialed coaches (ACC renewed, PCC, MCC). EZ37 will send you the fees.', $aamc, '', '', ezh_url( 'enrol-amcmp' ) )
+		. '</div>'
+		. ezsv_callout( 'Before you pay', 'All fees exclude VAT. You will see the full fee, the payment plan and the refund terms before you pay.' );
+
+	return array(
+		$hero,
+		array( 'ezbc-sec ezbc-sec--first ezcc2-sec', '<div class="ezbc-wrap">' . $paying . $progs . '</div>' ),
+		ezsv_cta( 'Looking for coaching or training for your team?' ),
+	);
 }

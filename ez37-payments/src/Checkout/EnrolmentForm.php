@@ -32,7 +32,20 @@ final class EnrolmentForm {
 		$clean = array();
 
 		foreach ( $fields as $field ) {
-			$key   = (string) $field['key'];
+			$key = (string) $field['key'];
+
+			// The customer's email is validated with the name (CheckoutInput); this field only marks where it is asked.
+			if ( 'email' === $field['type'] ) {
+				continue;
+			}
+
+			// A conditional field (for example the referrer's name) counts only when its earlier answer matches.
+			$show_if = $field['show_if'] ?? null;
+			if ( is_array( $show_if ) && ( $clean[ $show_if[0] ] ?? '' ) !== $show_if[1] ) {
+				$clean[ $key ] = '';
+				continue;
+			}
+
 			$value = is_string( $raw[ $key ] ?? null ) ? $raw[ $key ] : '';
 
 			if ( 'textarea' !== $field['type'] && 1 === preg_match( '/[\r\n]/', $value ) ) {

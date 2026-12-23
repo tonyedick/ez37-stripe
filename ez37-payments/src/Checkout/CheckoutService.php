@@ -82,6 +82,11 @@ final class CheckoutService {
 			return false;
 		}
 
+		// Request-first offerings never charge on this form: the team confirms the place, then sends the payment link.
+		if ( $offering->confirm_first ) {
+			return true;
+		}
+
 		foreach ( $offering->enrolment_fields as $field ) {
 			if ( self::PAYMENT_OPTION_FIELD === $field['key'] ) {
 				$answer = $input->enrolment[ self::PAYMENT_OPTION_FIELD ] ?? '';

@@ -360,7 +360,7 @@ final class PaymentsPage {
 			is_scalar( $answers['organisation'] ?? null ) ? (string) $answers['organisation'] : '',
 			is_scalar( $answers['phone'] ?? null ) ? (string) $answers['phone'] : '',
 			(string) $t['offering_name'],
-			is_scalar( $answers['payment_option'] ?? null ) ? (string) $answers['payment_option'] : '',
+			is_scalar( $answers['payment_option'] ?? ( $answers['payment_plan'] ?? null ) ) ? (string) ( $answers['payment_option'] ?? $answers['payment_plan'] ) : '', // payment_plan: request-first forms.
 			round( (int) $t['amount'] / 100, 2 ),
 			$currency,
 			self::status_label( (string) $t['payment_status'] ) . ( ! empty( $t['review_required'] ) ? ' (needs review)' : '' ),

@@ -61,13 +61,13 @@ function ezcc2_sections(): array {
 	$out[] = array(
 		'ezbc-sec ezbc-sec--first ezcc2-sec',
 		'<div class="ezbc-wrap" id="coach-certification"><h2 class="ezcc2-h2">Coach certification</h2><div class="ezbc-cards ezbc-cards--3">'
-		. ezcc2_card( 'Professional Coach Certification Programme', 'ICF-accredited, Level 1', '60 hours, including 10 hours of mentor coaching. Pathway to ACC.', 'See the Level 1 programme', ezh_url( 'pccp' ), $l1 )
-		. ezcc2_card( 'Advanced Coach Training', 'ICF-accredited, Level 2, Part 1', '70 hours, including 10 hours of mentor coaching. For coaches heading to PCC.', 'See the Level 2 programme', ezh_url( 'accp' ), $l2 )
-		. ezcc2_card( 'Advanced Coach Certification Programme', 'ICF-accredited, full Level 2', '130 hours over 10 months. Pathway to PCC.', 'See the Level 2 programme', ezh_url( 'accp' ), $l2 )
+		. ezcc2_card( 'Professional Coach Certification Programme', '', 'ICF-accredited, Level 1. 60 hours, including 10 hours of mentor coaching. Pathway to ACC.', 'See the Level 1 programme', ezh_url( 'pccp' ), $l1 )
+		. ezcc2_card( 'Advanced Coach Training', '', 'ICF-accredited, Level 2, Part 1. 70 hours, including 10 hours of mentor coaching. For coaches heading to PCC.', 'See the Level 2 programme', ezh_url( 'accp' ), $l2 )
+		. ezcc2_card( 'Advanced Coach Certification Programme', '', 'ICF-accredited, full Level 2. 130 hours over 10 months. Pathway to PCC.', 'See the Level 2 programme', ezh_url( 'accp' ), $l2 )
 		. '</div>'
 		. '<h2 class="ezcc2-h2 ezcc2-h2--gap" id="mentor-coaching">Mentor coaching</h2><div class="ezbc-cards ezbc-cards--2">'
-		. ezcc2_card( 'Mentor Coach Specialization (MCS) Training', '', '10-hour pathway. For experienced mentor coaches, via the Credit for Prior Learning route. Self-paced modules, live Learning Lab, rolling enrolment. In partnership with InPower One.', 'Enrol', ezh_url( 'enrol-mcs' ), '', 'mcs' )
-		. ezcc2_card( 'Advanced Mentor Coaching Mastery Programme', '', '60-hour programme. ICF Advanced Accreditation in Mentor Coaching, for credentialed coaches (ACC renewed, PCC, MCC). Live sessions with MCC faculty and observed practice.', 'Enrol', ezh_url( 'enrol-amcmp' ), $aamc )
+		. ezcc2_card( 'Mentor Coach Specialization (MCS) Training', '', '10-hour pathway. For experienced mentor coaches, via the Credit for Prior Learning route. Self-paced modules, live Learning Lab, rolling enrolment. In partnership with InPower One.', 'Enrol', ezh_url( 'enrol-on-a-programme' ), '', 'mcs' )
+		. ezcc2_card( 'Advanced Mentor Coaching Mastery Programme', '', '60-hour programme. ICF Advanced Accreditation in Mentor Coaching, for credentialed coaches (ACC renewed, PCC, MCC). Live sessions with MCC faculty and observed practice.', 'Enrol', ezh_url( 'enrol-on-a-programme' ), $aamc )
 		. '</div>'
 		. '<h2 class="ezcc2-h2 ezcc2-h2--gap">Who should attend</h2>'
 		. ezcc2_tickcards( array( 'Aspiring coaches and ICF credential seekers', 'Managers, leaders, HR, L&D and OD professionals', 'Professionals in career transition' ) )

@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( 'local' !== wp_get_environment_type() && false === strpos( home_url(), 'ddev.site' ) ) {
 	WP_CLI::error( 'Refusing to run: this does not look like the local DDEV site.' );
 }
-$slugs = array( 'assessments', 'facilitating-learning', 'coaching-skills-training', 'about', 'testimonials', 'peer-to-peer-coaching', 'partnerships', 'contact-us', 'pccp', 'accp', 'solutions', 'home' );
+$slugs = array( 'assessments', 'facilitating-learning', 'coaching-skills-training', 'about', 'testimonials', 'peer-to-peer-coaching', 'partnerships', 'contact-us', 'pccp', 'accp', 'solutions', 'home', 'coach-certification', 'mcs' );
 foreach ( $slugs as $slug ) {
 	foreach ( array( '', '-editable' ) as $mode ) {
 		$src_slug = $slug . $mode . '-v2';

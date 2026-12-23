@@ -11,6 +11,12 @@
 		function say(t, ok) { if (msg) { msg.textContent = t; msg.className = 'ezlead__msg ' + (ok ? 'is-ok' : 'is-err'); } }
 		if (!name) { say('Please enter your name.', false); form.elements.name.focus(); return; }
 		if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Please enter a valid email address.', false); form.elements.email.focus(); return; }
+		if (form.getAttribute('data-ez37-lead') === 'invoice') {
+			if (!form.elements.org.value.trim()) { say('Please enter your organisation.', false); form.elements.org.focus(); return; }
+			if (!form.elements.programme.value) { say('Please choose a programme.', false); form.elements.programme.focus(); return; }
+			var n = form.elements.people.value.trim();
+			if (!/^[0-9]+$/.test(n) || +n < 1 || +n > 500) { say('Please enter how many people will attend (1 to 500).', false); form.elements.people.focus(); return; }
+		}
 		var src = form.elements.source;
 		if (src) {
 			if (!src.value) { say('Please tell us how you heard about us.', false); src.focus(); return; }

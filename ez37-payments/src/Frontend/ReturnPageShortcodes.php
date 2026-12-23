@@ -152,7 +152,7 @@ final class ReturnPageShortcodes {
 		return '<div class="ez37-status ez37-status--paid" role="status">'
 			. '<h2 class="ez37-status__title">' . esc_html__( 'Enrolment received', 'ez37-payments' ) . '</h2>'
 			. '<p>' . esc_html( sprintf( /* translators: %s: programme name */ __( 'Thank you for enrolling in the %s. We have your details and your acceptance of the Enrolment Agreement.', 'ez37-payments' ), $name ) ) . '</p>'
-			. '<p>' . esc_html__( 'You have not been charged. Our team will contact you shortly with an invoice based on the payment option you chose. A confirmation has also been sent to your email.', 'ez37-payments' ) . '</p>'
+			. '<p>' . esc_html__( 'You have not been charged. Our team will check your details and confirm your place. Once it is confirmed we will email you a payment link. A confirmation has also been sent to your email.', 'ez37-payments' ) . '</p>'
 			. '</div>';
 	}
 }

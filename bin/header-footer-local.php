@@ -151,6 +151,8 @@ $case_pages = array(
 	'about-old-editable' => 'About (old design, editable)',
 	'coaching'                                 => 'Coaching',
 	'coaching-editable'                        => 'Coaching (editable)',
+	'enrol-on-a-programme'                    => 'Enrol on a programme',
+	'enrol-on-a-programme-editable'           => 'Enrol on a programme (editable)',
 	'case-studies-editable'                    => 'Results (editable)',
 	'alumni-editable'                          => 'EZ Coaching Alumni (editable)',
 	'peer-to-peer-coaching-old'                => 'EZ Peer to Peer Coaching (old design)',
@@ -280,7 +282,7 @@ if ( $components ) {
 	$condition_ids[] = (int) $components->ID;
 }
 // Payment flow pages (made by pages-local.php) also carry the new header/footer.
-foreach ( array( 'checkout', 'payment-complete', 'payment-cancelled', 'enrolment-received' ) as $pay_slug ) {
+foreach ( array( 'checkout', 'payment-complete', 'payment-cancelled', 'enrolment-received', 'enrolment-form' ) as $pay_slug ) {
 	$pay_page = get_page_by_path( $pay_slug, OBJECT, 'page' );
 	if ( $pay_page ) {
 		$condition_ids[] = (int) $pay_page->ID;

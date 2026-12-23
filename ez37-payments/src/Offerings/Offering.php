@@ -30,6 +30,7 @@ final class Offering {
 	 * @param list<array<string, mixed>> $enrolment_fields Extra fields collected before payment (validated by OfferingCatalogue).
 	 * @param string                $agreement_key Agreement the customer must accept before paying, or "".
 	 * @param bool                  $free       True for a free registration: no payment, no Stripe; the form is stored and the team follows up.
+	 * @param bool                  $confirm_first True when the form is only a request: nothing is charged, the team checks the details, confirms the place and then sends the payment link.
 	 */
 	public function __construct(
 		public readonly string $key,
@@ -42,7 +43,8 @@ final class Offering {
 		public readonly array $fulfilment,
 		public readonly array $enrolment_fields = array(),
 		public readonly string $agreement_key = '',
-		public readonly bool $free = false
+		public readonly bool $free = false,
+		public readonly bool $confirm_first = false
 	) {}
 
 	/**
@@ -62,7 +64,7 @@ final class Offering {
 	 * @param string $mode "test" or "live".
 	 */
 	public function is_purchasable( string $mode ): bool {
-		return $this->active && ( $this->free || null !== $this->price_id( $mode ) );
+		return $this->active && ( $this->free || $this->confirm_first || null !== $this->price_id( $mode ) );
 	}
 
 	/**

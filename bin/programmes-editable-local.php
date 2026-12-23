@@ -130,6 +130,12 @@ foreach ( $programmes as $key => $p ) {
 	}
 	$page     = $page_for( $p['page'], $p['title'] );
 	$checkout = home_url( '/checkout/?offering=' . rawurlencode( $p['offering'] ) );
+	if ( in_array( $key, array( 'pccp', 'accp', 'mcs' ), true ) ) { // 23 Dec 2026: Enrol buttons go to the 'Enrol on a programme' page
+		$enrol_hub = ezh_url( 'enrol-on-a-programme' );
+		if ( '#' !== $enrol_hub ) {
+			$checkout = $enrol_hub;
+		}
+	}
 	$offering = $catalogue ? $catalogue->find( $p['offering'] ) : null;
 	if ( ! $offering ) {
 		WP_CLI::warning( 'Offering "' . $p['offering'] . '" not found in config/offerings.php: no price will show for ' . $key . '.' );
@@ -205,7 +211,7 @@ foreach ( $programmes as $key => $p ) {
 		if ( empty( $p['wcards'] ) ) {
 			$sections[] = ezn_section( 'ezpg-about ezpg-about--cards', array( ezn_widget( 'html', array( 'html' => ezpg_cards_html( $p, $checks, $checkout ) ) ) ) );
 		}
-	} else {
+	} elseif ( empty( $p['no_about'] ) ) {
 		$main = array(
 			ezn_text( '<p>' . esc_html( $p['eyebrow'] ?? 'Become a Coach the World Recognises' ) . '</p>', 'ezpg-eyebrow' ),
 			$tabs_native( $p['tabs_about'], 'ezpg-linetabs' ),
@@ -276,7 +282,7 @@ foreach ( $programmes as $key => $p ) {
 			str_replace( '<ol class="ezpg-how">', '<ol>', $p['how'] ?? '<ol><li><b>Share your details</b><span>A short enrolment form with your contact details and what you hope to achieve.</span></li><li><b>Read and accept the Enrolment Agreement</b><span>It opens in a side panel so you never leave the form. Your acceptance is recorded with your order.</span></li><li><b>Pay securely on Stripe</b><span>Your card details go to Stripe, never to us. You are charged in US dollars.</span></li></ol>' ),
 			'ezpg-how'
 		),
-		ezn_con( array( ezn_heading( $p['benefits_h2'] ?? 'Benefits of the <span class="ez37-hl">Programme</span>', 'h2' ), ezn_text( $ul( $p['benefits'] ), 'ezpg-rich' ) ), 'ezpg-fee__block' ),
+		ezn_con( array( ezn_heading( $p['benefits_h2'] ?? 'Benefits of the <span class="ez37-hl">Programme</span>', 'h2' ), ezn_text( ( $p['benefits_intro'] ?? '' ) . $ul( $p['benefits'] ), 'ezpg-rich' ) ), 'ezpg-fee__block' ),
 	);
 	if ( ! empty( $p['overview'] ) ) {
 		$left[] = ezn_con( array( ezn_heading( 'Overview of the <span class="ez37-hl">Programme</span>', 'h2' ), ezn_text( $ul( $p['overview'] ), 'ezpg-rich' ) ), 'ezpg-fee__block ezpg-fee__block--rule' );
@@ -338,7 +344,7 @@ foreach ( $programmes as $key => $p ) {
 		$cards = array();
 		foreach ( $alumni_cards as $c ) {
 			$text    = '<p>' . esc_html( $c[2] ) . '</p>';
-			$head    = array( ezn_heading( $c[1], 'h3' ) );
+			$head    = array( ezn_heading( $c[1], 'h3', '', ezpg_alumni_link( $c[0] ) ) );
 			if ( ! empty( $c[3] ) ) {
 				// The "i" button shows the longer text in a dark popup on hover or keyboard focus (pure CSS, no script).
 				$head[] = ezn_con(
@@ -368,6 +374,7 @@ foreach ( $programmes as $key => $p ) {
 						ezn_text( '<p>The graduation is a landmark event in the coach training calendar. It is a symbol of progression to the start of the next chapter in the life of a Certified Coach.</p>', 'ezpg-alumni__lead' ),
 						ezn_text( '<p>We provide support to our alumni through a dedicated team led by an ICF credential coach, offering opportunities for alumni to demonstrate their coaching skills to clients and succeed as professional coaches.</p>', 'ezpg-alumni__lead' ),
 						ezn_con( $cards, 'ezpg-alumni__grid' ),
+						ezn_text( '<p><a class="ezs-link" href="' . esc_url( ezh_url( 'alumni' ) ) . '">See what we offer our Alumni</a></p>', 'ezpg-alumni__more' ),
 					)
 				),
 			)
@@ -416,7 +423,34 @@ foreach ( $programmes as $key => $p ) {
 	);
 	$sections[] = ezn_section_faq( $faq );
 
-	/* 13. Closing call to action */
+	/* 13. Closing call to action (PCCP and ACCP: 'Not sure which level?' band) */
+	if ( ! empty( $p['help_cta'] ) ) {
+		$hc   = is_array( $p['help_cta'] ) ? $p['help_cta'] : array();
+		$help = array(
+			'text'   => $hc['text'] ?? 'Not sure which level is right for you?',
+			'button' => $hc['button'] ?? 'Book a free one-hour call',
+			'url'    => ( 'checkout' === ( $hc['to'] ?? '' ) ) ? $checkout : ezh_calendly_url(),
+			'new'    => 'checkout' !== ( $hc['to'] ?? '' ),
+		);
+		$sections[] = ezn_section(
+			'ezpg-help',
+			array(
+				ezn_con(
+					array(
+						ezn_con(
+							array(
+								ezn_text( '<p>' . esc_html( $help['text'] ) . '</p>', 'ezpg-help__t' ),
+								ezn_button( $help['button'], $help['url'], 'ez37-btn', $help['new'] ),
+							),
+							'ezpg-help__in',
+							array( 'flex_direction' => 'row' )
+						),
+					),
+					'ezpg-inner'
+				),
+			)
+		);
+	} else {
 	$sections[] = ezn_section(
 		'ezp-enrol-sec',
 		array(
@@ -441,6 +475,7 @@ foreach ( $programmes as $key => $p ) {
 			),
 		)
 	);
+	}
 
 	$sections = array_slice( $sections, 0, $show );
 	ezn_save_page( $page->ID, $sections, 'programmes' );

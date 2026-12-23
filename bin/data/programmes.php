@@ -72,6 +72,7 @@ $programmes = array(
 		'crumb'    => array( array( 'Solutions', ezh_url( 'solutions' ) ), array( 'Coach Certification', ezh_url( 'coach-certification' ) ), 'PCCP' ),
 		'lead'     => 'Coach training that prepares you for the ICF Associate Certified Coach (ACC) credential. Sixteen weeks of live, interactive online learning with ICF-credentialed facilitators.',
 		'hero_eyebrow' => 'ICF-accredited, Level 1',
+	'help_cta'    => true,
 		'cards_wc'  => true, // three cards instead of tabs (PCCP only)
 		'glance'    => array( array( 'Length', '16 weeks' ), array( 'Contact hours', '60, including 10 hours of mentor coaching' ), array( 'Delivery', 'Online, live and interactive' ), array( 'Language', 'English' ), array( 'Next cohort', 'Onboarding 9 May 2027' ), array( 'Fee', '{fee}' ), array( 'Instalments', '{instalments:4}' ) ), // 22 Dec 2026: navy hero with the badge on the right, and a "Programme at a glance" section instead of the facts strip under the hero.
 		'facts'    => array(
@@ -146,6 +147,7 @@ $programmes['accp'] = array(
 	'crumb'      => array( array( 'Solutions', ezh_url( 'solutions' ) ), array( 'Coach Certification', ezh_url( 'coach-certification' ) ), 'ACCP' ),
 	'lead'       => 'Coach training that prepares you for the ICF Professional Certified Coach (PCC) credential. You learn to demonstrate the ICF Core Competencies at an advanced level.',
 	'hero_eyebrow' => 'ICF-accredited, Level 2',
+	'help_cta'    => true,
 	'cards_wc'   => true,
 	'wcards'     => array( 'h2' => 'Practice and evaluation', 'groups' => array(
 		array( 'Coaching practice', 'Regular opportunities to coach peers and clients. Facilitators observe your sessions and give verbal and written feedback in line with the ICF PCC Markers.' ),
@@ -308,6 +310,19 @@ $programmes['mcs'] = array(
 	'crumb'       => array( array( 'Solutions', ezh_url( 'solutions' ) ), array( 'Mentor Coaching', ezh_url( 'mentor-coaching' ) ), 'MCS Training' ),
 	'lead'        => 'An ICF-accredited 10-hour programme for experienced mentor coaches seeking the new ICF Mentor Coach Specialization (MCS) credential.',
 	'badge_key'   => '',
+	'hero_eyebrow' => 'ICF-accredited, 10-hour pathway',
+	'help_cta'    => array( 'text' => 'Ready To Pursue Your MCS Credential?', 'button' => 'Enrol Now', 'to' => 'checkout' ),
+	'glance'      => array(
+		array( 'Duration', '10 hours' ),
+		array( 'Delivery', '8.5 self-paced and 1.5 live' ),
+		array( 'Accreditation', 'ICF accredited' ),
+		array( 'Pathway', 'Credit for Prior Learning Pathway' ),
+		array( 'Credentials', 'ACC, PCC and MCC' ),
+		array( 'Who it is for', 'Experienced mentor coaches' ),
+		array( 'Enrolment', 'Open' ),
+		array( 'Offer', 'End of year early bird offer' ),
+		array( 'Fee', '{fee}' ),
+	),
 	'eyebrow'     => '10-Hour Pathway',
 	'fee_note'    => 'End of year early bird fee (standard fee $525)',
 	'strip_note'  => 'End of year early bird offer',
@@ -327,7 +342,9 @@ $programmes['mcs'] = array(
 	'modules'     => array(),
 	'overview'    => array(),
 	'language'    => '',
-	'benefits'    => array( 'Meets the 10-hour accredited-education requirement for your MCS eligibility', 'Provides formal recognition and market differentiation', 'Deepens your coaching practice through feedback and reflective learning', 'Led by ICF Master Certified Coaches (MCCs) with global expertise', 'Focused 10-hour curriculum: 8.5 hours self-paced and 1.5 hours live', 'Practice providing developmental feedback using real coaching recordings', 'Tailored for experienced ACC (renewed), PCC, and MCC coaches', 'Prepares participants for MCS credential responsibilities and standards' ),
+	'benefits_intro' => '<p>The Mentor Coach Specialization training is a practice-focused, feedback-driven offering that strengthens coaches&rsquo; ability to understand and apply the ICF Core Competencies, the Code of Ethics, and credential-level performance expectations, with particular emphasis on recognising and coaching to standards while understanding the distinctions between ACC, PCC and MCC.</p><p>It also prepares participants for the ICF Mentor Coach Specialization (MCS) credential, where mentor coaching is becoming a regulated, competency-based professional pathway.</p>',
+	'no_about'    => true,
+	'benefits'    => array( 'Focused 10-hour curriculum: 8.5 hours self-paced and 1.5 hours live', 'Practice providing developmental feedback using real coaching recordings', 'Tailored for experienced ACC (renewed), PCC, and MCC coaches', 'Prepares participants for MCS credential responsibilities and standards' ),
 	'delivery'    => array( array( 'Duration', '10 hours' ), array( 'Language', 'English' ) ),
 	'weekend'     => 'coaching@ez37solutions.org',
 	'info'        => array(),
@@ -414,4 +431,15 @@ function ezpg_cards_html( array $p, callable $checks, string $checkout ): string
 		$cards .= '<div class="ezpg-wcard"><h3>' . esc_html( $g[0] ) . '</h3><div class="ezpg-rich">' . $body . '</div></div>';
 	}
 	return '<div class="ezpg-inner">' . ( '' !== $h2 ? '<h2 class="ezpg-glance__h">' . esc_html( $h2 ) . '</h2>' : '' ) . '<div class="ezpg-wcards">' . $cards . '</div></div>';
+}
+
+
+/* Where each alumni card title links to (22 Dec 2026). LinkedIn community has no public URL yet, so it goes to the Alumni page. */
+function ezpg_alumni_link( string $key ): string {
+	$map = array(
+		'linkedin-alumni'       => ezh_url( 'alumni' ),
+		'peer-to-peer-coaching' => ezh_url( 'peer-to-peer-coaching' ),
+		'credential-accelerator' => ezh_url( 'alumni' ) . '#credential-accelerator-programme',
+	);
+	return $map[ $key ] ?? '';
 }

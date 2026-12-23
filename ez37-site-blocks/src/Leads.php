@@ -7,6 +7,8 @@
  * - Every brochure request also needs "How did you hear about us?" (required) and is kept on this website as a private "Lead" entry
  *   (lead source, form, page, UTM tags, date). Brevo is not used for lead sources.
  * - ICE2028: name, email and organisation go to their own Brevo list.
+ * - Invoice request ("My organisation is paying", Enrol on a programme page): organisation, contact, email, programme, number of people and an optional
+ *   purchase order number. Kept as a private "Lead" entry and emailed to the EZ37 team; the contact gets a short acknowledgement. Not sent to Brevo.
  *
  * Brevo settings are NOT stored in the code. Put them in wp-config.php (or the server environment):
  *   EZ37_BREVO_API_KEY            Brevo API key (v3). Never commit it.
@@ -14,6 +16,7 @@
  *   EZ37_BREVO_LIST_MAILING       numeric id of the list "Mailing list"
  *   EZ37_BREVO_LIST_ICE2028       numeric id of the list "ICE2028 interest"
  *   EZ37_BREVO_ORG_ATTRIBUTE      optional, Brevo attribute that holds the organisation (default COMPANY)
+ *   EZ37_LEADS_NOTIFY_TO          who receives invoice requests (an email address). Without it the WordPress admin email is used.
  * Without an API key the forms still work (the brochure is still emailed) and Brevo is skipped with a log line.
  *
  * @package EZ37\Blocks
@@ -48,7 +51,7 @@ final class Leads {
 	}
 
 	public static function routes(): void {
-		foreach ( array( 'brochure' => 'handle_brochure', 'ice2028' => 'handle_ice' ) as $path => $cb ) {
+		foreach ( array( 'brochure' => 'handle_brochure', 'ice2028' => 'handle_ice', 'invoice' => 'handle_invoice' ) as $path => $cb ) {
 			register_rest_route(
 				self::NS,
 				'/' . $path,
@@ -105,6 +108,80 @@ final class Leads {
 		return new \WP_REST_Response( array( 'ok' => true, 'message' => 'Thank you. We will tell you as soon as ICE2028 details are ready.' ), 200 );
 	}
 
+	/** Programmes an organisation can ask an invoice for (same names as the Enrol on a programme page). */
+	private const INVOICE_PROGRAMMES = array(
+		'Professional Coach Certification Programme',
+		'Advanced Coach Certification Programme',
+		'Mentor Coach Specialization (MCS) Training',
+		'Advanced Mentor Coaching Mastery Programme',
+	);
+
+	public static function handle_invoice( \WP_REST_Request $req ) {
+		$in = self::read_input( $req );
+		if ( $in instanceof \WP_REST_Response ) {
+			return $in;
+		}
+		if ( '' === $in['org'] ) {
+			return new \WP_REST_Response( array( 'ok' => false, 'message' => 'Please enter your organisation.' ), 422 );
+		}
+		$programme = sanitize_text_field( (string) $req->get_param( 'programme' ) );
+		if ( ! in_array( $programme, self::INVOICE_PROGRAMMES, true ) ) {
+			return new \WP_REST_Response( array( 'ok' => false, 'message' => 'Please choose a programme.' ), 422 );
+		}
+		$people_raw = trim( (string) $req->get_param( 'people' ) );
+		$people     = ctype_digit( $people_raw ) ? (int) $people_raw : 0;
+		if ( $people < 1 || $people > 500 ) {
+			return new \WP_REST_Response( array( 'ok' => false, 'message' => 'Please enter how many people will attend (a whole number, 1 to 500).' ), 422 );
+		}
+		$po = sanitize_text_field( (string) $req->get_param( 'po' ) );
+		if ( mb_strlen( $po ) > 60 ) {
+			return new \WP_REST_Response( array( 'ok' => false, 'message' => 'Please shorten the purchase order number.' ), 422 );
+		}
+
+		self::store_entry(
+			'invoice',
+			$in,
+			array( 'source' => '', 'referrer' => '', 'other' => '' ),
+			false,
+			$req,
+			array( 'programme' => $programme, 'people' => (string) $people, 'po_number' => $po )
+		);
+
+		// Tell the EZ37 team (best effort: the request is already saved under Leads in WordPress).
+		$to = trim( self::setting( 'EZ37_LEADS_NOTIFY_TO' ) );
+		if ( '' === $to || ! is_email( $to ) ) {
+			$to = (string) get_option( 'admin_email' );
+			error_log( '[EZ37 leads] EZ37_LEADS_NOTIFY_TO is not set: invoice request sent to the WordPress admin email.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
+		$lines = array(
+			'A new invoice request was received from the Enrol on a programme page. Nothing has been charged.',
+			'',
+			'Organisation: ' . $in['org'],
+			'Contact name: ' . $in['name'],
+			'Email: ' . $in['email'],
+			'Programme: ' . $programme,
+			'Number of people: ' . $people,
+			'Purchase order number: ' . ( '' !== $po ? $po : 'none given' ),
+			'',
+			'Next step: send a quotation or an invoice. The request is also listed under Leads in WordPress.',
+		);
+		$sent = wp_mail( $to, 'Invoice request: ' . $programme . ' (' . $in['org'] . ')', implode( "\n", $lines ), array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $in['email'] ) );
+		if ( ! $sent ) {
+			error_log( '[EZ37 leads] The invoice request notice could not be emailed (the request is saved under Leads).' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
+
+		// Short acknowledgement to the contact.
+		$first = trim( (string) strtok( $in['name'], ' ' ) );
+		wp_mail(
+			$in['email'],
+			'We have received your invoice request',
+			"Hello {$first},\n\nThank you. We have received your request for an invoice for {$programme} ({$people} " . ( 1 === $people ? 'person' : 'people' ) . ").\n\nWe will send you a quotation or an invoice shortly.\n\nThe EZ37 Solutions team\n",
+			array( 'Content-Type: text/plain; charset=UTF-8' )
+		);
+
+		return new \WP_REST_Response( array( 'ok' => true, 'message' => 'Thank you. We have your request and will send you a quotation or an invoice shortly.' ), 200 );
+	}
+
 	/* ------------------------------------------------------------------ helpers */
 
 	/** Validates the common fields. Returns the clean values, or an error response. */
@@ -159,7 +236,7 @@ final class Leads {
 	}
 
 	/** Keeps every request on this website (not in Brevo): a private "Lead" entry with the lead source, form name, page, UTM tags and date. */
-	private static function store_entry( string $form, array $in, array $src, bool $consent, \WP_REST_Request $req ): void {
+	private static function store_entry( string $form, array $in, array $src, bool $consent, \WP_REST_Request $req, array $extra = array() ): void {
 		$id = wp_insert_post(
 			array(
 				'post_type'   => 'ez37_lead',
@@ -186,6 +263,9 @@ final class Leads {
 			'utm_medium'   => sanitize_text_field( (string) $req->get_param( 'utm_medium' ) ),
 			'utm_campaign' => sanitize_text_field( (string) $req->get_param( 'utm_campaign' ) ),
 		);
+		foreach ( $extra as $k => $v ) {
+			$meta[ $k ] = $v; // form-specific answers (for example the invoice request: programme, people, po_number).
+		}
 		foreach ( $meta as $k => $v ) {
 			update_post_meta( $id, '_ez37_' . $k, $v );
 		}

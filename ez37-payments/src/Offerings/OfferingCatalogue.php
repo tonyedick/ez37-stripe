@@ -36,7 +36,7 @@ final class OfferingCatalogue {
 	/**
 	 * Enrolment field types the checkout form can render.
 	 */
-	public const FIELD_TYPES = array( 'text', 'tel', 'select', 'textarea' );
+	public const FIELD_TYPES = array( 'text', 'tel', 'select', 'textarea', 'email' );
 
 	/**
 	 * Valid offerings keyed by offering key.
@@ -151,6 +151,12 @@ final class OfferingCatalogue {
 			$free       = false;
 		}
 
+		$confirm_first = $definition['confirm_first'] ?? false;
+		if ( ! is_bool( $confirm_first ) ) {
+			$problems[]    = 'confirm_first must be true or false';
+			$confirm_first = false;
+		}
+
 		$amount = $definition['amount'] ?? null;
 		if ( $free ) {
 			// A free registration never reaches Stripe, so it must not carry a price.
@@ -211,7 +217,8 @@ final class OfferingCatalogue {
 			(array) $fulfilment,
 			$enrolment_fields,
 			$agreement_key,
-			$free
+			$free,
+			$confirm_first
 		);
 	}
 
@@ -219,7 +226,10 @@ final class OfferingCatalogue {
 	 * Validate the optional enrolment field definitions.
 	 *
 	 * Each field: key (a-z, 0-9, underscore), label, type (see FIELD_TYPES),
-	 * required (bool), optional max (length), options (select), autocomplete.
+	 * required (bool), optional max (length), options (select), autocomplete, half (half width),
+	 * group (heading of the form section the field sits under) and show_if (array( field key, value ):
+	 * the field is asked, and required, only when that earlier field has that value).
+	 * Type "email" marks where the customer's email address is asked (it is validated as customer_email, not as an enrolment answer).
 	 *
 	 * @param mixed        $raw      Definition value.
 	 * @param list<string> $problems Problems list, appended to.
@@ -264,6 +274,16 @@ final class OfferingCatalogue {
 				return array();
 			}
 
+			$show_if = null;
+			if ( isset( $field['show_if'] ) ) {
+				$cond = is_array( $field['show_if'] ) ? array_values( $field['show_if'] ) : array();
+				if ( 2 !== count( $cond ) || ! is_string( $cond[0] ) || ! is_string( $cond[1] ) ) {
+					$problems[] = sprintf( 'enrolment field "%s" has an invalid show_if (use array( field key, value ))', $key );
+					return array();
+				}
+				$show_if = array( $cond[0], $cond[1] );
+			}
+
 			$seen[ $key ] = true;
 			$fields[]     = array(
 				'key'          => $key,
@@ -274,6 +294,8 @@ final class OfferingCatalogue {
 				'max'          => $max,
 				'autocomplete' => is_string( $field['autocomplete'] ?? null ) ? $field['autocomplete'] : '',
 				'half'         => true === ( $field['half'] ?? false ),
+				'group'        => is_string( $field['group'] ?? null ) ? trim( $field['group'] ) : '',
+				'show_if'      => $show_if,
 			);
 		}
 
