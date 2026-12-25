@@ -57,7 +57,7 @@ if ( class_exists( '\EZ37\Payments\Offerings\OfferingCatalogue' ) && is_readable
 	$catalogue = \EZ37\Payments\Offerings\OfferingCatalogue::from_file( $cfg_path );
 	$offering  = $catalogue->find( $p['offering'] );
 	if ( $offering ) {
-		$price   = $offering->formatted_price();
+		$price   = '[[ez37price:' . $offering->key . ']]'; // 24 Dec 2026: filled in with the live fee when the page is shown.
 		$buyable = null !== $offering->price_id( 'test' ) || null !== $offering->price_id( 'live' );
 		if ( ! $buyable ) {
 			WP_CLI::warning( 'Offering "' . $p['offering'] . '" has no Stripe Price ID yet. Create the Price in the Stripe sandbox and add it to config/offerings.php, otherwise checkout shows "not available".' );

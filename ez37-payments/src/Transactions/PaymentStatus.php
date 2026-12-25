@@ -44,6 +44,9 @@ enum PaymentStatus: string {
 	/** A free registration (no payment involved): stored, and the EZ37 team follows up. */
 	case Registered = 'registered';
 
+	/** The team confirmed the place and sent a payment link: a NEW pending order was created for the payment; this request is closed. */
+	case LinkSent = 'link_sent';
+
 	/**
 	 * States this status may move to.
 	 *
@@ -53,7 +56,8 @@ enum PaymentStatus: string {
 		return match ( $this ) {
 			self::Pending    => array( self::Processing, self::Paid, self::Failed, self::Expired ),
 			self::Processing => array( self::Paid, self::Failed ),
-			self::Paid, self::Failed, self::Expired, self::InvoiceRequested, self::Registered => array(),
+			self::InvoiceRequested => array( self::LinkSent ),
+			self::Paid, self::Failed, self::Expired, self::Registered, self::LinkSent => array(),
 		};
 	}
 

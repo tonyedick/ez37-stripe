@@ -1,0 +1,18 @@
+/* Bridge for pages converted from hand-written HTML to native widgets by bin/lib/ezn-convert-lib.php (24 Dec 2026). */
+/* A card that was one <a>: the link now sits on its last line of text and is stretched over the whole card. */
+.ez37 .ezn-linkcard { position: relative; text-decoration: none; color: inherit; }
+.ez37 .ezn-linkcard a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+/* Converted containers: keep the layout the stylesheet gives them (Elementor adds its own flex defaults). */
+.ez37.ezn .e-con { --gap: 0px; --row-gap: 0px; --column-gap: 0px; }
+.ez37.ezn .e-con > .elementor-widget { min-width: 0; }
+/* Rich text that replaced a list or FAQ item keeps the list look of the original. */
+.ez37 .elementor-widget-text-editor ul, .ez37 .elementor-widget-text-editor ol { margin: 0; }
+
+/* Bold / italic text that was <b> / <i>: the weight sits on the widget. */
+.ez37 .ezn-b .elementor-heading-title { font-weight: 600; }
+.ez37 .ezn-i .elementor-heading-title { font-style: italic; }
+/* Home: "If this is your challenge" cards: pale quote tile above a navy bar (label left, arrow right). */
+.ez37 .ezch .ezch__bar .elementor-heading-title { font: 600 clamp(15px, 1.2vw, 18px)/1.25 Inter, sans-serif; color: #fff; text-align: left; }
+.ez37 .ezch .ezch__bar { align-items: center; justify-content: space-between; }
+.ez37 .ezch .ezch__q { flex: 1; text-align: left; }
+.ez37 .ezch .ezch__q .elementor-heading-title { font: inherit; color: inherit; text-align: left; }

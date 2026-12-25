@@ -182,7 +182,7 @@ $hero = array(
 	'ezbc-hero ezbc-hero--plain ezbc-hero--slim',
 	'<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow">Contact</p><h1>Contact Us</h1><p>Get in touch with the EZ37 team.</p></div></div>',
 );
-$sections[] = ezn_section( $hero[0], array( ezn_widget( 'html', array( 'html' => $hero[1] ) ) ) );
+$sections[] = ezn_section( $hero[0], ezn_h2n( $hero[1] ) );
 $sections[] = ezn_section(
 	'ezc2',
 	array(

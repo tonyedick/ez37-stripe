@@ -509,7 +509,7 @@ function ezsv_partnerships(): array {
  * The programme names must match INVOICE_PROGRAMMES in ez37-site-blocks/src/Leads.php. The team's address is set in wp-config.php (EZ37_LEADS_NOTIFY_TO).
  */
 function ezsv_invoice_modal(): string {
-	$opts = '<option value="">Choose one</option>';
+	$opts = '<option value="">- Select</option>';
 	foreach ( array( 'Professional Coach Certification Programme', 'Advanced Coach Certification Programme', 'Mentor Coach Specialization (MCS) Training', 'Advanced Mentor Coaching Mastery Programme' ) as $o ) {
 		$opts .= '<option value="' . esc_attr( $o ) . '">' . esc_html( $o ) . '</option>';
 	}
@@ -543,13 +543,8 @@ function ezsv_enrol_hub(): array {
 		if ( ! $o ) {
 			return '';
 		}
-		$total = $o->amount / 100;
-		$part  = array();
-		foreach ( $ns as $i => $n ) {
-			$part[] = ( 0 === $i ? $n . ' payments of ' : $n . ' of ' ) . $money( $total / $n );
-		}
-		$plan = count( $part ) > 1 ? implode( ', ', array_slice( $part, 0, -1 ) ) . ' or ' . end( $part ) : $part[0];
-		return ' ' . $money( $total ) . ', or ' . $plan . '.';
+		// 24 Dec 2026: tokens, filled in with the live fee when the page is shown.
+		return ' [[ez37fee:' . $key . ']], or [[ez37inst:' . $key . ':' . implode( ',', $ns ) . ']].';
 	};
 	$acc  = ezh_media_dir( 'accreditation', '_ez37_acc' );
 	$aamc = $acc['icf-aamc-official'] ?? ( $acc['icf-aamc'] ?? '' );

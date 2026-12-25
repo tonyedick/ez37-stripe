@@ -30,6 +30,11 @@ final class SiteStyles {
 	 */
 	public static function attach_header_footer( $document ): void {
 		$id = is_object( $document ) && method_exists( $document, 'get_main_id' ) ? (int) $document->get_main_id() : 0;
+		self::attach_header_footer_to( $id );
+	}
+
+	/** Same as above, for a page id (also used by Site updates after importing pages). */
+	public static function attach_header_footer_to( int $id ): void {
 		if ( $id < 1 || 'page' !== get_post_type( $id ) || ! self::is_ez37_page( $id ) || ! class_exists( '\ElementorPro\Modules\ThemeBuilder\Module' ) ) {
 			return;
 		}
@@ -94,27 +99,47 @@ final class SiteStyles {
 		}
 	}
 
+	/**
+	 * Where a stylesheet comes from: a copy uploaded on Site updates wins over the one shipped in the plugin.
+	 *
+	 * @return array{url:string,version:string}|null
+	 */
+	public static function css_source( string $name ): ?array {
+		$up = wp_upload_dir( null, false );
+		if ( empty( $up['error'] ) ) {
+			$file = trailingslashit( $up['basedir'] ) . 'ez37-site/' . $name;
+			if ( is_readable( $file ) ) {
+				return array( 'url' => trailingslashit( $up['baseurl'] ) . 'ez37-site/' . $name, 'version' => (string) filemtime( $file ) );
+			}
+		}
+		$file = EZ37_BLOCKS_DIR . 'assets/' . $name;
+		if ( is_readable( $file ) ) {
+			return array( 'url' => EZ37_BLOCKS_URL . 'assets/' . $name, 'version' => (string) filemtime( $file ) );
+		}
+		return null;
+	}
+
 	public static function enqueue(): void {
 		if ( ! is_singular() || ! self::is_ez37_page( (int) get_the_ID() ) ) {
 			return;
 		}
-		$file = EZ37_BLOCKS_DIR . 'assets/ez37-site.css';
-		if ( ! is_readable( $file ) ) {
+		$main = self::css_source( 'ez37-site.css' );
+		if ( null === $main ) {
 			return;
 		}
-		wp_enqueue_style( 'ez37-site', EZ37_BLOCKS_URL . 'assets/ez37-site.css', array(), (string) filemtime( $file ) );
+		wp_enqueue_style( 'ez37-site', $main['url'], array(), $main['version'] );
 
 		// Optional page-scoped stylesheet (post meta _ez37_extra_css = about | solutions | cases | testimonials), loaded after the main one.
 		$extra = (string) get_post_meta( (int) get_the_ID(), '_ez37_extra_css', true );
 		if ( in_array( $extra, self::EXTRAS, true ) ) {
-			$extra_file = EZ37_BLOCKS_DIR . 'assets/ez37-site-' . $extra . '.css';
-			if ( is_readable( $extra_file ) ) {
-				wp_enqueue_style( 'ez37-site-' . $extra, EZ37_BLOCKS_URL . 'assets/ez37-site-' . $extra . '.css', array( 'ez37-site' ), (string) filemtime( $extra_file ) );
+			$extra_css = self::css_source( 'ez37-site-' . $extra . '.css' );
+			if ( null !== $extra_css ) {
+				wp_enqueue_style( 'ez37-site-' . $extra, $extra_css['url'], array( 'ez37-site' ), $extra_css['version'] );
 			}
 		}
 
 		// Behaviour scripts. Each only acts where its block exists (programme tabs, home hero).
-		foreach ( array( 'tabs', 'hero', 'logos', 'tcar', 'team', 'accordion', 'flip', 'tlist', 'mchart', 'slider', 'readmore' ) as $name ) {
+		foreach ( array( 'tabs', 'hero', 'logos', 'tcar', 'team', 'accordion', 'flip', 'tlist', 'mchart', 'slider', 'readmore', 'legaltabs' ) as $name ) {
 			$script = EZ37_BLOCKS_DIR . 'assets/' . $name . '.js';
 			if ( is_readable( $script ) ) {
 				wp_enqueue_script( 'ez37-' . $name, EZ37_BLOCKS_URL . 'assets/' . $name . '.js', array(), (string) filemtime( $script ), true );

@@ -109,6 +109,97 @@ class StripeGateway {
 	}
 
 	/**
+	 * Check that the configured secret key is accepted by Stripe (used by the "Check Stripe connection" button).
+	 *
+	 * @return array{livemode: bool}
+	 *
+	 * @throws GatewayException When the key is missing, rejected, or Stripe cannot be reached.
+	 */
+	public function check_connection(): array {
+		try {
+			$balance = $this->client()->balance->retrieve();
+		} catch ( ApiErrorException $e ) {
+			throw new GatewayException( self::describe( 'Stripe connection check failed', $e ), (string) $e->getStripeCode(), (int) $e->getHttpStatus(), $e );
+		}
+
+		return array( 'livemode' => (bool) $balance->livemode );
+	}
+
+	/**
+	 * The Product a Price belongs to.
+	 *
+	 * @param string $price_id Stripe Price ID.
+	 * @return string Product ID.
+	 *
+	 * @throws GatewayException When Stripe rejects the request or cannot be reached.
+	 */
+	public function price_product_id( string $price_id ): string {
+		try {
+			$price = $this->client()->prices->retrieve( $price_id );
+		} catch ( ApiErrorException $e ) {
+			throw new GatewayException( self::describe( 'Price lookup failed', $e ), (string) $e->getStripeCode(), (int) $e->getHttpStatus(), $e );
+		}
+
+		return is_object( $price->product ) ? (string) $price->product->id : (string) $price->product;
+	}
+
+	/**
+	 * Create a Product.
+	 *
+	 * @param string               $name            Product name.
+	 * @param array<string,string> $metadata        Metadata.
+	 * @param string               $idempotency_key Makes retries safe.
+	 * @return string Product ID.
+	 *
+	 * @throws GatewayException When Stripe rejects the request or cannot be reached.
+	 */
+	public function create_product( string $name, array $metadata, string $idempotency_key ): string {
+		try {
+			$product = $this->client()->products->create(
+				array(
+					'name'     => $name,
+					'metadata' => $metadata,
+				),
+				array( 'idempotency_key' => $idempotency_key )
+			);
+		} catch ( ApiErrorException $e ) {
+			throw new GatewayException( self::describe( 'Product creation failed', $e ), (string) $e->getStripeCode(), (int) $e->getHttpStatus(), $e );
+		}
+
+		return (string) $product->id;
+	}
+
+	/**
+	 * Create a one-time Price.
+	 *
+	 * @param string               $product_id      Product ID.
+	 * @param int                  $amount          Amount in the smallest currency unit.
+	 * @param string               $currency        Lowercase ISO code.
+	 * @param array<string,string> $metadata        Metadata.
+	 * @param string               $idempotency_key Makes retries safe.
+	 * @return string Price ID.
+	 *
+	 * @throws GatewayException When Stripe rejects the request or cannot be reached.
+	 */
+	public function create_price( string $product_id, int $amount, string $currency, array $metadata, string $idempotency_key ): string {
+		try {
+			$price = $this->client()->prices->create(
+				array(
+					'product'     => $product_id,
+					'unit_amount' => $amount,
+					'currency'    => $currency,
+					'metadata'    => $metadata,
+				),
+				array( 'idempotency_key' => $idempotency_key )
+			);
+		} catch ( ApiErrorException $e ) {
+			throw new GatewayException( self::describe( 'Price creation failed', $e ), (string) $e->getStripeCode(), (int) $e->getHttpStatus(), $e );
+		}
+
+		return (string) $price->id;
+	}
+
+	/**
 	 * The SDK client, created on first use.
 	 *
 	 * @throws GatewayException When no valid secret key is configured.

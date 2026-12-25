@@ -65,6 +65,10 @@ $defs = array(
 $steps = array( 1 => 'Your details', 2 => 'Secure payment', 3 => 'Confirmation' );
 
 foreach ( $defs as $slug => $d ) {
+	// 24 Dec 2026: the received / complete / cancelled pages are built by bin/enrol-status-pages-local.php (new design).
+	if ( in_array( $slug, array( 'enrolment-received', 'payment-complete', 'payment-cancelled' ), true ) ) {
+		continue;
+	}
 	$page = get_page_by_path( $slug, OBJECT, 'page' );
 	if ( ! $page && 'enrolment-received' === $slug ) {
 		$new_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Enrolment received', 'post_name' => $slug ) );

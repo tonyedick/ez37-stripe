@@ -156,8 +156,8 @@ foreach ( $programmes as $key => $p ) {
 		$crumb[] = $c;
 	}
 	if ( ! empty( $p['hero_eyebrow'] ) ) { // PCCP, 22 Dec 2026: new hero, then "Programme at a glance" as the first section.
-		$sections[] = ezn_section( 'ezbc-hero ezpg-hero2', array( ezn_widget( 'html', array( 'html' => ezpg_hero2_html( $p, $checkout, $badge_img ) ) ) ) );
-		$sections[] = ezn_section( 'ezpg-glance', array( ezn_widget( 'html', array( 'html' => ezpg_glance_html( $p, $offering ) ) ) ) );
+		$sections[] = ezn_section( 'ezbc-hero ezpg-hero2', ezn_h2n( ezpg_hero2_html( $p, $checkout, $badge_img ) ) );
+		$sections[] = ezn_section( 'ezpg-glance', ezn_h2n( ezpg_glance_html( $p, $offering ) ) );
 	} else {
 		$sections[] = ezn_section_bhero( $p['title'] . ( ! empty( $p['short'] ) ? ' (' . $p['short'] . ')' : '' ), $hero_photo, $p['title'], $crumb, $p['lead'] );
 
@@ -209,7 +209,7 @@ foreach ( $programmes as $key => $p ) {
 	/* 4. About card: tabs on the left, accreditation badge on the right (PCCP: three cards, 22 Dec 2026) */
 	if ( ! empty( $p['cards_wc'] ) ) {
 		if ( empty( $p['wcards'] ) ) {
-			$sections[] = ezn_section( 'ezpg-about ezpg-about--cards', array( ezn_widget( 'html', array( 'html' => ezpg_cards_html( $p, $checks, $checkout ) ) ) ) );
+			$sections[] = ezn_section( 'ezpg-about ezpg-about--cards', ezn_h2n( ezpg_cards_html( $p, $checks, $checkout ) ) );
 		}
 	} elseif ( empty( $p['no_about'] ) ) {
 		$main = array(
@@ -266,7 +266,7 @@ foreach ( $programmes as $key => $p ) {
 
 	/* 5b. Text cards after the modules (ACCP: Practice and evaluation) */
 	if ( ! empty( $p['cards_wc'] ) && ! empty( $p['wcards'] ) ) {
-		$sections[] = ezn_section( 'ezpg-about ezpg-about--cards', array( ezn_widget( 'html', array( 'html' => ezpg_cards_html( $p, $checks, $checkout ) ) ) ) );
+		$sections[] = ezn_section( 'ezpg-about ezpg-about--cards', ezn_h2n( ezpg_cards_html( $p, $checks, $checkout ) ) );
 	}
 
 	/* 6. Programme information (accordion) */

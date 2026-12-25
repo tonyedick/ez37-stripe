@@ -52,3 +52,9 @@ Done this stretch (all unverified visually until the owner runs scripts): PCCP a
 - Lead features not built: emailed copy of each brochure lead, CSV export (awaiting answers: weekly CSV vs admin button; admin-only or lower role; production mail transport). ICE2028 modal lead-source.
 - Alumni testimonial set to add to `bin/data/testimonials.php`. Image licence register entries (home hero boardroom, alumni photos).
 - Phase 11 deployment checklist (`docs/deployment.md`).
+
+## Staging move (24 Dec 2026)
+- The team moves the site to https://staging.ez37solutions.org. IT receives the package built by `bash bin/prepare-staging-local.sh` (backup, editable link mode, rebuild, publish, then `bin/build-handover-local.sh`). IT steps: `docs/staging-handover.md`.
+- After the move, STAGING holds the newer page content. Never re-run page builders against staging (they refuse non-local sites) and never overwrite its database. Code and CSS changes are made here and uploaded; single pages go over as Elementor exports.
+- Request-first enrolment (PCCP, ACCP): the form only requests a place; the admin button "Confirm place and send payment link" creates the order and emails the Stripe link (full payment in USD only).
+- Dashboard configuration (24 Dec 2026): Payments > Settings (Stripe keys/mode/switch; `Settings\SettingsStore`, encrypted, wp-config wins), Payments > Programme fees (`Admin\FeesPage`; overrides in option `ez37_payments_offering_overrides`; auto-creates Stripe Products/Prices), Site updates (`ez37-site-blocks/src/SiteUpdates.php`: upload page bundle + CSS made by `bash bin/make-site-update-local.sh`). Build scripts write price tokens (`[[ez37fee:KEY]]`, `[[ez37price:KEY]]`, `[[ez37inst:KEY:3,4,5]]`) resolved by `Frontend\PriceTokens` at page view; never type fees into pages.

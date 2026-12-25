@@ -198,6 +198,7 @@ foreach ( $ez37_testi_people as $t_slug => $t ) {
 
 $legal = array(
 	'privacy-policy' => 'Privacy Policy',
+	'privacy-policy-editable' => 'Privacy Policy (editable)',
 	'terms'          => 'Terms',
 );
 
@@ -1047,13 +1048,12 @@ function ez37h_footer_accreditation_html(): string {
 
 function ez37h_footer_accband_html(): string {
 	$acc_imgs = $GLOBALS['ez37_acc_imgs'] ?? array();
-	// key => alt, extra class. Order: ICF Level 1, Level 2, CCE, AAMC, ISO, LPI, IFC.
+	// key => alt, extra class. Order: ICF Level 1, Level 2, CCE, ISO, LPI, IFC (AAMC badge removed 24 Dec 2026 at the client's request).
 	// The official ICF CCE and AAMC badges were supplied by EZ37 on 17 Dec 2026 (design/accreditation/icf-cce.png, icf-aamc-official.png).
 	$items = array(
 		'icf-level-1'        => array( 'ICF-Accredited Coaching Education, Level 1', '' ),
 		'icf-level-2'        => array( 'ICF-Accredited Coaching Education, Level 2', '' ),
 		'icf-cce'            => array( 'ICF Continuing Coach Education (CCE), ICF Coaching Education', '' ),
-		'icf-aamc-official'  => array( 'ICF Coaching Education: Advanced Accreditation in Mentor Coaching (AAMC)', '' ),
 		'iso-9001'           => array( 'ISO 9001:2015 certified quality management', '' ),
 		'lpi-logo'           => array( 'Learning & Performance Institute (LPI)', '' ),
 		'ifc-logo'           => array( 'International Finance Corporation (IFC), World Bank Group', '' ),

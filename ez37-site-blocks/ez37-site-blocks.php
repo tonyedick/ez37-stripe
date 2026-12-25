@@ -25,6 +25,8 @@ require_once EZ37_BLOCKS_DIR . 'src/Announcements.php';
 require_once EZ37_BLOCKS_DIR . 'src/AnnouncementsAdmin.php';
 require_once EZ37_BLOCKS_DIR . 'src/SiteStyles.php';
 require_once EZ37_BLOCKS_DIR . 'src/Leads.php';
+require_once EZ37_BLOCKS_DIR . 'src/LeadForms.php';
+require_once EZ37_BLOCKS_DIR . 'src/SiteUpdates.php';
 
 add_action(
 	'plugins_loaded',
@@ -32,8 +34,10 @@ add_action(
 		\EZ37\Blocks\Announcements::boot();
 		\EZ37\Blocks\SiteStyles::boot();
 		\EZ37\Blocks\Leads::boot();
+		\EZ37\Blocks\LeadForms::boot();
 		if ( is_admin() ) {
 			\EZ37\Blocks\AnnouncementsAdmin::boot();
+			\EZ37\Blocks\SiteUpdates::boot();
 		}
 	}
 );

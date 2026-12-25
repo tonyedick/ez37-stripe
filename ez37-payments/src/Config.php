@@ -13,8 +13,11 @@ namespace EZ37\Payments;
  * Reads plugin configuration from PHP constants (preferred, defined in
  * wp-config.php) or environment variables.
  *
+ * Settings can also be saved on the dashboard (Payments > Settings, see Settings\SettingsStore). A constant or environment
+ * variable always wins over a dashboard value. Dashboard secrets are encrypted at rest.
+ *
  * Security rules enforced here:
- * - Secrets are never read from, or written to, the WordPress database.
+ * - Secrets are read from wp-config.php / the environment first; the only database copy is the encrypted one above.
  * - Only the credentials for the active mode (test or live) are exposed.
  * - A key whose prefix does not match the active mode is rejected, so test
  *   and live credentials cannot be mixed up.
@@ -178,6 +181,13 @@ final class Config {
 			$env = getenv( $key );
 			if ( false !== $env ) {
 				$values[ $key ] = $env;
+			}
+		}
+
+		// Anything not set in wp-config.php or the environment may come from the dashboard (Payments > Settings).
+		foreach ( \EZ37\Payments\Settings\SettingsStore::load() as $key => $value ) {
+			if ( ! array_key_exists( $key, $values ) ) {
+				$values[ $key ] = $value;
 			}
 		}
 

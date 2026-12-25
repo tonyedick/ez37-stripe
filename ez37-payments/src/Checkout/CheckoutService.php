@@ -36,6 +36,9 @@ final class CheckoutService {
 	 */
 	public const SESSION_LIFETIME = 3600;
 
+	/** Payment links emailed by the team stay open almost as long as Stripe allows (24 hours is the maximum). */
+	public const PAYMENT_LINK_LIFETIME = 86100;
+
 	/**
 	 * How long a successful Price check is cached.
 	 */
@@ -254,6 +257,117 @@ final class CheckoutService {
 	}
 
 	/**
+	 * Whether the team can send this enrolment request a payment link: it is an open request from the
+	 * request-first form, the person chose to pay in full, and chose US dollars (checkout is USD only).
+	 * Instalments and other currencies are arranged with the person directly.
+	 *
+	 * @param array<string, mixed> $transaction Transaction row.
+	 */
+	public static function can_send_payment_link( array $transaction ): bool {
+		if ( PaymentStatus::InvoiceRequested->value !== ( $transaction['payment_status'] ?? '' ) ) {
+			return false;
+		}
+
+		$answers = ! empty( $transaction['enrolment_json'] ) ? json_decode( (string) $transaction['enrolment_json'], true ) : null;
+		if ( ! is_array( $answers ) || ! array_key_exists( 'payment_plan', $answers ) ) {
+			return false; // Not from the request-first form.
+		}
+
+		$currency = is_string( $answers['currency'] ?? null ) ? $answers['currency'] : '';
+
+		return 'Pay in full' === ( $answers['payment_plan'] ?? '' ) && ( '' === $currency || str_starts_with( $currency, 'US dollars' ) );
+	}
+
+	/**
+	 * The team confirmed the place: create the order and its Stripe Checkout Session, and email the customer the link.
+	 *
+	 * The request is closed as "link sent" first (atomic, so two clicks cannot create two orders) and a NEW pending
+	 * order carries the payment, so a payment can never be mixed up with the request. If anything fails the request is
+	 * given back to the team. Payment is still confirmed only by the verified Stripe webhook.
+	 *
+	 * @param int $request_id Transaction ID of the enrolment request.
+	 * @return string Notice code: link_sent, or link_email_failed when the order exists but the email could not be sent.
+	 *
+	 * @throws CheckoutException When the link cannot be created.
+	 */
+	public function send_payment_link( int $request_id ): string {
+		$request = $this->transactions->find_by_id( $request_id );
+		if ( null === $request || ! self::can_send_payment_link( $request ) || null === $this->invoice_mailer ) {
+			throw new CheckoutException( CheckoutException::UNAVAILABLE, 'This request cannot be sent a payment link.' );
+		}
+		if ( ! $this->config->can_accept_payments() ) {
+			throw new CheckoutException( CheckoutException::DISABLED, 'Checkout is disabled or misconfigured.' );
+		}
+		if ( $this->config->is_live() && ! self::site_uses_https() ) {
+			throw new CheckoutException( CheckoutException::DISABLED, 'Live payments require the site URL to use https.' );
+		}
+
+		$mode     = $this->config->mode();
+		$offering = $this->catalogue->find( (string) $request['offering_key'] );
+		if ( (string) $request['stripe_mode'] !== $mode || null === $offering || ! $offering->active || $offering->free || null === $offering->price_id( $mode ) ) {
+			throw new CheckoutException( CheckoutException::UNAVAILABLE, 'Offering unknown, inactive, or not priced in ' . $mode . ' mode (or the request was made in the other mode).' );
+		}
+
+		$price_id = (string) $offering->price_id( $mode );
+		$this->verify_price( $offering, $price_id );
+
+		try {
+			$claimed = $this->transactions->transition( $request_id, PaymentStatus::LinkSent );
+		} catch ( \RuntimeException $e ) {
+			throw new CheckoutException( CheckoutException::STRIPE_ERROR, 'Database error.', $e );
+		}
+		if ( ! $claimed ) {
+			throw new CheckoutException( CheckoutException::UNAVAILABLE, 'This request was already handled.' );
+		}
+
+		$answers = json_decode( (string) $request['enrolment_json'], true );
+		$answers = is_array( $answers ) ? $answers : array();
+		$ref     = strtoupper( substr( (string) $request['public_id'], 0, 8 ) );
+		$answers['request_reference'] = $ref;
+
+		$agreement = null;
+		if ( '' !== (string) ( $request['agreement_key'] ?? '' ) ) {
+			$agreement = array(
+				'key'         => (string) $request['agreement_key'],
+				'version'     => (string) $request['agreement_version'],
+				'hash'        => (string) $request['agreement_hash'],
+				'accepted_at' => (string) $request['agreement_accepted_at'],
+			);
+		}
+
+		$order = null;
+		try {
+			$order   = $this->transactions->create_pending( $offering, $price_id, $mode, (string) $request['customer_name'], (string) $request['customer_email'], $answers, $agreement );
+			$session = $this->gateway->create_checkout_session(
+				$this->build_session_params( $offering, $price_id, (string) $request['customer_email'], $order['public_id'], self::PAYMENT_LINK_LIFETIME ),
+				'ez37-paylink-' . $order['public_id']
+			);
+			$this->transactions->attach_checkout_session( $order['id'], $session['id'] );
+		} catch ( \RuntimeException | GatewayException $e ) {
+			if ( null !== $order ) {
+				$this->transactions->mark_session_failed( $order['id'], 'payment_link_error', $e->getMessage() );
+			}
+			$this->transactions->release_link_claim( $request_id );
+			$this->logger->error( 'Payment link could not be created.', array( 'request' => $ref, 'exception' => $e ) );
+			throw new CheckoutException( CheckoutException::STRIPE_ERROR, 'Could not create the payment link.', $e );
+		}
+
+		$this->logger->info(
+			'Payment link created.',
+			array(
+				'request' => $ref,
+				'order'   => $order['public_id'],
+				'session' => $session['id'],
+				'user'    => get_current_user_id(),
+			)
+		);
+
+		$sent = $this->invoice_mailer->send_payment_link( $offering, (string) $request['customer_name'], (string) $request['customer_email'], $session['url'], $ref );
+
+		return $sent ? 'link_sent' : 'link_email_failed';
+	}
+
+	/**
 	 * The agreement acceptance to store with the order, or null when the
 	 * offering needs no agreement.
 	 *
@@ -307,6 +421,20 @@ final class CheckoutService {
 	 * @return array<string, mixed>
 	 */
 	public function session_params( Offering $offering, string $price_id, CheckoutInput $input, string $public_id ): array {
+		return $this->build_session_params( $offering, $price_id, $input->email, $public_id, self::SESSION_LIFETIME );
+	}
+
+	/**
+	 * Checkout Session parameters for any customer email and session lifetime.
+	 *
+	 * @param Offering $offering  Offering.
+	 * @param string   $price_id  Stripe Price ID.
+	 * @param string   $email     Customer email.
+	 * @param string   $public_id Transaction public ID.
+	 * @param int      $lifetime  Seconds the session stays open.
+	 * @return array<string, mixed>
+	 */
+	private function build_session_params( Offering $offering, string $price_id, string $email, string $public_id, int $lifetime ): array {
 		$metadata = array(
 			'ez37_transaction' => $public_id,
 			'ez37_offering'    => $offering->key,
@@ -320,7 +448,7 @@ final class CheckoutService {
 					'quantity' => 1,
 				),
 			),
-			'customer_email'               => $input->email,
+			'customer_email'               => $email,
 			'customer_creation'            => 'always',
 			'client_reference_id'          => $public_id,
 			'metadata'                     => $metadata,
@@ -332,7 +460,7 @@ final class CheckoutService {
 			// Always charge in the offering currency (USD, decision D2), whatever the
 			// account's Adaptive Pricing setting is.
 			'adaptive_pricing'             => array( 'enabled' => false ),
-			'expires_at'                   => time() + self::SESSION_LIFETIME,
+			'expires_at'                   => time() + $lifetime,
 			'success_url'                  => $this->config->success_url() . ( str_contains( $this->config->success_url(), '?' ) ? '&' : '?' ) . 'session_id={CHECKOUT_SESSION_ID}',
 			'cancel_url'                   => add_query_arg( 'offering', rawurlencode( $offering->key ), $this->config->cancel_url() ),
 		);

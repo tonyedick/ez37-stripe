@@ -48,7 +48,7 @@ $sections   = array();
 $sections[] = ezn_section_bhero( 'HR Advisory', $hero, 'Colleagues in a meeting', array( array( 'Solutions', ezh_url( 'solutions-editable' ) ), 'HR Advisory' ), $d['banner_lead'] );
 
 /* ---- Sub nav: four tabs; the existing HR Advisory content is the first one ---- */
-$sections[] = ezn_section( 'ezhr-tabsbar', array( ezn_widget( 'html', array( 'html' => ezhr_tabs_html() ) ) ) );
+$sections[] = ezn_section( 'ezhr-tabsbar', ezn_h2n( ezhr_tabs_html() ) );
 
 /* ---- Overview: text left, photo right ---- */
 $o          = $d['overview'];
@@ -129,7 +129,7 @@ $sections[]  = ezhr_class( ezo_native_section( $f ), 'ezhr-plain ezhr-p-hr' );
 /* ---- The other three tabs: Design Thinking and Storytelling from the brochure, Public Sector Solutions from the client's text (HTML widgets) ---- */
 foreach ( array_keys( array_slice( ezhr_tabs(), 1, null, true ) ) as $k ) {
 	foreach ( ezhr_tab_sections( $k, $sol ) as $sec ) {
-		$sections[] = ezn_section( $sec[0], array( ezn_widget( 'html', array( 'html' => $sec[1] ) ) ) );
+		$sections[] = ezn_section( $sec[0], ezn_h2n( $sec[1] ) );
 	}
 }
 ezn_save_page( $page->ID, $sections, 'hr' );

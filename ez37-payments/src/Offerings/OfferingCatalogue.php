@@ -70,12 +70,47 @@ final class OfferingCatalogue {
 	/**
 	 * Load from a PHP config file that returns an array.
 	 *
-	 * @param string $path Absolute path to the config file.
+	 * @param string       $path      Absolute path to the config file.
+	 * @param array<mixed> $overrides Changes saved on the dashboard (see apply_overrides()).
 	 */
-	public static function from_file( string $path ): self {
+	public static function from_file( string $path, array $overrides = array() ): self {
 		$definitions = is_readable( $path ) ? require $path : array();
+		$definitions = is_array( $definitions ) ? $definitions : array();
 
-		return new self( is_array( $definitions ) ? $definitions : array() );
+		return new self( self::apply_overrides( $definitions, $overrides ) );
+	}
+
+	/**
+	 * Apply the changes saved on Payments > Programme fees to the definitions from the config file.
+	 *
+	 * Only three things can be overridden: active, amount (never for a free offering) and the Stripe Price ID per mode.
+	 * Everything else (name, fields, agreement, fulfilment) stays in the config file. The usual validation still runs on the result.
+	 *
+	 * @param array<mixed> $definitions Offering key => definition (from the config file).
+	 * @param array<mixed> $overrides   Offering key => saved changes.
+	 * @return array<mixed>
+	 */
+	public static function apply_overrides( array $definitions, array $overrides ): array {
+		foreach ( $overrides as $key => $change ) {
+			if ( ! is_string( $key ) || ! isset( $definitions[ $key ] ) || ! is_array( $definitions[ $key ] ) || ! is_array( $change ) ) {
+				continue;
+			}
+
+			if ( isset( $change['active'] ) && is_bool( $change['active'] ) ) {
+				$definitions[ $key ]['active'] = $change['active'];
+			}
+			if ( isset( $change['amount'] ) && is_int( $change['amount'] ) && true !== ( $definitions[ $key ]['free'] ?? false ) ) {
+				$definitions[ $key ]['amount'] = $change['amount'];
+			}
+			foreach ( array( 'test', 'live' ) as $mode ) {
+				$id = $change['price_ids'][ $mode ] ?? null;
+				if ( is_string( $id ) && 1 === preg_match( '/^price_[A-Za-z0-9]+$/', $id ) ) {
+					$definitions[ $key ]['price_ids'][ $mode ] = $id;
+				}
+			}
+		}
+
+		return $definitions;
 	}
 
 	/**

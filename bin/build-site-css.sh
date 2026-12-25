@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 OUT="ez37-site-blocks/assets/ez37-site.css"
-FILES=(design/ez37-redesign.css design/ez37-home.css design/ez37-simple.css design/ez37-native.css)
+FILES=(design/ez37-redesign.css design/ez37-home.css design/ez37-simple.css design/ez37-native.css design/ez37-native-convert.css design/ez37-legal.css)
 
 for f in "${FILES[@]}"; do
 	[ -f "$f" ] || { echo "Missing $f" >&2; exit 1; }

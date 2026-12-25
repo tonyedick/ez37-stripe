@@ -28,10 +28,11 @@ run preserve-old-pages-local.php
 for s in home solutions hr-advisory coach-certification service-pages leadership-coaching mentor partnerships testimonials contact blog blog-single privacy components cases; do run "$s-local.php"; done
 for k in pccp accp amcmp mcs; do run programme-local.php "$k"; done
 run enrol-local.php
+run enrol-status-pages-local.php
 
 # 3. Editable pages (optional)
 if [ "$WITH_EDIT" = "1" ]; then
-  for s in home solutions hr-advisory coach-certification service-pages leadership-coaching mentor partnerships testimonial-interviews contact cases programmes enrol; do run "$s-editable-local.php"; done
+  for s in home solutions hr-advisory coach-certification service-pages leadership-coaching mentor testimonial-interviews peer contact cases programmes enrol; do run "$s-editable-local.php"; done
 fi
 
 # 4. Header and footer once more so every new page has them, then the inventory

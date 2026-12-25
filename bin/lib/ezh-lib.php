@@ -666,7 +666,7 @@ function ezh_lead_sources(): array {
 
 /** "How did you hear about us?" (required). Referral asks who referred you (first and last name); Other opens a text box. */
 function ezh_lead_source_html( string $id ): string {
-	$opts = '<option value="">Choose one</option>';
+	$opts = '<option value="">- Select</option>';
 	foreach ( ezh_lead_sources() as $o ) {
 		$opts .= '<option value="' . esc_attr( $o ) . '">' . esc_html( $o ) . '</option>';
 	}
@@ -711,12 +711,18 @@ function ezh_section_every_level( string $coaching_skills_url ): array {
 	);
 }
 
-/** "Get our services brochure" band. */
-function ezh_section_brochure(): array {
+/**
+ * "Get our services brochure" band. $native = true (editable Home): the heading and text become native widgets and the
+ * form is the [ez37_brochure_form] shortcode, whose words (labels, button, tick box) are edited in the shortcode itself.
+ */
+function ezh_section_brochure( bool $native = false ): array {
+	$form = $native
+		? '<ez37-shortcode code="' . esc_attr( '[ez37_brochure_form privacy_url="' . ezh_url( 'privacy-policy' ) . '"]' ) . '"></ez37-shortcode>'
+		: ezh_brochure_form_html( 'home' );
 	return ezh_section(
 		'ezlead',
 		'<div class="ezh-wrap"><div class="ezlead__grid"><div class="ezlead__text"><h2 class="ezs-h2">Get our services<br><span>brochure</span></h2><p>See how we support organisations, teams and individuals. We will email you a copy.</p></div>'
-		. '<div class="ezlead__box">' . ezh_brochure_form_html( 'home' ) . '</div></div></div>'
+		. '<div class="ezlead__box">' . $form . '</div></div></div>'
 	);
 }
 

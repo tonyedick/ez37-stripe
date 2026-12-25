@@ -149,10 +149,17 @@ final class ReturnPageShortcodes {
 				. '</div>';
 		}
 
+		if ( null !== $offering && $offering->confirm_first ) {
+			return '<div class="ez37-status ez37-status--paid" role="status">'
+				. '<h2 class="ez37-status__title">' . esc_html__( 'Check your email', 'ez37-payments' ) . '</h2>'
+				. '<p>' . esc_html( sprintf( /* translators: %s: programme name */ __( 'Thanks for enrolling in the %s. Nothing has been charged yet, and we will email you a payment link as soon as your place is confirmed.', 'ez37-payments' ), $name ) ) . '</p>'
+				. '</div>';
+		}
+
 		return '<div class="ez37-status ez37-status--paid" role="status">'
-			. '<h2 class="ez37-status__title">' . esc_html__( 'Enrolment received', 'ez37-payments' ) . '</h2>'
-			. '<p>' . esc_html( sprintf( /* translators: %s: programme name */ __( 'Thank you for enrolling in the %s. We have your details and your acceptance of the Enrolment Agreement.', 'ez37-payments' ), $name ) ) . '</p>'
-			. '<p>' . esc_html__( 'You have not been charged. Our team will check your details and confirm your place. Once it is confirmed we will email you a payment link. A confirmation has also been sent to your email.', 'ez37-payments' ) . '</p>'
+			. '<h2 class="ez37-status__title">' . esc_html( null !== $offering && $offering->confirm_first ? __( 'Check your email', 'ez37-payments' ) : __( 'Enrolment received', 'ez37-payments' ) ) . '</h2>'
+			. '<p>' . esc_html( sprintf( /* translators: %s: programme name */ __( 'Thank you for enrolling in %s. We have your details and your acceptance of the Enrolment Agreement.', 'ez37-payments' ), null !== $offering ? 'the ' . $name : $name ) ) . '</p>'
+			. '<p>' . esc_html( null !== $offering && $offering->confirm_first ? __( 'You have not been charged. A payment link follows once your place is confirmed.', 'ez37-payments' ) : __( 'You have not been charged. Our team will check your details and confirm your place. Once it is confirmed we will email you a payment link. A confirmation has also been sent to your email.', 'ez37-payments' ) ) . '</p>'
 			. '</div>';
 	}
 }

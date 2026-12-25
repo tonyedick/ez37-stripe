@@ -142,12 +142,10 @@ foreach ( $ez37_testi_people as $slug => $t ) {
 	}
 
 	$sections   = array();
-	$sections[] = ezn_section_bhero(
-		$full_name( $t ),
-		$big,
-		'Smiling EZ37 clients and business professionals',
-		array( array( 'Testimonials', $list_url, true ), $plain ),
-		$t[2] . ', ' . wp_strip_all_tags( html_entity_decode( $t[3] ) )
+	// 25 Dec 2026: plain navy hero (no photo): small "Testimonials" label, the leader's name, then their role and organisation.
+	$sections[] = ezn_section(
+		'ezbc-hero ezbc-hero--plain',
+		ezn_h2n( '<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow"><a href="' . esc_url( $list_url ) . '">Testimonials</a></p><h1>' . esc_html( $full_name( $t ) ) . '</h1><p>' . esc_html( $t[2] . ', ' . wp_strip_all_tags( html_entity_decode( $t[3] ) ) ) . '</p></div></div>' )
 	);
 	$sections[] = ezn_section( 'ezt-int', array( ezn_con( array( ezn_con( $who, 'ezt-int__who' ), ezn_con( $body, 'ezt-int__body' ) ), 'ezt-int__grid' ) ) );
 	$ids  = $ordered;

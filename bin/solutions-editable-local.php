@@ -43,7 +43,7 @@ $big       = $img_sol['solutions-hero'] ?? ( $img_about['hero-workshop'] ?? ( $i
 $sections   = array();
 /* 22 Dec 2026: About-style hero, then Our Solutions cards (moved from Home), then Coaching. Hero wording is a draft. */
 $hero       = ezsv_hero( 'What we do', 'Solutions', 'Coaching, certification, facilitation, assessments and consulting that help organisations and individuals perform.' );
-$sections[] = ezn_section( $hero[0], array( ezn_widget( 'html', array( 'html' => $hero[1] ) ) ) );
+$sections[] = ezn_section( $hero[0], ezn_h2n( $hero[1] ) );
 $img_proc   = ezh_media_dir( 'process', '_ez37_proc' );
 $cards = array(
 	array( $img_sol['assessment-services'] ?? '', 'HR Advisory', 'HR advisory, assessments, public sector solutions, storytelling and design thinking to strengthen how your organisation performs.', ezh_url( 'business-management-consulting' ) ),

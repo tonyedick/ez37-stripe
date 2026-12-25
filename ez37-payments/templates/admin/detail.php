@@ -25,6 +25,12 @@ $ez37_payments_t       = $transaction;
 $ez37_payments_id      = (int) $ez37_payments_t['id'];
 $ez37_payments_pi      = (string) ( $ez37_payments_t['stripe_payment_intent_id'] ?? '' );
 $ez37_payments_buttons = array(
+	'send_link' => array(
+		'label'   => __( 'Confirm place and send payment link', 'ez37-payments' ),
+		'help'    => __( 'Use after you have checked the entry requirements. Emails the customer a secure Stripe payment link for the full fee (valid 24 hours). Their payment then appears as a new line in the list.', 'ez37-payments' ),
+		'confirm' => __( 'Confirm this person’s place and email them the payment link now?', 'ez37-payments' ),
+		'class'   => 'button button-primary',
+	),
 	'retry'  => array(
 		'label'   => __( 'Retry delivery now', 'ez37-payments' ),
 		'help'    => __( 'Runs fulfilment again: grants access and sends the customer email.', 'ez37-payments' ),
@@ -116,7 +122,7 @@ $ez37_payments_buttons = array(
 
 	<h2><?php esc_html_e( 'Actions', 'ez37-payments' ); ?></h2>
 	<?php if ( array() === $actions ) : ?>
-		<p class="description"><?php esc_html_e( 'No actions are available for this payment in its current state.', 'ez37-payments' ); ?></p>
+		<p class="description"><?php echo 'invoice_requested' === $ez37_payments_t['payment_status'] ? esc_html__( 'No payment link can be sent from here: this person chose instalments or a currency other than US dollars, or the request did not come from the new enrolment form. Arrange payment with them directly.', 'ez37-payments' ) : esc_html__( 'No actions are available for this payment in its current state.', 'ez37-payments' ); ?></p>
 	<?php endif; ?>
 	<?php foreach ( $actions as $ez37_payments_action ) : ?>
 		<?php $ez37_payments_button = $ez37_payments_buttons[ $ez37_payments_action ]; ?>

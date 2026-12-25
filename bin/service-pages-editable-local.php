@@ -44,7 +44,20 @@ foreach ( ezsv_pages() as $slug => $secs ) {
 	wp_update_post( array( 'ID' => $page->ID, 'post_title' => $titles[ $slug ] ) );
 	$sections = array();
 	foreach ( $secs as $sec ) {
-		$sections[] = ezn_section( $sec[0], array( ezn_widget( 'html', array( 'html' => $sec[1] ) ) ) );
+		// Alumni: the Credential Accelerator split (text left, picture right) is built natively so the picture is an editable Image widget.
+		if ( 'alumni' === $slug && false !== strpos( $sec[1], 'class="ezcap"' ) ) {
+			$alum = ezh_media_dir( 'alumni', '_ez37_alumni' );
+			$txt  = preg_replace( '#<div class="ezcap__img">.*$#s', '', $sec[1] );
+			$txt  = preg_replace( '#^<div class="ezcap"[^>]*><div class="ezcap__text">#', '', $txt );
+			$txt  = preg_replace( '#</div>\s*$#', '', $txt );
+			$left = ezn_con( ezn_h2n( $txt ), 'ezcap__text' );
+			// Placeholder box like the hero's: colour block with "Photo"; add a picture to the Image widget inside and it covers the box.
+			$ph   = ezn_con( array( ezn_text( '<p>Photo</p>', 'ezcap__phtext' ), ezn_image( '', 'Photo to be added', 'ezcap__phimg' ) ), 'ezbc-ph ezcap__ph' );
+			$img  = ezn_con( array( $ph ), 'ezcap__img' );
+			$sections[] = ezn_section( $sec[0], array( ezn_con( array( $left, $img ), 'ezcap', array( 'flex_direction' => 'row' ) ) ) );
+			continue;
+		}
+		$sections[] = ezn_section( $sec[0], ezn_h2n( $sec[1] ) );
 	}
 	ezn_save_page( $page->ID, $sections, 'hr' );
 	WP_CLI::log( $titles[ $slug ] . ' built: ' . get_permalink( $page->ID ) );

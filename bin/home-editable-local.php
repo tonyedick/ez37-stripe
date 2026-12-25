@@ -286,9 +286,9 @@ array_splice( $sections, $ezs_grid_idx + ( $ezs_case ? 4 : 3 ), 0, array( $ezs_p
 array_splice( $sections, $ezs_grid_idx + ( $ezs_case ? 5 : 4 ), 0, array( $ezs_prog ) );
 array_splice( $sections, $ezs_grid_idx + ( $ezs_case ? 6 : 5 ), 0, array( $ezs_clients ) );
 // Client review 17 Dec 2026: after Our Clients come "Coaching works best...", the brochure form, then the Expo (last section, right above the footer accreditation band).
-// These three are HTML sections on both versions of Home (they hold forms and a pop-up).
+// 24 Dec 2026: on the editable Home these three are native widgets too; only the form fields and the pop-up stay as working parts.
 $ezs_new_idx = $ezs_grid_idx + ( $ezs_case ? 7 : 6 );
-array_splice( $sections, $ezs_new_idx, 0, array( ezh_section_every_level( ezh_url( 'coaching-skills-training' ) ), ezh_section_brochure(), ezh_section_ice() ) );
+array_splice( $sections, $ezs_new_idx, 0, array( ezh_section_every_level( ezh_url( 'coaching-skills-training' ) ), ezh_section_brochure( true ), ezh_section_ice() ) );
 
 /* FAQ now lives on the About page (ezh_section_faq() in bin/lib/ezh-lib.php). */
 

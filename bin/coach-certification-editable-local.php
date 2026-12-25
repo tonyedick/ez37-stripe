@@ -34,7 +34,7 @@ if ( ! $page ) {
 
 $sections = array();
 foreach ( ezcc2_sections() as $sec ) {
-	$sections[] = ezn_section( $sec[0], array( ezn_widget( 'html', array( 'html' => $sec[1] ) ) ) );
+	$sections[] = ezn_section( $sec[0], ezn_h2n( $sec[1] ) );
 }
 ezn_save_page( $page->ID, $sections, 'hr' );
 

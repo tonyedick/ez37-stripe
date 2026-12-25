@@ -72,7 +72,7 @@ class InvoiceRequestMailer {
 		$body = "Hello {$name},\n\n"
 			. "Thank you for enrolling in the {$offering->name}. We have received your enrolment details and your acceptance of the Enrolment Agreement.\n\n"
 			. ( $offering->confirm_first
-				? "You have not been charged. Our team will check your details and confirm your place. Once it is confirmed we will email you a payment link.\n\n"
+				? "You have not been charged. Here is what happens next:\n1. Our team checks your details against the entry requirements.\n2. Once your place is confirmed, we email you a secure payment link.\n\nYou do not need to do anything else until then.\n\n"
 				: "You have not been charged. Our team will contact you shortly with an invoice based on the payment option you chose.\n\n" )
 			. "Your reference: {$ref}\n\n"
 			. "Thank you,\nEZ37 Solutions\n";
@@ -123,6 +123,29 @@ class InvoiceRequestMailer {
 	}
 
 	/**
+	 * Email the customer their payment link after the team confirmed the place.
+	 *
+	 * @param Offering $offering  Offering.
+	 * @param string   $name      Customer name.
+	 * @param string   $email     Customer email.
+	 * @param string   $url       Stripe-hosted Checkout URL.
+	 * @param string   $reference Reference the customer already has (from the enrolment request).
+	 * @return bool Whether the email was handed to the mail system.
+	 */
+	public function send_payment_link( Offering $offering, string $name, string $email, string $url, string $reference ): bool {
+		$ref  = strtoupper( substr( $reference, 0, 8 ) );
+		$body = "Hello {$name},\n\n"
+			. "Good news: your place on the {$offering->name} is confirmed.\n\n"
+			. 'Fee: ' . $offering->formatted_price() . " (excluding VAT)\n\n"
+			. "To secure your place, please pay by card using this secure link (it opens Stripe):\n{$url}\n\n"
+			. "The link works for 24 hours. If it has expired, reply to this email and we will send you a new one.\n\n"
+			. "Your reference: {$ref}\n\n"
+			. "Thank you,\nEZ37 Solutions\n";
+
+		return $this->deliver( $email, sprintf( 'Your place is confirmed: %s', $offering->name ), $body, array() );
+	}
+
+	/**
 	 * Send one plain-text email, logging (never throwing) on failure.
 	 *
 	 * @param string   $to      Recipient.
@@ -130,7 +153,7 @@ class InvoiceRequestMailer {
 	 * @param string   $body    Body.
 	 * @param string[] $extra   Extra headers.
 	 */
-	private function deliver( string $to, string $subject, string $body, array $extra ): void {
+	private function deliver( string $to, string $subject, string $body, array $extra ): bool {
 		$subject = str_replace( array( "\r", "\n" ), ' ', $subject );
 
 		try {
@@ -142,5 +165,7 @@ class InvoiceRequestMailer {
 		if ( ! $sent ) {
 			$this->logger->warning( 'Invoice request email could not be sent.', array( 'subject' => $subject ) );
 		}
+
+		return (bool) $sent;
 	}
 }

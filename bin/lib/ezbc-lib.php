@@ -145,7 +145,7 @@ function ezbc_sections(): array {
 /** "Get our services brochure" request form band (same markup as Home). Added above the closing band on every service page (deck slide 6). */
 function ezbc_brochure( bool $tint = true ): array {
 	return array(
-		'ezlead' . ( $tint ? ' ezlead--tint' : '' ),
+		'ezlead' . ( $tint ? ' ezlead--tint' : ' ezlead--white' ),
 		'<div class="ezh-wrap"><div class="ezlead__grid"><div class="ezlead__text"><h2 class="ezs-h2">Get our services<br><span>brochure</span></h2><p>See how we support organisations, teams and individuals. We will email you a copy.</p></div>'
 		. '<div class="ezlead__box">' . ezh_brochure_form_html( 'home' ) . '</div></div></div>',
 	);

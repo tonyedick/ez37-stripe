@@ -2,7 +2,15 @@
 
 All notable changes to the EZ37 Payments plugin.
 
+## 24 Dec 2026 - dashboard configuration
+- Added Payments > Settings, Payments > Programme fees and Site updates (page bundle + CSS upload with undo); price tokens on pages; `bin/make-site-update-local.sh`. Handover DB now removes saved dashboard keys.
+
 ## [Unreleased]
+
+### Added (24 Dec 2026): Confirm place and send payment link
+- Payments admin: an open enrolment request (status "Invoice requested") from the request-first form that chose "Pay in full" in US dollars gets the button "Confirm place and send payment link". It closes the request (new status `link_sent`, final) and creates a NEW pending order plus a Stripe Checkout Session (open 24 hours), then emails the customer the link. The payment is confirmed only by the verified webhook, as before. Requests that chose instalments or naira have no button (arrange payment directly).
+- `CheckoutService::send_payment_link()`, `::can_send_payment_link()`, `TransactionRepository::release_link_claim()`, `InvoiceRequestMailer::send_payment_link()`, `PaymentStatus::LinkSent`; tests in `tests/Unit/PaymentLinkTest.php` (not run: no PHP on the authoring machine).
+- `bin/build-handover-local.sh` (IT package) and `bin/prepare-staging-local.sh` (one command: backup, editable set, rebuild, publish, package). IT steps: `docs/staging-handover.md`.
 
 ### Changed (23 Dec 2026): request-first enrolment form for PCCP and ACCP
 - New offering flag `confirm_first`: the enrolment form only requests a place. Nothing is charged; the team checks the entry requirements, confirms the place and sends the payment link. Uses the existing invoice-request path (status "Invoice requested"); the team email says "Enrolment request".

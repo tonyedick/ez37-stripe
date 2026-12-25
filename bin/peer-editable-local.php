@@ -65,10 +65,10 @@ $register = home_url( '/checkout/?offering=peer-to-peer' ); // our own registrat
 $sections = array();
 
 /* 1. Banner */
-$sections[] = ezn_section( 'ezbc-hero', array( ezn_widget( 'html', array( 'html' =>
+$sections[] = ezn_section( 'ezbc-hero', ezn_h2n(
 	'<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow">Peer to Peer</p><h1>EZ Peer to Peer Coaching</h1><p>Free for EZ Coaching alumni: coach and be coached by fellow certified coaches to build your ICF coaching hours.</p>'
 		. '<a class="ez37-btn" href="' . esc_url( $register ) . '">Register</a></div>'
-		. '<div class="ezbc-ph" role="img" aria-label="Photo to be added"><span>Photo</span></div></div>' ) ) ) );
+		. '<div class="ezbc-ph" role="img" aria-label="Photo to be added"><span>Photo</span></div></div>' ) );
 
 /* 2. Intro: text and button on the left, welcome video on the right */
 $media = array();

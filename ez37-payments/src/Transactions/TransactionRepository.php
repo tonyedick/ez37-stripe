@@ -117,6 +117,31 @@ class TransactionRepository {
 	}
 
 	/**
+	 * Give an enrolment request back to the team after a payment link could not be created
+	 * (the request had been claimed as link_sent so two clicks cannot create two orders).
+	 *
+	 * @param int $id Request transaction ID.
+	 */
+	public function release_link_claim( int $id ): void {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table.
+		$wpdb->update(
+			Schema::table( Schema::TRANSACTIONS ),
+			array(
+				'payment_status' => PaymentStatus::InvoiceRequested->value,
+				'updated_at'     => self::now(),
+			),
+			array(
+				'id'             => $id,
+				'payment_status' => PaymentStatus::LinkSent->value,
+			),
+			array( '%s', '%s' ),
+			array( '%d', '%s' )
+		);
+	}
+
+	/**
 	 * Mark a pending transaction as failed because no Checkout Session could be created.
 	 *
 	 * @param int    $id      Transaction ID.

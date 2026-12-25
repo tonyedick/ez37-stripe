@@ -399,16 +399,13 @@ function ezpg_glance_html( array $p, $offering ): string {
 			if ( ! $offering ) {
 				continue; // no catalogue entry: show no price rather than a wrong one.
 			}
-			$total = $offering->amount / 100;
+			// 24 Dec 2026: write a token, not the number. The payment plugin fills in the live fee when the page is shown,
+			// so a fee changed on Payments > Programme fees is correct on the page straight away (no rebuild).
+			$key = (string) $offering->key;
 			if ( '{fee}' === $val ) {
-				$val = $money( $total ) . ', excluding VAT';
+				$val = '[[ez37fee:' . $key . ']], excluding VAT';
 			} else {
-				$ns   = array_map( 'intval', explode( ',', substr( $val, 13, -1 ) ) );
-				$part = array();
-				foreach ( $ns as $i => $n ) {
-					$part[] = ( 0 === $i ? $n . ' payments of ' : $n . ' of ' ) . $money( $total / $n );
-				}
-				$val = count( $part ) > 1 ? implode( ', ', array_slice( $part, 0, -1 ) ) . ' or ' . end( $part ) : $part[0];
+				$val = '[[ez37inst:' . $key . ':' . substr( $val, 13, -1 ) . ']]';
 			}
 		}
 		$items .= '<div class="ezpg-glance__item"><span>' . esc_html( $g[0] ) . '</span><b>' . esc_html( $val ) . '</b></div>';

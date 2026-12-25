@@ -20,6 +20,7 @@ if ( 'local' !== wp_get_environment_type() && false === strpos( home_url(), 'dde
 	WP_CLI::error( 'Refusing to run: this does not look like the local DDEV site.' );
 }
 require_once __DIR__ . '/lib/ezh-lib.php';
+require_once __DIR__ . '/lib/ezn-lib.php';
 
 $slug = 'enrolment-form';
 $page = get_page_by_path( $slug, OBJECT, 'page' );
@@ -33,10 +34,10 @@ if ( ! $page ) {
 }
 wp_update_post( array( 'ID' => $page->ID, 'post_title' => 'Enrolment form', 'post_status' => 'publish' ) );
 
-$hero = ezh_section(
+$hero = ezn_section(
 	'ezbc-hero ezbc-hero--plain',
-	'<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow" id="ezef-eyebrow" hidden></p><h1>Enrolment form</h1><p>We will check your details and confirm your place before you pay.</p></div></div>'
-	. '<script>(function(){var e=document.getElementById("ezef-eyebrow");if(!e)return;if(new URLSearchParams(location.search).get("paying")==="self"){e.textContent="I am paying for myself";e.hidden=false;}})();</script>'
+	ezn_h2n( '<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow" id="ezef-eyebrow" hidden></p><h1>Enrolment form</h1><p>We will check your details and confirm your place before you pay.</p></div></div>'
+	. '<script>(function(){var e=document.getElementById("ezef-eyebrow");if(!e)return;if(new URLSearchParams(location.search).get("paying")==="self"){e.textContent="I am paying for myself";e.hidden=false;}})();</script>' )
 );
 
 $form = array(
@@ -55,9 +56,9 @@ $form = array(
 	),
 );
 
-$help = ezh_section(
+$help = ezn_section(
 	'ezpg-help',
-	'<div class="ezpg-inner"><div class="ezpg-help__in"><p>Questions before you enrol?</p><a class="ez37-btn" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a free one-hour call</a></div></div>'
+	ezn_h2n( '<div class="ezpg-inner"><div class="ezpg-help__in"><p>Questions before you enrol?</p><a class="ez37-btn" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a free one-hour call</a></div></div>' )
 );
 
 ezh_save_page( $page->ID, array( $hero, $form, $help ), array( 'ez37-redesign.css', 'ez37-home.css' ) );

@@ -9,7 +9,9 @@ declare( strict_types=1 );
 
 namespace EZ37\Payments;
 
+use EZ37\Payments\Admin\FeesPage;
 use EZ37\Payments\Admin\PaymentsPage;
+use EZ37\Payments\Admin\SettingsPage;
 use EZ37\Payments\Agreements\AgreementCatalogue;
 use EZ37\Payments\Email\InvoiceRequestMailer;
 use EZ37\Payments\Checkout\CheckoutRequestHandler;
@@ -22,9 +24,11 @@ use EZ37\Payments\Fulfilment\FulfilmentService;
 use EZ37\Payments\Frontend\ReturnPageShortcodes;
 use EZ37\Payments\Frontend\StatusController;
 use EZ37\Payments\Frontend\StatusService;
+use EZ37\Payments\Frontend\PriceTokens;
 use EZ37\Payments\Frontend\Styles;
 use EZ37\Payments\Install\Schema;
 use EZ37\Payments\Offerings\OfferingCatalogue;
+use EZ37\Payments\Offerings\OfferingOverrides;
 use EZ37\Payments\Resources\AccessController;
 use EZ37\Payments\Resources\EntitlementRepository;
 use EZ37\Payments\Resources\ResourceCatalogue;
@@ -88,7 +92,7 @@ final class Plugin {
 		self::$instance = new self(
 			$config,
 			$logger,
-			OfferingCatalogue::from_file( EZ37_PAYMENTS_DIR . 'config/offerings.php' ),
+			OfferingCatalogue::from_file( EZ37_PAYMENTS_DIR . 'config/offerings.php', OfferingOverrides::load() ),
 			ResourceCatalogue::from_file( EZ37_PAYMENTS_DIR . 'config/resources.php' ),
 			AgreementCatalogue::from_file( EZ37_PAYMENTS_DIR . 'config/agreements.php' )
 		);
@@ -113,6 +117,13 @@ final class Plugin {
 	 */
 	public function config(): Config {
 		return $this->config;
+	}
+
+	/**
+	 * Offerings (with the changes saved on Payments > Programme fees).
+	 */
+	public function catalogue(): OfferingCatalogue {
+		return $this->catalogue;
 	}
 
 	/**
@@ -145,6 +156,9 @@ final class Plugin {
 		);
 
 		( new Styles() )->register();
+		if ( ! is_admin() ) {
+			( new PriceTokens( $this->catalogue ) )->register();
+		}
 		( new CheckoutRequestHandler( $service, new RateLimiter(), $this->logger ) )->register();
 		( new CheckoutShortcode( $this->config, $this->catalogue, $this->agreements ) )->register();
 
@@ -165,7 +179,9 @@ final class Plugin {
 		( new AccessController( $this->config, $entitlements, $this->resources, new RateLimiter( 30, 600 ), $this->logger ) )->register();
 
 		if ( is_admin() ) {
-			( new PaymentsPage( $this->config, $transactions, $events, $emails, $entitlements, $fulfilment, $this->logger ) )->register();
+			( new PaymentsPage( $this->config, $transactions, $events, $emails, $entitlements, $fulfilment, $this->logger, $service ) )->register();
+			( new SettingsPage( $this->logger ) )->register();
+			( new FeesPage( $this->config, $this->catalogue, EZ37_PAYMENTS_DIR . 'config/offerings.php', $gateway, $this->logger ) )->register();
 		}
 	}
 

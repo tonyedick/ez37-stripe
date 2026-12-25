@@ -38,7 +38,7 @@ $book = ezh_calendly_url();
 /* ---- Categories = the Case Studies menu items ---- */
 $categories = array(
 	'cases-team-coaching'       => array( 'Team Coaching', 'How team coaching has helped organisations build synergy, cohesion and high performance.', array( 'case-team-coaching-fmcg' ) ),
-	'cases-pccp'                => array( 'Professional Coaching Certification Programme (PCCP)', 'How our ICF-accredited certification programme has equipped organisations with certified coaches.', array( 'case-pccp-financial-institution' ) ),
+	'cases-pccp'                => array( 'Professional Coaching Certification Programme', 'How our ICF-accredited certification programme has equipped organisations with certified coaches.', array( 'case-pccp-financial-institution' ) ),
 	'cases-one-to-one-coaching' => array( 'One-to-One Coaching', 'How one-to-one coaching has supported individuals to grow in confidence, communication and decision-making.', array( 'case-one-to-one-foundation' ) ),
 	'cases-coaching-skills'     => array( 'Coaching Skills for Leaders and Managers', 'Turn everyday conversations into better engagement, accountability and performance.', array( 'case-coaching-skills-multinational' ) ),
 );
@@ -159,6 +159,15 @@ $categories[ $ez37_fl_category ] = array( $ez37_fl_title, $ez37_fl_lead, array_k
 /* ---- Section-by-section review: raise as each section is approved (category pages: 1 banner, 2 + list, 3 + call to action) ---- */
 $show_cat = 4;
 
+
+/** 25 Dec 2026: plain navy hero like About / Testimonials (no photo): small label, title, line, Book a Consultation button. */
+$case_hero = static function ( string $eyebrow, string $eyebrow_url, string $title, string $lead ) use ( $book ): array {
+	return ezn_section(
+		'ezbc-hero ezbc-hero--plain',
+		ezn_h2n( '<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow"><a href="' . esc_url( $eyebrow_url ) . '">' . esc_html( $eyebrow ) . '</a></p><h1>' . esc_html( $title ) . '</h1><p>' . esc_html( $lead ) . '</p><a class="ez37-btn" href="' . esc_url( $book ) . '">Book a Consultation</a></div></div>' )
+	);
+};
+
 $page_for = static function ( string $slug, string $title ) {
 	$full = $slug . '-editable-v2';
 	$page = get_page_by_path( $full, OBJECT, 'page' );
@@ -184,7 +193,7 @@ foreach ( $categories as $slug => $cat ) {
 	$ph_img     = $imgs['case-team-coaching-hd'] ?? ( $imgs ? reset( $imgs ) : '' );
 	$first_img  = $imgs[ $cases[ $cat[2][0] ]['img'] ] ?? '';
 	$sections   = array();
-	$sections[] = ezn_section_bhero( $cat[0], $first_img, $cat[0], array( array( 'Case Studies', ezh_url( 'case-studies' ) ) ), $cat[1] );
+	$sections[] = $case_hero( 'Case Studies', ezh_url( 'case-studies' ), $cat[0], $cat[1] );
 	if ( ! empty( $cat[3] ) ) {
 		$sections[] = ezm_native_about( $cat[3] );
 	}
@@ -203,7 +212,7 @@ foreach ( $cases as $slug => $c ) {
 	$img        = $imgs[ $c['photo'] ?? $c['img'] ] ?? '';
 	$hero       = $imgs[ $c['hero'] ?? $c['photo'] ?? $c['img'] ] ?? '';
 	$sections   = array();
-	$sections[] = ezn_section_bhero( $c['title'], $hero, $c['title'], array( array( 'Case Studies', ezh_url( 'case-studies' ) ), array( $cat[0], ezh_url( $c['category'] . '-editable' ), true ) ), $c['tagline'] );
+	$sections[] = $case_hero( $cat[0], ezh_url( $c['category'] . '-editable' ), $c['title'], $c['tagline'] );
 	$sections[] = ezn_section_story( $img, $c['title'], $c['title'], $c['need'], $c['action'], $c['summary'] ?? '' );
 	if ( ! empty( $c['journey'] ) ) {
 		$sections[] = ezg_native_journey( $c['journey'] );

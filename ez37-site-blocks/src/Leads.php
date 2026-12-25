@@ -211,6 +211,11 @@ final class Leads {
 	/** Lead sources, same list and order as the forms (bin/lib/ezh-lib.php ezh_lead_sources()). */
 	private const SOURCES = array( 'LinkedIn', 'Facebook', 'Instagram', 'YouTube', 'TikTok', 'WhatsApp', 'Email', 'Search engine', 'Webinar', 'Event or Expo', 'Referral', 'Other' );
 
+	/** The lead sources, for the form shortcode. @return string[] */
+	public static function sources(): array {
+		return self::SOURCES;
+	}
+
 	/** Validates "How did you hear about us?" (required). Returns the clean values or an error response. */
 	private static function read_source( \WP_REST_Request $req ) {
 		$source = sanitize_text_field( (string) $req->get_param( 'source' ) );

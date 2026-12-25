@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace EZ37\Payments\Admin;
 
+use EZ37\Payments\Checkout\CheckoutException;
+use EZ37\Payments\Checkout\CheckoutService;
 use EZ37\Payments\Config;
 use EZ37\Payments\Email\EmailRepository;
 use EZ37\Payments\Frontend\Template;
@@ -35,7 +37,7 @@ final class PaymentsPage {
 	public const SLUG   = 'ez37-payments';
 	public const ACTION = 'ez37_payments_admin';
 
-	public const ACTIONS = array( 'retry', 'resend', 'revoke' );
+	public const ACTIONS = array( 'retry', 'resend', 'revoke', 'send_link' );
 
 	public const EXPORT_ACTION = 'ez37_payments_export';
 
@@ -60,7 +62,8 @@ final class PaymentsPage {
 		private readonly EmailRepository $emails,
 		private readonly EntitlementRepository $entitlements,
 		private readonly FulfilmentService $fulfilment,
-		private readonly Logger $logger
+		private readonly Logger $logger,
+		private readonly ?CheckoutService $checkout = null
 	) {}
 
 	/**
@@ -194,6 +197,7 @@ final class PaymentsPage {
 		}
 
 		$notice = match ( $todo ) {
+			'send_link' => $this->send_link( $id ),
 			'retry'  => $this->fulfilment->retry( $id ) ? 'retried' : 'retry_failed',
 			'resend' => $this->fulfilment->resend( $id ) ? 'resent' : 'resend_failed',
 			'revoke' => $this->entitlements->revoke_for_transaction( $id ) > 0 ? 'revoked' : 'nothing_revoked',
@@ -210,6 +214,26 @@ final class PaymentsPage {
 		);
 
 		$this->redirect( $id, $notice );
+	}
+
+	/**
+	 * Confirm the place and email the payment link (see CheckoutService::send_payment_link()).
+	 *
+	 * @param int $id Request transaction ID.
+	 * @return string Notice code.
+	 */
+	private function send_link( int $id ): string {
+		if ( null === $this->checkout ) {
+			return 'link_unavailable';
+		}
+
+		try {
+			return $this->checkout->send_payment_link( $id );
+		} catch ( CheckoutException $e ) {
+			$this->logger->warning( 'Payment link refused.', array( 'reason' => $e->reason, 'detail' => $e->getMessage() ) );
+
+			return CheckoutException::DISABLED === $e->reason ? 'link_disabled' : 'link_failed';
+		}
 	}
 
 	/**
@@ -387,6 +411,10 @@ final class PaymentsPage {
 	 * @return list<string>
 	 */
 	public static function available_actions( array $transaction, array $entitlements ): array {
+		if ( CheckoutService::can_send_payment_link( $transaction ) ) {
+			return array( 'send_link' );
+		}
+
 		if ( 'paid' !== $transaction['payment_status'] || ! empty( $transaction['review_required'] ) ) {
 			return array();
 		}
@@ -431,6 +459,11 @@ final class PaymentsPage {
 			'resend_failed'   => __( 'The email could not be resent. Check the error below and the server log.', 'ez37-payments' ),
 			'revoked'         => __( 'Access revoked. The customer’s download link no longer works.', 'ez37-payments' ),
 			'nothing_revoked' => __( 'There was no active access to revoke.', 'ez37-payments' ),
+			'link_sent'       => __( 'Place confirmed. The payment link was emailed to the customer (it works for 24 hours). Their payment will appear as a new line in this list.', 'ez37-payments' ),
+			'link_email_failed' => __( 'The payment link was created but the email could not be sent. Check the server mail settings, then contact the customer directly.', 'ez37-payments' ),
+			'link_failed'     => __( 'The payment link could not be created. Nothing was sent. Check the server log, then try again.', 'ez37-payments' ),
+			'link_disabled'   => __( 'Payments are switched off or not set up (checkout is disabled). Nothing was sent.', 'ez37-payments' ),
+			'link_unavailable' => __( 'Payment links are not available right now.', 'ez37-payments' ),
 			'not_allowed'     => __( 'That action is not available for this payment.', 'ez37-payments' ),
 			'export_empty'    => __( 'Nothing to export: no payments match the current filter.', 'ez37-payments' ),
 			'export_unavailable' => __( 'Excel export needs the PHP zip extension, which is not enabled on this server. Use CSV or PDF instead.', 'ez37-payments' ),
@@ -477,6 +510,7 @@ final class PaymentsPage {
 			'not_started'      => __( 'Not started', 'ez37-payments' ),
 			'in_progress'      => __( 'In progress', 'ez37-payments' ),
 			'invoice_requested' => __( 'Invoice requested', 'ez37-payments' ),
+			'link_sent'        => __( 'Payment link sent', 'ez37-payments' ),
 			'registered'       => __( 'Registered (free)', 'ez37-payments' ),
 			'completed'        => __( 'Delivered', 'ez37-payments' ),
 			'failed_permanent' => __( 'Failed — action needed', 'ez37-payments' ),
@@ -498,7 +532,7 @@ final class PaymentsPage {
 		$tone = match ( $status ) {
 			'paid', 'completed', 'active', 'sent'                => 'good',
 			'failed', 'failed_permanent', 'review', 'revoked'    => 'bad',
-			'pending', 'processing', 'in_progress', 'sending', 'invoice_requested' => 'wait',
+			'pending', 'processing', 'in_progress', 'sending', 'invoice_requested', 'link_sent' => 'wait',
 			'registered'                                         => 'good',
 			default                                              => 'neutral',
 		};

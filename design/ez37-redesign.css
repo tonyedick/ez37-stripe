@@ -2410,3 +2410,256 @@ body .ez37 .ezs-band:has(#public-sector), body .ez37 .e-con.ezs-band:has(#public
 .ez37 .ez37-checkout--request .ez37-checkout__small { margin: 14px 0 0; color: #4a5470; font: 400 14px/1.5 Inter, sans-serif; text-align: left; }
 @media (max-width: 600px) { .ez37 .ez37-checkout--request .ez37-checkout__grid { grid-template-columns: 1fr; } .ez37 .ez37-checkout__group--how-you-found-us { padding: 16px 16px 2px; } }
 .ez37 .ezef .ezbc-wrap { width: 100%; box-sizing: border-box; }
+
+/* ---- 24 Dec 2026: enrolment received / payment complete / payment cancelled (bin/enrol-status-pages-local.php). Square corners, like the enrolment form. ---- */
+.ez37 .ezst { background: #fff; padding: 36px 0 56px; }
+.ez37 .ezst .ezen-steps { margin: 0 0 28px; }
+.ez37 .ezst .ezen-steps__item { border-radius: 0; background: #fff; }
+.ez37 .ezst .ezen-steps__dot { border-radius: 0; }
+.ez37 .ezst .ezbc-wrap { width: 100%; box-sizing: border-box; }
+.ez37 .ezst .elementor-shortcode > div { max-width: 760px; margin: 0 auto; padding: 32px; background: #fff; border: 1px solid var(--ez37-line); border-top: 4px solid var(--ez37-teal); border-radius: 0; box-shadow: none; box-sizing: border-box; text-align: left; }
+.ez37 .ezst .ez37-status__title,
+.ez37 .ezst .ez37-cancelled__title { font: 600 24px "Poppins", sans-serif; color: var(--ez37-ink); margin: 0 0 12px; }
+.ez37 .ezst .elementor-shortcode p { font: 400 16px/1.6 "Inter", sans-serif; color: var(--ez37-body); margin: 0 0 12px; }
+.ez37 .ezst .elementor-shortcode a { color: var(--ez37-teal); }
+.ez37 .ezst .elementor-shortcode a.button,
+.ez37 .ezst .elementor-shortcode button { border-radius: 0; }
+
+/* 24 Dec 2026: the "Questions?" band follows the normal page width (same side spacing as the header and the hero) on every page that uses it. */
+.ez37 .ezpg-help .ezpg-inner { width: 100%; box-sizing: border-box; padding-left: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); }
+@media (max-width: 767px) { .ez37 .ezpg-help .ezpg-inner { padding-left: 20px; padding-right: 20px; } }
+
+/* 24 Dec 2026: Accredited & Certified band in the new direction: white, navy title, thin top line. (It used the old indigo because --ez37-ink is not defined outside .ez37.) The footer below stays navy. */
+.ez37-accband { background: #fff; border-top: 1px solid #e1e5ee; }
+.ez37-accband__title { color: #19233e; text-align: center; }
+.ez37-accband__logo, .ez37-accband__card { border-color: #e1e5ee; }
+
+/* 24 Dec 2026: Home "If this is your challenge": heading all navy and smaller, as in the approved design. */
+.ez37 .ezch .ezs-h2 { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.2; color: #19233e; }
+.ez37 .ezch .ezs-h2 span, .ez37 .ezch .ezs-h2 .elementor-heading-title span { color: inherit; }
+/* Thin line between the sliding client logos and "If this is your challenge", halfway down the gap (not touching the logos). */
+.ez37 .ezch { position: relative; }
+.ez37 .ezch::before { content: ""; position: absolute; top: 36px; left: 0; right: 0; border-top: 1px solid #e1e5ee; }
+@media (max-width: 560px) { .ez37 .ezch::before { top: 22px; } }
+/* Only ONE line between the logos and "If this is your challenge": the one drawn above (.ezch::before). Nothing else may draw one at the join. */
+.ez37 .ezh-logos, .ez37 .ezh-logos .ezh-marquee, .ez37 .ezh-logos .ezh-marquee__track { border-bottom: 0 !important; box-shadow: none !important; }
+.ez37 .ezch { border-top: 0 !important; }
+.ez37 .ezch::after { content: none !important; }
+
+/* 24 Dec 2026: colours from the approved mockup (the earlier !important rules above are replaced here) */
+.ez37 .ezeach { background: #fff !important; }
+.ez37 .ezeach__card:not(.is-dark) { background: #e6f1ee !important; }
+.ez37 .ezlead { background: #e6f1ee !important; }
+.ez37 .ezlead__text h2.ezs-h2 span { color: inherit; }
+.ez37 .ezlead__form input[type="text"], .ez37 .ezlead__form input[type="email"], .ez37 .ezlead__form select { background: #fff; }
+.ez37 .ezice { background: #fff !important; }
+.ez37 .ezice__video { background: #c0d5d2 !important; }
+/* Expo text: even, roomy spacing (native widgets have no default gaps) */
+.ez37 .ezice__text { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.ez37 .ezice__text .elementor-widget-heading, .ez37 .ezice__text h2.ezs-h2 { margin: 0 0 20px; }
+.ez37 .ezice__text .elementor-widget-text-editor, .ez37 .ezice__text > p { margin: 0 0 36px; }
+.ez37 .ezice__text .elementor-widget-text-editor p { margin: 0; }
+.ez37 .ezice__btns { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+.ez37 .ezice__btns > * { margin: 0; }
+
+/* 24 Dec 2026: thin divider halfway between the client logos and "Coaching works best..." */
+.ez37 .ezeach { position: relative; }
+.ez37 .ezeach::before { content: ""; position: absolute; top: 8px; left: 0; right: 0; border-top: 1px solid #e1e5ee; }
+@media (max-width: 560px) { .ez37 .ezeach::before { top: 0; } }
+
+/* 24 Dec 2026: About page spacing and hero, following the approved mockup */
+/* Hero: teal eyebrow, even spacing, small radius on the photo placeholder */
+.ez37 .ezbc-hero .ezbc-eyebrow, .ez37 .ezbc-hero .ezbc-eyebrow p, .ez37 .ezbc-hero .ezbc-eyebrow * { color: #8fd6cf !important; }
+.ez37 .ezbc-hero__text > .elementor-element { margin: 0 0 22px; }
+.ez37 .ezbc-hero__text > .elementor-element.ezbc-eyebrow { margin-bottom: 8px; }
+.ez37 .ezbc-hero__text > .elementor-widget-button { margin: 10px 0 0; }
+.ez37 .ezbc-hero__text .elementor-widget-text-editor p, .ez37 .ezbc-hero__text .elementor-heading-title { margin: 0; }
+.ez37 .ezbc-ph { border-radius: 8px; }
+/* Space between "Our impact" and the four cards */
+.ez37 .ezab2-impact { margin-bottom: 24px !important; }
+/* Headings on the About page: room above and below */
+.ez37 .elementor-element.ezcc2-h2--gap { margin: 52px 0 18px; }
+.ez37 .elementor-element.ezcc2-h2--gap .elementor-heading-title, .ez37 .elementor-element.ezab2-h3 .elementor-heading-title { margin: 0; }
+.ez37 .elementor-element.ezab2-sub { margin: -8px 0 24px; }
+.ez37 .elementor-element.ezab2-sub p { margin: 0; }
+.ez37 .elementor-element.ezab2-h3 { margin: 44px 0 20px; }
+/* Senior partners: text a little narrower so it runs to three lines like the mockup */
+.ez37 .ezab2-partner p { max-width: 410px; }
+/* How we partner: step text always two lines, and room under the heading */
+.ez37 .ezbc-steps { margin-top: 16px; }
+.ez37 .ezbc-steps li p { max-width: 270px; }
+@media (max-width: 1024px) { .ez37 .ezbc-steps li p { max-width: none; } }
+
+/* 24 Dec 2026: "Also recognised by" items sit on the same tint as the 2009 cards */
+.ez37 .ezbc-list.ezab2-recog { gap: 24px; }
+.ez37 .ezbc-list.ezab2-recog li { align-items: center; padding: 18px 24px; background: #e5f1ef; }
+
+/* 24 Dec 2026: Privacy Policy (editable): tabs are native text widgets; assets/legaltabs.js switches the panels */
+.ez37 .ezl-doc--native { padding: 72px clamp(24px, 4vw, 64px) 56px; gap: 0; }
+.ez37 .e-con.ezl-tabs__bar { flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 0 0 36px; padding: 8px; background: #fff; border: 1px solid var(--ez37-line); border-radius: 14px; box-shadow: 0 8px 24px rgba(25, 35, 62, .08); }
+.ez37 .ezl-tab { width: auto; cursor: pointer; border-radius: 10px; transition: background .2s ease, color .2s ease; }
+.ez37 .ezl-tab p { margin: 0; padding: 12px 22px; font: 600 16px/1.2 "Inter", sans-serif; color: var(--ez37-indigo); }
+.ez37 .ezl-tab:hover { background: var(--ez37-tint, #eef0fc); }
+.ez37 .ezl-tab.is-active, .ez37 .ezl-tab.is-active:hover { background: var(--ez37-indigo); }
+.ez37 .ezl-tab.is-active p { color: #fff; }
+.ez37 .ezl-doc--native.ezl-js .ezl-pane { display: none; }
+.ez37 .ezl-doc--native.ezl-js[data-tab="privacy"] .ezl-pane--privacy, .ez37 .ezl-doc--native.ezl-js[data-tab="terms"] .ezl-pane--terms { display: flex; }
+.ez37 .ezl-doc--native .ezl-sec { padding: 28px 0; border-top: 1px solid var(--ez37-line); gap: 0; }
+.ez37 .ezl-doc--native .ezl-sec:first-child { border-top: 0; padding-top: 0; }
+.ez37 .ezl-doc--native .ezl-sec .elementor-widget-text-editor p { margin: 0 0 14px; }
+.ez37 .ezl-doc--native .ezl-sec .elementor-widget-text-editor ol, .ez37 .ezl-doc--native .ezl-sec .elementor-widget-text-editor ul { margin: 0 0 14px; padding-left: 24px; display: grid; gap: 8px; }
+.ez37 .ezl-doc--native .ezl-sec .elementor-heading-title { margin: 0 0 14px; }
+.ez37 .ezl-doc--native .ezl-doc__date { margin: 0 0 32px; }
+.ez37 .e-con.ezl-doc--native { padding: 72px clamp(24px, 4vw, 64px) 56px !important; --padding-left: clamp(24px, 4vw, 64px); --padding-right: clamp(24px, 4vw, 64px); box-sizing: border-box; }
+@media (max-width: 767px) { .ez37 .e-con.ezl-doc--native { padding: 44px 24px 32px !important; } }
+.ez37 .ezl-doc--native .ezl-tabs__bar { margin: 0 0 36px; }
+.ez37 .ezl-doc--native .elementor-widget-text-editor ol { list-style: decimal; }
+
+/* 25 Dec 2026: Partnerships (editable) follows the approved page: hero text size, spaced page links with a line under, section spacing, small logo boxes */
+.ez37 .ezbc-hero__text .elementor-widget-text-editor:not(.ezbc-eyebrow) p { max-width: 680px; color: #fff; font: 400 clamp(16px, 1.4vw, 19px)/1.65 Inter, sans-serif; }
+.ez37 .ezbc-nav__in a { display: inline-block; margin-right: 36px; }
+.ez37 .ezbc-nav__in .elementor-widget-text-editor p { margin: 0; }
+.ez37 .elementor-element.ezbc-h2 { margin: 0 0 12px; }
+.ez37 .elementor-element.ezbc-h2 .elementor-heading-title { margin: 0; font: inherit; color: inherit; }
+.ez37 .elementor-element.ezbc-lead { margin: 0 0 36px; }
+.ez37 .elementor-element.ezbc-lead p { margin: 0; }
+.ez37 .e-con.ezpt-logos { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 24px 40px; margin-top: 32px; width: 100%; --width: 100%; }
+.ez37 .e-con.ezpt-logo { flex: 0 0 auto; width: auto; --width: auto; min-width: 140px; height: 72px; padding: 10px 20px; align-items: center; justify-content: center; background: #fff; border: 1px solid #e1e5ee; }
+.ez37 .ezpt-logo img { max-height: 48px; width: auto; max-width: 180px; object-fit: contain; display: block; }
+
+/* Privacy Policy / Terms tabs: same look as the Partnerships page links (plain links, thin line under) */
+.ez37 .ezl-tabs__bar, .ez37 .e-con.ezl-tabs__bar { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px 36px; margin: 0 0 36px; padding: 0 0 14px; background: transparent; border: 0; border-bottom: 1px solid #e1e5ee; border-radius: 0; box-shadow: none; }
+.ez37 .ezl-tabs__bar label, .ez37 .ezl-tab p { padding: 0; border-radius: 0; font: 600 15px/1.3 Inter, sans-serif; color: #19233e; background: transparent; }
+.ez37 .ezl-tabs__bar label:hover, .ez37 .ezl-tab:hover { background: transparent; }
+.ez37 .ezl-tabs__bar label:hover, .ez37 .ezl-tab:hover p { color: #387a79; }
+.ez37 #ezl-tab-privacy:checked ~ .ezl-tabs__bar label[for="ezl-tab-privacy"], .ez37 #ezl-tab-terms:checked ~ .ezl-tabs__bar label[for="ezl-tab-terms"],
+.ez37 .ezl-tab.is-active, .ez37 .ezl-tab.is-active:hover { background: transparent; color: #387a79; }
+.ez37 .ezl-tab.is-active p { color: #387a79; }
+.ez37 .ezl-tab.is-active p { padding-bottom: 14px; margin-bottom: -15px; border-bottom: 2px solid #387a79; }
+.ez37 #ezl-tab-privacy:checked ~ .ezl-tabs__bar label[for="ezl-tab-privacy"], .ez37 #ezl-tab-terms:checked ~ .ezl-tabs__bar label[for="ezl-tab-terms"] { padding-bottom: 14px; margin-bottom: -15px; border-bottom: 2px solid #387a79; }
+
+/* 25 Dec 2026: Privacy/Terms links sit right under the hero, full width, larger text, like the Partnerships links */
+.ez37 .ezl-doc, .ez37 .e-con.ezl-doc--native { padding-top: 0 !important; }
+.ez37 .ezl-tabs__bar, .ez37 .e-con.ezl-tabs__bar { width: auto; margin: 0 calc(-1 * clamp(24px, 4vw, 64px)) 44px; padding: 20px clamp(24px, 4vw, 64px); gap: 8px 40px; border-bottom: 1px solid #e1e5ee; }
+.ez37 .ezl-tabs__bar label, .ez37 .ezl-tab p { font: 600 18px/1.3 Inter, sans-serif; }
+.ez37 .ezl-tab.is-active p, .ez37 #ezl-tab-privacy:checked ~ .ezl-tabs__bar label[for="ezl-tab-privacy"], .ez37 #ezl-tab-terms:checked ~ .ezl-tabs__bar label[for="ezl-tab-terms"] { padding-bottom: 20px; margin-bottom: -21px; }
+@media (max-width: 767px) { .ez37 .ezl-tabs__bar label, .ez37 .ezl-tab p { font-size: 16px; } }
+
+/* 25 Dec 2026: testimonial interview page: left card is one third (4fr : 8fr), as on the normal page; hero link keeps the label colour */
+.ez37.ezn .e-con.ezt-int__grid { display: grid !important; grid-template-columns: minmax(0, 3.4fr) minmax(0, 8fr); }
+.ez37.ezn .e-con.ezt-int__who, .ez37.ezn .e-con.ezt-int__body { flex: none; width: auto; --width: auto; box-sizing: border-box; }
+@media (max-width: 900px) { .ez37.ezn .e-con.ezt-int__grid { grid-template-columns: 1fr; } }
+.ez37 .ezbc-hero .ezbc-eyebrow a { color: inherit !important; text-decoration: none; }
+
+/* 25 Dec 2026: Results / Case Studies (editable) follows the normal page: heading gaps, underlined links, quote spacing */
+.ez37 .elementor-element.ezcc2-h2 { margin: 0 0 18px; }
+.ez37 .elementor-element.ezcc2-h2 .elementor-heading-title { margin: 0; font: inherit; color: inherit; }
+/* links ("Read the case studies", "See what others are saying", "See what we offer our alumni") */
+.ez37 .elementor-element.ezcc2-link, .ez37 .elementor-element.ezcc2-link a, .ez37 .elementor-element.ezcc2-link p,
+.ez37 .ezrs-more a, .ez37 .elementor-element.ezrs-more a { color: #19233e; font: 600 14.5px/1.4 Inter, sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+.ez37 .elementor-element.ezcc2-link:hover, .ez37 .elementor-element.ezcc2-link a:hover, .ez37 .ezrs-more a:hover { color: #387a79; }
+.ez37 .elementor-element.ezcc2-link { width: auto; align-self: flex-start; text-decoration: none; }
+.ez37 .elementor-element.ezcc2-link p, .ez37 .elementor-element.ezcc2-link a { margin: 0; }
+.ez37 .ezcc2-card > .elementor-element.ezcc2-link { margin-top: auto; padding-top: 16px; }
+.ez37 .elementor-element.ezrs-more { margin: 24px 0 0; }
+.ez37 .elementor-element.ezrs-more p { margin: 0; }
+/* the 165 line sits under the heading */
+.ez37 .elementor-element.ezrs-count { margin: -6px 0 22px; }
+.ez37 .elementor-element.ezrs-count p { margin: 0; color: #4a5064; font: 400 16px/1.4 Inter, sans-serif; }
+/* testimonial boxes: gap between paragraphs, and between the words and the name */
+.ez37 .ezrs-quote .elementor-widget-text-editor p { margin: 0 0 14px; color: #4a5064; font: 400 16px/1.65 Inter, sans-serif; }
+.ez37 .e-con.ezrs-quote__by { margin-top: auto; padding-top: 10px; gap: 2px; }
+.ez37 .ezrs-quote__by .elementor-widget-text-editor p, .ez37 .ezrs-quote__by .elementor-heading-title { margin: 0; }
+
+/* 25 Dec 2026: Alumni (editable) split section: picture (or placeholder) fills the right half */
+.ez37 .e-con.ezcap { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+.ez37 .e-con.ezcap__text { padding: 48px clamp(24px, 4vw, 64px) !important; }
+.ez37 .e-con.ezcap__img { position: relative; min-height: 100%; overflow: hidden; background: #bfd5d1; padding: 0 !important; }
+.ez37 .ezcap__img .elementor-widget-image, .ez37 .ezcap__img .elementor-widget-container { position: absolute; inset: 0; margin: 0; }
+.ez37 .ezcap__img img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover; display: block; }
+@media (max-width: 899px) { .ez37 .e-con.ezcap { grid-template-columns: 1fr; } .ez37 .e-con.ezcap__img { min-height: 260px; } }
+
+/* 25 Dec 2026: Alumni split: right side is a placeholder box (not full height); a picture added in Elementor covers the box */
+.ez37 .e-con.ezcap__img { position: static; overflow: visible; background: transparent; min-height: 0; align-self: center; padding: 48px clamp(24px, 4vw, 64px) 48px 0 !important; }
+.ez37 .e-con.ezcap__ph { position: relative; display: flex !important; align-items: center; justify-content: center; min-height: 340px; width: 100%; overflow: hidden; background: #bfd5d1; border-radius: 8px; }
+.ez37 .ezcap__ph .ezcap__phtext p { margin: 0; color: #19233e; font: 600 16px/1.3 Inter, sans-serif; }
+.ez37 .ezcap__ph .elementor-widget-image { position: absolute; inset: 0; margin: 0; }
+.ez37 .ezcap__ph .elementor-widget-image img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
+.ez37 .ezcap__ph .elementor-widget-image:not(:has(img)), .ez37 .ezcap__ph .elementor-widget-image:has(img[src*="placeholder"]) { display: none; }
+body.elementor-editor-active .ez37 .ezcap__ph .elementor-widget-image:has(img[src*="placeholder"]) { display: block; opacity: .35; }
+@media (max-width: 899px) { .ez37 .e-con.ezcap__img { padding: 0 24px 40px !important; } .ez37 .e-con.ezcap__ph { min-height: 240px; } }
+
+/* 25 Dec 2026: hero photo placeholder box (editable): "Photo" text; a picture set on its Image widget covers the box */
+.ez37 .e-con.ezph { position: relative; overflow: hidden; }
+.ez37 .ezph .ezph__text p { margin: 0; color: #19233e; font: 600 16px/1.3 Inter, sans-serif; text-align: center; }
+.ez37 .ezph .elementor-widget-image { position: absolute; inset: 0; margin: 0; }
+.ez37 .ezph .elementor-widget-image img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
+.ez37 .ezph .elementor-widget-image:not(:has(img)), .ez37 .ezph .elementor-widget-image:has(img[src*="placeholder"]) { display: none; }
+body.elementor-editor-active .ez37 .ezph .elementor-widget-image:has(img[src*="placeholder"]) { display: block; opacity: .35; }
+
+/* 25 Dec 2026: brochure / request forms: the select keeps the Contact page look (square, navy arrow on the right) */
+body .ezlead__form select, body .ezlead__source select {
+	height: 52px; padding: 0 44px 0 16px; border: 1.5px solid #8f8bb5; border-radius: 0 !important; background-color: #fff;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%2319233e'/%3E%3C/svg%3E");
+	background-repeat: no-repeat; background-position: right 18px center; background-size: 12px 8px;
+	-webkit-appearance: none; appearance: none; color: #19233e; font: 400 16px/1.4 "Inter", sans-serif;
+}
+
+/* 25 Dec 2026: the arrow lost to ".ez37 .ezlead__form select { background: #fff }" (higher specificity): force it */
+body .ez37 .ezlead__form select, body .ez37 .ezlead__source select, body .ez37-footer .ezlead__form select {
+	background-color: #fff !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%2319233e'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important; background-position: right 18px center !important; background-size: 12px 8px !important;
+	padding-right: 44px;
+}
+
+/* 25 Dec 2026: brochure band marked white (e.g. below a tinted band) stays white; Home keeps its mint band */
+.ez37 .ezlead.ezlead--white { background: #fff !important; }
+
+/* 25 Dec 2026: Public Sector and Other Solutions cards: mint like the "Discuss your institution" band, navy text, teal ticks */
+.ez37 .ezbc-pcard { background: #e5f1ef !important; }
+.ez37 .ezbc-pcard h3 { color: #19233e; }
+.ez37 .ezbc-pcard li, .ez37 .ezbc-pcard li span { color: #3d4560; }
+.ez37 .ezbc-pcard .ezbc-tick { background: #387a79; color: #fff; }
+
+/* 25 Dec 2026: editable hero matches the normal page: a little more air under the small label, a bit less under the title, slightly larger button */
+.ez37.ezn .ezbc-hero .elementor-element.ezbc-eyebrow { margin-bottom: 4px; }
+.ez37.ezn .ezbc-hero .elementor-element.ezbc-hero__text h1, .ez37.ezn .ezbc-hero .elementor-widget-heading h1 { margin-bottom: 14px; }
+.ez37.ezn .ezbc-hero .elementor-widget-button .elementor-button, .ez37.ezn .ezbc-hero a.ez37-btn { padding: 13px 28px; min-height: 43px; }
+/* "What clients can expect": more space between the heading and the tick boxes */
+.ez37 .elementor-element.ezbc-h3 { margin-bottom: 14px; }
+
+/* 25 Dec 2026: white check marks in the Public Sector cards */
+.ez37 .ezbc-pcard li .ezbc-tick, .ez37 .ezbc-pcard li .ezbc-tick span, .ez37 .ezbc-pcard li .ezbc-tick svg { color: #fff !important; stroke: #fff; }
+
+/* 25 Dec 2026: hero spacing now exactly the normal page (label 12px, title 18px, text 28px) - replaces the earlier rough 4px/14px tweak */
+.ez37.ezn .ezbc-hero .elementor-element.ezbc-eyebrow { margin-bottom: 12px; }
+.ez37.ezn .ezbc-hero .elementor-widget-heading h1, .ez37.ezn .ezbc-hero .elementor-element.ezbc-hero__text h1 { margin-bottom: 0; }
+.ez37.ezn .ezbc-hero__text > .elementor-widget-heading { margin-bottom: 18px; }
+.ez37.ezn .ezbc-hero__text > .elementor-widget-text-editor:not(.ezbc-eyebrow) { margin-bottom: 28px; }
+.ez37.ezn .ezbc-hero__text > .elementor-widget-button { margin-top: 0; }
+.ez37.ezn .ezbc-hero .elementor-widget-button .elementor-button { padding: 15px 32px; }
+
+/* the heading gaps lost by the Case Studies rule above (specificity tie): Mentor coaching, Who should attend, Support, About headings */
+.ez37 .elementor-element.ezcc2-h2.ezcc2-h2--gap { margin: 52px 0 18px; }
+/* tick cards: links underlined like the normal page, text uses the full card width */
+.ez37 .ezcc2-icard a, .ez37 .ezcc2-icard a:visited { color: #19233e; font-weight: 600; text-decoration: underline !important; text-underline-offset: 3px; }
+.ez37 .e-con.ezcc2-icard { padding-right: 16px; }
+.ez37 .ezcc2-icard .elementor-widget-text-editor, .ez37 .ezcc2-icard .elementor-widget-heading { flex: 1 1 auto; min-width: 0; width: auto; max-width: none; }
+
+/* 25 Dec 2026: PCCP / programme pages (editable) follow the normal page */
+/* hero: buttons side by side with a gap, button size like the normal page, no extra space under the buttons */
+.ez37.ezn .e-con.ezpg-hero2__btns { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 4px; }
+.ez37.ezn .ezbc-hero .elementor-widget-button .elementor-button { padding: 13px 27px; }
+.ez37.ezn .ezpg-hero2 .ezpg-hero2__btns .elementor-widget-button { margin: 0; width: auto; }
+.ez37.ezn .ezpg-hero2 .ezpg-hero2__btns .ez37-btn .elementor-button { min-height: 46px; display: inline-flex; align-items: center; }
+.ez37.ezn .ezbc-hero__text > :last-child { margin-bottom: 0 !important; }
+/* "Who should attend" cards: list text is 17px like the normal page */
+.ez37.ezn .ezpg-wcard .ezpg-rich, .ez37.ezn .ezpg-wcard .ezpg-rich li { font: 400 17px/1.7 Inter, sans-serif; }
+/* Modules heading: tighter under the small label and under the title */
+.ez37.ezn .ezpg-journey .ezpg-inner > .elementor-element.ezpg-eyebrow { margin-bottom: 0; }
+.ez37.ezn .ezpg-journey .ezpg-inner > .elementor-widget-heading { margin-bottom: 0; }
+
+/* 25 Dec 2026: Programme Policies section is white (like the normal page); the testimonials after it stay tinted */
+.ez37.ezn .e-con.ezh-sec.ezpg-policies { background: #fff; }
+body .ez37.ezn .e-con.ezh-sec.ezpg-policies, body .ez37.ezn .e-con.ezpg-policies { background: #fff !important; background-color: #fff !important; }

@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit( "Run this with WP-CLI eval-file.\n" );
 }
 
+require_once __DIR__ . '/ezn-convert-lib.php';
+
 /** Unique 7-character Elementor element id. */
 function ezn_id(): string {
 	static $n = 0;
@@ -117,6 +119,7 @@ function ezn_button( string $text, string $url, string $style = 'ez37-btn', bool
 /** Save a native page: no embedded CSS (the combined stylesheet is enqueued by EZ37 Site Blocks), flagged as an editable page. */
 function ezn_save_page( int $id, array $sections, string $extra_css = '' ): void {
 	$zero = array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true );
+	$sections = ezn_h2n_upgrade( $sections ); // any content still in an HTML widget becomes native widgets
 	$root = array(
 		'id'       => 'eznroot',
 		'elType'   => 'container',
@@ -133,7 +136,8 @@ function ezn_save_page( int $id, array $sections, string $extra_css = '' ): void
 
 	$settings = get_post_meta( $id, '_elementor_page_settings', true );
 	$settings = is_array( $settings ) ? $settings : array();
-	$settings['custom_css'] = '';
+	// Inline styles found by ezn_h2n() (bin/lib/ezn-convert-lib.php) become classes; their CSS lives in the page's Custom CSS.
+	$settings['custom_css'] = function_exists( 'ezn_h2n_take_css' ) ? ezn_h2n_take_css() : '';
 
 	update_post_meta( $id, '_wp_page_template', 'elementor_header_footer' );
 	update_post_meta( $id, '_elementor_edit_mode', 'builder' );
@@ -1120,7 +1124,7 @@ function ezn_section_cases_list( string $title_html, string $lead, array $tiles,
 	}
 	$fill = ( 3 - ( count( $tiles ) % 3 ) ) % 3;
 	for ( $i = 0; $i < $fill; $i++ ) {
-		$sk      = static fn( string $c ): array => ezn_widget( 'html', array( 'html' => '<i class="ezc-sk' . $c . '"></i>' ) );
+		$sk      = static fn( string $c ): array => ezn_con( array(), 'ezc-sk' . $c ); // plain empty container, no HTML widget
 		$cards[] = ezn_con(
 			array(
 				ezn_con( array( ezn_image( $ph_img, '' ), ezn_heading( 'More stories coming soon', 'div', 'ezc-soon__badge ezn-t' ) ), 'ezc-tile__img' ),
