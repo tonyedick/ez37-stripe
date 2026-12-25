@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function ezmc_data(): array {
 	return array(
-		'enrol'    => 'https://ezcoaching.org/programs/mentor-coaching/enrollment-mentor-coaching/', // Stop-gap: the old site's enrolment page.
+		'enrol'    => ( '#' !== ezh_url( 'enrol-mentor-coaching' ) ? ezh_url( 'enrol-mentor-coaching' ) : 'https://ezcoaching.org/programs/mentor-coaching/enrollment-mentor-coaching/' ), // Own enrolment page (old site's page only if ours is missing).
 		'eyebrow'  => 'ICF-Approved Program',
 		'title'    => 'Elevate your coaching with <span class="ez37-hl">Mentor Coaching</span>',
 		'intro'    => 'Ready to take your coaching skills to the next level? Whether you&rsquo;re completing your ICF certification or need to polish your practice, our ICF-approved Mentor Coaching program is designed to refine your craft and build your confidence.',
@@ -61,7 +61,7 @@ function ezmc_data(): array {
 
 /** HTML for the two tab panels (array of [label, html]); the tab component wraps them. */
 function ezmc_tabs( array $d ): array {
-	$btn = '<a class="ez37-btn ez37-btn--lg" href="' . esc_url( $d['enrol'] ) . '" target="_blank" rel="noopener">' . esc_html( $d['cta'] ) . ' ' . ezh_i( 'arrow' ) . '</a>';
+	$btn = '<a class="ez37-btn ez37-btn--lg" href="' . esc_url( $d['enrol'] ) . '">' . esc_html( $d['cta'] ) . ' ' . ezh_i( 'arrow' ) . '</a>';
 	$L   = $d['tab_labels'];
 	return array(
 		array( $L[0], '<div class="ezmc-ov"><div class="ezmc-ov__text"><h3>' . $d['title'] . '</h3><p>' . $d['intro'] . '</p>' . $btn . '</div><div class="ezmc-ov__visual">' . ezmc_svg_orbit() . '</div></div>' ),

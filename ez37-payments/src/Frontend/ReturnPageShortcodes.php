@@ -141,6 +141,14 @@ final class ReturnPageShortcodes {
 			wp_enqueue_style( Styles::HANDLE );
 		}
 
+		if ( null !== $offering && $offering->free && '' === $offering->agreement_key ) {
+			return '<div class="ez37-status ez37-status--paid" role="status">'
+				. '<h2 class="ez37-status__title">' . esc_html__( 'Registration received', 'ez37-payments' ) . '</h2>'
+				. '<p>' . esc_html( sprintf( /* translators: %s: programme name */ __( 'Thank you for registering for %s. We have your details.', 'ez37-payments' ), $name ) ) . '</p>'
+				. '<p>' . esc_html__( 'There is no charge. Our team will email you shortly with the next steps.', 'ez37-payments' ) . '</p>'
+				. '</div>';
+		}
+
 		if ( null !== $offering && $offering->free ) {
 			return '<div class="ez37-status ez37-status--paid" role="status">'
 				. '<h2 class="ez37-status__title">' . esc_html__( 'Registration received', 'ez37-payments' ) . '</h2>'

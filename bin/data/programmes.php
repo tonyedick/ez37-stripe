@@ -260,6 +260,18 @@ $programmes['amcmp'] = array(
 	'lead'        => 'An ICF AAMC-accredited 60-hour programme on the Standard Pathway to the ICF Mentor Coach Specialization (MCS).',
 	'badge_key'   => 'icf-aamc',
 	'badge_alt'   => 'ICF AAMC accredited coaching education',
+	'hero_eyebrow' => 'ICF AAMC-accredited',
+	'help_cta'    => true, // same closing band as PCCP: 'Not sure which level is right for you?' + Book a free one-hour call
+	'glance'      => array(
+		array( 'Duration', '60 hours: 30 live and 30 self-paced' ),
+		array( 'Start date', '16 January 2027' ),
+		array( 'Accreditation', 'ICF AAMC' ),
+		array( 'Pathway', 'Standard Pathway to the MCS' ),
+		array( 'Enrolment', 'Open' ),
+		array( 'Offer', 'Early bird offer available' ),
+		array( 'Fee', '{fee}' ),
+	),
+	'no_about'    => true,
 	'eyebrow'     => 'ICF AAMC-Accredited',
 	'fee_note'    => 'Early bird fee (standard fee $2,499)',
 	'strip_note'  => 'Early bird offer available',
@@ -292,6 +304,12 @@ $programmes['amcmp'] = array(
 	'fee_sub'     => '<p class="ezpg-sub">Fees are exclusive of taxes. Early bird $2,300 USD (standard fee $2,499 USD). You can pay in full online now by card. We work with you to create convenient payment plans: please <a href="' . esc_url( $calendly ) . '" target="_blank" rel="noopener">book a call with us</a>.</p>',
 	'how'         => $mentor_how,
 	'faq'         => $mentor_faq( 'Experienced credentialed coaches: renewed ACC, PCC and MCC, who want to add mentor coaching to their practice or formalise their training for the ICF Mentor Coach Specialization.' ),
+);
+
+/* 25 Dec 2026: AAMC: Overview and How you will learn move into the Fee and Enrolment section (below the benefits), with a rule between them. */
+$programmes['amcmp']['fee_extra'] = array(
+	array( 'Overview', $programmes['amcmp']['tabs_about'][0][1], false ),
+	array( 'How you will learn', $programmes['amcmp']['tabs_about'][2][1], true ),
 );
 
 $programmes['mcs'] = array(

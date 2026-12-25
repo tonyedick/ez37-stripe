@@ -140,6 +140,7 @@ $case_pages = array(
 	'enrol-accp-editable' => 'Enrol ACCP (editable)',
 	'enrol-amcmp-editable' => 'Enrol AAMC (editable)',
 	'enrol-mcs-editable' => 'Enrol MCS (editable)',
+	'enrol-mentor-coaching-editable' => 'Enrol Mentor Coaching (editable)',
 	'enrol-coaching-skills-editable' => 'Enrol Coaching Skills (editable)',
 	'enrol-peer-to-peer-editable' => 'Enrol Peer to Peer (editable)',
 	'peer-to-peer-coaching-editable'           => 'EZ Peer to Peer Coaching (editable)',

@@ -64,13 +64,21 @@ $img      = ezh_media_dir( 'peer', '_ez37_peer_img' );
 $register = home_url( '/checkout/?offering=peer-to-peer' ); // our own registration form (ez37-payments, free offering)
 $sections = array();
 
-/* 1. Banner */
-$sections[] = ezn_section( 'ezbc-hero', ezn_h2n(
-	'<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow">Peer to Peer</p><h1>EZ Peer to Peer Coaching</h1><p>Free for EZ Coaching alumni: coach and be coached by fellow certified coaches to build your ICF coaching hours.</p>'
-		. '<a class="ez37-btn" href="' . esc_url( $register ) . '">Register</a></div>'
-		. '<div class="ezbc-ph" role="img" aria-label="Photo to be added"><span>Photo</span></div></div>' ) );
+/** Replace the grey photo placeholder in the banner with the welcome video. */
+function ezpe_hero_video( array $els, array $media ): array {
+	foreach ( $els as $i => $el ) {
+		$cls = (string) ( $el['settings']['_css_classes'] ?? '' ) . ' ' . (string) ( $el['settings']['css_classes'] ?? '' );
+		if ( false !== strpos( $cls, 'ezbc-ph' ) ) {
+			$els[ $i ] = ezn_con( $media, 'ezpe-hvid' );
+			continue;
+		}
+		if ( ! empty( $el['elements'] ) ) {
+			$els[ $i ]['elements'] = ezpe_hero_video( $el['elements'], $media );
+		}
+	}
+	return $els;
+}
 
-/* 2. Intro: text and button on the left, welcome video on the right */
 $media = array();
 if ( $video_url ) {
 	$media[] = ezn_widget(
@@ -84,6 +92,13 @@ if ( $video_url ) {
 		)
 	);
 }
+/* 1. Banner */
+$sections[] = ezn_section( 'ezbc-hero', ezpe_hero_video( ezn_h2n(
+	'<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow">Peer to Peer</p><h1>EZ Coaching<br>Peer to Peer Programme</h1><p>Free for EZ Coaching alumni: coach and be coached by fellow certified coaches to build your ICF coaching hours.</p>'
+		. '<a class="ez37-btn" href="' . esc_url( $register ) . '">Register</a></div>'
+		. '<div class="ezbc-ph" role="img" aria-label="Photo to be added"><span>Photo</span></div></div>' ), $media ) );
+
+/* 2. Intro: text and button on the left, welcome video on the right */
 $sections[] = ezn_section(
 	'ezpe-intro',
 	array(
@@ -93,35 +108,9 @@ $sections[] = ezn_section(
 					array(
 						ezn_heading( 'Welcome to the EZ Coaching <span class="ez37-hl">Peer to Peer Programme</span>', 'h2' ),
 						ezn_text( '<p>As an ICF Accredited Coach Education Provider we appreciate that coaches may require support to accumulate qualification practice coaching hours towards an ICF credential. Whether your goal is ACC, PCC or MCC, EZ Coaching Peer to Peer gives you access to a network of certified and credential coaches.</p>' ),
-						ezn_con(
-							array(
-								ezn_button( 'Register', $register, 'ez37-btn ez37-btn--lg', false, 'ezn-arrowbtn' ),
-								ezn_text( '<p>Free of charge. No payment is taken.</p>', 'ezpe-cta__note' ),
-							),
-							'ezpe-cta',
-							array( 'flex_direction' => 'row' )
-						),
 					),
-					'ezpe-intro__text'
+					'ezpe-card'
 				),
-				ezn_con( $media, 'ezpe-intro__media' ),
-			),
-			'ezpe-intro__grid',
-			array( 'flex_direction' => 'row' )
-		),
-	)
-);
-
-/* 3. Quote band */
-$sections[] = ezn_section_quote( 'Typically, the more experienced the coach, the higher the reported average fee per one-hour coaching session, the greater the number of clients, and the more weekly hours spent working as a coach.', '2023 ICF Global Coaching Study' );
-
-/* 4. How it works: photo on the left, numbered steps on the right */
-$sections[] = ezn_section(
-	'ezpe-rows',
-	array(
-		ezn_con(
-			array(
-				ezn_con( array( ezn_image( $img['peer-people-hd'] ?? '', 'Three smiling coaches' ) ), 'ezpe-row__img' ),
 				ezn_con(
 					array(
 						ezn_heading( 'How EZ Peer to Peer Coaching <span class="ez37-hl">works</span>', 'h2' ),
@@ -132,14 +121,17 @@ $sections[] = ezn_section(
 							. '<li>Set up a coaching agreement to include a mutually agreed timeframe and number of sessions. You would coach each other at each meeting for at least one hour, so allow 2 hours per meeting.</li></ol>'
 						),
 					),
-					'ezpe-row__text'
+					'ezpe-card'
 				),
 			),
-			'ezpe-row',
+			'ezpe-cards',
 			array( 'flex_direction' => 'row' )
 		),
 	)
 );
+
+/* 3. Quote band */
+$sections[] = ezn_section_quote( 'Typically, the more experienced the coach, the higher the reported average fee per one-hour coaching session, the greater the number of clients, and the more weekly hours spent working as a coach.', '2023 ICF Global Coaching Study' );
 
 /* 5. Requirements: dark panel on the left, photo on the right; the Rules pop up on hover */
 $sections[] = ezn_section(
@@ -206,7 +198,7 @@ $sections[] = ezn_section(
 		ezn_con(
 			array(
 				ezn_heading( 'Ready To Coach and Be Coached?', 'h2', 'ezpr-cta__h ezn-t' ),
-				ezn_button( 'Register', $register, 'ez37-btn', false, 'ezn-arrowbtn' ),
+				ezn_button( 'Get Started', $register, 'ez37-btn', false, 'ezn-arrowbtn' ),
 			),
 			'ezpr-cta__in',
 			array( 'flex_direction' => 'row' )

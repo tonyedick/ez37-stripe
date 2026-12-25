@@ -25,19 +25,23 @@ $ez37_split_name = in_array( 'first_name', $ez37_field_keys, true ) && in_array(
 // Request-first offerings: the form only asks to enrol. Nothing is charged; EZ37 confirms the place and sends the payment link.
 $ez37_request   = $offering->confirm_first;
 $ez37_has_email = in_array( 'email', $ez37_field_keys, true );
+// Grouped pay-now form (MCS, AAMC): the fields sit under headings like the request form, but the customer still goes on to Stripe.
+$ez37_grouped = ! $ez37_request && array() !== array_filter( array_column( $ez37_fields, 'group' ) );
+// Request and grouped forms share one look: no placeholders, "Choose one".
+$ez37_plain = $ez37_request || $ez37_grouped;
 
 /**
  * Render one enrolment field. The field of type "email" is the customer's email address (customer_email).
  *
  * @param array<string, mixed> $f Field definition.
  */
-$ez37_render_field = static function ( array $f ) use ( $ez37_request ): void {
+$ez37_render_field = static function ( array $f ) use ( $ez37_plain, $ez37_grouped ): void {
 	$id      = 'email' === $f['type'] ? 'ez37-customer-email' : 'ez37-enrol-' . $f['key'];
 	$name    = 'email' === $f['type'] ? 'customer_email' : 'enrol[' . $f['key'] . ']';
 	$cond    = is_array( $f['show_if'] ?? null ) ? $f['show_if'] : null;
 	$req     = $f['required'] && null === $cond;
 	$req_att = $req ? ' required' : '';
-	$ph_att  = $ez37_request ? '' : ' placeholder="' . esc_attr__( 'Your answer', 'ez37-payments' ) . '"';
+	$ph_att  = $ez37_plain ? '' : ' placeholder="' . esc_attr__( 'Your answer', 'ez37-payments' ) . '"';
 	$class   = 'ez37-checkout__field' . ( $f['half'] ? ' ez37-checkout__field--half' : '' );
 	$data    = null !== $cond ? ' data-show-if="' . esc_attr( $cond[0] ) . '" data-show-value="' . esc_attr( $cond[1] ) . '"' : '';
 	?>
@@ -51,9 +55,9 @@ $ez37_render_field = static function ( array $f ) use ( $ez37_request ): void {
 		<?php if ( 'select' === $f['type'] ) : ?>
 			<select id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>"<?php echo $req_att; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo $f['required'] && ! $req ? ' data-req="1"' : ''; ?>>
 				<?php $ez37_single = 1 === count( $f['options'] ); ?>
-				<option value=""><?php echo $ez37_request ? esc_html__( 'Choose one', 'ez37-payments' ) : esc_html__( 'Select…', 'ez37-payments' ); ?></option>
+				<option value=""><?php echo $ez37_grouped ? esc_html__( '- Select', 'ez37-payments' ) : ( $ez37_plain ? esc_html__( 'Choose one', 'ez37-payments' ) : esc_html__( 'Select…', 'ez37-payments' ) ); ?></option>
 				<?php foreach ( $f['options'] as $ez37_option ) : ?>
-					<option value="<?php echo esc_attr( $ez37_option ); ?>"<?php echo $ez37_request && $ez37_single ? ' selected' : ''; ?>><?php echo esc_html( $ez37_option ); ?></option>
+					<option value="<?php echo esc_attr( $ez37_option ); ?>"<?php echo $ez37_plain && $ez37_single ? ' selected' : ''; ?>><?php echo esc_html( $ez37_option ); ?></option>
 				<?php endforeach; ?>
 			</select>
 		<?php elseif ( 'textarea' === $f['type'] ) : ?>
@@ -67,7 +71,7 @@ $ez37_render_field = static function ( array $f ) use ( $ez37_request ): void {
 	<?php
 };
 ?>
-<div class="ez37-checkout<?php echo array() !== $ez37_fields ? ' ez37-checkout--wide' : ''; ?><?php echo $ez37_request ? ' ez37-checkout--request' : ''; ?>" id="ez37-checkout">
+<div class="ez37-checkout<?php echo array() !== $ez37_fields ? ' ez37-checkout--wide' : ''; ?><?php echo $ez37_request ? ' ez37-checkout--request' : ''; ?><?php echo $ez37_grouped ? ' ez37-checkout--request ez37-checkout--grouped' : ''; ?>" id="ez37-checkout">
 	<?php if ( $is_test_mode && ! $offering->free && ! $ez37_request ) : ?>
 		<p class="ez37-checkout__test-notice" role="note">
 			<?php esc_html_e( 'Test mode: no real payment will be taken.', 'ez37-payments' ); ?>
@@ -75,8 +79,12 @@ $ez37_render_field = static function ( array $f ) use ( $ez37_request ): void {
 	<?php endif; ?>
 
 	<?php if ( ! $ez37_request ) : ?>
+		<?php if ( ! $ez37_grouped ) : ?>
 		<h3 class="ez37-checkout__title"><?php echo esc_html( $offering->name ); ?></h3>
+		<?php endif; ?>
+		<?php if ( ! ( $offering->free && $ez37_grouped ) ) : ?>
 		<p class="ez37-checkout__price"><?php echo $offering->free ? esc_html__( 'Free for EZ Coaching alumni', 'ez37-payments' ) : esc_html( $offering->formatted_price() ); ?></p>
+		<?php endif; ?>
 	<?php endif; ?>
 
 	<?php if ( '' !== $error_message ) : ?>
@@ -89,9 +97,9 @@ $ez37_render_field = static function ( array $f ) use ( $ez37_request ): void {
 		<input type="hidden" name="offering" value="<?php echo esc_attr( $offering->key ); ?>">
 		<?php wp_nonce_field( $action, $nonce_field ); ?>
 
-		<?php if ( $ez37_request ) : ?>
+		<?php if ( $ez37_plain ) : ?>
 			<?php
-			// Request form: fields under headings (About you, Your programme, ...). Each heading is a fieldset.
+			// Request form (and grouped pay-now form): fields under headings (About you, Your programme, ...). Each heading is a fieldset.
 			$ez37_group = null;
 			foreach ( $ez37_fields as $ez37_field ) {
 				$ez37_g = '' !== ( $ez37_field['group'] ?? '' ) ? $ez37_field['group'] : (string) $ez37_group;
@@ -156,12 +164,12 @@ $ez37_render_field = static function ( array $f ) use ( $ez37_request ): void {
 			</p>
 			<p class="ez37-checkout__small"><?php esc_html_e( 'You will not be charged now. We email you a payment link once your place is confirmed.', 'ez37-payments' ); ?></p>
 		<?php else : ?>
-		<p class="ez37-checkout__submit">
-			<button type="submit"<?php echo $offering->free ? ' class="ez37-checkout__submit--invoice"' : ''; ?>><?php echo $offering->free ? esc_html__( 'Submit registration', 'ez37-payments' ) : esc_html__( 'Continue to secure payment', 'ez37-payments' ); ?></button>
+		<p class="ez37-checkout__submit<?php echo $ez37_grouped ? ' ez37-checkout__submit--grouped' : ''; ?>">
+			<button type="submit"<?php echo $ez37_grouped ? ' class="ez37-btn"' : ( $offering->free ? ' class="ez37-checkout__submit--invoice"' : '' ); ?>><?php echo $offering->free ? esc_html__( 'Submit registration', 'ez37-payments' ) : esc_html__( 'Continue to secure payment', 'ez37-payments' ); ?></button>
 		</p>
 
 		<p class="ez37-checkout__small">
-			<?php echo $offering->free ? esc_html__( 'There is nothing to pay. Our team will email you the list of participants after you register.', 'ez37-payments' ) : esc_html__( 'You will be taken to Stripe to pay securely. Your card details are never shared with us.', 'ez37-payments' ); ?>
+			<?php echo $offering->free ? ( $ez37_grouped ? esc_html__( 'There is nothing to pay. We will email you the next steps after you register.', 'ez37-payments' ) : esc_html__( 'There is nothing to pay. Our team will email you the list of participants after you register.', 'ez37-payments' ) ) : esc_html__( 'You will be taken to Stripe to pay securely. Your card details are never shared with us.', 'ez37-payments' ); ?>
 		</p>
 		<?php endif; ?>
 

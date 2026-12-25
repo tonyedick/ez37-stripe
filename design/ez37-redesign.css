@@ -2663,3 +2663,194 @@ body .ez37 .ezlead__form select, body .ez37 .ezlead__source select, body .ez37-f
 /* 25 Dec 2026: Programme Policies section is white (like the normal page); the testimonials after it stay tinted */
 .ez37.ezn .e-con.ezh-sec.ezpg-policies { background: #fff; }
 body .ez37.ezn .e-con.ezh-sec.ezpg-policies, body .ez37.ezn .e-con.ezpg-policies { background: #fff !important; background-color: #fff !important; }
+
+/* 25 Dec 2026 (2): PCCP / programme pages (editable), matched to the normal page section by section */
+/* hero: gap between the two buttons, Enrol the same size as the normal page, no extra 4px above the buttons */
+body .ez37.ezn .e-con.ezpg-hero2__btns { gap: 14px !important; column-gap: 14px !important; margin-top: 0; }
+body .ez37.ezn .ezpg-hero2 .elementor-widget-button .elementor-button { padding: 16px 31px; min-height: 0; line-height: 1.45; }
+/* Programme at a glance: 20px under the heading */
+body .ez37.ezn .ezpg-glance .ezpg-glance__h { margin-bottom: 20px; }
+/* Who should attend / Entry requirements / What is included: 15px list text (the normal page), not 17px */
+body .ez37.ezn .ezpg-wcard .ezpg-rich, body .ez37.ezn .ezpg-wcard .ezpg-rich p, body .ez37.ezn .ezpg-wcard .ezpg-rich li { font: 400 15px/1.55 Inter, sans-serif; }
+body .ez37.ezn .ezpg-wcard .ezpg-rich ul li { margin: 0 0 12px; }
+/* Modules: title to first card */
+.ez37.ezn .e-con.ezpg-mods { margin-top: 19px; }
+/* Accordions (Programme Information, Policies): the plus disc sits in the row (cards 96px high) and no extra gap under the heading */
+.ez37.ezn .ezpg-acc .ezn-acc__q > .elementor-widget-container { min-height: 40px; }
+.ez37.ezn .e-con.ezpg-acc { margin-top: 0; }
+/* Fee and Enrolment: Enrol Now button is the full-width large button of the normal page, with the arrow icon */
+body .ez37.ezn .ezpg-fee__card .elementor-widget-button.ez37-btn { padding: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; width: 100% !important; max-width: none !important; margin: 6px 0 0 !important; }
+body .ez37.ezn .ezpg-fee__card .elementor-widget-button .elementor-widget-container, body .ez37.ezn .ezpg-fee__card .elementor-widget-button .elementor-button-wrapper { padding: 0; margin: 0; width: 100%; }
+body .ez37.ezn .ezpg-fee__card .elementor-widget-button .elementor-button { display: flex; align-items: center; justify-content: center; width: 100%; padding: 19px 40px; font-size: 17px; line-height: 1; }
+body .ez37.ezn .ezpg-fee__card .elementor-button .elementor-button-content-wrapper { display: inline-flex; align-items: center; gap: 8px; }
+body .ez37.ezn .ezpg-fee__card .elementor-button .elementor-button-text::after { content: ""; display: inline-block; width: 18px; height: 18px; margin-left: 8px; vertical-align: -3px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* Alumni: label gap, paragraph gaps, card titles 18px, outline info icon */
+.ez37.ezn .ezpg-alumni .ezpg-inner > .elementor-element.ezpg-eyebrow { margin-bottom: 0; }
+body .ez37.ezn .ezpg-alumni .elementor-widget.ezpg-alumni__lead { margin: 0 0 12px; }
+body .ez37.ezn .ezpg-alumni .elementor-widget.ezpg-alumni__lead p { margin: 0; }
+body .ez37.ezn .ezpg-alumni .elementor-widget.ezpg-alumni__lead:has(+ .ezpg-alumni__grid) { margin-bottom: 0; }
+body .ez37.ezn .ezpg-acard h3, body .ez37.ezn .ezpg-acard .elementor-heading-title { font: 600 18px/1.3 Poppins, sans-serif; }
+body .ez37.ezn .ezpg-tip__btn .elementor-icon i, body .ez37.ezn .ezpg-tip__btn .elementor-icon svg { display: none; }
+body .ez37.ezn .ezpg-tip__btn .elementor-icon::after { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-5'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-5'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* Testimonials: no extra gap under the heading, 17px quote, quote mark and name/role sizes of the normal page */
+.ez37.ezn .e-con.ezpg-quotes__grid { margin-top: 0; }
+body .ez37.ezn .ezh-quote p { font: 400 17px/1.65 Inter, sans-serif; }
+body .ez37.ezn .ezh-quote .q, body .ez37.ezn .ezh-quote .q .elementor-heading-title { line-height: .6; height: 28px; font-size: 56px; }
+body .ez37.ezn .ezh-quote > .elementor-widget-text-editor { margin: 20px 0 22px; }
+body .ez37.ezn .ezh-person__n .elementor-heading-title { line-height: 1.5; }
+body .ez37.ezn .ezh-quote .ezh-person__r p { font: 400 14px/1.9 Inter, sans-serif; }
+
+/* 25 Dec 2026 (3): the programme stylesheet loads after this one, so these use "body" + !important to win */
+html body .ez37.ezn .ezbc-hero.ezpg-hero2 .elementor-widget-button .elementor-button { padding: 16px 32px !important; min-height: 0 !important; line-height: 1.5 !important; }
+html body .ez37.ezn .ezbc-hero.ezpg-hero2 .elementor-widget-button { margin: 0 !important; width: auto !important; }
+html body .ez37.ezn .e-con.ezpg-hero2__btns { gap: 14px !important; column-gap: 14px !important; row-gap: 14px !important; }
+body .ez37.ezn .e-con.ezpg-mods { margin-top: 19px; }
+body .ez37.ezn .ezpg-acc .ezn-acc__q > .elementor-widget-container { min-height: 40px; }
+body .ez37.ezn .e-con.ezpg-acc { margin-top: 0; }
+body .ez37.ezn .ezpg-alumni .ezpg-inner > .elementor-element.ezpg-eyebrow { margin-bottom: 0; }
+body .ez37.ezn .e-con.ezpg-quotes__grid { margin-top: 0; }
+
+/* 25 Dec 2026 (4): in the editable hero the button row is one Heading widget; the two links sit inside its title div, so that div is the flex row */
+html body .ez37.ezn .elementor-widget.ezpg-hero2__btns .elementor-heading-title { display: flex !important; flex-wrap: wrap; align-items: center; gap: 14px !important; }
+html body .ez37.ezn .ezpg-hero2__btns a.ez37-btn { padding: 16px 32px !important; min-height: 0 !important; line-height: 1.5; margin: 0 !important; }
+html body .ez37.ezn .ezpg-hero2__btns a.ezpg-ghost { margin: 0 !important; }
+
+/* 25 Dec 2026 (5): hero buttons are now a real row of two Button widgets */
+html body .ez37.ezn .e-con.ezpg-hero2__btns { display: flex !important; flex-direction: row !important; flex-wrap: wrap; align-items: center; gap: 14px !important; column-gap: 14px !important; row-gap: 14px !important; margin: 0 !important; }
+html body .ez37.ezn .ezpg-hero2__btns .elementor-widget-button { margin: 0 !important; width: auto !important; }
+html body .ez37.ezn .ezpg-hero2__btns .elementor-widget-button.ez37-btn .elementor-button { padding: 16px 32px !important; min-height: 0 !important; line-height: 1.5 !important; }
+html body .ez37.ezn .ezpg-hero2__btns .ezs-hero__ghostw .elementor-button { padding: 14px 30px !important; min-height: 0 !important; line-height: 1.5 !important; border: 2px solid rgba(255,255,255,.7) !important; border-radius: 14px; background: transparent !important; color: #fff !important; box-shadow: none !important; font: 600 16px "Poppins", sans-serif; }
+html body .ez37.ezn .ezpg-hero2__btns .ezs-hero__ghostw .elementor-button:hover { background: #fff !important; color: #19233e !important; }
+
+/* 25 Dec 2026 (6): Enrol on a programme (editable): same button size and spacing as the normal page */
+html body:has(.ezen-pay) .ez37.ezn .ezbc-hero .elementor-widget-button .elementor-button,
+html body:has(.ezen-pay) .ez37.ezn .ezen-pcard .elementor-widget-button .elementor-button { padding: 15px 32px !important; font-size: 17px !important; line-height: 1.2 !important; min-height: 0 !important; }
+html body .ez37.ezn .ezen-pcard > .elementor-widget-button { margin: 25px 0 0 !important; width: auto; align-self: flex-start; }
+/* programme cards: link left, small Enrol button right */
+html body .ez37.ezn .e-con.ezen-links { flex-direction: row !important; align-items: center; justify-content: space-between; gap: 16px !important; margin-top: auto; padding-top: 16px; width: 100%; }
+html body .ez37.ezn .ezen-links > .elementor-widget-button.ezen-enrol { margin: 0 0 0 auto !important; padding: 0 !important; width: auto; }
+html body .ez37.ezn .ezen-links .ezen-enrol .elementor-button { padding: 10px 22px !important; font-size: 14px !important; line-height: 1.2 !important; min-height: 0 !important; }
+
+/* 25 Dec 2026 (7): a button link inside heading text keeps white text (".ezn-t a { color: inherit }" was turning it dark) */
+html body .ez37 .ezn-t a.ez37-btn, html body .ez37 .ezn-t a.ez37-btn:visited, html body .ez37 .ezn-t a.ez37-btn:hover { color: #fff !important; }
+html body .ez37.ezn .elementor-widget-button.ez37-btn .elementor-button, html body .ez37.ezn .elementor-widget-button.ez37-btn .elementor-button-text { color: #fff; }
+
+/* 25 Dec 2026: Alumni page, tighter gap between intro line and "Read alumni testimonials" */
+html body .ez37 #hear-from-alumni .ezbc-lead,
+html body .ez37 #hear-from-alumni .ezbc-lead.elementor-widget { margin-bottom: 0 !important; }
+html body .ez37 #hear-from-alumni .ezrs-more,
+html body .ez37 #hear-from-alumni .ezrs-more.elementor-widget,
+html body .ez37 .ezrs-more:has(a[href*="#alumni"]) { margin-top: 12px !important; padding-top: 0 !important; }
+html body .ez37 #hear-from-alumni { gap: 0 !important; row-gap: 0 !important; }
+
+/* 25 Dec 2026: Peer to Peer, two cards (welcome + how it works) then the video on its own row */
+html body .ez37 .ezpe-intro { padding: 72px clamp(24px, 4vw, 64px) !important; background: #fff !important; }
+html body .ez37 .ezpe-cards, html body .ez37.ezn .e-con.ezpe-cards { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 28px !important; width: 100% !important; --width: 100% !important; padding: 0 !important; align-items: stretch; }
+html body .ez37 .ezpe-card, html body .ez37.ezn .e-con.ezpe-card { display: block !important; background: var(--ez37-tint, #e6f1f1) !important; border-radius: 0 !important; padding: 40px 42px !important; width: 100% !important; --width: 100% !important; min-width: 0; box-sizing: border-box; }
+html body .ez37 .ezpe-card h2 { margin: 0 0 18px !important; text-align: left; font: 700 clamp(22px, 2.4vw, 30px)/1.25 Poppins, sans-serif !important; color: var(--ez37-ink, #19233e); }
+html body .ez37 .ezpe-card p { margin: 0; font: 400 17px/1.7 Inter, sans-serif; color: var(--ez37-body, #4a5568); }
+html body .ez37 .ezpe-card ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; counter-reset: pe; }
+html body .ez37 .ezpe-card li { position: relative; padding-left: 40px; counter-increment: pe; font: 400 16px/1.6 Inter, sans-serif; color: var(--ez37-body, #4a5568); }
+html body .ez37 .ezpe-card li::before { content: counter(pe); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--ez37-ink, #19233e); font: 700 13px/28px Poppins, sans-serif; text-align: center; }
+html body .ez37 .ezpe-vid, html body .ez37.ezn .e-con.ezpe-vid { display: block !important; position: static !important; width: 100% !important; --width: 100% !important; margin: 28px 0 0 !important; padding: 0 !important; min-height: 0 !important; }
+html body .ez37 .ezpe-vid .ezpe-video, html body .ez37.ezn .ezpe-vid > .elementor-widget.ezpe-video { position: static !important; width: 100% !important; height: auto !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; border: 0 !important; background: #000; overflow: hidden; }
+html body .ez37 .ezpe-vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 640px; object-fit: contain; background: #000; }
+html body .ez37.ezn .ezpe-vid .elementor-widget-container, html body .ez37.ezn .ezpe-vid .elementor-wrapper { width: 100%; height: auto; aspect-ratio: auto !important; }
+@media (max-width: 900px) { html body .ez37 .ezpe-cards, html body .ez37.ezn .e-con.ezpe-cards { grid-template-columns: minmax(0, 1fr) !important; } html body .ez37 .ezpe-card, html body .ez37.ezn .e-con.ezpe-card { padding: 28px 24px !important; } }
+
+/* 25 Dec 2026 (2): Peer cards match the Assessments cards (colour, padding, title and text size) */
+html body .ez37 .ezpe-cards, html body .ez37.ezn .e-con.ezpe-cards { gap: 16px !important; }
+html body .ez37 .ezpe-card, html body .ez37.ezn .e-con.ezpe-card { background: #e5f1ef !important; padding: 22px 24px 24px !important; }
+html body .ez37 .ezpe-card h2, html body .ez37 .ezpe-card h2 .elementor-heading-title { margin: 0 0 8px !important; color: #19233e !important; font: 600 17px/1.35 Poppins, sans-serif !important; }
+html body .ez37 .ezpe-card h2 .ez37-hl { color: inherit !important; }
+html body .ez37 .ezpe-card p { font: 400 15.5px/1.6 Inter, sans-serif !important; color: #4a5064 !important; }
+html body .ez37 .ezpe-card li { font: 400 15.5px/1.6 Inter, sans-serif !important; color: #4a5064 !important; padding-left: 38px; }
+html body .ez37 .ezpe-card ol { gap: 10px; }
+html body .ez37 .ezpe-card li::before { width: 26px; height: 26px; font-size: 12px; line-height: 26px; }
+html body .ez37 .ezpe-intro { padding-top: 48px !important; padding-bottom: 48px !important; }
+
+/* 25 Dec 2026 (3): Peer to Peer welcome video lives in the banner (right side) */
+html body .ez37 .ezpe-hvid, html body .ez37.ezn .e-con.ezpe-hvid { display: block !important; width: 100% !important; --width: 100% !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 8px; overflow: hidden; background: #000; }
+html body .ez37 .ezpe-hvid .ezpe-video, html body .ez37.ezn .ezpe-hvid > .elementor-widget.ezpe-video { position: static !important; width: 100% !important; height: auto !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #000; }
+html body .ez37 .ezpe-hvid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+html body .ez37.ezn .ezpe-hvid .elementor-widget-container, html body .ez37.ezn .ezpe-hvid .elementor-wrapper { width: 100%; height: auto; aspect-ratio: auto !important; padding: 0 !important; }
+html body .ez37 .ezpe-hero .ezbc-hero__grid, html body .ez37 .ezpe-intro { }
+@media (max-width: 767px) { html body .ez37 .ezpe-hvid, html body .ez37.ezn .e-con.ezpe-hvid { display: block !important; } }
+
+/* 25 Dec 2026 (4): Peer page quote becomes a boxed navy panel like "Pairs with coaching and training" */
+html body:has(.ezpe-intro) .ez37 .ezs-quote, html body:has(.ezpe-intro) .ez37.ezn .e-con.ezs-quote { background: #fff !important; padding: 0 clamp(24px, 4vw, 64px) 48px !important; overflow: visible; }
+html body:has(.ezpe-intro) .ez37 .ezs-quote::before { display: none !important; }
+html body:has(.ezpe-intro) .ez37 .ezs-quote .ezh-wrap, html body:has(.ezpe-intro) .ez37.ezn .e-con.ezs-quote > .e-con.ezh-wrap { max-width: none !important; width: 100% !important; --width: 100% !important; padding: 0 !important; }
+html body:has(.ezpe-intro) .ez37 .ezs-quote__fig, html body:has(.ezpe-intro) .ez37.ezn .e-con.ezs-quote__fig { max-width: none !important; width: 100% !important; --width: 100% !important; margin: 0 !important; padding: 30px 42px !important; background: #1b2342 !important; border-radius: 0 !important; text-align: left !important; box-sizing: border-box; display: block !important; }
+html body:has(.ezpe-intro) .ez37 .ezs-quote__mark, html body:has(.ezpe-intro) .ez37 .ezs-quote__mark .elementor-heading-title { text-align: left !important; font-size: 44px !important; line-height: .6 !important; height: auto !important; margin: 0 0 10px !important; color: #4aa8a3 !important; }
+html body:has(.ezpe-intro) .ez37 .ezs-quote blockquote { text-align: left !important; font: 600 22px/1.45 Poppins, sans-serif !important; color: #fff !important; max-width: 1000px; margin: 0 !important; }
+html body:has(.ezpe-intro) .ez37 .ezs-quote figcaption, html body:has(.ezpe-intro) .ez37 .ezs-quote .ezs-quote__cap, html body:has(.ezpe-intro) .ez37 .ezs-quote .ezs-quote__cap .elementor-heading-title { text-align: left !important; margin-top: 14px !important; font: 500 13px Inter, sans-serif !important; letter-spacing: .12em; text-transform: uppercase; color: #c9c6ff !important; }
+
+/* 25 Dec 2026 (5): "Start enrolment" is a text link (jumps to the programmes list), not a button */
+html body .ez37 .ezen-pcard a.ezen-start, html body .ez37 .ezen-pcard .ezen-start a { display: inline-block; margin-top: 22px; color: #19233e; font: 600 16px/1.4 Inter, sans-serif; text-decoration: underline; text-underline-offset: 4px; background: none !important; box-shadow: none !important; padding: 0 !important; }
+html body .ez37 .ezen-pcard a.ezen-start:hover { color: #387a79; }
+
+/* 25 Dec 2026 (6): enrolment form "Questions before you enrol?" uses the normal CTA text style */
+html body .ez37 .ezpg-help__in .elementor-widget:not(.elementor-widget-button),
+html body .ez37 .ezpg-help__in .elementor-widget:not(.elementor-widget-button) p,
+html body .ez37 .ezpg-help__in .elementor-widget:not(.elementor-widget-button) .elementor-heading-title,
+html body .ez37 .ezpg-help__in > p { margin: 0 !important; color: #19233e !important; font: 600 clamp(20px, 1.8vw, 24px)/1.3 Poppins, sans-serif !important; }
+
+/* 25 Dec 2026 (7): the 'Not sure which level is right for you?' band (PCCP, ACCP, AAMC) gets a stronger background */
+html body .ez37 .ezpg-help, html body .ez37.ezn .e-con.ezpg-help { background: #bcd9d4 !important; }
+
+/* 25 Dec 2026 (8): MCS / AAMC enrolment pages: tabs row, grouped pay-now form in the Enrolment form design */
+html body .ez37 .ezen-tabs .e-con.ezen__hero, html body .ez37.ezn .ezen-tabs .e-con.ezen__hero { text-align: left !important; align-items: flex-start !important; padding: 28px clamp(24px, 4vw, 64px) 0 !important; max-width: none !important; width: 100% !important; --width: 100% !important; }
+html body .ez37 .ezen-tabs .ezen-steps, html body .ez37.ezn .ezen-tabs .e-con.ezen-steps { justify-content: flex-start !important; }
+html body .ez37 .ez37-checkout--grouped .ez37-checkout__test-notice { margin: 0 0 20px; }
+html body .ez37 .ez37-checkout--grouped .ez37-checkout__price { margin: 0 0 24px; color: #387a79; font: 700 28px/1.2 Poppins, sans-serif; }
+html body .ez37 .ez37-checkout--grouped .ez37-checkout__submit { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 8px 0 0; }
+html body .ez37 .ez37-checkout--grouped .ez37-checkout__submit button { width: auto !important; min-width: 0; padding: 16px 32px !important; border-radius: 14px; }
+html body .ez37 .ez37-checkout--grouped .ez37-checkout__agree { margin: 4px 0 20px; }
+
+/* 25 Dec 2026 (9): MCS / AAMC enrol pages: content closer to the hero; main button design on the pay button */
+html body .ez37 .ezen.ezen-tabs, html body .ez37.ezn .e-con.ezen.ezen-tabs { padding: 0 !important; margin: 0 !important; min-height: 0 !important; background: #fff !important; }
+html body .ez37 .ezen-tabs .e-con.ezen__hero, html body .ez37.ezn .ezen-tabs .e-con.ezen__hero { padding: 22px clamp(24px, 4vw, 64px) 0 !important; margin: 0 !important; min-height: 0 !important; }
+html body .ez37 .ezen-tabs .ezen-steps { margin: 0 !important; padding: 0 !important; }
+html body .ez37 .ezef { padding-top: 18px !important; }
+html body .ez37 .ezef .ez37-checkout--grouped .ez37-checkout__test-notice { margin-top: 0; }
+html body .ez37 .ez37-checkout--grouped .ez37-checkout__submit button.ez37-btn { background: #387a79 !important; color: #fff !important; border: 0 !important; border-radius: 14px; padding: 15px 32px !important; font: 600 17px/1.2 Poppins, sans-serif !important; box-shadow: 0 10px 24px rgba(56,122,121,.28); cursor: pointer; width: auto !important; }
+html body .ez37 .ez37-checkout--grouped .ez37-checkout__submit button.ez37-btn:hover { background: #2f6665 !important; }
+
+/* 25 Dec 2026 (10): MCS / AAMC select fields look like the Contact us select: "- Select" on the left, a down arrow on the right */
+html body .ez37 .ez37-checkout--grouped .ez37-checkout__field select { -webkit-appearance: none; appearance: none; padding: 0 52px 0 22px !important; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M0 0h16L8 10z' fill='%2319233e'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 22px center; background-size: 16px 10px; cursor: pointer; }
+
+/* 25 Dec 2026 (11): Mentor Coaching page: quote second line, Overview block (text + diagram) inside the fee area */
+html body .ez37 .ezs-quote .ezmc-q2 { display: block; margin-top: 16px; font: 400 18px/1.6 Inter, sans-serif; color: rgba(255,255,255,.9); }
+html body .ez37 .ezmc-overview .ezmc-ov, html body .ez37.ezn .e-con.ezmc-overview .e-con.ezmc-ov { display: grid !important; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: center; width: 100%; --width: 100%; }
+html body .ez37 .ezmc-overview .ezmc-ov__text h3 { margin: 0 0 14px; font: 600 clamp(22px, 2.2vw, 28px)/1.25 Poppins, sans-serif; color: #19233e; }
+html body .ez37 .ezmc-overview .ezmc-ov__text h3 .ez37-hl { color: #387a79; }
+html body .ez37 .ezmc-overview .ezmc-ov__text p { margin: 0 0 22px; font: 400 17px/1.7 Inter, sans-serif; color: #4a5064; }
+html body .ez37 .ezmc-overview .ezmc-ov__visual svg { width: 100%; height: auto; max-height: 340px; }
+html body .ez37 .ezmc-overview { margin-bottom: 40px; }
+@media (max-width: 900px) { html body .ez37 .ezmc-overview .ezmc-ov, html body .ez37.ezn .e-con.ezmc-overview .e-con.ezmc-ov { grid-template-columns: minmax(0, 1fr); } }
+
+/* 25 Dec 2026 (12): Mentor Coaching: boxed navy quote (as Peer to Peer); Overview without top rule or button; rule between Overview and the 10-hour breakdown */
+html body:has(.ezmc-overview) .ez37 .ezs-quote, html body:has(.ezmc-overview) .ez37.ezn .e-con.ezs-quote { background: #fff !important; padding: 0 clamp(24px, 4vw, 64px) 48px !important; overflow: visible; }
+html body:has(.ezmc-overview) .ez37 .ezs-quote::before { display: none !important; }
+html body:has(.ezmc-overview) .ez37 .ezs-quote .ezh-wrap, html body:has(.ezmc-overview) .ez37.ezn .e-con.ezs-quote > .e-con.ezh-wrap { max-width: none !important; width: 100% !important; --width: 100% !important; padding: 0 !important; }
+html body:has(.ezmc-overview) .ez37 .ezs-quote__fig, html body:has(.ezmc-overview) .ez37.ezn .e-con.ezs-quote__fig { max-width: none !important; width: 100% !important; --width: 100% !important; margin: 0 !important; padding: 30px 42px !important; background: #1b2342 !important; border-radius: 0 !important; text-align: left !important; box-sizing: border-box; display: block !important; }
+html body:has(.ezmc-overview) .ez37 .ezs-quote__mark, html body:has(.ezmc-overview) .ez37 .ezs-quote__mark .elementor-heading-title { text-align: left !important; font-size: 44px !important; line-height: .6 !important; height: auto !important; margin: 0 0 10px !important; color: #4aa8a3 !important; }
+html body:has(.ezmc-overview) .ez37 .ezs-quote blockquote { text-align: left !important; font: 600 22px/1.45 Poppins, sans-serif !important; color: #fff !important; max-width: 1000px; margin: 0 !important; }
+html body:has(.ezmc-overview) .ez37 .ezs-quote figcaption, html body:has(.ezmc-overview) .ez37 .ezs-quote .ezs-quote__cap, html body:has(.ezmc-overview) .ez37 .ezs-quote .ezs-quote__cap .elementor-heading-title { text-align: left !important; margin-top: 14px !important; font: 500 13px Inter, sans-serif !important; letter-spacing: .12em; text-transform: uppercase; color: #c9c6ff !important; }
+html body .ez37 .ezmc-overview, html body .ez37.ezn .e-con.ezmc-overview { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; margin-bottom: 0 !important; }
+html body .ez37 .ezmc-chartwrap { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--ez37-line, #e3e6ee); }
+html body .ez37 .ezmc-fee .ezpg-fee__text > .elementor-widget-html { margin-top: 0; }
+html body .ez37 .ezs-quote .ezmc-q2 { display: block; margin-top: 14px; font: 400 17px/1.6 Inter, sans-serif; color: rgba(255,255,255,.88); }
+
+/* 25 Dec 2026 (13): Mentor Coaching quote: navy band across the full page width (text stays on the page margin) */
+html body:has(.ezmc-overview) .ez37 .ezs-quote, html body:has(.ezmc-overview) .ez37.ezn .e-con.ezs-quote { background: #1b2342 !important; padding: 56px clamp(24px, 4vw, 64px) !important; }
+html body:has(.ezmc-overview) .ez37 .ezs-quote__fig, html body:has(.ezmc-overview) .ez37.ezn .e-con.ezs-quote__fig { background: transparent !important; padding: 0 !important; }
+
+/* 25 Dec 2026 (14): Mentor Coaching "How it works": space above "ICF Standards" */
+html body .ez37 .ezmc-how, html body .ez37.ezn .e-con.ezmc-how { padding-top: 80px !important; padding-bottom: 48px !important; }
+@media (max-width: 860px) { html body .ez37 .ezmc-how, html body .ez37.ezn .e-con.ezmc-how { padding-top: 56px !important; } }
+
+/* 25 Dec 2026 (15): Mentor Coaching: space above "Elevate your coaching with Mentor Coaching" */
+html body .ez37 .ezmc-overview, html body .ez37.ezn .e-con.ezmc-overview { padding-top: 64px !important; }
+@media (max-width: 860px) { html body .ez37 .ezmc-overview, html body .ez37.ezn .e-con.ezmc-overview { padding-top: 40px !important; } }

@@ -72,7 +72,13 @@ if ( ! get_page_by_path( 'checkout', OBJECT, 'page' ) ) {
 	WP_CLI::warning( 'No /checkout/ page found. Run bin/pages-local.php.' );
 }
 $checkout = home_url( '/checkout/?offering=' . rawurlencode( $p['offering'] ) );
-if ( in_array( $key, array( 'pccp', 'accp', 'mcs' ), true ) ) { // 23 Dec 2026: Enrol buttons go to the 'Enrol on a programme' page
+if ( 'mcs' === $key || 'amcmp' === $key ) { // 25 Dec 2026: MCS and AAMC Enrol buttons go to their OWN enrolment page
+	$own = ezh_url( 'mcs' === $key ? 'enrol-mcs' : 'enrol-amcmp' );
+	if ( '#' !== $own ) {
+		$checkout = $own;
+	}
+}
+if ( in_array( $key, array( 'pccp', 'accp' ), true ) ) { // 23 Dec 2026: Enrol buttons go to the 'Enrol on a programme' page
 	$enrol_hub = ezh_url( 'enrol-on-a-programme' );
 	if ( '#' !== $enrol_hub ) {
 		$checkout = $enrol_hub;
@@ -133,6 +139,10 @@ if ( ! empty( $p['language'] ) ) {
 }
 $benefits_html = '<div class="ezpg-fee__block ezpg-rich"><h2>' . ( $p['benefits_h2'] ?? 'Benefits of the <span class="ez37-hl">Programme</span>' ) . '</h2>' . ( $p['benefits_intro'] ?? '' ) . $checks( $ul( $p['benefits'] ) ) . '</div>';
 /* Overview of the programme: left column of Fee and Enrolment, right before the faculty. */
+$extra_html = '';
+foreach ( (array) ( $p['fee_extra'] ?? array() ) as $fx ) { // 25 Dec 2026 (AAMC)
+	$extra_html .= '<div class="ezpg-fee__block' . ( ! empty( $fx[2] ) ? ' ezpg-fee__block--rule' : '' ) . ' ezpg-rich"><h2>' . esc_html( $fx[0] ) . '</h2>' . $fx[1] . '</div>';
+}
 $overview_html = empty( $p['overview'] ) ? '' : '<div class="ezpg-fee__block ezpg-fee__block--rule ezpg-rich"><h2>Overview of the <span class="ez37-hl">Programme</span></h2>' . $checks( $ul( $p['overview'] ) ) . '</div>';
 /* Course details: a small note under the sticky fee card. */
 $delivery_html = '<div class="ezpg-fee__facts"><h3>Course details</h3><dl>' . $dl . '</dl><h3>' . esc_html( $p['contact_h3'] ?? 'Weekend cohort' ) . '</h3><p>Contact: ' . esc_html( $p['weekend'] ) . '</p></div>';
@@ -214,7 +224,7 @@ $sections[] = ezh_section(
 			<li><b>Share your details</b><span>A short enrolment form with your contact details and what you hope to achieve.</span></li>
 			<li><b>Read and accept the Enrolment Agreement</b><span>It opens in a side panel so you never leave the form. Your acceptance is recorded with your order.</span></li>
 			<li><b>Pay securely on Stripe</b><span>Your card details go to Stripe, never to us. You are charged in US dollars.</span></li>
-		</ol>' ) . $benefits_html . $overview_html . $faculty_html . '
+		</ol>' ) . $extra_html . $benefits_html . $overview_html . $faculty_html . '
 	</div>
 	<aside class="ezpg-fee__card" aria-label="Programme fee">
 		<span class="ezpg-fee__label">Investment</span>'

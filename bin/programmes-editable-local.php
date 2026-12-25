@@ -1,4 +1,32 @@
 <?php
+
+/** The hero button row: the converter folds two links into one Heading widget, so rebuild it as a real row of two native Button widgets. */
+function ezpg_fix_hero_btns( array $els, string $checkout = '' ): array {
+	foreach ( $els as $i => $el ) {
+		$cls = (string) ( $el['settings']['_css_classes'] ?? '' ) . ' ' . (string) ( $el['settings']['css_classes'] ?? '' );
+		if ( false !== strpos( $cls, 'ezpg-hero2__btns' ) ) {
+			$els[ $i ] = ezn_con(
+				array(
+					ezn_button( 'Enrol', $checkout, 'ez37-btn' ),
+					ezn_button( 'Book a free one-hour call', ezh_calendly_url(), 'ezs-hero__ghostw', true, 'ezpg-ghostw' ),
+				),
+				'ezpg-hero2__btns',
+				array( 'flex_direction' => 'row', 'flex_wrap' => 'wrap', 'flex_align_items' => 'center' )
+			);
+			continue;
+		}
+		if ( ! empty( $el['elements'] ) ) {
+			$els[ $i ]['elements'] = ezpg_fix_hero_btns( $el['elements'], $checkout );
+		}
+	}
+	return $els;
+}
+
+/** Remove the widget's own bottom spacing. */
+function ezpg_nomargin( array $w ): array {
+	$w['settings']['_margin'] = array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true );
+	return $w;
+}
 /**
  * EZ37 redesign — build the PAID PROGRAMME pages (editable, native Elementor widgets). LOCAL DEVELOPMENT ONLY.
  *
@@ -130,7 +158,13 @@ foreach ( $programmes as $key => $p ) {
 	}
 	$page     = $page_for( $p['page'], $p['title'] );
 	$checkout = home_url( '/checkout/?offering=' . rawurlencode( $p['offering'] ) );
-	if ( in_array( $key, array( 'pccp', 'accp', 'mcs' ), true ) ) { // 23 Dec 2026: Enrol buttons go to the 'Enrol on a programme' page
+	if ( 'mcs' === $key || 'amcmp' === $key ) { // 25 Dec 2026: MCS and AAMC Enrol buttons go to their OWN enrolment page
+		$own = ezh_url( 'mcs' === $key ? 'enrol-mcs' : 'enrol-amcmp' );
+		if ( '#' !== $own ) {
+			$checkout = $own;
+		}
+	}
+	if ( in_array( $key, array( 'pccp', 'accp' ), true ) ) { // 23 Dec 2026: Enrol buttons go to the 'Enrol on a programme' page
 		$enrol_hub = ezh_url( 'enrol-on-a-programme' );
 		if ( '#' !== $enrol_hub ) {
 			$checkout = $enrol_hub;
@@ -156,7 +190,7 @@ foreach ( $programmes as $key => $p ) {
 		$crumb[] = $c;
 	}
 	if ( ! empty( $p['hero_eyebrow'] ) ) { // PCCP, 22 Dec 2026: new hero, then "Programme at a glance" as the first section.
-		$sections[] = ezn_section( 'ezbc-hero ezpg-hero2', ezn_h2n( ezpg_hero2_html( $p, $checkout, $badge_img ) ) );
+		$sections[] = ezn_section( 'ezbc-hero ezpg-hero2', ezpg_fix_hero_btns( ezn_h2n( ezpg_hero2_html( $p, $checkout, $badge_img ) ), $checkout ) );
 		$sections[] = ezn_section( 'ezpg-glance', ezn_h2n( ezpg_glance_html( $p, $offering ) ) );
 	} else {
 		$sections[] = ezn_section_bhero( $p['title'] . ( ! empty( $p['short'] ) ? ' (' . $p['short'] . ')' : '' ), $hero_photo, $p['title'], $crumb, $p['lead'] );
@@ -256,8 +290,8 @@ foreach ( $programmes as $key => $p ) {
 				$inner(
 					array(
 						ezn_text( '<p>Modules</p>', 'ezpg-eyebrow' ),
-						ezn_heading( $p['mods_h2'] ?? 'The Programme Guides You Through the <span class="ez37-hl">ABCDE of Coaching</span>', 'h2' ),
-						ezn_con( $mods, 'ezpg-mods' ),
+						ezpg_nomargin( ezn_heading( $p['mods_h2'] ?? 'The Programme Guides You Through the <span class="ez37-hl">ABCDE of Coaching</span>', 'h2' ) ),
+						ezn_con( $mods, 'ezpg-mods', array( 'margin' => array( 'unit' => 'px', 'top' => '19', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => false ) ) ),
 					)
 				),
 			)
@@ -284,6 +318,13 @@ foreach ( $programmes as $key => $p ) {
 		),
 		ezn_con( array( ezn_heading( $p['benefits_h2'] ?? 'Benefits of the <span class="ez37-hl">Programme</span>', 'h2' ), ezn_text( ( $p['benefits_intro'] ?? '' ) . $ul( $p['benefits'] ), 'ezpg-rich' ) ), 'ezpg-fee__block' ),
 	);
+	$extra = array(); // 25 Dec 2026 (AAMC): Overview and How you will learn come BEFORE the benefits block.
+	foreach ( (array) ( $p['fee_extra'] ?? array() ) as $fx ) {
+		$extra[] = ezn_con( array( ezn_heading( esc_html( $fx[0] ), 'h2' ), ezn_text( $fx[1], 'ezpg-rich' ) ), 'ezpg-fee__block' . ( ! empty( $fx[2] ) ? ' ezpg-fee__block--rule' : '' ) );
+	}
+	if ( $extra ) {
+		array_splice( $left, count( $left ) - 1, 0, $extra );
+	}
 	if ( ! empty( $p['overview'] ) ) {
 		$left[] = ezn_con( array( ezn_heading( 'Overview of the <span class="ez37-hl">Programme</span>', 'h2' ), ezn_text( $ul( $p['overview'] ), 'ezpg-rich' ) ), 'ezpg-fee__block ezpg-fee__block--rule' );
 	}
@@ -325,7 +366,7 @@ foreach ( $programmes as $key => $p ) {
 		$card[] = ezn_text( '<p>' . $price_sc . '</p>', 'ezpg-fee__price' );
 	}
 	$card[] = ezn_text( '<p>' . esc_html( $p['title'] ) . '</p>', 'ezpg-fee__name' );
-	$card[] = $enrol_btn( 'ez37-btn--lg ezpg-fee__btn' );
+	$card[] = ezn_button( 'Enrol Now', $checkout, 'ez37-btn', false, 'ez37-btn--lg ezpg-fee__btn' );
 	$card[] = ezn_text( '<p>Secure payment by Stripe</p>', 'ezpg-fee__note' );
 	$card[] = ezn_text( '<p><a href="' . esc_url( $calendly ) . '" target="_blank" rel="noopener">Questions? Book a discovery call</a></p>', 'ezpg-fee__link' );
 	$card[] = ezn_con(

@@ -39,34 +39,44 @@ $coach = ezh_media_dir( 'coaches', '_ez37_coach' );
 $row   = array( 'flex_direction' => 'row' );
 $icons = array( 'clock' => 'far fa-clock', 'award' => 'fas fa-award', 'users' => 'fas fa-users', 'check' => 'fas fa-check' );
 
+/** The hero's button row as real widgets (same fix as the programme pages). */
+function ezmc_fix_hero_btns( array $els, string $enrol ): array {
+	foreach ( $els as $i => $el ) {
+		$cls = (string) ( $el['settings']['_css_classes'] ?? '' ) . ' ' . (string) ( $el['settings']['css_classes'] ?? '' );
+		if ( false !== strpos( $cls, 'ezpg-hero2__btns' ) ) {
+			$els[ $i ] = ezn_con(
+				array(
+					ezn_button( 'Enrol', $enrol, 'ez37-btn', true ),
+					ezn_button( 'Book a free one-hour call', ezh_calendly_url(), 'ezs-hero__ghostw', true, 'ezpg-ghostw' ),
+				),
+				'ezpg-hero2__btns',
+				array( 'flex_direction' => 'row', 'flex_wrap' => 'wrap', 'flex_align_items' => 'center' )
+			);
+			continue;
+		}
+		if ( ! empty( $el['elements'] ) ) {
+			$els[ $i ]['elements'] = ezmc_fix_hero_btns( $el['elements'], $enrol );
+		}
+	}
+	return $els;
+}
+
+// 25 Dec 2026: the page follows the MCS page: new hero, "Programme at a glance", quote, how it works, Overview + fixed card, closing band.
+$p = array(
+	'hero_eyebrow' => 'ICF-approved program',
+	'title'        => 'Mentor Coaching',
+	'lead'         => $d['lead'],
+	'glance'       => array(
+		array( 'Minimum reflective cycle', '3 months' ),
+		array( 'Total mentoring hours', '10 hours' ),
+		array( '1-on-1 and group mentoring', '3 + 7 hours' ),
+		array( 'Mentor Coaching program', 'ICF-approved' ),
+	),
+);
 $sections   = array();
-$sections[] = ezn_section_bhero( 'Mentor Coaching', $sol['coach-certification'] ?? '', '', array( array( 'Solutions', ezh_url( 'solutions-editable' ) ), 'Mentor Coaching' ), $d['lead'] );
-
-/* Facts strip */
-$items = array();
-foreach ( $d['facts'] as $f ) {
-	$items[] = ezn_con(
-		array(
-			ezn_con( array( ezn_icon( $icons[ $f[0] ] ?? 'fas fa-check' ) ), 'ezpg-facts__icon' ),
-			ezn_con( array( ezn_heading( $f[1], 'div', 'ezpg-facts__b ezn-t' ), ezn_text( '<p>' . esc_html( $f[2] ) . '</p>', 'ezpg-facts__s' ) ), 'ezpg-facts__txt' ),
-		),
-		'ezpg-facts__item',
-		$row
-	);
-}
-$sections[] = ezn_section( 'ezpg-facts', array( ezn_con( $items, 'ezpg-facts__list' ) ) );
-
-/* ONE tab card (native tab component, as on the programme pages) */
-$labels = array();
-$panels = array();
-foreach ( ezmc_tabs( $d ) as $i => $t ) {
-	$on       = 0 === $i ? ' is-on' : '';
-	$labels[] = ezn_con( array( ezn_heading( $t[0], 'div', 'ezpt__lbl ezn-t' ) ), 'ezpt__tab' . $on );
-	$panels[] = ezn_con( array( ezn_text( $checks( $t[1] ), 'ezpg-rich' ) ), 'ezpt__panel' . $on );
-}
-$tabs = ezn_con( array( ezn_con( $labels, 'ezpt__tabs', $row ), ezn_con( $panels, 'ezpt__panels' ) ), 'ezpt ezpg-linetabs' );
-$main = array( ezn_text( '<p>' . esc_html( $d['eyebrow'] ) . '</p>', 'ezpg-eyebrow' ), $tabs );
-$sections[] = ezn_section( 'ezpg-about ezmc-about', array( ezn_con( array( ezn_con( array( ezn_con( $main, 'ezpg-about__main' ) ), 'ezpg-card ezpg-about__grid ezpg-about__grid--full', $row ) ), 'ezpg-inner' ) ) );
+$sections[] = ezn_section( 'ezbc-hero ezpg-hero2', ezmc_fix_hero_btns( ezn_h2n( ezpg_hero2_html( $p, $d['enrol'], '' ) ), $d['enrol'] ) );
+$sections[] = ezn_section( 'ezpg-glance', ezn_h2n( ezpg_glance_html( $p, null ) ) );
+$sections[] = ezn_section_quote( esc_html( $d['practice_q'] ) . '<span class="ezmc-q2">' . $d['practice_p'] . '</span>', 'Mentor Coaching' );
 
 /* How it works: same look as the home page "From First Call To Real Change" (numbered circles on a line), plus the hours bar */
 $steps = array();
@@ -129,6 +139,25 @@ $sections[] = ezn_section(
 			array(
 				ezn_con(
 					array(
+						ezn_con(
+							array(
+								ezn_con(
+									array(
+										ezn_con(
+											array(
+												ezn_heading( $d['title'], 'h3' ),
+												ezn_text( '<p>' . $d['intro'] . '</p>' ),
+											),
+											'ezmc-ov__text'
+										),
+										ezn_con( array( ezn_widget( 'html', array( 'html' => ezmc_svg_orbit() ) ) ), 'ezmc-ov__visual' ),
+									),
+									'ezmc-ov',
+									$row
+								),
+							),
+							'ezpg-fee__block ezmc-overview'
+						),
 						ezn_widget( 'html', array( 'html' => ezmc_chart_html( $d['breakdown'] ) ) ),
 						ezn_text( '<p>' . esc_html( $d['fac_eyebrow'] ) . '</p>', 'ezpg-eyebrow' ),
 						ezn_con(
@@ -149,25 +178,8 @@ $sections[] = ezn_section(
 	)
 );
 
-/* Closing band */
-$sections[] = ezn_section(
-	'ezp-enrol-sec',
-	array(
-		ezn_con(
-			array(
-				ezn_con(
-					array(
-						ezn_con( array( ezn_heading( $d['cta_title'], 'h2' ), ezn_text( '<p>' . $d['cta_line'] . '</p>' ) ), 'ezp-enrol__txt' ),
-						ezn_con( array( ezn_button( $d['cta_label'] . ' →', $d['enrol'], 'ez37-btn', true, 'ez37-btn--lg' ) ), 'ezp-enrol__cta' ),
-					),
-					'ezp-enrol',
-					$row
-				),
-			),
-			'ezh-wrap'
-		),
-	)
-);
+/* Closing band: same as the MCS page (help band) */
+$sections[] = ezn_section( 'ezpg-help', ezn_h2n( '<div class="ezpg-inner"><div class="ezpg-help__in"><p>Ready To Refine Your Craft?</p><a class="ez37-btn" href="' . esc_url( $d['enrol'] ) . '">Enrol Now</a></div></div>' ) );
 
 ezn_save_page( $page->ID, $sections, 'mentor' );
 

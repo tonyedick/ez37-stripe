@@ -558,7 +558,7 @@ function ezsv_enrol_hub(): array {
 	);
 
 	$paying = '<h2 class="ezcc2-h2" id="who-is-paying">Who is paying?</h2><div class="ezen-pay">'
-		. '<div class="ezen-pcard"><h3>I am paying for myself</h3>' . $ol( array( 'Choose your programme and start date.', 'Complete the enrolment form.', 'We check the entry requirements and confirm your place.', 'Accept the enrolment agreement and pay online, in full or by instalments.', 'Receive your receipt and joining details by email.' ) ) . '<a class="ez37-btn" href="#programmes">Start enrolment</a></div>'
+		. '<div class="ezen-pcard"><h3>I am paying for myself</h3>' . $ol( array( 'Choose your programme and start date.', 'Complete the enrolment form.', 'We check the entry requirements and confirm your place.', 'Accept the enrolment agreement and pay online, in full or by instalments.', 'Receive your receipt and joining details by email.' ) ) . '<a class="ezcc2-link ezen-start" href="#programmes">Start enrolment</a></div>'
 		. '<div class="ezen-pcard"><h3>My organisation is paying</h3>' . $ol( array( 'Tell us the programme, the number of people and who to contact.', 'We send a quotation or an invoice.', 'Your organisation approves it and pays by bank transfer.', 'Each person completes their own enrolment form and agreement.', 'We send joining details to each person, and the receipt to your organisation.' ) ) . '<button type="button" class="ez37-btn" data-ez37-open="ezinv-modal">Request an invoice</button></div>'
 		. '</div>' . ezsv_invoice_modal();
 
@@ -572,8 +572,8 @@ function ezsv_enrol_hub(): array {
 	$progs = '<h2 class="ezcc2-h2 ezcc2-h2--gap" id="programmes">Programmes you can enrol on</h2><div class="ezbc-cards ezbc-cards--2">'
 		. $card( 'Professional Coach Certification Programme', 'ICF-accredited, Level 1.' . $fee( 'pccp', array( 4 ) ), '', 'See the Level 1 programme', ezh_url( 'pccp' ), home_url( '/enrolment-form/?offering=pccp&paying=self' ) )
 		. $card( 'Advanced Coach Certification Programme', 'ICF-accredited, Level 2.' . $fee( 'accp', array( 3, 4, 5 ) ), '', 'See the Level 2 programme', ezh_url( 'accp' ), home_url( '/enrolment-form/?offering=accp&paying=self' ) )
-		. $card( 'Mentor Coach Specialization (MCS) Training', 'For experienced mentor coaches, in partnership with InPower One. EZ37 will send you the fees.', '', '', '', ezh_url( 'enrol-mcs' ) )
-		. $card( 'Advanced Mentor Coaching Mastery Programme', 'For credentialed coaches (ACC renewed, PCC, MCC). EZ37 will send you the fees.', $aamc, '', '', ezh_url( 'enrol-amcmp' ) )
+		. $card( 'Mentor Coach Specialization (MCS) Training', 'For experienced mentor coaches, in partnership with InPower One. EZ37 will send you the fees.', '', 'See the MCS programme', ezh_url( 'mcs' ), ezh_url( 'enrol-mcs' ) )
+		. $card( 'Advanced Mentor Coaching Mastery Programme', 'For credentialed coaches (ACC renewed, PCC, MCC). EZ37 will send you the fees.', $aamc, 'See the AAMC programme', ezh_url( 'advanced-mastery' ), ezh_url( 'enrol-amcmp' ) )
 		. '</div>'
 		. ezsv_callout( 'Before you pay', 'All fees exclude VAT. You will see the full fee, the payment plan and the refund terms before you pay.' );
 

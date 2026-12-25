@@ -211,6 +211,28 @@ function ezn_h2n_finish( array $e, DOMElement $el ): array {
 	return $e;
 }
 
+/** A div that holds only links/buttons, at least one styled as a button (a button row): it must stay a container so each link becomes its own widget. */
+function ezn_h2n_link_row( DOMElement $el ): bool {
+	$n   = 0;
+	$btn = false;
+	foreach ( $el->childNodes as $c ) {
+		if ( XML_TEXT_NODE === $c->nodeType ) {
+			if ( '' !== trim( $c->textContent ) ) {
+				return false;
+			}
+			continue;
+		}
+		if ( ! ( $c instanceof DOMElement ) || ! in_array( strtolower( $c->tagName ), array( 'a', 'button' ), true ) ) {
+			return false;
+		}
+		++$n;
+		if ( 1 === preg_match( '/btn|button/i', (string) $c->getAttribute( 'class' ) ) || 'button' === strtolower( $c->tagName ) ) {
+			$btn = true;
+		}
+	}
+	return $n >= 1 && $btn && '' !== trim( (string) $el->getAttribute( 'class' ) );
+}
+
 /** Convert one element. Returns a list of Elementor elements (usually one). */
 function ezn_h2n_element( DOMElement $el ): array {
 	$tag   = strtolower( $el->tagName );
@@ -307,7 +329,7 @@ function ezn_h2n_element( DOMElement $el ): array {
 		return array( ezn_h2n_finish( ezn_con( $kids, $cls, $extra ), $el ) );
 	}
 	// Text-only spans, bold text, short divs: Heading widget (short) or Text Editor (long).
-	if ( '' !== $text && ezn_h2n_inline_only( $el ) ) {
+	if ( '' !== $text && ezn_h2n_inline_only( $el ) && ! ( 'div' === $tag && ezn_h2n_link_row( $el ) ) ) {
 		if ( strlen( $text ) > 110 || ( 'div' === $tag && false !== stripos( ezn_h2n_inner( $el ), '<br' ) ) ) {
 			return array( ezn_h2n_finish( ezn_text( '<p>' . ezn_h2n_inner( $el ) . '</p>', '' !== $cls ? $cls . ' ezn-t' : 'ezn-t' ), $el ) );
 		}

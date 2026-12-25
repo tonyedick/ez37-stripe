@@ -62,30 +62,25 @@ $btn      = '<a class="ez37-btn ez37-btn--lg" href="' . esc_url( $register ) . '
 $sections   = array();
 $sections[] = ezh_section(
 	'ezbc-hero',
-	'<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow">Peer to Peer</p><h1>EZ Peer to Peer Coaching</h1><p>Free for EZ Coaching alumni: coach and be coached by fellow certified coaches to build your ICF coaching hours.</p>'
+	'<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><p class="ezbc-eyebrow">Peer to Peer</p><h1>EZ Coaching<br>Peer to Peer Programme</h1><p>Free for EZ Coaching alumni: coach and be coached by fellow certified coaches to build your ICF coaching hours.</p>'
 		. '<a class="ez37-btn" href="' . esc_url( $register ) . '">Register</a></div>'
-		. '<div class="ezbc-ph" role="img" aria-label="Photo to be added"><span>Photo</span></div></div>'
+		. '<div class="ezpe-hvid">' . ( $video_url ? '<div class="ezpe-video"><video controls preload="metadata" playsinline' . ( ! empty( $img['peer-poster'] ) ? ' poster="' . esc_url( $img['peer-poster'] ) . '"' : '' ) . '><source src="' . esc_url( $video_url ) . '" type="video/mp4">Your browser does not support embedded video.</video></div>' : '' ) . '</div></div>'
 );
 
 $sections[] = ezh_section(
 	'ezpe-intro',
-	'<div class="ezpe-intro__grid"><div class="ezpe-intro__text"><h2>Welcome to the EZ Coaching <span class="ez37-hl">Peer to Peer Programme</span></h2><p>As an ICF Accredited Coach Education Provider we appreciate that coaches may require support to accumulate qualification practice coaching hours towards an ICF credential. Whether your goal is ACC, PCC or MCC, EZ Coaching Peer to Peer gives you access to a network of certified and credential coaches.</p><div class="ezpe-cta">' . $btn . '<small>Free of charge. No payment is taken.</small></div></div>'
-	. '<div class="ezpe-intro__media">' . ( $video_url ? '<div class="ezpe-video"><video controls preload="metadata" playsinline' . ( ! empty( $img['peer-poster'] ) ? ' poster="' . esc_url( $img['peer-poster'] ) . '"' : '' ) . '><source src="' . esc_url( $video_url ) . '" type="video/mp4">Your browser does not support embedded video.</video></div>' : '' ) . '</div></div>'
+	'<div class="ezpe-cards"><div class="ezpe-card"><h2>Welcome to the EZ Coaching <span class="ez37-hl">Peer to Peer Programme</span></h2><p>As an ICF Accredited Coach Education Provider we appreciate that coaches may require support to accumulate qualification practice coaching hours towards an ICF credential. Whether your goal is ACC, PCC or MCC, EZ Coaching Peer to Peer gives you access to a network of certified and credential coaches.</p></div>'
+	. '<div class="ezpe-card"><h2>How EZ Peer to Peer Coaching <span class="ez37-hl">works</span></h2><ol>'
+	. '<li>Complete and submit the enrolment form.</li>'
+	. '<li>You will receive an email with the link to the list of participants in the peer to peer programme.</li>'
+	. '<li>Select and contact your preferred coaching partner(s) from the list we provide in the email.</li>'
+	. '<li>Set up a coaching agreement to include a mutually agreed timeframe and number of sessions. You would coach each other at each meeting for at least one hour, so allow 2 hours per meeting.</li>'
+	. '</ol></div></div>'
 );
 
 $sections[] = ezh_section(
 	'ezs-quote',
 	'<div class="ezh-wrap"><figure class="ezs-quote__fig"><span class="ezs-quote__mark" aria-hidden="true">&ldquo;</span><blockquote>Typically, the more experienced the coach, the higher the reported average fee per one-hour coaching session, the greater the number of clients, and the more weekly hours spent working as a coach.</blockquote><figcaption>2023 ICF Global Coaching Study</figcaption></figure></div>'
-);
-
-$sections[] = ezh_section(
-	'ezpe-rows',
-	'<div class="ezpe-row"><div><h2>How EZ Peer to Peer Coaching <span class="ez37-hl">works</span></h2><ol>'
-	. '<li>Complete and submit the enrolment form.</li>'
-	. '<li>You will receive an email with the link to the list of participants in the peer to peer programme.</li>'
-	. '<li>Select and contact your preferred coaching partner(s) from the list we provide in the email.</li>'
-	. '<li>Set up a coaching agreement to include a mutually agreed timeframe and number of sessions. You would coach each other at each meeting for at least one hour, so allow 2 hours per meeting.</li>'
-	. '</ol></div><div class="ezpe-row__img">' . ( ! empty( $img['peer-people-hd'] ) ? '<img src="' . esc_url( $img['peer-people-hd'] ) . '" alt="Three smiling coaches" loading="lazy">' : '' ) . '</div></div>'
 );
 
 /* Requirements: same split as About > Why Clients Choose EZ37 (full-bleed image left, dark panel right). */
@@ -124,7 +119,7 @@ $sections[] = ezh_section_faq(
 
 $sections[] = ezh_section(
 	'ezpr-cta',
-	'<div class="ezpr-cta__in"><h2 class="ezpr-cta__h">Ready To Coach and Be Coached?</h2><a class="ez37-btn" href="' . esc_url( $register ) . '">Register &rarr;</a></div>'
+	'<div class="ezpr-cta__in"><h2 class="ezpr-cta__h">Ready To Coach and Be Coached?</h2><a class="ez37-btn" href="' . esc_url( $register ) . '">Get Started &rarr;</a></div>'
 );
 
 ezh_save_page( $page->ID, $sections, array( 'ez37-redesign.css', 'ez37-home.css', 'ez37-programme.css', 'ez37-bhero.css', 'ez37-leadership.css', 'ez37-components.css', 'ez37-pcert.css', 'ez37-quote.css', 'ez37-peer.css' ) );

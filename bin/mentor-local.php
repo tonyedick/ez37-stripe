@@ -32,20 +32,23 @@ $sol   = ezh_media_dir( 'solutions', '_ez37_solutions' );
 $coach = ezh_media_dir( 'coaches', '_ez37_coach' );
 $enrol = esc_url( $d['enrol'] );
 
+$p = array(
+	'hero_eyebrow' => 'ICF-approved program',
+	'title'        => 'Mentor Coaching',
+	'lead'         => $d['lead'],
+	'glance'       => array(
+		array( 'Minimum reflective cycle', '3 months' ),
+		array( 'Total mentoring hours', '10 hours' ),
+		array( '1-on-1 and group mentoring', '3 + 7 hours' ),
+		array( 'Mentor Coaching program', 'ICF-approved' ),
+	),
+);
 $sections   = array();
-$sections[] = ezh_banner_hero( 'Mentor Coaching', $d['lead'], array(), $sol['coach-certification'] ?? '', '', array( array( 'Solutions', ezh_url( 'solutions' ) ), 'Mentor Coaching' ), true );
-
-/* Facts strip */
-$facts = '';
-foreach ( $d['facts'] as $f ) {
-	$facts .= '<li><span class="ezpg-facts__icon">' . ezh_i( $f[0] ) . '</span><span><b>' . esc_html( $f[1] ) . '</b><small>' . esc_html( $f[2] ) . '</small></span></li>';
-}
-$sections[] = ezh_section( 'ezpg-facts', '<ul class="ezpg-facts__list">' . $facts . '</ul>' );
-
-/* ONE tab card (same component as the programme pages) */
+$sections[] = ezh_section( 'ezbc-hero ezpg-hero2', ezpg_hero2_html( $p, $d['enrol'], '' ) );
+$sections[] = ezh_section( 'ezpg-glance', ezpg_glance_html( $p, null ) );
 $sections[] = ezh_section(
-	'ezpg-about ezmc-about',
-	'<div class="ezpg-inner"><div class="ezpg-card ezpg-about__grid ezpg-about__grid--full"><div class="ezpg-about__main"><span class="ezpg-eyebrow">' . esc_html( $d['eyebrow'] ) . '</span>' . $tabs_html( 'Mentor Coaching', ezmc_tabs( $d ) ) . '</div></div></div>'
+	'ezs-quote',
+	'<div class="ezh-wrap"><figure class="ezs-quote__fig"><span class="ezs-quote__mark" aria-hidden="true">&ldquo;</span><blockquote>' . esc_html( $d['practice_q'] ) . '<span class="ezmc-q2">' . $d['practice_p'] . '</span></blockquote><figcaption>Mentor Coaching</figcaption></figure></div>'
 );
 
 /* How it works: the same look as the home page "From First Call To Real Change" (numbered circles on a line), plus the hours bar */
@@ -70,7 +73,7 @@ foreach ( ezmc_paths( $d ) as $w ) {
 }
 $sections[] = ezh_section(
 	'ezpg-fee ezmc-fee',
-	'<div class="ezpg-fee__grid"><div class="ezpg-fee__text">' . ezmc_chart_html( $d['breakdown'] ) . '<span class="ezpg-eyebrow">' . esc_html( $d['fac_eyebrow'] ) . '</span><div class="ezpg-slider" data-ezpg-slider><div class="ezpg-slider__head"><h2>' . $d['fac_title'] . '</h2>'
+	'<div class="ezpg-fee__grid"><div class="ezpg-fee__text"><div class="ezpg-fee__block ezmc-overview"><div class="ezmc-ov"><div class="ezmc-ov__text"><h3>' . $d['title'] . '</h3><p>' . $d['intro'] . '</p></div><div class="ezmc-ov__visual">' . ezmc_svg_orbit() . '</div></div></div>' . ezmc_chart_html( $d['breakdown'] ) . '<span class="ezpg-eyebrow">' . esc_html( $d['fac_eyebrow'] ) . '</span><div class="ezpg-slider" data-ezpg-slider><div class="ezpg-slider__head"><h2>' . $d['fac_title'] . '</h2>'
 	. '<div class="ezpg-slider__nav"><button type="button" class="ezpg-slider__btn ezpg-slider__btn--prev" aria-label="Previous faculty members" data-dir="-1">' . ezh_i( 'arrow' ) . '</button><button type="button" class="ezpg-slider__btn" aria-label="Next faculty members" data-dir="1">' . ezh_i( 'arrow' ) . '</button></div></div>'
 	. '<div class="ezpg-slider__track" role="region" aria-label="Faculty members" tabindex="0">' . $fac . '</div>'
 	. '<script>(function(){document.querySelectorAll("[data-ezpg-slider]").forEach(function(w){var t=w.querySelector(".ezpg-slider__track"),b=w.querySelectorAll(".ezpg-slider__btn");function upd(){var m=t.scrollWidth-t.clientWidth-2;b[0].disabled=t.scrollLeft<=2;b[1].disabled=t.scrollLeft>=m;}b.forEach(function(x){x.addEventListener("click",function(){t.scrollBy({left:parseInt(x.dataset.dir,10)*t.clientWidth,behavior:"smooth"});});});t.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();});})();</script></div></div>'
@@ -78,13 +81,8 @@ $sections[] = ezh_section(
 	. '</aside></div>'
 );
 
-/* Closing band (existing ezp-enrol component) */
-$sections[] = ezh_section(
-	'ezp-enrol',
-	'<div class="ezh-wrap"><div class="ezp-enrol"><div><h2>' . $d['cta_title'] . '</h2><p>' . $d['cta_line'] . '</p></div>'
-	. '<div class="ezp-enrol__cta"><a class="ez37-btn ez37-btn--lg" href="' . $enrol . '" target="_blank" rel="noopener">' . esc_html( $d['cta_label'] ) . ' ' . ezh_i( 'arrow' ) . '</a>'
-	. '</div></div></div>'
-);
+/* Closing band: same as the MCS page (help band) */
+$sections[] = ezh_section( 'ezpg-help', '<div class="ezpg-inner"><div class="ezpg-help__in"><p>Ready To Refine Your Craft?</p><a class="ez37-btn" href="' . esc_url( $d['enrol'] ) . '">Enrol Now</a></div></div>' );
 
 $comp_js = file_exists( dirname( __DIR__ ) . '/design/ez37-components.js' ) ? (string) file_get_contents( dirname( __DIR__ ) . '/design/ez37-components.js' ) : '';
 if ( '' === $comp_js ) {

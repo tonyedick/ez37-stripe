@@ -63,6 +63,7 @@ $enrol = array(
 	'amcmp'           => array( 'Enrol AAMC', 'Advanced Mentor Coaching Mastery Program (AAMC)', 'AAMC', 'advanced-mastery-editable', 'Enrol in the <span class="ez37-hl">AAMC</span>', 'Complete your enrolment details for the Advanced Mentor Coaching Mastery Program, then pay securely with Stripe.', $steps2, $aside_short, 'AAMC' ),
 	'mcs'             => array( 'Enrol MCS', 'Mentor Coach Specialization (MCS) Training', 'MCS Training', 'mcs-editable', 'Enrol in <span class="ez37-hl">MCS Training</span>', 'Complete your enrolment details for the Mentor Coach Specialization (MCS) Training, then pay securely with Stripe.', $steps2, $aside_short, 'MCS Training' ),
 	'coaching-skills' => array( 'Enrol Coaching Skills', 'Coaching Skills for Leaders and Managers', 'Coaching Skills', 'coaching-skills-training-editable', 'Enrol in <span class="ez37-hl">Coaching Skills Training</span>', 'Complete your enrolment details for the Coaching Skills for Leaders and Managers course, then pay securely with Stripe.', $steps2, $aside_short, 'Coaching Skills' ),
+	'mentor-coaching' => array( 'Enrol Mentor Coaching', 'Mentor Coaching', 'Mentor Coaching', 'mentor-coaching-editable', 'Enrol in <span class="ez37-hl">Mentor Coaching</span>', 'Complete your details and we will email you the next steps. There is nothing to pay at this stage.', $steps2, $aside_short, 'Mentor Coaching' ),
 	'peer-to-peer'    => array( 'Enrol Peer to Peer', 'EZ Peer to Peer Coaching', 'Peer to Peer', 'peer-to-peer-coaching-editable', 'Register for <span class="ez37-hl">Peer to Peer Coaching</span>', 'Free for EZ Coaching alumni. Complete your details and accept the Peer-to-Peer Agreement. There is nothing to pay.', $steps2, $aside_peer, 'Peer to Peer' ),
 );
 
@@ -109,6 +110,38 @@ foreach ( $enrol as $key => $d ) {
 		$list .= '<li><b>' . esc_html( $a[0] ) . '</b><span>' . esc_html( $a[1] ) . '</span></li>';
 	}
 	$list .= '</ol>';
+
+	/* 25 Dec 2026: MCS and AAMC follow the "Enrolment form" page design (navy hero, tabs, full-width grouped form, help band).
+	   The form is still the payment plugin's pay-now form: it ends at Stripe exactly as before. */
+	if ( in_array( $key, array( 'mcs', 'amcmp', 'mentor-coaching' ), true ) ) {
+		$hero = ezn_section(
+			'ezbc-hero ezbc-hero--plain',
+			ezn_h2n( '<span class="ezs-navflat" hidden></span><div class="ezbc-wrap ezbc-hero__grid"><div class="ezbc-hero__text"><h1>Enrol in ' . esc_html( $cname ) . '</h1><p>' . esc_html( $lead ) . '</p></div></div>' )
+		);
+		$tabs = ezn_section( 'ezen ezen--flat ezen-tabs', array( ezn_con( array( ezn_con( $pills, 'ezen-steps ezen-steps--two ezen-steps--flat', array( 'flex_direction' => 'row' ) ) ), 'ezen__hero' ) ) );
+		$form = array(
+			'id'       => substr( md5( 'ezef-form-' . $key ), 0, 7 ),
+			'elType'   => 'container',
+			'isInner'  => false,
+			'settings' => array( 'content_width' => 'full', 'flex_direction' => 'column', 'css_classes' => 'ezef' ),
+			'elements' => array(
+				array(
+					'id'         => substr( md5( 'ezef-sc-' . $key ), 0, 7 ),
+					'elType'     => 'widget',
+					'widgetType' => 'shortcode',
+					'settings'   => array( 'shortcode' => '[ez37_checkout offering="' . $key . '"]', '_css_classes' => 'ezbc-wrap', '_element_id' => 'ezen-form' ),
+					'elements'   => array(),
+				),
+			),
+		);
+		$help = ezn_section(
+			'ezpg-help',
+			ezn_h2n( '<div class="ezpg-inner"><div class="ezpg-help__in"><p>Questions before you enrol?</p><a class="ez37-btn" href="' . esc_url( ezh_calendly_url() ) . '" target="_blank" rel="noopener">Book a free one-hour call</a></div></div>' )
+		);
+		ezn_save_page( $page->ID, array( $hero, $tabs, $form, $help ), 'enrol' );
+		WP_CLI::success( "Enrol ($key) built in the Enrolment form design: " . get_permalink( $page->ID ) );
+		continue;
+	}
 
 	$sections   = array();
 	$sections[] = ezn_section_bhero( $btitle, $lead_photo, 'Coaches in a certification session', array( array( $cname, ezh_url( $pslug ) ), 'Enrol' ) );

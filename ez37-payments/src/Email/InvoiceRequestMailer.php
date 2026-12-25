@@ -114,11 +114,19 @@ class InvoiceRequestMailer {
 			$this->deliver( $team, sprintf( 'New registration: %s [%s]', $offering->name, $ref ), implode( "\n", $lines ), array( 'Reply-To: ' . $email ) );
 		}
 
-		$body = "Hello {$name},\n\n"
-			. "Thank you for registering for {$offering->name}. We have received your details and your acceptance of the Peer-to-Peer Agreement.\n\n"
-			. "There is no charge. Our team will email you shortly with the link to the list of participants so you can choose your peer coaching partner(s).\n\n"
-			. "Your reference: {$ref}\n\n"
-			. "Thank you,\nEZ37 Solutions\n";
+		if ( '' === $offering->agreement_key ) {
+			$body = "Hello {$name},\n\n"
+				. "Thank you for registering for {$offering->name}. We have received your details.\n\n"
+				. "There is no charge. Our team will email you shortly with the next steps.\n\n"
+				. "Your reference: {$ref}\n\n"
+				. "Thank you,\nEZ37 Solutions\n";
+		} else {
+			$body = "Hello {$name},\n\n"
+				. "Thank you for registering for {$offering->name}. We have received your details and your acceptance of the Peer-to-Peer Agreement.\n\n"
+				. "There is no charge. Our team will email you shortly with the link to the list of participants so you can choose your peer coaching partner(s).\n\n"
+				. "Your reference: {$ref}\n\n"
+				. "Thank you,\nEZ37 Solutions\n";
+		}
 		$this->deliver( $email, sprintf( 'We have received your registration: %s', $offering->name ), $body, array() );
 	}
 
